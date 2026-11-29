@@ -1,8 +1,112 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-11-28T04:46:06.181Z",
+  "fetchedAt": "2026-11-29T03:45:32.667Z",
   "papers": [
+    {
+      "id": "doi:10.1007/s00299-026-04060-9",
+      "title": "Biotechnological advances in rare earth element (REE) phytomining: toward future bio-engineered metal recovery.",
+      "abstract": "This review summarizes current progress in biotechnological approaches to enhance rare earth element (REE) phytomining through sustainable, plant-based recovery systems. Rare earth elements (REEs) are critical components of modern technologies, including renewable energy systems, electronics, and advanced materials. However, their extraction is largely dependent on conventional mining practices that are energy-intensive, environmentally damaging, and constrained by geopolitical factors. The relatively low natural abundance and uneven global distribution of REEs further intensify supply challenges. As a sustainable alternative, phytomining has attracted significant research interest as a green strategy that uses plants to extract metals from soils, low-grade ores, and mine wastes. Certain plant species have been identified as REE hyperaccumulators capable of absorbing and concentrating these elements from their surrounding environment. The natural efficiency of REEs uptake, translocation, and accumulation in plants remains limited by low bioavailability, lack of specialized transport mechanisms, and lower biomass production. In addition, the biology underlying plant uptake of REEs remains poorly understood. Recent advances in plant synthetic biology and genome engineering could offer promising opportunities to overcome these limitations through genetic engineering. This review highlights current progress in biotechnological strategies to improve REE phytomining using sustainable plant-based recovery systems.",
+      "authors": "Das PR, Danielson M, Occhialini A.",
+      "journal": "Plant cell reports",
+      "doi": "10.1007/s00299-026-04060-9",
+      "pmid": "43102623",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43102623",
+      "url": "https://doi.org/10.1007/s00299-026-04060-9",
+      "publishedAt": "2026-11-27",
+      "discoveredAt": "2026-11-29T03:45:23.385Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biotechadv.2026.109117",
+      "title": "Biotechnological approaches for the production of paclitaxel.",
+      "abstract": "Paclitaxel (trade name Taxol), a diterpenoid anticancer compound, exerts its therapeutic effect by binding to β-tubulin and stabilizing microtubules, thereby inhibiting mitotic cell division. Structurally, paclitaxel possesses a complex tetracyclic taxane core derived from a C20 diterpenoid skeleton, with a characteristic N-benzoyl-(2R,3S)-phenylisoserine side chain attached at the C13 position (using conventional taxane numbering). Semisynthetic analogues such as Docetaxel incorporate structural modifications that enhance solubility and therapeutic efficacy. The primary natural source of paclitaxel, the bark of Taxus brevifolia, yields extremely low quantities, making extraction both environmentally unsustainable and economically inefficient. Consequently, alternative production strategies, including Taxus cell and organ cultures, have been developed to enable controlled and scalable biosynthesis, although yield limitations and process optimization remain significant challenges. Endophytic fungi capable of producing paclitaxel have also been reported. However, issues related to yield instability and loss of biosynthetic capability during subculturing limit their current industrial applicability. Despite substantial advancements in biotechnological approaches for paclitaxel production, a comprehensive and critical comparative evaluation of these strategies remains lacking. The present review addresses this gap by systematically analysing paclitaxel distribution, biosynthesis, and production across natural Taxus species and associated endophytes. Furthermore, it critically examines key biotechnological interventions, including cell and organ culture systems, elicitation strategies, metabolic engineering approaches with integration of multi-omics data, as well as downstream processing and bioreactor-scale production, highlighting current limitations and prospects for sustainable and economically viable paclitaxel production.",
+      "authors": "Subramanya SH, Nagella P, Lakshamaiah VV, Nath C, Murthy HN, Al-Khayri JM.",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109117",
+      "pmid": "43103645",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43103645",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109117",
+      "publishedAt": "2026-11-27",
+      "discoveredAt": "2026-11-29T03:45:23.419Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1038/s41568-026-00994-0",
+      "title": "Programmable immunity: Logic-gated CAR T cells for precision cancer therapy.",
+      "abstract": "Chimeric antigen receptor (CAR) T cells have transformed cancer immunotherapy, yet their clinical impact remains constrained by systemic toxicity and poor performance in solid tumours. These limitations can be addressed by embedding Boolean computation, a mathematical principle relying on binary inputs for decision-making, directly into immune cells. This enables context-dependent control over cytotoxicity, persistence and therapeutic payload delivery. Rather than responding to single antigens, logic-gated circuits integrate multiple input cues from tumour cells and their microenvironment and execute precise, programmable behaviors. In this Review, we define the emerging design principles that underlie logic-gated CAR T cell therapies spanning receptor-level, transcriptional and genome-integrated architectures. We examine how these systems alter safety and efficacy trade-offs, highlight translational barriers in manufacturing, immunogenicity and circuit stability, and outline how advances in synthetic biology are enabling increasingly autonomous cellular control. Together, these technologies establish a foundation for programmable immune therapies capable of treating cancer and other complex diseases.",
+      "authors": "Foisey MG, Wyman S, Roybal KT.",
+      "journal": "Nature reviews. Cancer",
+      "doi": "10.1038/s41568-026-00994-0",
+      "pmid": "43104122",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43104122",
+      "url": "https://doi.org/10.1038/s41568-026-00994-0",
+      "publishedAt": "2026-11-27",
+      "discoveredAt": "2026-11-29T03:45:23.384Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/adma.75810",
+      "title": "Xeno-Free Peptide-Functionalized Hydrogels Support hiPSC Encapsulation and In Situ Differentiation Into Cardiomyocytes With Enhanced Structural Maturation.",
+      "abstract": "While defined synthetic substrates can replace Matrigel for human induced pluripotent stem cell (hiPSC) culture and hiPSC-derived cardiomyocyte (hiPSC-CM) production, existing approaches culture cells on two-dimensional surfaces and yield structurally immature cardiomyocytes, limiting their use in disease modeling and regenerative medicine. Here, we developed a xeno-free, fully defined cyclic RGD (cRGD)-functionalized alginate platform in which we encapsulated hiPSCs to support their expansion and in situ cardiac differentiation. cRGD functionalization was essential for hiPSC survival and pluripotency, with maximal support achieved at a low ligand density (25 µM). In the presence of cRGD, hiPSC encapsulation into softer gels made from lower molecular weight alginates led to enhanced hiPSC expansion and improved cardiogenesis. Strikingly, differentiation in situ within 3D gels led to hiPSC-CMs with higher structural maturity, including a markedly increased proportion of cardiomyocytes positive for the structural maturation markers Desmin and MYH7. Finally, after enzymatic retrieval from hydrogels, cardiomyocytes derived from softer gels formed tissue-engineered myocardium with superior contractile stress compared to tissue fashioned from hiPSC-CMs derived from more rigid gels. Together, these results demonstrate the promise of this defined, tunable platform for biomanufacturing of structurally more mature cardiomyocytes from hiPSCs.",
+      "authors": "Hashemi M, Devi ND, Kooh YKG, Chen C, Malayath G, Victor J, Bahmani B, Huebsch N.",
+      "journal": "Advanced materials (Deerfield Beach, Fla.)",
+      "doi": "10.1002/adma.75810",
+      "pmid": "43104613",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43104613",
+      "url": "https://doi.org/10.1002/adma.75810",
+      "publishedAt": "2026-11-27",
+      "discoveredAt": "2026-11-29T03:45:25.633Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1186/s40694-026-00230-2",
       "title": "A synthetic biology tool that utilizes β-estradiol to enable tight and tunable gene expression in aspergilli with a wide dynamic range.",
@@ -11,7 +115,7 @@
       "journal": "Fungal biology and biotechnology",
       "doi": "10.1186/s40694-026-00230-2",
       "pmid": "43099678",
-      "pmcid": null,
+      "pmcid": "PMC13810674",
       "source": "MED",
       "sourceId": "43099678",
       "url": "https://doi.org/10.1186/s40694-026-00230-2",
@@ -462,7 +566,7 @@
     {
       "id": "doi:10.64898/2026.11.23.768527",
       "title": "Internet of Genetic Things (IoGT): Programmable Long-Distance Cybergenetic Logic Circuits Integrating IoT, Optogenetics, and Bacterial Gene Expression",
-      "abstract": "The Internet of Things (IoT) exchanges information and coordinates functions among geographically separated electronic devices. However, establishing analogous long-distance networks between genetically engineered living systems remains a challenge because synthetic genetic intercellular communication largely relies on local molecular signal transport. Here, we introduced a cybergenetic framework named the Internet of Genetic Things (IoGT) that autonomously regulated long-distance gene expression between geographically separated bacterial populations by integrating IoT, bacterial gene expression, and optogenetics. We engineered interconnected IoT nodes containing genetically engineered Escherichia coli, in which colour signals arising from reporter gene expression were detected using optical sensors interfaced with a Raspberry Pi. When gene expressions reached predefined thresholds and patterns, data were transmitted over the internet to a remote node, triggering blue light illumination to induce target gene expression in an optogenetically engineered E. coli population. Using this genetic, electronic, genetic communication architecture, we demonstrated cybergenetic BUFFER and OR gates between bacterial populations distributed across nodes separated by 100 m, as well as a cybergenetic AND gate coordinated among three locations. To demonstrate geographically extended operation, we constructed a cybergenetic NOT gate connecting a surface laboratory with a deep-subsurface laboratory located 555 m underground and more than 200 km away. To our knowledge, this was Indias first deep-subsurface biology experiment. IoGT was programmable. It reconfigured the same engineered bacterial populations into diverse Boolean logic gates BUFFER, OR, AND, and NOT gates. These results established IoGT as a programmable cybergenetic architecture capable of remote, multi-node intercellular gene expression control, having significant promise for distributed synthetic biology systems operating across remote or extreme environments.",
+      "abstract": "The Internet of Things (IoT) exchanges information and coordinates functions among geographically separated electronic devices. However, establishing analogous long-distance networks between genetically engineered living systems remains a challenge because synthetic genetic intercellular communication largely relies on local molecular signal transport. Here, we introduced a cybergenetic framework named the Internet of Genetic Things (IoGT) that autonomously regulated long-distance gene expression between geographically separated bacterial populations by integrating IoT, bacterial gene expression, and optogenetics. We engineered interconnected IoT nodes containing genetically engineered Escherichia coli , in which colour signals arising from reporter gene expression were detected using optical sensors interfaced with a Raspberry Pi. When gene expressions reached predefined thresholds and patterns, data were transmitted over the internet to a remote node, triggering blue-light illumination to induce target gene expression in an optogenetically engineered E. coli population. Using this genetic–electronic–genetic communication architecture, we demonstrated cybergenetic BUFFER and OR gates between bacterial populations distributed across nodes separated by 100 m, as well as a cybergenetic AND gate coordinated among three locations. To demonstrate geographically extended operation, we constructed a cybergenetic NOT gate connecting a surface laboratory with a deep-subsurface laboratory located 555 m underground and more than 200 km away. To our knowledge, this was India’s first deep-subsurface biology experiment. IoGT was programmable. It reconfigured the same engineered bacterial populations into diverse Boolean logic gates BUFFER, OR, AND, and NOT gates. These results established IoGT as a programmable cybergenetic architecture capable of remote, multi-node intercellular gene expression control, having significant promise for distributed synthetic biology systems operating across remote or extreme environments.",
       "authors": "Paul A, Basu R, Pal A, Mukherjee B, Bagh S.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.11.23.768527",
@@ -812,7 +916,7 @@
     {
       "id": "doi:10.1016/j.ymben.2026.102596",
       "title": "RECODE-guided chromosomal engineering redirects triterpenoid biosynthesis and enhances multi-stress tolerance in yeast.",
-      "abstract": "Metabolic engineering of yeast cell factories requires precise nucleotide substitutions to optimize enzymes, fine-tune regulators, and elucidate genotype-phenotype relationships. However, CRISPR-Cas9-assisted homology-directed repair in Saccharomyces cerevisiae suffers from low efficiency when editing sites are distant from the cleavage site, limiting the construction of chromosomal variants. To overcome this barrier, we developed RECODE (Recoded Chromosome-oriented Directed Editing), a CRISPR-assisted donor-design strategy that extends synonymous recoding across the interval between an available Cas9 cleavage site and the intended mutation to improve distal allele incorporation. RECODE introduced precise substitutions up to 70 bp from the Cas9 cleavage site. In the two-round workflow, temporary synonymous recoding was restored to the native sequence either after installation of the intended mutation or concomitantly with its introduction, yielding final chromosomal alleles containing only the intended mutations. Integrating a helper plasmid for rapid CRISPR-plasmid curing shortened the two-round editing workflow from 13 to 8 days. We applied RECODE to achieve de novo biosynthesis of uvaol, a high-value triterpenoid. Through redesign of the chromosomally encoded plant cytochrome P450 Ej8656, RECODE generated the V114N/E123S double variant. This precision engineering reconfigured the enzyme's product specificity, redirecting triterpenoid biosynthesis toward uvaol production with 90.4% selectivity and a titer of 71.16 mg/L. Moreover, RECODE enabled functional diversification of the transcriptional regulator Med15 and identified a robust variant with enhanced tolerance to osmotic, oxidative, and acetic-acid stresses. Together, these results establish RECODE as an efficient, donor-optimized, and footprint-free chromosomal engineering platform for metabolic pathway engineering and rapid optimization of yeast cell factories.",
+      "abstract": "Metabolic engineering of yeast cell factories requires precise nucleotide substitutions to optimize enzymes, fine-tune regulators, and elucidate genotype-phenotype relationships. However, CRISPR-Cas9-assisted homology-directed repair in Saccharomyces cerevisiae suffers from low efficiency when editing sites are distant from the cleavage site, limiting the construction of chromosomal variants. To overcome this barrier, we developed RECODE (Recoded Chromosome-oriented Directed Editing), a CRISPR-assisted donor-design strategy that extends synonymous recoding across the interval between an available Cas9 cleavage site and the intended mutation to improve distal allele incorporation. RECODE introduced precise substitutions up to 70 bp from the Cas9 cleavage site. In the two-round workflow, temporary synonymous recoding was restored to the native sequence either after installation of the intended mutation or concomitantly with its introduction, yielding final chromosomal alleles containing only the intended mutations. Integrating a helper plasmid for rapid CRISPR-plasmid curing shortened the two-round editing workflow from 13 to 8 days. We applied RECODE to achieve de novo biosynthesis of uvaol, a high-value triterpenoid. Through redesign of the chromosomally encoded plant cytochrome P450 Ej8656, RECODE generated the V114N/E123S double variant. This precision engineering reconfigured the enzyme's product specificity, redirecting triterpenoid biosynthesis toward uvaol production with 90.4% selectivity and a titer of 71.16 mg/L. Moreover, RECODE enabled functional diversification of the transcriptional regulator Med15 and identified a robust variant with enhanced tolerance to osmotic, oxidative, and acetic acid stresses. Together, these results establish RECODE as an efficient, donor-optimized, and footprint-free chromosomal engineering platform for metabolic pathway engineering and rapid optimization of yeast cell factories.",
       "authors": "Wang S, Jiang Y, Meng D, Na X, Feng M, Li J, Wang Y, Li C.",
       "journal": "Metabolic engineering",
       "doi": "10.1016/j.ymben.2026.102596",
@@ -2946,7 +3050,7 @@
       "journal": "Microorganisms",
       "doi": "10.3390/microorganisms14112630",
       "pmid": "43092496",
-      "pmcid": null,
+      "pmcid": "PMC13806991",
       "source": "MED",
       "sourceId": "43092496",
       "url": "https://doi.org/10.3390/microorganisms14112630",
@@ -2960,7 +3064,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -3327,7 +3431,7 @@
       "journal": "Frontiers in plant science",
       "doi": "10.3389/fpls.2026.1850941",
       "pmid": "43095037",
-      "pmcid": null,
+      "pmcid": "PMC13796509",
       "source": "MED",
       "sourceId": "43095037",
       "url": "https://doi.org/10.3389/fpls.2026.1850941",
@@ -3341,7 +3445,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -3497,7 +3601,7 @@
       "journal": "Animals : an open access journal from MDPI",
       "doi": "10.3390/ani16223561",
       "pmid": "43087524",
-      "pmcid": null,
+      "pmcid": "PMC13799109",
       "source": "MED",
       "sourceId": "43087524",
       "url": "https://doi.org/10.3390/ani16223561",
@@ -3511,7 +3615,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -4403,7 +4507,7 @@
       "journal": "Foods (Basel, Switzerland)",
       "doi": "10.3390/foods15224016",
       "pmid": "43089753",
-      "pmcid": null,
+      "pmcid": "PMC13804324",
       "source": "MED",
       "sourceId": "43089753",
       "url": "https://doi.org/10.3390/foods15224016",
@@ -4417,7 +4521,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -5389,7 +5493,7 @@
       "journal": "Pharmaceuticals (Basel, Switzerland)",
       "doi": "10.3390/ph19111774",
       "pmid": "43093360",
-      "pmcid": null,
+      "pmcid": "PMC13807367",
       "source": "MED",
       "sourceId": "43093360",
       "url": "https://doi.org/10.3390/ph19111774",
@@ -5405,7 +5509,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -5417,7 +5521,7 @@
       "journal": "Microorganisms",
       "doi": "10.3390/microorganisms14112576",
       "pmid": "43092440",
-      "pmcid": null,
+      "pmcid": "PMC13806923",
       "source": "MED",
       "sourceId": "43092440",
       "url": "https://doi.org/10.3390/microorganisms14112576",
@@ -5431,7 +5535,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -5668,13 +5772,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 376,
+        "count": 382,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-11-28T04:46:06.018Z",
+        "fetchedAt": "2026-11-29T03:45:32.520Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-11",
@@ -5688,7 +5792,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-11-28T04:46:05.881Z"
+        "checkedAt": "2026-11-29T03:45:32.377Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -5701,7 +5805,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-11-28T04:46:05.881Z"
+      "downloadRefreshLastAttemptAt": "2026-11-29T03:45:32.377Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -18587,13 +18691,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 500,
+        "count": 511,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-11-28T04:46:06.141Z",
+        "fetchedAt": "2026-11-29T03:45:32.640Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
         "coverageEnd": "2026-11",
@@ -18618,9 +18722,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-11-28T04:46:05.881Z"
+        "checkedAt": "2026-11-29T03:45:32.377Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-11-28T04:46:05.881Z"
+      "downloadRefreshLastAttemptAt": "2026-11-29T03:45:32.377Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -19114,27 +19218,25 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 143,
+      "hitCount": 139,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 94,
-      "count": 25,
-      "truncated": true,
-      "error": "后续分页中断：Europe PMC 连接失败或超时，已保留前面取得的 25 篇。"
+      "hitCount": 91,
+      "count": 50,
+      "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 129,
-      "count": 25,
-      "truncated": true,
-      "error": "后续分页中断：Europe PMC 连接失败或超时，已保留前面取得的 25 篇。"
+      "hitCount": 123,
+      "count": 50,
+      "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "requests": 0
   },
   "receipts": {
@@ -24397,11 +24499,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-11-28T04:46:06.181Z",
-    "failedTopics": 2,
+    "lastRunAt": "2026-11-29T03:45:32.667Z",
+    "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46108939288"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46221771338"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -24415,20 +24517,20 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-11-28T04:46:06.264Z"
+    "completedAt": "2026-11-29T03:45:32.730Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-10-30",
-    "through": "2026-11-28",
+    "from": "2026-10-31",
+    "through": "2026-11-29",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6163,
+        "hits": 6040,
         "received": 20,
-        "eligible": 7,
-        "fresh": 5,
+        "eligible": 8,
+        "fresh": 6,
         "records": [
           {
             "doi": "10.3389/fsybi.2026.1923997",
@@ -24451,6 +24553,11 @@
             "title": "Artificial intelligence and synthetic biology for integrated crop improvement"
           },
           {
+            "doi": "10.54097/maptbx42",
+            "date": "2026-11-27",
+            "title": "Synthetic Biology Strategies for Sustainable Succinic Acid Production from Food-Industry By-products"
+          },
+          {
             "doi": "10.54254/2753-8818/2027.mb39092",
             "date": "2026-11-17",
             "title": "Synthetic Biology-Driven Heterologous Biosynthesis of Cis-abienol in Escherichia coli"
@@ -24460,7 +24567,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 25929,
+        "hits": 25392,
         "received": 20,
         "eligible": 0,
         "fresh": 0,
@@ -24469,20 +24576,15 @@
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 39,
+        "hits": 37,
         "received": 20,
-        "eligible": 11,
-        "fresh": 6,
+        "eligible": 9,
+        "fresh": 5,
         "records": [
           {
             "doi": "10.1038/s44222-026-00506-7",
             "date": "2026-11-04",
             "title": "Digital cell factories for biomanufacturing"
-          },
-          {
-            "doi": "10.1002/nadc.20264162003",
-            "date": "2026-10-30",
-            "title": "Biomanufacturing in Japan"
           },
           {
             "doi": "10.1038/s44222-026-00512-9",

@@ -2,6 +2,365 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-11-29",
+      "kind": "public_daily",
+      "date": "2026-11-29",
+      "windowStart": "2026-11-23",
+      "createdAt": "2026-11-29T03:45:22.298Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1007/s00299-026-04060-9",
+          "title": "Biotechnological advances in rare earth element (REE) phytomining: toward future bio-engineered metal recovery.",
+          "abstract": "This review summarizes current progress in biotechnological approaches to enhance rare earth element (REE) phytomining through sustainable, plant-based recovery systems. Rare earth elements (REEs) are critical components of modern technologies, including renewable energy systems, electronics, and advanced materials. However, their extraction is largely dependent on conventional mining practices that are energy-intensive, environmentally damaging, and constrained by geopolitical factors. The relatively low natural abundance and uneven global distribution of REEs further intensify supply challenges. As a sustainable alternative, phytomining has attracted significant research interest as a green strategy that uses plants to extract metals from soils, low-grade ores, and mine wastes. Certain plant species have been identified as REE hyperaccumulators capable of absorbing and concentrating these elements from their surrounding environment. The natural efficiency of REEs uptake, translocation, and accumulation in plants remains limited by low bioavailability, lack of specialized transport mechanisms, and lower biomass production. In addition, the biology underlying plant uptake of REEs remains poorly understood. Recent advances in plant synthetic biology and genome engineering could offer promising opportunities to overcome these limitations through genetic engineering. This review highlights current progress in biotechnological strategies to improve REE phytomining using sustainable plant-based recovery systems.",
+          "authors": "Das PR, Danielson M, Occhialini A.",
+          "journal": "Plant cell reports",
+          "doi": "10.1007/s00299-026-04060-9",
+          "pmid": "43102623",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43102623",
+          "url": "https://doi.org/10.1007/s00299-026-04060-9",
+          "publishedAt": "2026-11-27",
+          "discoveredAt": "2026-11-29T03:45:23.385Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1038/s41568-026-00994-0",
+          "title": "Programmable immunity: Logic-gated CAR T cells for precision cancer therapy.",
+          "abstract": "Chimeric antigen receptor (CAR) T cells have transformed cancer immunotherapy, yet their clinical impact remains constrained by systemic toxicity and poor performance in solid tumours. These limitations can be addressed by embedding Boolean computation, a mathematical principle relying on binary inputs for decision-making, directly into immune cells. This enables context-dependent control over cytotoxicity, persistence and therapeutic payload delivery. Rather than responding to single antigens, logic-gated circuits integrate multiple input cues from tumour cells and their microenvironment and execute precise, programmable behaviors. In this Review, we define the emerging design principles that underlie logic-gated CAR T cell therapies spanning receptor-level, transcriptional and genome-integrated architectures. We examine how these systems alter safety and efficacy trade-offs, highlight translational barriers in manufacturing, immunogenicity and circuit stability, and outline how advances in synthetic biology are enabling increasingly autonomous cellular control. Together, these technologies establish a foundation for programmable immune therapies capable of treating cancer and other complex diseases.",
+          "authors": "Foisey MG, Wyman S, Roybal KT.",
+          "journal": "Nature reviews. Cancer",
+          "doi": "10.1038/s41568-026-00994-0",
+          "pmid": "43104122",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43104122",
+          "url": "https://doi.org/10.1038/s41568-026-00994-0",
+          "publishedAt": "2026-11-27",
+          "discoveredAt": "2026-11-29T03:45:23.384Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.cbpa.2026.102828",
+          "title": "Glycyl radical enzymes: Biocatalytic magicians of the anaerobic biosphere.",
+          "abstract": "Glycyl radical enzymes (GREs) use an O 2 -sensitive peptide-based glycyl radical to catalyse chemically challenging reactions in microorganisms. Since its discovery in pyruvate formate-lyase, characterization of an expanding repertoire of GREs has broadened our understanding of their catalytic mechanisms and functions in anaerobic metabolism. Characterized GREs generally act on abundant substrates including carbohydrates, nucleotides, amino acids, and lipid headgroups, as well as the organosulfonates and aromatic fermentation products derived from them, often connecting their products to central metabolism or energy conservation. In this Review, we highlight a selection of recently characterized GREs, with emphasis on their cellular and metabolic context, how their physiological roles track taxonomic distribution, the environmental and biological sources of their substrates, and their divergent catalytic mechanisms. Continued biochemical and computational studies are needed to discover additional GRE functions, elucidate GRE mechanisms, particularly how stereoelectronic effects fine-tune radical reactions, and develop synthetic biology applications that complement aerobic biocatalysis.",
+          "authors": "Zhang Y, Wei Y, Wang PH, Hu Y.",
+          "journal": "Current opinion in chemical biology",
+          "doi": "10.1016/j.cbpa.2026.102828",
+          "pmid": "43098081",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43098081",
+          "url": "https://doi.org/10.1016/j.cbpa.2026.102828",
+          "publishedAt": "2026-11-26",
+          "discoveredAt": "2026-11-28T04:45:09.864Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.molp.2026.11.011",
+          "title": "Development of Rubus hirsutus as a woody-plant model system.",
+          "abstract": "Model systems for long-lived woody plants are urgently needed to accelerate research in plant, evolutionary, and synthetic biology. Ideal model systems should combine well-annotated genomes with robust, user-friendly transformation and genome-editing platforms, as well as efficient strategies for multigene pyramiding. Here, we established a model system based on the woody shrub hirsute raspberry (Rubus hirsutus). First, we de novo assembled two telomere-to-telomere (T2T) Rosoideae genomes. Transcriptomic and pan-genomic analyses revealed extensive gene-level and genome-level diversification within these Rosoideae genomes, underpinning remarkable phenotypic variation across hundreds of wild species and thousands of cultivars. We then developed a leaf-based, tissue-culture-free, antibiotic-free transformation method and an Agrobacterium rhizogenes-mediated gene editing approach for R. hirsutus. We used these methods to establish an efficient sequential transformation strategy for multigene pyramiding and also generated early-flowering transgenic lines of R. hirsutus. Using our newly designed system, we rapidly and stably transformed R. hirsutus with approximately 500 genes and functionally characterized a series of genes and regulatory networks. This de novo-designed, long-lived woody-plant model system, which was derived from phylogenetically close but taxonomically diverse lineages, should greatly accelerate the advancement of our fundamental knowledge and advance translational research in plants.",
+          "authors": "Liu H, Chen R, Zeng Z, Xu D, Wang L, Liu J, Zhang Y, Chen H, Liu Z, He Y, Liang M, Zhang T, Shang J, Zhao Q, Yuan YW, Ning G.",
+          "journal": "Molecular plant",
+          "doi": "10.1016/j.molp.2026.11.011",
+          "pmid": "43099931",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43099931",
+          "url": "https://doi.org/10.1016/j.molp.2026.11.011",
+          "publishedAt": "2026-11-26",
+          "discoveredAt": "2026-11-28T04:45:09.864Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": "cc by-nc-nd",
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109117",
+          "title": "Biotechnological approaches for the production of paclitaxel.",
+          "abstract": "Paclitaxel (trade name Taxol), a diterpenoid anticancer compound, exerts its therapeutic effect by binding to β-tubulin and stabilizing microtubules, thereby inhibiting mitotic cell division. Structurally, paclitaxel possesses a complex tetracyclic taxane core derived from a C20 diterpenoid skeleton, with a characteristic N-benzoyl-(2R,3S)-phenylisoserine side chain attached at the C13 position (using conventional taxane numbering). Semisynthetic analogues such as Docetaxel incorporate structural modifications that enhance solubility and therapeutic efficacy. The primary natural source of paclitaxel, the bark of Taxus brevifolia, yields extremely low quantities, making extraction both environmentally unsustainable and economically inefficient. Consequently, alternative production strategies, including Taxus cell and organ cultures, have been developed to enable controlled and scalable biosynthesis, although yield limitations and process optimization remain significant challenges. Endophytic fungi capable of producing paclitaxel have also been reported. However, issues related to yield instability and loss of biosynthetic capability during subculturing limit their current industrial applicability. Despite substantial advancements in biotechnological approaches for paclitaxel production, a comprehensive and critical comparative evaluation of these strategies remains lacking. The present review addresses this gap by systematically analysing paclitaxel distribution, biosynthesis, and production across natural Taxus species and associated endophytes. Furthermore, it critically examines key biotechnological interventions, including cell and organ culture systems, elicitation strategies, metabolic engineering approaches with integration of multi-omics data, as well as downstream processing and bioreactor-scale production, highlighting current limitations and prospects for sustainable and economically viable paclitaxel production.",
+          "authors": "Subramanya SH, Nagella P, Lakshamaiah VV, Nath C, Murthy HN, Al-Khayri JM.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109117",
+          "pmid": "43103645",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43103645",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109117",
+          "publishedAt": "2026-11-27",
+          "discoveredAt": "2026-11-29T03:45:23.419Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/s11274-026-05430-x",
+          "title": "Adaptive laboratory evolution expands microbial substrate utilization for sustainable bioconversion: from conventional sugars to C1 feedstocks.",
+          "abstract": "Adaptive laboratory evolution (ALE) leverages natural selection to enhance microbial substrate utilization. The review summarizes ALE advances across conventional sugars (glucose, xylose, fructose), challenging feedstocks (glycerol, galactose, lignocellulosic biomass), and C1 and other non-traditional substrates (CO₂, methanol, acetic acid, formic acid). Comparative studies show that ALE primarily targets substrate uptake, cofactor balance, and toxicity tolerance, while its efficacy is substantially enhanced by combining metabolic engineering with biosensor-based selection. However, ALE faces several limitations, including lengthy timelines, unintended mutations, scale-up challenges regarding genetic stability, and unpredictable adaptive pathways. Future progress will be driven by advances in prediction through multi-omics data and machine learning, in automation via biosensors and microfluidic platforms, and in integration through synthetic consortia, all aiming to overcome these bottlenecks. Overall, ALE shows significant promise for constructing efficient and sustainable microbial cell factories.",
+          "authors": "Ding LM, Xie ZY, Zhu MY, Duan XY, Yang XN, Tian Y, Lu XY, Sun XM, Liu HH.",
+          "journal": "World journal of microbiology & biotechnology",
+          "doi": "10.1007/s11274-026-05430-x",
+          "pmid": "43097292",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43097292",
+          "url": "https://doi.org/10.1007/s11274-026-05430-x",
+          "publishedAt": "2026-11-26",
+          "discoveredAt": "2026-11-28T04:45:09.799Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1080/07388551.2026.2758737",
+          "title": "RNA manipulation for synthetic biology: from molecular tools to programmable cellular systems.",
+          "abstract": "Beyond traditional transcriptional regulation, synthetic biology is increasingly turning its focus to the direct manipulation of RNA molecules, leveraging RNA stability, localization, translation, and processing to impose dynamic, reversible, and resource-efficient control over gene expression. This review presents a comprehensive overview of the evolving RNA manipulation toolkit, ranging from fundamental molecular tools to sophisticated and programmable cellular systems. We categorize existing strategies into two primary paradigms: RNA-centric approaches (e.g., synthetic riboregulators) and protein-coupled systems (e.g., RNA-binding proteins and CRISPR-Cas effectors). A central theme of this review is the integration of these tools with functional modules, such as translation control mechanisms, RNA modification enzymes, and synthetic biomolecular condensates, to construct higher-order cellular systems capable of precise spatiotemporal regulation. We discuss the significant potential of these programmable RNA systems in circuit design, metabolic engineering, and RNA modification. Additionally, we critically evaluate challenges related to specificity, orthogonality, and host compatibility, and propose future directions focused on multiplexed RNA circuit design, modular standardization, and the development of closed-loop control architectures. This review aims to highlight the emerging utility of RNA manipulation tools and their integration into synthetic biology frameworks.",
+          "authors": "Ke J, Chen M, Gao Y, Cao Y, Wan L, Zhang W, Mu W.",
+          "journal": "Critical reviews in biotechnology",
+          "doi": "10.1080/07388551.2026.2758737",
+          "pmid": "43098556",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43098556",
+          "url": "https://doi.org/10.1080/07388551.2026.2758737",
+          "publishedAt": "2026-11-26",
+          "discoveredAt": "2026-11-28T04:45:09.798Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/adma.75810",
+          "title": "Xeno-Free Peptide-Functionalized Hydrogels Support hiPSC Encapsulation and In Situ Differentiation Into Cardiomyocytes With Enhanced Structural Maturation.",
+          "abstract": "While defined synthetic substrates can replace Matrigel for human induced pluripotent stem cell (hiPSC) culture and hiPSC-derived cardiomyocyte (hiPSC-CM) production, existing approaches culture cells on two-dimensional surfaces and yield structurally immature cardiomyocytes, limiting their use in disease modeling and regenerative medicine. Here, we developed a xeno-free, fully defined cyclic RGD (cRGD)-functionalized alginate platform in which we encapsulated hiPSCs to support their expansion and in situ cardiac differentiation. cRGD functionalization was essential for hiPSC survival and pluripotency, with maximal support achieved at a low ligand density (25 µM). In the presence of cRGD, hiPSC encapsulation into softer gels made from lower molecular weight alginates led to enhanced hiPSC expansion and improved cardiogenesis. Strikingly, differentiation in situ within 3D gels led to hiPSC-CMs with higher structural maturity, including a markedly increased proportion of cardiomyocytes positive for the structural maturation markers Desmin and MYH7. Finally, after enzymatic retrieval from hydrogels, cardiomyocytes derived from softer gels formed tissue-engineered myocardium with superior contractile stress compared to tissue fashioned from hiPSC-CMs derived from more rigid gels. Together, these results demonstrate the promise of this defined, tunable platform for biomanufacturing of structurally more mature cardiomyocytes from hiPSCs.",
+          "authors": "Hashemi M, Devi ND, Kooh YKG, Chen C, Malayath G, Victor J, Bahmani B, Huebsch N.",
+          "journal": "Advanced materials (Deerfield Beach, Fla.)",
+          "doi": "10.1002/adma.75810",
+          "pmid": "43104613",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43104613",
+          "url": "https://doi.org/10.1002/adma.75810",
+          "publishedAt": "2026-11-27",
+          "discoveredAt": "2026-11-29T03:45:25.633Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/s12010-026-05990-6",
+          "title": "Bacterial Valorization of Poultry Feather Waste: Keratinolytic Mechanisms, Bioprocesses, and Biotechnological Products.",
+          "abstract": "Poultry feather waste is a major keratin-rich residue whose recalcitrant β-keratin structure limits its efficient biological utilization. Bacterial biodegradation offers an alternative to conventional feather disposal by converting keratin into soluble peptides, amino acids, and other potentially useful bioproducts. This critical review synthesizes current evidence on bacterial feather valorization and identifies the microbial and process factors that determine degradation efficiency. Comparative analysis indicates that keratin degradation is not governed by keratinase activity alone but by the coordinated action of extracellular keratinases and accessory proteases, disulfide-bond reduction, sulfur metabolism, nutrient transport, and cellular responses to keratin-derived substrates. Bacillus and related keratinolytic bacteria remain the most extensively investigated groups, whereas performance across reported strains varies substantially with substrate characteristics, inoculum, pH, temperature, cultivation mode, and process duration, limiting direct comparison among studies. The review further identifies a recurrent gap between high laboratory scale feather degradation and reproducible bioprocess performance, particularly regarding process standardization, enzyme stability, product composition, and scale-up. Available evidence suggests that controlled microbial consortia, genome- and transcriptome-guided strain selection, metabolic engineering, and integrated bioprocess optimization could improve conversion efficiency and product consistency. The resulting feather hydrolysates have demonstrated potential as sources of bioactive peptides, nitrogen-rich agricultural inputs, feed-related products, and other biomaterials, although application-specific validation and product standardization remain insufficient. Overall, the review proposes a mechanistic view of bacterial feather valorization in which microbial physiology, keratinolytic pathways, and process engineering must be integrated to achieve reliable conversion of feather waste into defined biotechnological products.",
+          "authors": "Dubey N, Singhvi K, Sharma A, Chandra S.",
+          "journal": "Applied biochemistry and biotechnology",
+          "doi": "10.1007/s12010-026-05990-6",
+          "pmid": "43097307",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43097307",
+          "url": "https://doi.org/10.1007/s12010-026-05990-6",
+          "publishedAt": "2026-11-26",
+          "discoveredAt": "2026-11-28T04:45:09.799Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1039/d6cc01792d",
+          "title": "Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.",
+          "abstract": "Over the next few decades, there is a compelling need to build a new sustainable energy infrastructure to replace the fossil fuel system that we have relied on since the 1700s. This infrastructure must not only replace what exists but also far exceed its capabilities, delivering more power to more people to meet the growing demands from both developing and advanced economies. But how do we increase energy use without harming the Earth? Biology drives the Earth's geochemical cycles, operating with far greater elemental and energy fluxes than all of human civilization. This suggests that synthetic biology could solve at least some of our environmental problems while providing access to much greater energy. However, leveraging biology remains a formidable challenge, in part because we do not yet understand nearly enough about the basic science underlying the biological systems that bring the most unusual and useful capabilities to sustainability and energy. This challenge is not unique to biology and sustainability - groundbreaking technologies of the past have required not only curiosity-driven basic research but also use-inspired basic research. Over the past decade, our lab has discovered new basic science needed to build synthetic biology technologies and established itself as a leader in sustainability and synthetic biology. This review summarizes breakthroughs from our lab over the past decade in three key areas: biomining, electrically driven metabolism, and hyper-engineerable microbes.",
+          "authors": "Vengerova G, Barstow B.",
+          "journal": "Chemical communications (Cambridge, England)",
+          "doi": "10.1039/d6cc01792d",
+          "pmid": "43006193",
+          "pmcid": "PMC13752747",
+          "source": "MED",
+          "sourceId": "43006193",
+          "url": "https://doi.org/10.1039/d6cc01792d",
+          "publishedAt": "2026-11-26",
+          "discoveredAt": "2026-11-13T03:25:54.797Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": "cc by",
+          "version": null,
+          "collection": "Europe PMC",
+          "enrichment": {
+            "titleZh": "合成生物学以实现可持续的丰裕：生物采矿、电微生物生产和超可工程化微生物。",
+            "abstractZh": "在接下来的几十年里，迫切需要建立一种新的可持续能源基础设施，以取代自17世纪以来我们依赖的化石燃料系统。这种基础设施不仅要取代现有的系统，还要远远超越其能力，为更多人提供更大的电力，以满足发达国家和发展中国家不断增长的需求。但是，我们如何在不对地球造成伤害的情况下增加能源使用呢？生物学驱动着地球的地球化学循环，其元素和能量通量远超整个人类文明。这表明合成生物学可以解决我们的一些环境问题，同时提供获取更大能量的途径。然而，利用生物学仍然是一个巨大的挑战，部分原因是我们对于带来最独特和有用可持续性/能源能力的生物系统背后的基础科学了解得还不够。这一挑战并非生物学和可持续发展所独有——过去的突破性技术不仅需要好奇心驱动的基础研究，还需要应用启发的基础研究。在过去十年中，我们的实验室发现了构建合成生物学技术所需的新基础科学，并确立了自己在可持续发展和合成生物学领域的领先地位。本综述总结了我们在过去十年中在三个关键领域取得的突破：生物采矿、电驱动代谢和超可工程化微生物。",
+            "question": null,
+            "methods": null,
+            "findings": null,
+            "limitations": [],
+            "sourceTitle": "Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.",
+            "sourceAbstract": "Over the next few decades, there is a compelling need to build a new sustainable energy infrastructure to replace the fossil fuel system that we have relied on since the 1700s. This infrastructure must not only replace what exists but also far exceed its capabilities, delivering more power to more people to meet the growing demands from both developing and advanced economies. But how do we increase energy use without harming the Earth? Biology drives the Earth's geochemical cycles, operating with far greater elemental and energy fluxes than all of human civilization. This suggests that synthetic biology could solve at least some of our environmental problems while providing access to much greater energy. However, leveraging biology remains a formidable challenge, in part because we do not yet understand nearly enough about the basic science underlying the biological systems that bring the most unusual and useful capabilities to sustainability and energy. This challenge is not unique to biology and sustainability - groundbreaking technologies of the past have required not only curiosity-driven basic research but also use-inspired basic research. Over the past decade, our lab has discovered new basic science needed to build synthetic biology technologies and established itself as a leader in sustainability and synthetic biology. This review summarizes breakthroughs from our lab over the past decade in three key areas: biomining, electrically driven metabolism, and hyper-engineerable microbes.",
+            "sourceFingerprint": "7afaaa4d-1633",
+            "origin": "model",
+            "model": "qwen3.7-flash",
+            "promptVersion": "bioscope-zh-interpret-v2",
+            "createdAt": "2026-11-14T07:49:26.240Z",
+            "reviewed": false,
+            "scope": "abstract_only",
+            "modelUsage": {
+              "inputTokens": 722,
+              "outputTokens": 476,
+              "totalTokens": 1198,
+              "cachedInputTokens": 0
+            },
+            "terminologyVersion": "bioscope-bio-glossary-v1",
+            "analysisStatus": "translation_only",
+            "analysisFailureCode": "invalid_evidence"
+          }
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1007/s00299-026-04060-9",
+            "doi:10.1038/s41568-026-00994-0",
+            "doi:10.1016/j.cbpa.2026.102828",
+            "doi:10.1016/j.molp.2026.11.011"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1016/j.biotechadv.2026.109117",
+            "doi:10.1007/s11274-026-05430-x",
+            "doi:10.1080/07388551.2026.2758737"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1002/adma.75810",
+            "doi:10.1007/s12010-026-05990-6",
+            "doi:10.1039/d6cc01792d"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-11-29T03:45:32.667Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46221771338"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
+      },
+      "metrics": {
+        "inputCount": 427,
+        "uniqueCount": 427,
+        "candidateCount": 45,
+        "selectedCount": 10,
+        "sectionCount": 3
+      }
+    },
+    {
       "id": "public-daily-2026-11-28",
       "kind": "public_daily",
       "date": "2026-11-28",
