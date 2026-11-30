@@ -1,12 +1,38 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-11-29T03:45:32.667Z",
+  "fetchedAt": "2026-11-30T04:16:49.516Z",
   "papers": [
+    {
+      "id": "doi:10.1007/s10930-026-10368-y",
+      "title": "Artificial Intelligence and Machine Learning in Protein Research: Transforming Structural Biology, Drug Discovery, and Precision Medicine.",
+      "abstract": "Proteins are fundamental biomolecules governing nearly all biological processes, including catalysis, signaling, transport, and immune responses. Traditional protein research methodologies, although powerful, are often labor-intensive, time-consuming, and expensive. The emergence of Artificial Intelligence (AI) and Machine Learning (ML) has substantially expanded the computational approaches available for protein research by enabling rapid prediction, analysis, and engineering of protein structures and functions. Advanced computational models now facilitate protein folding prediction, functional annotation, interaction mapping, biomarker discovery, and therapeutic protein design with unprecedented accuracy. Landmark developments such as AlphaFold have demonstrated the transformative potential of deep learning in structural biology. AI-driven approaches are increasingly integrated into drug discovery pipelines, precision medicine, synthetic biology, and proteomics. This narrative review explores the principles, methodologies, applications, advantages, challenges, and future perspectives of AI and ML in protein research, emphasising their role in accelerating biomedical innovation and next-generation therapeutic development.",
+      "authors": "Prasad NK, Pal Y, Parihar SS, Negi D, Saxena S, Pal RS.",
+      "journal": "The protein journal",
+      "doi": "10.1007/s10930-026-10368-y",
+      "pmid": "43106262",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43106262",
+      "url": "https://doi.org/10.1007/s10930-026-10368-y",
+      "publishedAt": "2026-11-28",
+      "discoveredAt": "2026-11-30T04:16:45.575Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1007/s00299-026-04060-9",
       "title": "Biotechnological advances in rare earth element (REE) phytomining: toward future bio-engineered metal recovery.",
-      "abstract": "This review summarizes current progress in biotechnological approaches to enhance rare earth element (REE) phytomining through sustainable, plant-based recovery systems. Rare earth elements (REEs) are critical components of modern technologies, including renewable energy systems, electronics, and advanced materials. However, their extraction is largely dependent on conventional mining practices that are energy-intensive, environmentally damaging, and constrained by geopolitical factors. The relatively low natural abundance and uneven global distribution of REEs further intensify supply challenges. As a sustainable alternative, phytomining has attracted significant research interest as a green strategy that uses plants to extract metals from soils, low-grade ores, and mine wastes. Certain plant species have been identified as REE hyperaccumulators capable of absorbing and concentrating these elements from their surrounding environment. The natural efficiency of REEs uptake, translocation, and accumulation in plants remains limited by low bioavailability, lack of specialized transport mechanisms, and lower biomass production. In addition, the biology underlying plant uptake of REEs remains poorly understood. Recent advances in plant synthetic biology and genome engineering could offer promising opportunities to overcome these limitations through genetic engineering. This review highlights current progress in biotechnological strategies to improve REE phytomining using sustainable plant-based recovery systems.",
+      "abstract": "Key message This review summarizes current progress in biotechnological approaches to enhance rare earth element (REE) phytomining through sustainable, plant-based recovery systems. Rare earth elements (REEs) are critical components of modern technologies, including renewable energy systems, electronics, and advanced materials. However, their extraction is largely dependent on conventional mining practices that are energy-intensive, environmentally damaging, and constrained by geopolitical factors. The relatively low natural abundance and uneven global distribution of REEs further intensify supply challenges. As a sustainable alternative, phytomining has attracted significant research interest as a green strategy that uses plants to extract metals from soils, low-grade ores, and mine wastes. Certain plant species have been identified as REE hyperaccumulators capable of absorbing and concentrating these elements from their surrounding environment. The natural efficiency of REEs uptake, translocation, and accumulation in plants remains limited by low bioavailability, lack of specialized transport mechanisms, and lower biomass production. In addition, the biology underlying plant uptake of REEs remains poorly understood. Recent advances in plant synthetic biology and genome engineering could offer promising opportunities to overcome these limitations through genetic engineering. This review highlights current progress in biotechnological strategies to improve REE phytomining using sustainable plant-based recovery systems.",
       "authors": "Das PR, Danielson M, Occhialini A.",
       "journal": "Plant cell reports",
       "doi": "10.1007/s00299-026-04060-9",
@@ -1472,6 +1498,33 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.synbio.2026.11.001",
+      "title": "Reconstruction and application of an enzyme- and thermodynamics-constrained genome-scale metabolic model of Zymomonas mobilis based on multi-omics data integration.",
+      "abstract": "Zymomonas mobilis is a non-model microbial chassis with industrial potential, distinguished by its anaerobic Entner-Doudoroff (ED) pathway and high ethanol yield. Building on our previously developed enzyme-constrained genome-scale metabolic model (GEM) ec i ZM547, the metabolic network was refined through analysis of the previously reported Biolog phenotype microarray data, GraphEC machine-learning-based gene-function prediction coupled with experimental validation, metabolomics-guided reaction supplementation, and literature-based pathway correction, yielding the updated base model i ZM564 comprising 564 genes, 1670 reactions, and 1641 metabolites. Enzyme-protein allocation constraints and thermodynamic feasibility constraints were further integrated using the ECMpy 2.0 and ETGEMs frameworks to construct the enzyme- and thermodynamics-constrained model et i ZM564. Comparison with previously published 13 C-metabolic flux analysis ( 13 C-MFA) data showed that et i ZM564 reproduced the predominant Entner-Doudoroff-centered flux distribution, although discrepancies remained in some metabolic branches. Comparative analyses demonstrated that et i ZM564 predictions agree more closely with experimental data than previous model i ZM516 and the enzyme-constrained model ec i ZM547. Assessment of C2-C5 alcohol and organic acid synthesis potentials revealed native advantages of this strain in the anaerobic production of lactate, l-alanine, 2,3-butanediol (2,3-BDO), and xylitol. In addition, metabolic engineering strategies for succinate production were proposed and eight gene targets predicted by FSEOF through their overexpression in the 2,3-BDO-producing chassis ZMB3 were experimentally validated. The result demonstrated that all predicted genes enhanced 2,3-BDO production with ZMO0368 exhibiting the best performance. This study thus demonstrates that genome-scale models integrating systematic multi-omics data with multi-constraint modeling can guide the metabolic engineering of Z. mobilis and provides guidance on building GEMs for other industrial strains.",
+      "authors": "Wu Y, Chen Y, Li J, Bao W, Wu S, Yuan Q, Ma H, Mao Z, Yang S.",
+      "journal": "Synthetic and systems biotechnology",
+      "doi": "10.1016/j.synbio.2026.11.001",
+      "pmid": "43107218",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43107218",
+      "url": "https://doi.org/10.1016/j.synbio.2026.11.001",
+      "publishedAt": "2026-11-20",
+      "discoveredAt": "2026-11-30T04:16:45.839Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.biotechadv.2026.109103",
       "title": "Redesigning the bacterial envelope: Multi-layered genetic strategies for outer membrane vesicle production.",
       "abstract": "Bacterial outer membrane vesicles (OMVs) are promising nanoplatforms for therapeutics, vaccines, and bioengineering; however, their industrial translation is constrained by low native yields and strain-dependent heterogeneity. Although static genetic knockouts can enhance vesicle shedding, they often provoke envelope fragility, premature cell lysis, and downstream contamination-creating a severe trade-off between vesicle yield and host cellular fitness. This review systematically outlines genetic strategies to optimise OMV yield, cargo selectivity, and biosafety across four biophysical dimensions: outer membrane layer remodelling, periplasmic waste accumulation and turgor stress, outer membrane-peptidoglycan tether disruption, and multi-layered combinatorial engineering. For each dimension, the molecular mechanisms, comparative merits, and operational bottlenecks are analysed alongside representative biomedical and industrial applications. Finally, we discuss autonomous dynamic circuits for mitigating yield-fitness trade-offs and the prospective role of artificial intelligence (AI)-guided systems design, which remains contingent on suitable datasets and experimental validation. We further consider chassis diversification and standardised orthogonal phenotyping as complementary directions for advancing OMV biomanufacturing. Harnessing these integrated synthetic biology toolkits may facilitate the development of robust and scalable OMV biomanufacturing platforms.",
@@ -2708,6 +2761,33 @@
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.3389/fbioe.2026.1948808",
+      "title": "Biosurfactants in wastewater treatment: recent advances in agro-waste valorization, production technologies, and environmental remediation.",
+      "abstract": "Industrial, agricultural and municipal effluents are contaminated with a variety of pollutants, including hydrocarbons, heavy metals, dyes, pharmaceuticals and pathogenic microorganisms that have a great impact on the environment and on public health. Typical treatment technologies are expensive, pollute the environment as secondary pollutants, and are not very effective at remediating hydrophobic and persistent contaminants. Biosurfactants have proven to be eco-friendly alternatives, due to their biodegradability, they are low in toxicity and they possess surface activity along with the ability to improve the solubilization, emulsification and microbial degradation of the contaminant. This review critically discusses the recent developments in biosurfactant production by utilizing renewable agro-industrial wastes as sustainable feedstocks, emphasizing the roles of carbon source, biomass pretreatment methods, systems for microbial fermentation and optimization of the process for enhancing the production efficiency. Moreover, the review extensively covers the mechanisms involved in the uptake of hydrocarbons, heavy metals and other recalcitrant contaminants from wastewater using biosurfactants. The recent advancement in downstream processing such as acid precipitation, solvent extraction, membrane-based purification and foam fractionation is discussed regarding the recovery performance, economic viability and environmental impact. The existing challenges such as production costs, scaling up the process, product variability, and commercialization hurdles are also discussed along with the emerging solutions such as metabolic engineering, integrated biorefineries, and circular bioeconomy. In summary, this review has highlighted the increasing capability of biosurfactants as viable and sustainable wastewater treatment agents for the next generation of wastewater treatment technologies.",
+      "authors": "Solomon AA, Vishnu D.",
+      "journal": "Frontiers in bioengineering and biotechnology",
+      "doi": "10.3389/fbioe.2026.1948808",
+      "pmid": "43105337",
+      "pmcid": "PMC13812652",
+      "source": "MED",
+      "sourceId": "43105337",
+      "url": "https://doi.org/10.3389/fbioe.2026.1948808",
+      "publishedAt": "2026-11-13",
+      "discoveredAt": "2026-11-30T04:16:46.649Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -5772,13 +5852,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 382,
+        "count": 388,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-11-29T03:45:32.520Z",
+        "fetchedAt": "2026-11-30T04:16:49.369Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-11",
@@ -5792,7 +5872,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-11-29T03:45:32.377Z"
+        "checkedAt": "2026-11-30T04:16:49.242Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -5805,7 +5885,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-11-29T03:45:32.377Z"
+      "downloadRefreshLastAttemptAt": "2026-11-30T04:16:49.242Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -18691,13 +18771,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 511,
+        "count": 519,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-11-29T03:45:32.640Z",
+        "fetchedAt": "2026-11-30T04:16:49.478Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
         "coverageEnd": "2026-11",
@@ -18722,9 +18802,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-11-29T03:45:32.377Z"
+        "checkedAt": "2026-11-30T04:16:49.242Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-11-29T03:45:32.377Z"
+      "downloadRefreshLastAttemptAt": "2026-11-30T04:16:49.242Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -19218,25 +19298,25 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 139,
+      "hitCount": 137,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 91,
+      "hitCount": 92,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 123,
+      "hitCount": 119,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "requests": 0
   },
   "receipts": {
@@ -24499,11 +24579,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-11-29T03:45:32.667Z",
+    "lastRunAt": "2026-11-30T04:16:49.516Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46221771338"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46352150816"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -24517,17 +24597,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-11-29T03:45:32.730Z"
+    "completedAt": "2026-11-30T04:16:49.594Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-10-31",
-    "through": "2026-11-29",
+    "from": "2026-11-01",
+    "through": "2026-11-30",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6040,
+        "hits": 5939,
         "received": 20,
         "eligible": 8,
         "fresh": 6,
@@ -24567,7 +24647,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 25392,
+        "hits": 25003,
         "received": 20,
         "eligible": 0,
         "fresh": 0,
@@ -24576,10 +24656,10 @@
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 37,
+        "hits": 36,
         "received": 20,
-        "eligible": 9,
-        "fresh": 5,
+        "eligible": 8,
+        "fresh": 4,
         "records": [
           {
             "doi": "10.1038/s44222-026-00506-7",
@@ -24600,11 +24680,6 @@
             "doi": "10.1021/acsmaterialslett.6c00653",
             "date": "2026-11-13",
             "title": "Biomanufacturing and Deployment of Engineered Living Materials in Challenging and Extreme Environments"
-          },
-          {
-            "doi": "10.1021/acssuschemeng.6c07251",
-            "date": "2026-10-31",
-            "title": "Life Cycle Analysis of Magnetosome Biomanufacturing"
           }
         ]
       }

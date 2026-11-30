@@ -9,7 +9,14 @@
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>60</ttl>
     <atom:link href="https://jimmy-ui456.github.io/bioscope-daily/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 29 Nov 2026 03:45:22 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 04:16:10 GMT</lastBuildDate>
+    <item>
+      <title>生研观察 · 2026-11-30 公共文献简报（10 篇）</title>
+      <link>https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-11-30#daily</link>
+      <guid isPermaLink="false">https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-11-30#daily</guid>
+      <pubDate>Mon, 30 Nov 2026 04:16:10 GMT</pubDate>
+      <description><![CDATA[<p>按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。</p><p>发表日期范围：2026-11-24 — 2026-11-30。</p><ol><li><a href="https://doi.org/10.1007/s10930-026-10368-y">Artificial Intelligence and Machine Learning in Protein Research: Transforming Structural Biology, Drug Discovery, and Precision Medicine.</a></li><li><a href="https://doi.org/10.1007/s00299-026-04060-9">Biotechnological advances in rare earth element (REE) phytomining: toward future bio-engineered metal recovery.</a></li><li><a href="https://doi.org/10.1038/s41568-026-00994-0">Programmable immunity: Logic-gated CAR T cells for precision cancer therapy.</a></li><li><a href="https://doi.org/10.1016/j.molp.2026.11.011">Development of Rubus hirsutus as a woody-plant model system.</a></li><li><a href="https://doi.org/10.1016/j.biotechadv.2026.109117">Biotechnological approaches for the production of paclitaxel.</a></li><li><a href="https://doi.org/10.1007/s11274-026-05430-x">Adaptive laboratory evolution expands microbial substrate utilization for sustainable bioconversion: from conventional sugars to C1 feedstocks.</a></li><li><a href="https://doi.org/10.1016/j.cbpa.2026.102828">Glycyl radical enzymes: Biocatalytic magicians of the anaerobic biosphere.</a></li><li><a href="https://doi.org/10.1002/adma.75810">Xeno-Free Peptide-Functionalized Hydrogels Support hiPSC Encapsulation and In Situ Differentiation Into Cardiomyocytes With Enhanced Structural Maturation.</a></li><li><a href="https://doi.org/10.1007/s12010-026-05990-6">Bacterial Valorization of Poultry Feather Waste: Keratinolytic Mechanisms, Bioprocesses, and Biotechnological Products.</a></li><li><a href="https://doi.org/10.1039/d6cc01792d">合成生物学以实现可持续的丰裕：生物采矿、电微生物生产和超可工程化微生物。<br><span lang="en">Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.</span></a></li></ol>]]></description>
+    </item>
     <item>
       <title>生研观察 · 2026-11-29 公共文献简报（10 篇）</title>
       <link>https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-11-29#daily</link>
