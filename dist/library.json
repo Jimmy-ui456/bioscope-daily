@@ -1,8 +1,117 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-11-30T04:16:49.516Z",
+  "fetchedAt": "2026-12-01T11:54:09.377Z",
   "papers": [
+    {
+      "id": "doi:10.1111/1758-2229.70473",
+      "title": "Discovery and Functional Characterization of Salinity-Responsive Promoters in Pseudomonas putida KT2440.",
+      "abstract": "While microbial bioprocesses offer environmental advantages, their reliance on freshwater remains a significant challenge. Seawater presents a sustainable alternative; however, its high salinity often limits microbial growth and survival. This study aimed to identify salt stress-responsive biological parts for microbial engineering in the versatile synthetic biology chassis Pseudomonas putida KT2440. Using available transcriptomic data, we identified intergenic regions upstream of genes consistently upregulated under saline and other industrially relevant conditions. These regions were cloned into a reporter plasmid and functionally evaluated in KT2440. We characterized two novel salt-inducible promoters: P PP_1833 and P PP_4707 . Compared to standard media, supplementation with 3.5% (w/v) NaCl increased their integrated fluorescence by 4.9-fold and 8.5-fold, respectively. Furthermore, both promoters maintained robust activity in an artificial seawater-based medium. Conversely, neither promoter showed activity in Escherichia coli DH10B under identical conditions, highlighting species-specific regulatory differences in salinity response. These findings introduce two new salt-responsive regulatory elements in P. putida KT2440, expanding the genetic toolkit for optimizing bioprocesses in saline environments.",
+      "authors": "de Simone CM, de Siqueira GMV, Guazzaroni ME.",
+      "journal": "Environmental microbiology reports",
+      "doi": "10.1111/1758-2229.70473",
+      "pmid": "43073013",
+      "pmcid": "PMC13792895",
+      "source": "MED",
+      "sourceId": "43073013",
+      "url": "https://doi.org/10.1111/1758-2229.70473",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-01T11:53:15.688Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": "cc by",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "epmc:AGR:IND609376981",
+      "title": "Recent insights in the importance of limonene and its biotransformed value added compounds",
+      "abstract": "Limonene is a naturally occurring monocyclic monoterpene that is a substrate for the sustainable production of high-value bioactive compounds for green chemistry, perfumes, cosmetics, and pharmaceuticals. Despite being promising, the application of limonene industrially is limited because of its high volatility, low solubility, and cytotoxic action towards microbial hosts. Value-added compounds such as carveol, carvone, perillyl alcohol, perillic acid, and limonene-1,2-diol are produced from limonene through microbial biotransformation. This review explores the role of bacteria, yeast, and fungi in these bioconversions, detailing key enzymatic reactions like hydroxylation, oxidation, epoxidation, and dihydroxylation. The influence of limonene enantiomers on product formation and specificity of biotransformation is discussed, along with applications of the resulting compounds in therapeutic, aromatic, and industrial domains. It also summarizes current challenges and future opportunities for industrial-scale production, including substrate and product toxicity, limitations of enzymatic reaction, and process scalability. On comparison with earlier reviews that addressed the biological and industrial aspects of limonene separately, this review provides a comprehensive approach that combines metabolic engineering, biosynthesis, microbial biotransformation, and therapeutic potential. It also emphasizes chemoenzymatic methodologies, providing a thorough framework that links biomedical applications with green bioprocessing and highlights new prospects for the industrial valorization of limonene and its derivatives.",
+      "authors": "Ayoub N, Lone BA, Shafeeq H, Kumari H, Ahmed Z, Babu V.",
+      "journal": "World J Microbiol Biotechnol.",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "source": "AGR",
+      "sourceId": "IND609376981",
+      "url": "https://europepmc.org/article/AGR/IND609376981",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-01T11:53:11.460Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.11.29.768976",
+      "title": "Characterization of Halotolerant Yeasts as Platforms for Sustainable, High-salinity Industrial Fermentation",
+      "abstract": "Biomanufacturing plays a vital role in chemical production. Using seawater and other high-salinity waste streams for microbial fermentation increases the economic viability and environmental sustainability of these processes. Conventional yeasts, such as Saccharomyces cerevisiae used in biofuel production, are not suitable for high-salinity environments. Therefore, developing novel salt-tolerant (halotolerant) yeasts for industrial applications offers great opportunities. In this work, we characterize over 80 halotolerant yeast strains for utilization of sugars derived from corn and next-generation lignocellulosic/algal biomass. Based on growth performance in different carbon sources and increasing salt concentrations, a narrow selection of yeasts were further characterized for their ability to grow and produce ethanol at high-salinities. This led to the identification of strains with growth rates and ethanol yields comparable to S. cerevisiae in freshwater glucose media. We found these yeasts to be more salt-tolerant than the well-characterized halotolerant yeast Debaryomyces hansenii NRRL Y-7426. Additionally, we provide evidence supporting assimilation of fucose, fucoidan, and alginate by multiple different species, all of which are unreported in literature. Thus, this work establishes the potential of uncharacterized halotolerant yeasts for development into industrial hosts for sustainable, high-salinity fermentation.",
+      "authors": "Resheidat M, Garcia Echauri S, Oh J, Avalos JL.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.11.29.768976",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1381533",
+      "url": "https://doi.org/10.64898/2026.11.29.768976",
+      "publishedAt": "2026-11-30",
+      "discoveredAt": "2026-12-01T11:53:45.050Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.21203/rs.3.rs-11838517/v1",
+      "title": "Multiplex genome engineering of Trichoderma reesei using transcriptional activator remodeling and protease gene deletions for Pan- Kingdom heterologous enzyme production",
+      "abstract": "Abstract Background Microbial cell factories for industrial enzyme production encompass a diverse range of hosts, including bacteria, yeasts, and filamentous fungi. Among these hosts, Trichoderma reesei is a prominent industrial host capable of achieving exceptionally high protein titers. However, its application in heterologous protein production is hindered by a complex endogenous secretome, predominantly consisting of cellulases, and extracellular proteolytic degradation. These limitations compromise product purity, stability, and yield, highlighting the need for an optimized T. reesei expression platform. Results Eight genes encoding major endogenous secreted cellulases were deleted to reduce the background levels of host-derived proteins, and the transcriptional activator XYR1 was overexpressed to enhance protein secretion. Extracellular proteomic analysis identified three key proteases genes for deletion, reducing protease activity by 48.7% during later fermentation stages. The engineered strain was evaluated for heterologous proteins production from fungal xylanases and lipases, animal-derived lysozymes, and bacterial phytases. The phytase-producing strain achieved a maximum phytase activity of approximately 58 238 ± 1018 U/mL during continuous fed-batch fermentation in a 50-L bioreactor. Conclusions This study established a T. reesei secretory chassis with reduced host-protein background and proteolytic activity for producing recombinant enzymes from diverse biological sources, and the engineered strain exhibits great potential for large-scale fermentation. Graphic abstract",
+      "authors": "Cai W, Chen Y, Chen W, Yuan X, Zhou S, Wang W.",
+      "journal": "预印本平台",
+      "doi": "10.21203/rs.3.rs-11838517/v1",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1381039",
+      "url": "https://doi.org/10.21203/rs.3.rs-11838517/v1",
+      "publishedAt": "2026-11-30",
+      "discoveredAt": "2026-12-01T11:53:45.050Z",
+      "topics": [
+        "synthetic",
+        "metabolic",
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1007/s10930-026-10368-y",
       "title": "Artificial Intelligence and Machine Learning in Protein Research: Transforming Structural Biology, Drug Discovery, and Precision Medicine.",
@@ -21,6 +130,33 @@
         "synthetic"
       ],
       "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.jbiotec.2026.11.010",
+      "title": "Escherichia coli-Gluconobacter japonicus coculture couples isobutanol biosynthesis with membrane-associated oxidation for isobutyrate production.",
+      "abstract": "Several membrane-bound dehydrogenases of acetic acid bacteria exhibit broad substrate specificity; however, their noncanonical activities remain underused in microbial production systems. Here, an isobutanol-oxidizing system was identified in Gluconobacter japonicus NBRC 3271 and used as a modular oxidation step. Among three acetic acid bacteria tested, G. japonicus showed the highest membrane-associated isobutanol-oxidizing activity. Deletion of membrane-bound alcohol dehydrogenase (ADH) genes reduced activity from 6.0-6.7 to <0.1 U/mg protein, identifying ADH as the principal isobutanol-oxidizing enzyme. Cooperation between ADH and aldehyde dehydrogenase (ALDH) enabled near-stoichiometric conversion of isobutanol to isobutyrate at a 99.0% molar yield. Coculture of an isobutanol-producing Escherichia coli strain with a G. japonicus strain retaining ADH and ALDH produced 87.0mM isobutyrate at an apparent molar yield of 0.38mol/mol glucose consumed. Unexpected gluconate and 5-ketogluconate formation suggested activation of E. coli Gcd, a pyrroloquinoline quinone (PQQ)-dependent membrane-bound glucose dehydrogenase, by extracellular PQQ potentially supplied by G. japonicus. Deletion of gcd abolished both by-products but reduced isobutyrate production; the E. coli Δgcd strain also consumed glucose more slowly and produced less isobutanol. These findings provide proof of concept for coupling isobutanol biosynthesis with membrane-associated oxidation through coculture and suggest a possible PQQ-mediated interspecies interaction affecting coculture metabolism.",
+      "authors": "Kataoka N, Mabuchi K, Matsushita K, Yakushi T.",
+      "journal": "Journal of biotechnology",
+      "doi": "10.1016/j.jbiotec.2026.11.010",
+      "pmid": "43110254",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43110254",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.11.010",
+      "publishedAt": "2026-11-28",
+      "discoveredAt": "2026-12-01T11:53:45.050Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -376,6 +512,34 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.biotechadv.2026.109118",
+      "title": "Microbial biosynthesis of vanillin: From substrate utilization to metabolic engineering optimization.",
+      "abstract": "Vanillin (4-hydroxy-3-methoxybenzaldehyde) is one of the most widely used flavor compounds globally. Its distinctive aroma and properties confer significant commercial value across industries such as food, flavoring, personal care, and pharmaceuticals. Traditional production of vanillin primarily relies on natural extraction and chemical synthesis methods. The former is constrained by raw material availability and costs, while the latter is associated with environmental pollution and toxic byproducts. In recent years, with the rapid development of metabolic engineering and synthetic biology technologies, microbial fermentation for vanillin production has emerged as a green and sustainable alternative. Existing reviews have primarily focused on describing individual biosynthetic pathways, whereas systematic comparisons of production pathways, microbial hosts, and engineering strategies remain limited. This review provides a comparative analysis of vanillin production from different feedstocks and across microbial hosts, highlighting differences in production performance, pathway characteristics, and technological limitations. It first provides an overview of the basic properties and applications of vanillin. It then systematically examines various strategies for obtaining vanillin from different sources, with a focus on the metabolic pathways involved in microbial synthesis, as well as strategies for engineered strain construction. It also discusses synthetic biology strategies such as biosensors, dynamic metabolic regulation, and cell-free biocatalysis. Finally, the review summarizes the key challenges in microbial vanillin production and suggests future research directions aimed at optimizing microbial strains through metabolic and fermentation engineering to increase yield and reduce costs. The aim of this review is to provide a theoretical foundation and technical reference for further research into efficient bio-based vanillin synthesis.",
+      "authors": "Zhao T, Xu J, Li H, Qi Q, Feng X, Wang Q.",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109118",
+      "pmid": "43085704",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43085704",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109118",
+      "publishedAt": "2026-11-26",
+      "discoveredAt": "2026-11-27T05:04:30.150Z",
+      "topics": [
+        "synthetic",
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1080/07388551.2026.2758737",
       "title": "RNA manipulation for synthetic biology: from molecular tools to programmable cellular systems.",
       "abstract": "Beyond traditional transcriptional regulation, synthetic biology is increasingly turning its focus to the direct manipulation of RNA molecules, leveraging RNA stability, localization, translation, and processing to impose dynamic, reversible, and resource-efficient control over gene expression. This review presents a comprehensive overview of the evolving RNA manipulation toolkit, ranging from fundamental molecular tools to sophisticated and programmable cellular systems. We categorize existing strategies into two primary paradigms: RNA-centric approaches (e.g., synthetic riboregulators) and protein-coupled systems (e.g., RNA-binding proteins and CRISPR-Cas effectors). A central theme of this review is the integration of these tools with functional modules, such as translation control mechanisms, RNA modification enzymes, and synthetic biomolecular condensates, to construct higher-order cellular systems capable of precise spatiotemporal regulation. We discuss the significant potential of these programmable RNA systems in circuit design, metabolic engineering, and RNA modification. Additionally, we critically evaluate challenges related to specificity, orthogonality, and host compatibility, and propose future directions focused on multiplexed RNA circuit design, modular standardization, and the development of closed-loop control architectures. This review aims to highlight the emerging utility of RNA manipulation tools and their integration into synthetic biology frameworks.",
@@ -485,8 +649,8 @@
     {
       "id": "doi:10.64898/2026.11.24.768839",
       "title": "Uncovering mechanisms of cell-free protein synthesis using tailored coarse-grained models",
-      "abstract": "Cell-free protein synthesis has revolutionised molecular biology research, and it continues to be a fundamental methodology in synthetic biology today. Yet, many of its mechanistic principles remain poorly understood, limiting our ability to predict reaction behaviour. In this work, we introduce a pipeline for uncovering these principles that combines computational models with experimental validation in a design-build-test-learn cycle. First, we develop a coarse-grained ordinary differential equation model describing key processes in the reaction. Next, we adapt the model to predict system behaviour under competing mechanistic hypotheses and compare model predictions to our experimental data from batch reactions using Escherichia coli extract. Our data and analysis indicate that gene length determines the rate-limiting step in transcription; it identifies transcription/translation-independent depletion of chemical energy as the primary cause for reaction termination; and finally it highlights translation as the most variable process between batches of cellular extract. Together, these results point to strategies for improving the yield and reproducibility of cell-free protein synthesis, and provide a framework for rational, model-guided design of cell-free systems.",
-      "authors": "Wagner CS, Laohakunakorn N, Weisse AY.",
+      "abstract": "Cell-free protein synthesis has revolutionised molecular biology research, and it continues to be a fundamental methodology in synthetic biology today. Yet, many of its mechanistic principles remain poorly understood, limiting our ability to predict reaction behaviour. In this work, we introduce a pipeline for uncovering these principles that combines computational models with experimental validation in a design-build-test-learn cycle. First, we develop a coarse-grained ordinary differential equation model describing key processes in the reaction. Next, we adapt the model to predict system behaviour under competing mechanistic hypotheses and compare model predictions to our experimental data from batch reactions using E. coli extract. Our data and analysis indicate that gene length determines the rate-limiting step in transcription; it identifies transcription/translation-independent depletion of chemical energy as the primary cause for reaction termination; and finally it highlights translation as the most variable process between batches of cellular extract. Together, these results point to strategies for improving the yield and reproducibility of cell-free protein synthesis, and provide a framework for rational, model-guided design of cell-free systems.",
+      "authors": "Wagner CS, Laohakunakorn N, Weiße AY.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.11.24.768839",
       "pmid": null,
@@ -504,7 +668,7 @@
       "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -635,34 +799,6 @@
       "type": "预印本",
       "status": "预印本 · 未经同行评审",
       "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109118",
-      "title": "Microbial biosynthesis of vanillin: From substrate utilization to metabolic engineering optimization.",
-      "abstract": "Vanillin (4-hydroxy-3-methoxybenzaldehyde) is one of the most widely used flavor compounds globally. Its distinctive aroma and properties confer significant commercial value across industries such as food, flavoring, personal care, and pharmaceuticals. Traditional production of vanillin primarily relies on natural extraction and chemical synthesis methods. The former is constrained by raw material availability and costs, while the latter is associated with environmental pollution and toxic byproducts. In recent years, with the rapid development of metabolic engineering and synthetic biology technologies, microbial fermentation for vanillin production has emerged as a green and sustainable alternative. Existing reviews have primarily focused on describing individual biosynthetic pathways, whereas systematic comparisons of production pathways, microbial hosts, and engineering strategies remain limited. This review provides a comparative analysis of vanillin production from different feedstocks and across microbial hosts, highlighting differences in production performance, pathway characteristics, and technological limitations. It first provides an overview of the basic properties and applications of vanillin. It then systematically examines various strategies for obtaining vanillin from different sources, with a focus on the metabolic pathways involved in microbial synthesis, as well as strategies for engineered strain construction. It also discusses synthetic biology strategies such as biosensors, dynamic metabolic regulation, and cell-free biocatalysis. Finally, the review summarizes the key challenges in microbial vanillin production and suggests future research directions aimed at optimizing microbial strains through metabolic and fermentation engineering to increase yield and reduce costs. The aim of this review is to provide a theoretical foundation and technical reference for further research into efficient bio-based vanillin synthesis.",
-      "authors": "Zhao T, Xu J, Li H, Qi Q, Feng X, Wang Q.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109118",
-      "pmid": "43085704",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43085704",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109118",
-      "publishedAt": "2026-11-25",
-      "discoveredAt": "2026-11-27T05:04:30.150Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -1256,7 +1392,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -1290,7 +1426,7 @@
     {
       "id": "doi:10.1016/j.biortech.2026.136305",
       "title": "Selective and efficient microbial electrosynthesis of acetate from CO 2 via hierarchical ZIF-67-CNTs@Cu cathode.",
-      "abstract": "Microbial electrosynthesis (MES) converts carbon dioxide (CO 2 ) to acetate for carbon-neutral biomanufacturing, yet is commonly constrained by sluggish extracellular electron transfer (EET) and inefficient cathode-microbe interfaces. Here, we construct a hierarchical ZIF-67-CNTs@Cu cathode by integrating carbon nanotubes (CNTs), zeolitic imidazolate framework‑67 (ZIF-67), and Cu nanoparticles onto carbon felt to synergistically engineer conductivity, porosity, and redox activity at the bioelectrode interface. As a result, the optimized cathode achieved a maximum acetate titer of 599.4 mg L -1 , representing a 36.5-fold increase over unmodified carbon felt, accompanied by a 10-fold increase in Brunauer-Emmett-Teller (BET) surface area and an approximately threefold higher initial current. Mechanistically, CNT networks provide a three-dimensional electron-conducting scaffold, ZIF-67-derived porous microenvironments enhance CO 2 accessibility and biofilm attachment, and Cu promotes the formation of redox-active sites that facilitate interfacial electron transfer. As a result, Cu incorporation enriches electroactive genera (Sporomusa, Shewanella, and Pseudomonas). PICRUSt2-based functional prediction further suggests enrichment of EET-associated genes and Wood-Ljungdahl pathway genes (e.g., cooS, pta, acsE), consistent with strengthened electron uptake and CO 2 -to-acetyl-CoA potential. Overall, this work demonstrates a rational, multiscale cathode design strategy that couples materials engineering with microbial function to accelerate MES-driven CO 2 valorization to acetate.",
+      "abstract": "Microbial electrosynthesis (MES) converts carbon dioxide (CO 2 ) to acetate for carbon-neutral biomanufacturing, yet is commonly constrained by sluggish extracellular electron transfer (EET) and inefficient cathode-microbe interfaces. Here, we construct a hierarchical ZIF-67-CNTs@Cu cathode by integrating carbon nanotubes (CNTs), zeolitic imidazolate framework‑67 (ZIF-67), and Cu nanoparticles onto carbon felt to synergistically engineer conductivity, porosity, and redox activity at the bioelectrode interface. As a result, the optimized cathode achieved a maximum acetate titer of 599.4 mg L -1 , representing a 36.5-fold increase over unmodified carbon felt, accompanied by a 10-fold increase in Brunauer-Emmett-Teller (BET) surface area and an approximately threefold higher initial current. Mechanistically, CNT networks provide a three-dimensional electron-conducting scaffold, ZIF-67-derived porous microenvironments enhance CO 2 accessibility and biofilm attachment, and Cu promotes the formation of redox-active sites that facilitate interfacial electron transfer. Furthermore, Cu incorporation enriches electroactive genera (Sporomusa, Shewanella, and Pseudomonas). PICRUSt2-based functional prediction further suggests enrichment of EET-associated genes and Wood-Ljungdahl pathway genes (e.g., cooS, pta, acsE), consistent with strengthened electron uptake and CO 2 -to-acetyl-CoA potential. Overall, this work demonstrates a rational, multiscale cathode design strategy that couples materials engineering with microbial function to accelerate MES-driven CO 2 valorization to acetate.",
       "authors": "Zheng X, Lin X, Cao P, Jin J, Long M, Wang X, Zou Y, Han Z, Wu Y, Chen Y.",
       "journal": "Bioresource technology",
       "doi": "10.1016/j.biortech.2026.136305",
@@ -2332,6 +2468,33 @@
         "synthetic"
       ],
       "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.3389/fgene.2026.1950895",
+      "title": "Molecular mechanisms of male sterility in maize and genome editing-based precision design of hybrid seed production systems.",
+      "abstract": "Male sterility is central to modern maize hybrid seed production because it removes the need for manual emasculation, a labor-intensive and increasingly unscalable practice. This review critically synthesizes the molecular basis of cytoplasmic male sterility (CMS) and genic male sterility (GMS) in maize, focusing on mitochondrial-nuclear genome interaction, tapetal metabolic and developmental disruption, and the additional environmental sensitivity of genic systems (EGMS). In CMS, chimeric mitochondrial open reading frames impair mitochondrial energy metabolism, elevate reactive oxygen species (ROS), and trigger premature tapetal programmed cell death (PCD); nuclear pentatricopeptide-repeat (PPR) restorer-of-fertility (Rf) genes reverse this phenotype in a cytotype- and background-dependent manner. In GMS, hierarchical bHLH and MYB transcription-factor networks direct tapetal differentiation and sporopollenin biosynthesis by integrating lipid and carbohydrate metabolism, hormone signaling, and small-RNA pathways; in EGMS, these networks are further gated by temperature, photoperiod, and protein-quality-control mechanisms. IT is evaluated that genome-editing and synthetic-biology strategies for building precise, scalable sterility systems, distinguishing evidence by validation level. CRISPR/Cas9 is delivered as a transgenic cassette (Cas9, guide RNA and, usually, selectable or visual markers), so edited plants are transgenic until the cassette is removed by genetic segregation or avoided by transient or ribonucleoprotein delivery, and transgene-free status has to be confirmed molecularly rather than assumed. On that basis, knockouts of single-copy and redundant GMS genes are now routinely obtained as cassette-free sterile lines, whereas systems that propagate sterile lines through a maintainer (the ZmMs7-based multi-control sterility system and the RUBY-marked all-in-one seed production technology, ASPT) deliberately retain transgenic reporter or selectable-marker cassettes in the maintainer line, and the gibberellin-switchable ZmKO1 system avoids a marker by using a chemical switch. These systems have been validated across multiple genetic backgrounds and field environments, with hybrid-seed purity above 99% and automated sorting accuracy above 99.8% reported in the cited primary studies, but their regulatory treatment differs according to whether a transgenic maintainer is involved. Beyond male sterility, it is assesed that synthetic apomixis as a prospective \"one-line\" alternative to the conventional heterotic (two- or three-line) system. In the conventional system, heterosis is expressed in the F1 only: segregation and recombination in the F2 and later generations break up the heterozygous allele combinations (the F2 retains, on average, half of the F1 heterozygosity), so F1 seed must be produced afresh every season by crossing two separately maintained parents in an isolated field, which requires about two seasons per seed lot when parental stocks must first be increased, careful flowering synchrony, and male rows that occupy roughly 20%-33% of the field. In a one-line system, the F1 genotype is propagated through clonal seed (meiosis replaced by mitosis, with parthenogenetic embryo development), so that the hybrid itself is the only line to be multiplied. Mechanism-based estimates (Section 5.3) suggest that this removes the annual cross and sterility maintenance, could save up to one season of lead time per seed lot, and increases the seed-bearing area of a field by 25%-50%. These are projections: more than 95% clonal seed has been reported in an F1 hybrid of rice, whereas no apomictic maize exists, and each hybrid would still have to be created, converted, and tested once. Artificial intelligence (AI)-guided prediction of restorer compatibility is treated separately from apomixis: it is proposed to support the design of sterility and restoration systems and remains exploratory, with no validated, field-deployed maize application. We close by comparing CMS, GMS, and EGMS systematically on mechanism, restoration route, environmental stability, and field readiness, and by discussing the regulatory, intellectual-property, and germplasm-diversity considerations that will determine whether engineered male-sterility systems can be deployed sustainably in maize breeding.",
+      "authors": "Li Q, Liu J, Wu M, Zhang D.",
+      "journal": "Frontiers in genetics",
+      "doi": "10.3389/fgene.2026.1950895",
+      "pmid": "43109066",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43109066",
+      "url": "https://doi.org/10.3389/fgene.2026.1950895",
+      "publishedAt": "2026-11-16",
+      "discoveredAt": "2026-12-01T11:53:55.241Z",
+      "topics": [
+        "metabolic",
+        "synthetic"
+      ],
+      "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -5852,27 +6015,27 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 388,
+        "count": 398,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-11-30T04:16:49.369Z",
+        "fetchedAt": "2026-12-01T11:54:09.194Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
-        "coverageEnd": "2026-11",
-        "coverageMonths": 1,
+        "coverageEnd": "2026-12",
+        "coverageMonths": 2,
         "reportedStart": "2026-11",
-        "reportedEnd": "2026-11",
-        "reportedMonths": 1,
+        "reportedEnd": "2026-12",
+        "reportedMonths": 2,
         "missingPdfMonths": [],
         "unreportedMonths": [],
         "coverageNote": "仅累加接口明确返回的逐篇 get-pdf 月计数，不含 HTML/XML，不代表独立读者；最近数据可能延迟48小时。"
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-11-30T04:16:49.242Z"
+        "checkedAt": "2026-12-01T11:54:09.022Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -5885,7 +6048,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-11-30T04:16:49.242Z"
+      "downloadRefreshLastAttemptAt": "2026-12-01T11:54:09.022Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -18771,20 +18934,20 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 519,
+        "count": 533,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-11-30T04:16:49.478Z",
+        "fetchedAt": "2026-12-01T11:54:09.346Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
-        "coverageEnd": "2026-11",
-        "coverageMonths": 2,
+        "coverageEnd": "2026-12",
+        "coverageMonths": 3,
         "reportedStart": "2026-10",
-        "reportedEnd": "2026-11",
-        "reportedMonths": 2,
+        "reportedEnd": "2026-12",
+        "reportedMonths": 3,
         "missingPdfMonths": [],
         "unreportedMonths": [],
         "coverageNote": "仅累加接口明确返回的逐篇 get-pdf 月计数，不含 HTML/XML，不代表独立读者；最近数据可能延迟48小时。"
@@ -18802,9 +18965,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-11-30T04:16:49.242Z"
+        "checkedAt": "2026-12-01T11:54:09.022Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-11-30T04:16:49.242Z"
+      "downloadRefreshLastAttemptAt": "2026-12-01T11:54:09.022Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -19298,25 +19461,25 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 137,
+      "hitCount": 109,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 92,
+      "hitCount": 68,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 119,
+      "hitCount": 88,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "requests": 0
   },
   "receipts": {
@@ -24579,11 +24742,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-11-30T04:16:49.516Z",
+    "lastRunAt": "2026-12-01T11:54:09.377Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46352150816"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46640703100"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -24597,21 +24760,26 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-11-30T04:16:49.594Z"
+    "completedAt": "2026-12-01T11:54:09.453Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-01",
-    "through": "2026-11-30",
+    "from": "2026-11-02",
+    "through": "2026-12-01",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 5939,
+        "hits": 6188,
         "received": 20,
-        "eligible": 8,
+        "eligible": 7,
         "fresh": 6,
         "records": [
+          {
+            "doi": "10.1021/acssynbio.6c00675",
+            "date": "2026-11-30",
+            "title": "sbol-rs: A Rust SDK and CLI for the Synthetic Biology Open Language (SBOL)"
+          },
           {
             "doi": "10.3389/fsybi.2026.1923997",
             "date": "2026-11-04",
@@ -24636,30 +24804,25 @@
             "doi": "10.54097/maptbx42",
             "date": "2026-11-27",
             "title": "Synthetic Biology Strategies for Sustainable Succinic Acid Production from Food-Industry By-products"
-          },
-          {
-            "doi": "10.54254/2753-8818/2027.mb39092",
-            "date": "2026-11-17",
-            "title": "Synthetic Biology-Driven Heterologous Biosynthesis of Cis-abienol in Escherichia coli"
           }
         ]
       },
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 25003,
+        "hits": 26475,
         "received": 20,
-        "eligible": 0,
+        "eligible": 1,
         "fresh": 0,
         "records": []
       },
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 36,
+        "hits": 29,
         "received": 20,
-        "eligible": 8,
-        "fresh": 4,
+        "eligible": 10,
+        "fresh": 5,
         "records": [
           {
             "doi": "10.1038/s44222-026-00506-7",
@@ -24680,6 +24843,11 @@
             "doi": "10.1021/acsmaterialslett.6c00653",
             "date": "2026-11-13",
             "title": "Biomanufacturing and Deployment of Engineered Living Materials in Challenging and Extreme Environments"
+          },
+          {
+            "doi": "10.1186/s12934-026-03175-8",
+            "date": "2026-11-18",
+            "title": "Biosynthesis of lobetyolin and polyacetylene natural products via synthetic biology: from pathway discovery to intelligent biomanufacturing"
           }
         ]
       }

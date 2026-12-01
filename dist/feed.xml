@@ -9,7 +9,14 @@
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>60</ttl>
     <atom:link href="https://jimmy-ui456.github.io/bioscope-daily/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 04:16:10 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 11:53:08 GMT</lastBuildDate>
+    <item>
+      <title>生研观察 · 2026-12-01 公共文献简报（10 篇）</title>
+      <link>https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-12-01#daily</link>
+      <guid isPermaLink="false">https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-12-01#daily</guid>
+      <pubDate>Tue, 01 Dec 2026 11:53:08 GMT</pubDate>
+      <description><![CDATA[<p>按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。</p><p>发表日期范围：2026-11-25 — 2026-12-01。</p><ol><li><a href="https://doi.org/10.1111/1758-2229.70473">Discovery and Functional Characterization of Salinity-Responsive Promoters in Pseudomonas putida KT2440.</a></li><li><a href="https://doi.org/10.1007/s10930-026-10368-y">Artificial Intelligence and Machine Learning in Protein Research: Transforming Structural Biology, Drug Discovery, and Precision Medicine.</a></li><li><a href="https://doi.org/10.1007/s00299-026-04060-9">Biotechnological advances in rare earth element (REE) phytomining: toward future bio-engineered metal recovery.</a></li><li><a href="https://doi.org/10.1038/s41568-026-00994-0">Programmable immunity: Logic-gated CAR T cells for precision cancer therapy.</a></li><li><a href="https://europepmc.org/article/AGR/IND609376981">Recent insights in the importance of limonene and its biotransformed value added compounds</a></li><li><a href="https://doi.org/10.64898/2026.11.29.768976">Characterization of Halotolerant Yeasts as Platforms for Sustainable, High-salinity Industrial Fermentation</a></li><li><a href="https://doi.org/10.1016/j.biotechadv.2026.109117">Biotechnological approaches for the production of paclitaxel.</a></li><li><a href="https://doi.org/10.21203/rs.3.rs-11838517/v1">Multiplex genome engineering of Trichoderma reesei using transcriptional activator remodeling and protease gene deletions for Pan- Kingdom heterologous enzyme production</a></li><li><a href="https://doi.org/10.1016/j.jbiotec.2026.11.010">Escherichia coli-Gluconobacter japonicus coculture couples isobutanol biosynthesis with membrane-associated oxidation for isobutyrate production.</a></li><li><a href="https://doi.org/10.1002/adma.75810">Xeno-Free Peptide-Functionalized Hydrogels Support hiPSC Encapsulation and In Situ Differentiation Into Cardiomyocytes With Enhanced Structural Maturation.</a></li></ol>]]></description>
+    </item>
     <item>
       <title>生研观察 · 2026-11-30 公共文献简报（10 篇）</title>
       <link>https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-11-30#daily</link>
