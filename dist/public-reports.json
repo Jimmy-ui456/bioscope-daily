@@ -2,6 +2,343 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-03",
+      "kind": "public_daily",
+      "date": "2026-12-03",
+      "windowStart": "2026-11-27",
+      "createdAt": "2026-12-02T18:14:06.918Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1016/j.intimp.2026.117774",
+          "title": "Interplay between genomic alterations and the tumor microenvironment in oral squamous cell carcinoma: emerging opportunities for next-generation immunotherapy.",
+          "abstract": "Oral squamous cell carcinoma (OSCC) remains a clinically challenging malignancy characterized by high recurrence rates, therapeutic resistance and limited responsiveness to immunotherapy. These outcomes are not driven by isolated molecular abnormalities but arise from the interaction between tumor-intrinsic genomic alterations and the tumor microenvironment (TME), which together regulate immune evasion and disease progression. Recurrent genetic alterations affecting regulatory pathways influence cell proliferation, survival and differentiation, while also modulating antigen presentation, metabolic activity and immune signaling. In parallel, the TME establishes a structurally and functionally immunosuppressive environment through stromal remodeling, accumulation of regulatory immune populations and metabolic constraints, which collectively impair cytotoxic T-cell infiltration and function and contribute to immune-excluded tumor phenotypes. Current therapeutic approaches, including immune checkpoint inhibitors (ICIs), adoptive cellular therapies, cancer vaccines and oncolytic viruses, have demonstrated clinical benefit in selected patient populations. However, overall response rates remain limited due to intratumoral heterogeneity and the persistence of microenvironment-mediated resistance mechanisms that restrict effective immune activation. Emerging strategies focus on combining immunotherapy with targeted and microenvironment-modulating approaches to overcome these limitations. Advances in bioengineered drug delivery systems, synthetic biology and precision oncology platforms are enabling more controlled and localized modulation of tumor-immune interactions. This review integrates genomic, epigenetic and microenvironmental determinants to examine the basis of immune resistance in OSCC and describes rational combinatorial strategies for improving therapeutic efficacy and achieving more durable clinical outcomes.",
+          "authors": "Kumar N, Gupta M, Bhutia GT, Manna R, Mir PA, Dangi A, Singh L, Gupta SK.",
+          "journal": "International immunopharmacology",
+          "doi": "10.1016/j.intimp.2026.117774",
+          "pmid": "43118619",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43118619",
+          "url": "https://doi.org/10.1016/j.intimp.2026.117774",
+          "publishedAt": "2026-12-01",
+          "discoveredAt": "2026-12-02T18:14:34.764Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.pbi.2026.103008",
+          "title": "Engineering-enhanced carbon fixation for increasing plant productivity.",
+          "abstract": "Photosynthetic carbon fixation underpins most global primary production, yet the Calvin-Benson-Bassham (CBB) cycle is limited by the slow, poorly CO2-specific carboxylase RuBisCO, by the photorespiratory loss of a quarter of the fixed carbon, and by the intrinsic feature of C3 product. Plant synthetic biology now addresses these limits at the level of whole pathways rather than single enzymes. This review focuses on two converging strategies. The first is the redesign of glycolate metabolism, in which bypasses fall into three classes: those that decompose glycolate to CO2 inside the chloroplast, raising the local concentration around RuBisCO; those that conserve glycolate carbon as glycerate or oxaloacetate, coupling carbon to nitrogen assimilation; and carbon-positive designs, such as the tartronyl-CoA pathway and the CBB-McG dual cycle, that fix additional CO2 while redirecting carbon toward acetyl-CoA. Several of these pathways have now increased biomass or grain yield in field trials in tobacco, rice, and potato. The second is new-to-nature, CBB-independent cycles built around carboxylases one to two orders of magnitude faster than RuBisCO, realized so far in vitro and in bacteria, which we compare for cofactor requirement and energetic cost per CO2 fixed. This review argues that the central constraint is shifting from how much CO2 a leaf fixes to where that carbon goes and whether the plant can afford the pathway that fixed it and four challenges that determine whether these designs reach crops, are energetic, and cofactor supply, routing carbon to a product, species dependence, and dynamic control.",
+          "authors": "Lu KJ.",
+          "journal": "Current opinion in plant biology",
+          "doi": "10.1016/j.pbi.2026.103008",
+          "pmid": "43118661",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43118661",
+          "url": "https://doi.org/10.1016/j.pbi.2026.103008",
+          "publishedAt": "2026-12-01",
+          "discoveredAt": "2026-12-02T18:14:34.764Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acssynbio.5c00917",
+          "title": "Design of Post-Translational, Ligand-Controlled Inverters and Switches.",
+          "abstract": "Rational control over diverse, ligand-responsive output networks is a foundational challenge in synthetic biology, particularly for systems based on post-translational signaling. Here, we present the design and engineering of minimal, modular protein architectures for chemically responsive molecular inverters and digital switches. Our inverter design modifies the plant-derived PYR1-HAB1 chemically inducible dimerization module by incorporating a constitutive activator, which is then competitively displaced by the ligand-bound PYR1 receptor, converting the native \"dimerization-on\" mechanism into a \"signal-off\" inverter. We establish key design features and demonstrate predictable tuning of the inverter's transfer function, including its maximum output, half-maximal inhibitory concentration, and minimum output, solely by adjusting protein stoichiometry. The architecture is modular, enabling plug-and-play response to diverse, user-defined drug-like small molecules. We show that an inverter biosensor for an environmental contaminant functions in engineered living cells with a low nanomolar sensitivity. Additionally, we convert the PYR1-HAB1 sensor into a digital switch by adding an engineered molecular titrant to the system. Overall, this work provides a modular, minimal, and tunable protein scaffold for programming complex, post-translational signaling logic, significantly expanding the toolkit for sophisticated biological circuit design.",
+          "authors": "Swift SD, McCarthy KS, Baumer ZT, Huskins SL, Wheeldon I, Cutler SR, Whitehead TA.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.5c00917",
+          "pmid": "43117376",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43117376",
+          "url": "https://doi.org/10.1021/acssynbio.5c00917",
+          "publishedAt": "2026-12-01",
+          "discoveredAt": "2026-12-02T18:14:34.764Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.3724/abbs.2026207",
+          "title": "Advances in the design, mechanism and clinical translation of engineered bacteria in cancer therapy.",
+          "abstract": "Engineered bacterial therapies have emerged as a promising class of living therapeutics for cancer treatment, enabled by intrinsic tumor tropism, programmable genetic circuits, and versatile payload delivery. Advances in synthetic biology have shifted the field from attenuated live bacteria toward intelligent and controllable systems capable of environmental sensing and precise therapeutic regulation, offering new strategies to address tumor immune suppression, limited targeting specificity, and therapeutic resistance. This review summarizes recent progress in engineered bacteria-based cancer therapy, with particular emphasis on rational chassis selection and safety engineering, modular genetic design, tumor-responsive and externally controllable regulatory systems, therapeutic payloads and mechanisms of action, and the critical barriers to clinical translation.",
+          "authors": "Fu H, Liao X, Wang Y, Ye H, Tian J.",
+          "journal": "Acta biochimica et biophysica Sinica",
+          "doi": "10.3724/abbs.2026207",
+          "pmid": "43111522",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43111522",
+          "url": "https://doi.org/10.3724/abbs.2026207",
+          "publishedAt": "2026-11-30",
+          "discoveredAt": "2026-12-02T18:14:34.765Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1186/s43897-026-00286-z",
+          "title": "Overcoming plant transformation recalcitrance: a regeneration-centered framework.",
+          "abstract": "Plant genetic transformation underpins functional genomics and precision breeding, but its application remains severely constrained by recalcitrance in many non-model plants. Certain medicinal plants and metabolite-rich taxa provide informative examples, in which complex secondary metabolism, strong wound- and pathogen-responsive defenses, and genotype-dependent regeneration can intensify a defense-regeneration trade-off under transformation-associated stress, causing transformed cells to arrest or lose regenerative competence. This review synthesizes the ongoing paradigm shift in plant transformation from empirical trial-and-error tissue culture protocols toward mechanism-informed, regeneration-enabled pipelines. We examine the mechanistic basis of the defense-regeneration trade-off and evaluate strategies that maintain, restore, or bypass regenerative competence. These include morphogenic regulators (MRs), particularly the WUSCHEL-BABY BOOM (WUS-BBM) and GROWTH-REGULATING FACTOR-GRF-INTERACTING FACTOR (GRF-GIF) modules, and emerging tissue-culture-free in planta systems (e.g., cut-dip-budding) that exploit endogenous regenerative plasticity. Hairy root transformation is further considered as a rapid, organ-specific platform for gene-function analysis, metabolic engineering, and genome editing when whole-plant recovery is unnecessary. We also assess complementary delivery routes, including biolistic, virus-mediated, and nanomaterial-enabled systems, while distinguishing transient expression, stable transformation, and heritable editing. Finally, we propose an integrated decision framework that matches the stage of recalcitrance, regenerative capacity, tissue characteristics, and desired genetic outcome with appropriate engineering strategies. By linking defense biology, developmental reprogramming, and gene delivery, this review provides a practical framework for advancing genetic engineering in recalcitrant medicinal and metabolite-rich taxa.",
+          "authors": "Long YB, Li P, Hu YH, Xu L, Chen HR, Xiang CB, Xu P.",
+          "journal": "Molecular horticulture",
+          "doi": "10.1186/s43897-026-00286-z",
+          "pmid": "43120618",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43120618",
+          "url": "https://doi.org/10.1186/s43897-026-00286-z",
+          "publishedAt": "2026-12-02",
+          "discoveredAt": "2026-12-02T18:14:34.853Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "epmc:AGR:IND609376981",
+          "title": "Recent insights in the importance of limonene and its biotransformed value added compounds",
+          "abstract": "Limonene is a naturally occurring monocyclic monoterpene that is a substrate for the sustainable production of high-value bioactive compounds for green chemistry, perfumes, cosmetics, and pharmaceuticals. Despite being promising, the application of limonene industrially is limited because of its high volatility, low solubility, and cytotoxic action towards microbial hosts. Value-added compounds such as carveol, carvone, perillyl alcohol, perillic acid, and limonene-1,2-diol are produced from limonene through microbial biotransformation. This review explores the role of bacteria, yeast, and fungi in these bioconversions, detailing key enzymatic reactions like hydroxylation, oxidation, epoxidation, and dihydroxylation. The influence of limonene enantiomers on product formation and specificity of biotransformation is discussed, along with applications of the resulting compounds in therapeutic, aromatic, and industrial domains. It also summarizes current challenges and future opportunities for industrial-scale production, including substrate and product toxicity, limitations of enzymatic reaction, and process scalability. On comparison with earlier reviews that addressed the biological and industrial aspects of limonene separately, this review provides a comprehensive approach that combines metabolic engineering, biosynthesis, microbial biotransformation, and therapeutic potential. It also emphasizes chemoenzymatic methodologies, providing a thorough framework that links biomedical applications with green bioprocessing and highlights new prospects for the industrial valorization of limonene and its derivatives.",
+          "authors": "Ayoub N, Lone BA, Shafeeq H, Kumari H, Ahmed Z, Babu V.",
+          "journal": "World J Microbiol Biotechnol.",
+          "doi": null,
+          "pmid": null,
+          "pmcid": null,
+          "source": "AGR",
+          "sourceId": "IND609376981",
+          "url": "https://europepmc.org/article/AGR/IND609376981",
+          "publishedAt": "2026-12-01",
+          "discoveredAt": "2026-12-01T11:53:11.460Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biortech.2026.136379",
+          "title": "Genomics and transcriptomics analysis of mutations leading to reduced growth and enhanced butanol production in Clostridium tyrobutyricum ACK overexpressing aldehyde/alcohol dehydrogenase.",
+          "abstract": "Clostridium tyrobutyricum ACK is a robust microorganism for producing butyrate and butanol. Initially, efforts were made to enhance butyrate production by deleting phosphotransacetylase and acetate kinase to eliminate the biosynthesis of acetate. However, re-sequencing the genome of ACK revealed the presence of an intact ack gene. Despite this, ACK exhibited distinct phenotypic differences from the wild type, including erythromycin resistance, slower growth, reduced acetate production, and increased production of butyrate and butanol, which was confirmed by overexpressing aldehyde/alcohol dehydrogenase (adhE2) under three different promoters with different expression strengths in fermentation kinetics analysis. To elucidate the underlying mechanisms and gene mutations leading to the observed phenotypic changes, nine SNV and four InDel mutations identified in the genome of ACK were investigated. Transcriptomics analysis revealed significant transcriptional changes in 157 genes in ACK vs. wild type. Mutations affecting molybdenum cofactor (Moco) biosynthesis, cell morphology, and stress responses, and upregulation of the MaoC family dehydratase and genes in the pathway leading to butyryl-CoA biosynthesis might have led to enhanced butyrate and butanol production in ACK and ACK-adhE2, respectively. Mutations in the orphan histidine kinase CTK_RS05850 and Spo0E affected sporulation, while downregulation of amino acid and vitamin biosynthesis might result in slower cell growth. The L32 insertion might contribute to erythromycin resistance by altering L32-23S rRNA interactions. Additionally, the EamA T245N substitution might disturb redox homeostasis and contribute to the increased H 2 O 2 sensitivity. This study provides new insights into potential candidate genes for metabolic engineering to further enhance butanol production in fermentation.",
+          "authors": "Wang G, Zhang Z, Feng J, Wang Q, Lu L, Yang ST.",
+          "journal": "Bioresource technology",
+          "doi": "10.1016/j.biortech.2026.136379",
+          "pmid": "43112960",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43112960",
+          "url": "https://doi.org/10.1016/j.biortech.2026.136379",
+          "publishedAt": "2026-11-30",
+          "discoveredAt": "2026-12-02T18:14:34.853Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.biochem.6c00596",
+          "title": "Recombinant Protein Expression and Purification in the Era of Artificial Intelligence: Bridging Classical Biochemistry and Molecular Engineering.",
+          "abstract": "Recombinant protein production has evolved from an empirical biochemical procedure into a predictive engineering discipline that brings together molecular genetics, host biology, biophysics, synthetic biology, and artificial intelligence. The production of proteins, particularly complex classes such as membrane receptors, multidomain assemblies, intrinsically disordered regulatory proteins, and glycoproteins, demands expression environments that synchronize transcriptional load, translational kinetics, folding trajectories, and post-translational modifications (PTMs). Advances in synthetic biology, coupled with omics-guided host engineering, enable fine-tuning of several of these interconnected processes. In parallel, cell-free protein synthesis platforms offer programmable, decoupled environments that enable the production of structurally intricate, aggregation-prone, or cytotoxic proteins. These developments reposition recombinant protein science as a cohesive, predictive, and highly tunable platform capable of producing proteins with high structural integrity and functional fidelity. Despite remarkable technological progress, a cohesive framework that integrates host selection, construct engineering, purification strategies, and computational design around the specific requirements of the target protein has remained elusive. Here, we present a protein-centric perspective on recombinant protein production, linking the molecular determinants of folding, translational kinetics, PTMs, and cellular stress responses to rational decisions throughout the production pipeline. By synthesizing advances in expression platform engineering, purification technologies, biophysical quality assessment, artificial intelligence, synthetic biology, and systems-level optimization, we highlight how recombinant protein production is evolving from a largely empirical practice into a predictive engineering discipline. We further discuss unresolved challenges associated with structurally complex proteins and outline emerging opportunities that are poised to redefine the future of protein biomanufacturing, structural biology, and therapeutic development.",
+          "authors": "Qadri AH, Faheem I.",
+          "journal": "Biochemistry",
+          "doi": "10.1021/acs.biochem.6c00596",
+          "pmid": "43117117",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43117117",
+          "url": "https://doi.org/10.1021/acs.biochem.6c00596",
+          "publishedAt": "2026-12-01",
+          "discoveredAt": "2026-12-02T18:14:34.765Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1111/1758-2229.70473",
+          "title": "Discovery and Functional Characterization of Salinity-Responsive Promoters in Pseudomonas putida KT2440.",
+          "abstract": "While microbial bioprocesses offer environmental advantages, their reliance on freshwater remains a significant challenge. Seawater presents a sustainable alternative; however, its high salinity often limits microbial growth and survival. This study aimed to identify salt stress-responsive biological parts for microbial engineering in the versatile synthetic biology chassis Pseudomonas putida KT2440. Using available transcriptomic data, we identified intergenic regions upstream of genes consistently upregulated under saline and other industrially relevant conditions. These regions were cloned into a reporter plasmid and functionally evaluated in KT2440. We characterized two novel salt-inducible promoters: P PP_1833 and P PP_4707 . Compared to standard media, supplementation with 3.5% (w/v) NaCl increased their integrated fluorescence by 4.9-fold and 8.5-fold, respectively. Furthermore, both promoters maintained robust activity in an artificial seawater-based medium. Conversely, neither promoter showed activity in Escherichia coli DH10B under identical conditions, highlighting species-specific regulatory differences in salinity response. These findings introduce two new salt-responsive regulatory elements in P. putida KT2440, expanding the genetic toolkit for optimizing bioprocesses in saline environments.",
+          "authors": "de Simone CM, de Siqueira GMV, Guazzaroni ME.",
+          "journal": "Environmental microbiology reports",
+          "doi": "10.1111/1758-2229.70473",
+          "pmid": "43073013",
+          "pmcid": "PMC13792895",
+          "source": "MED",
+          "sourceId": "43073013",
+          "url": "https://doi.org/10.1111/1758-2229.70473",
+          "publishedAt": "2026-12-01",
+          "discoveredAt": "2026-12-01T11:53:15.688Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": "cc by",
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.21203/rs.3.rs-11838517/v1",
+          "title": "Multiplex genome engineering of Trichoderma reesei using transcriptional activator remodeling and protease gene deletions for Pan- Kingdom heterologous enzyme production",
+          "abstract": "Abstract Background Microbial cell factories for industrial enzyme production encompass a diverse range of hosts, including bacteria, yeasts, and filamentous fungi. Among these hosts, Trichoderma reesei is a prominent industrial host capable of achieving exceptionally high protein titers. However, its application in heterologous protein production is hindered by a complex endogenous secretome, predominantly consisting of cellulases, and extracellular proteolytic degradation. These limitations compromise product purity, stability, and yield, highlighting the need for an optimized T. reesei expression platform. Results Eight genes encoding major endogenous secreted cellulases were deleted to reduce the background levels of host-derived proteins, and the transcriptional activator XYR1 was overexpressed to enhance protein secretion. Extracellular proteomic analysis identified three key proteases genes for deletion, reducing protease activity by 48.7% during later fermentation stages. The engineered strain was evaluated for heterologous proteins production from fungal xylanases and lipases, animal-derived lysozymes, and bacterial phytases. The phytase-producing strain achieved a maximum phytase activity of approximately 58 238 ± 1018 U/mL during continuous fed-batch fermentation in a 50-L bioreactor. Conclusions This study established a T. reesei secretory chassis with reduced host-protein background and proteolytic activity for producing recombinant enzymes from diverse biological sources, and the engineered strain exhibits great potential for large-scale fermentation. Graphic abstract",
+          "authors": "Cai W, Chen Y, Chen W, Yuan X, Zhou S, Wang W.",
+          "journal": "预印本平台",
+          "doi": "10.21203/rs.3.rs-11838517/v1",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1381039",
+          "url": "https://doi.org/10.21203/rs.3.rs-11838517/v1",
+          "publishedAt": "2026-11-30",
+          "discoveredAt": "2026-12-01T11:53:45.050Z",
+          "topics": [
+            "synthetic",
+            "metabolic",
+            "microbial"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1016/j.intimp.2026.117774",
+            "doi:10.1016/j.pbi.2026.103008",
+            "doi:10.1021/acssynbio.5c00917",
+            "doi:10.3724/abbs.2026207"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1186/s43897-026-00286-z",
+            "epmc:AGR:IND609376981",
+            "doi:10.1016/j.biortech.2026.136379"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1021/acs.biochem.6c00596",
+            "doi:10.1111/1758-2229.70473",
+            "doi:10.21203/rs.3.rs-11838517/v1"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-02T18:15:29.711Z",
+      "sourceCollection": {
+        "status": "partial",
+        "failedTopics": [
+          "合成生物学",
+          "代谢工程",
+          "微生物制造"
+        ],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46937090554"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
+      },
+      "metrics": {
+        "inputCount": 445,
+        "uniqueCount": 445,
+        "candidateCount": 18,
+        "selectedCount": 10,
+        "sectionCount": 3
+      }
+    },
+    {
       "id": "public-daily-2026-12-01",
       "kind": "public_daily",
       "date": "2026-12-01",
@@ -4125,340 +4462,6 @@
         "inputCount": 348,
         "uniqueCount": 348,
         "candidateCount": 37,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-11-19",
-      "kind": "public_daily",
-      "date": "2026-11-19",
-      "windowStart": "2026-11-13",
-      "createdAt": "2026-11-19T15:27:29.690Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1039/d6np00031b",
-          "title": "Construction of cell factories, and multi-enzymatic and chemoenzymatic cascades to enable the efficient production of alkaloids.",
-          "abstract": "Covering: up to 2025Alkaloids constitute an invaluable reservoir for pharmaceutical discovery. However, their therapeutic development has long been constrained by the inefficiencies of plant extraction, as well as the economic impracticality of total chemical synthesis. In recent years, biomanufacturing has emerged as a transformative paradigm, enabling sustainable and scalable access to these complex molecules. This review provides an overview of the pivotal advances in alkaloid biosynthesis, delineated across de novo biosynthesis in prokaryotic and eukaryotic systems, concise multi-enzyme cascades, and chemoenzymatic synthesis. By discussing these pioneering examples, analyzing the strategic lessons, inherent limitations, and corresponding solutions for these platforms, this review illuminates how synthetic biology and biocatalysis are collectively reshaping the landscape of alkaloid production and paving the way for their expanded pharmaceutical applications.",
-          "authors": "Yuan Z, Liu H, Li F, Xiong Q, Liu S, Gao Y, Rao Y.",
-          "journal": "Natural product reports",
-          "doi": "10.1039/d6np00031b",
-          "pmid": "42578823",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "42578823",
-          "url": "https://doi.org/10.1039/d6np00031b",
-          "publishedAt": "2026-11-18",
-          "discoveredAt": "2026-11-19T15:27:31.950Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.64898/2026.11.10.765552",
-          "title": "Computable Genomes: A Layered Computational Framework for Non-Coding DNA and Cellular Behavior",
-          "abstract": "Genome-wide association studies have catalogued tens of thousands of trait-associated loci, most of them in non-coding DNA, yet for most loci the path from nucleotide to phenotype remains correlational. We propose a layered computational decomposition of the genome as a complement to data-driven approaches: sequence as formal language, sequence as information-bearing signal, mobile elements as runtime, compilation to interaction networks through thermodynamic and rule-based models, and execution as cellular and multicellular dynamics. Each layer is defined by its inputs, outputs and formalisms, and we set out where the frame breaks down, including the looseness of algorithmic-information estimates, the triviality of universality results and the failure of string grammars at the chromatin level. Synthetic-biology platforms serve as tests of whether the layers compose, and genomic foundation models and the AlphaGenome Atlas, which predicts effects for all nine billion possible single-nucleotide variants, serve as oracles whose coverage and limits we map onto the framework. We state five falsifiable predictions and test the first, that sequence compressibility carries information about regulatory function beyond composition and conservation, on 38,556 single-nucleotide variants from a saturation-mutagenesis reporter assay of 21 regulatory elements. In a pooled model, local compressibility is associated with measured effect size (standardized β = −0.030, p = 0.0014). The association roughly halves under full control for base composition, loses significance when composition, motif and noise adjustments are combined under locus-level inference (wild cluster bootstrap p = 0.11), and averages zero within loci (random-effects β = −0.0003, p = 0.90). The prediction is therefore not supported at the variant level in these data, which bound the effect a genome-wide test should expect. The argument is not that the genome \"is\" a program, but that treating it as one supplies formal tools whose predictions can be checked.",
-          "authors": "Sevilla AM, Pan L.",
-          "journal": "预印本平台",
-          "doi": "10.64898/2026.11.10.765552",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1371078",
-          "url": "https://doi.org/10.64898/2026.11.10.765552",
-          "publishedAt": "2026-11-18",
-          "discoveredAt": "2026-11-19T15:27:31.949Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/bit.70445",
-          "title": "Reprogramming Protein Function by Expanding Chemical and Combinatorial Space: Integrating Chemical and Computational Strategies.",
-          "abstract": "Proteins are biological macromolecules that perform critical functions, including catalysis, molecular recognition, and cellular regulation. Natural evolution has generated remarkable protein diversity, leaving vast opportunities for engineered molecular innovation. Protein engineering has evolved from the rational design of proteins over the last few decades to approaches based on directed evolution and computational methods to enhance their properties. Protein engineering is shifting from optimization-based approaches to an integrated approach, which includes rational design, directed evolution, computational and generative modeling, synthetic chemistry, synthetic biology, and laboratory automation. These strategies widen the scope of experimentally accessible chemical and structural toolboxes in proteins without sacrificing the physicochemical constraints, cellular compatibility, evolutionary processes, and experimental validation. Meanwhile, synthetic chemistry is extending the natural abilities of proteins by incorporating noncanonical amino acids, novel cofactors, and modified metal centers and catalytic environments. These technologies enable the creation of artificial enzymes, programmed molecular binders, synthetic receptors, molecular machines, and biomaterials that have functions beyond those of their natural counterparts. This review introduces advances in the protein engineering field, from past methods of modifying proteins to present-day opportunities for generating proteins with artificial intelligence, and explains how the fields of computation, chemistry, and biology are driving the future of programmable proteins.",
-          "authors": "Shad M.",
-          "journal": "Biotechnology and bioengineering",
-          "doi": "10.1002/bit.70445",
-          "pmid": "43046257",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43046257",
-          "url": "https://doi.org/10.1002/bit.70445",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:31.950Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1038/s41392-026-03122-4",
-          "title": "Engineering signal transduction for closed-loop gene and cell therapies.",
-          "abstract": "Chronic diseases are still treated largely with interventions that are constitutive, intermittently administered and poorly aligned with real-time physiology. Synthetic biology is changing this paradigm by treating gene circuits as programmable genetic software that can be deployed across cellular therapeutic hardware spanning from prokaryotic to eukaryotic systems, including probiotic cells, designer cells, immune cells and stem‑cell‑derived platforms. In this framework, engineered systems can sense disease-associated signals, compute them through synthetic or repurposed transduction pathways and adjust therapeutic output to maintain physiological variables within a desired range. Closed-loop therapeutics therefore begin to merge diagnosis, treatment and prevention within the same living platform. Across metabolism, inflammation, infection, cardiovascular regulation and cancer, early mammalian systems show that endogenous sensing, intracellular computation and therapeutic actuation can be combined in clinically relevant architectures. The emerging concept of setpoint medicine captures the clinical ambition of these systems: not simply to deliver a dose, but to keep physiology within an interpretable and therapeutically desirable range. Realizing this vision will require durable and modular control circuits, hardware-aware delivery strategies, interpretable safety frameworks, controller-style performance metrics and increasingly AI-assisted design, calibration and oversight. If these challenges can be met, the future of therapy may be defined less by intermittent dosing than by the continuous control of physiology.",
-          "authors": "Ye H, Fussenegger M.",
-          "journal": "Signal transduction and targeted therapy",
-          "doi": "10.1038/s41392-026-03122-4",
-          "pmid": "43039898",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43039898",
-          "url": "https://doi.org/10.1038/s41392-026-03122-4",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:31.951Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by",
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1111/nph.71760",
-          "title": "Lanosterol is the biosynthetic precursor of solanoeclepins, root-secreted hatching factors for potato cyst nematodes.",
-          "abstract": "Solanoeclepins are highly modified triterpenoids secreted from tomato and potato roots that act as potent hatching factors for potato cyst nematodes and are therefore important targets for the development of sustainable control strategies. However, their biosynthetic origin has remained unknown, limiting our understanding of their biological functions and practical exploitation. In this study, we identified the initial step of solanoeclepin biosynthesis using tomato hairy roots lacking lanosterol synthase, together with chemical complementation and stable isotope feeding experiments using deuterium-labeled lanosterol to validate its precursor role. Disruption of lanosterol synthase abolished lanosterol production and greatly reduced solanoeclepin accumulation. Exogenous lanosterol restored solanoeclepin production, and deuterium-labeled lanosterol was directly incorporated into solanoeclepins, providing definitive evidence that lanosterol is their biosynthetic precursor. Our results establish the entry point to the solanoeclepin biosynthesis and reveal a previously unrecognized function of plant lanosterol metabolism in the biosynthesis of root-secreted signaling molecules. These findings provide a foundation for elucidating the complete solanoeclepin biosynthetic pathway, exploring the biological roles of lanosterol-derived metabolites in plants, and enabling metabolic engineering approaches for sustainable potato cyst nematode control.",
-          "authors": "Akiyama R, Kang B, Suzawa S, Kushida A, Tanino K, Mizutani M.",
-          "journal": "The New phytologist",
-          "doi": "10.1111/nph.71760",
-          "pmid": "43049186",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43049186",
-          "url": "https://doi.org/10.1111/nph.71760",
-          "publishedAt": "2026-11-18",
-          "discoveredAt": "2026-11-19T15:27:38.171Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109100",
-          "title": "Enzymatic strategies for PET valorization: Advances in discovery, engineering, and cyanobacterial chassis development.",
-          "abstract": "The global accumulation of plastic waste has intensified the need for sustainable technologies capable of replacing conventional mechanical and chemical recycling. During the past decade, enzymatic plastic biodegradation has rapidly evolved from the identification of individual depolymerases to an interdisciplinary research field integrating environmental microbiology, artificial intelligence, protein engineering, systems biology, and synthetic biology. Despite remarkable progress, current research remains largely fragmented, with enzyme discovery, catalytic optimization, and downstream plastic valorization often being developed independently, thereby limiting the establishment of integrated plastic biomanufacturing platforms. In this review, we critically synthesize advances in plastic-degrading enzymes, covering meta-omics and AI-assisted enzyme discovery, protein engineering strategies that improve catalytic efficiency, thermostability, and substrate specificity, and metabolic engineering approaches for assimilating plastic-derived monomers into value-added products. Rather than viewing these advances as separate research directions, we propose an integrated biotechnology framework that connects environmental enzyme mining, AI-driven protein engineering, microbial metabolic rewiring, and photosynthetic cell factories into a unified plastic-to-product strategy. Recent progress in heterologous protein secretion and metabolic engineering in cyanobacteria supports the continued exploration of solar-powered microbial platforms; however, complete PET-to-product bioconversion in cyanobacteria remains conceptual and has not yet been experimentally demonstrated. We anticipate that the convergence of multi-omics, artificial intelligence, enzyme engineering, and synthetic biology will shift the field from improving individual plastic-degrading enzymes toward constructing complete microbial plastic bioconversion systems, thereby accelerating the realization of a sustainable circular plastic bioeconomy.",
-          "authors": "Zhang J, Yang Q, Chen H, Wang Q.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109100",
-          "pmid": "43044896",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43044896",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109100",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:31.950Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.tibtech.2026.10.020",
-          "title": "Targeted design of next-generation electroactive microorganisms.",
-          "abstract": "Bioelectrochemical systems (BESs) convert chemical energy into electrical energy or vice versa by utilizing microorganisms. Early proof-of-concept studies employed wild-type electroactive microorganisms (EAMs) that can exchange electrons with external acceptors such as electrodes, a process called extracellular electron transfer (EET). However, wild-type EAMs are limited by modest performance, restricted product spectra, and complex process control. A deeper understanding of the molecular EET mechanisms has allowed a targeted enhancement of BES processes. Advances in genetic and metabolic engineering have enabled increased electron transfer rates, redox pathway rewiring, and broader product spectra, expanding the potential of BESs by generating engineered, next-generation EAMs (ngEAMs). This review outlines recent advances and strategies for target identification and for process-tailored, ngEAMs, and their application in processes of high interest to biotechnology.",
-          "authors": "Senge N, Schnell BHG, Holtmann D.",
-          "journal": "Trends in biotechnology",
-          "doi": "10.1016/j.tibtech.2026.10.020",
-          "pmid": "43045543",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43045543",
-          "url": "https://doi.org/10.1016/j.tibtech.2026.10.020",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:38.171Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by",
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/bit.70444",
-          "title": "Continuous Concentration of an Enveloped Virus Using Multi-Pass Tangential Flow Filtration.",
-          "abstract": "Continuous biomanufacturing often offers increased productivity and reduced capital costs over batch processing. However, the concentration of biomolecules, a critical step for reducing volumetric load, remains a challenge. While single-pass tangential flow filtration (SPTFF) is designed for continuous workflows, the low feed flow rates often lead to membrane fouling and limited operational stability. In this study, we explore a continuous tangential flow filtration (cTFF) configuration as a robust alternative. The cTFF design utilizes a high flow rate circulation loop with a continuous input and output from the loop. This design decouples membrane crossflow velocity from the overall volumetric throughput, providing increased shear rates to minimize fouling, while maintaining continuous flows into and out of the system. Suid herpesvirus 1 (SuHV) was used as a surrogate enveloped virus to determine an operational space to achieve high recovery without viral titer loss. The configuration was subsequently integrated into a continuous production line for influenza virus-like particles (IA VLPs). The cTFF achieved an 8X volumetric concentration and maintained steady-state operation for 21 h. cTFF bridges the gap between the operational robustness of traditional batch recirculating TFF and the need for continuous bioprocessing, providing a scalable solution for continuous concentration.",
-          "authors": "Sarvari T, Tohidian I, Manchester L, Betenbaugh MJ, Heldt CL.",
-          "journal": "Biotechnology and bioengineering",
-          "doi": "10.1002/bit.70444",
-          "pmid": "43045635",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43045635",
-          "url": "https://doi.org/10.1002/bit.70444",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:32.150Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.jbiotec.2026.11.007",
-          "title": "Metabolic Engineering of Escherichia coli BL21(DE3) for Plasmid-Free High-Level Production of Ergothioneine via Hybrid Pathway and Multicopy Chromosomal Integration.",
-          "abstract": "Ergothioneine (L-ergothioneine, EGT) is an antioxidant, anti-inflammatory, and cytoprotective compound with high value in the food, cosmeceutical, and nutraceutical industries. Herein, an efficient microbial cell factory was developed by engineering a hybrid EGT biosynthetic pathway in Escherichia coli BL21(DE3) through the synergistic assembly of heterologous genetic modules of prokaryotic and eukaryotic origins. Systematic interrogation of gene combinations and transcriptional architectures identified sulfoxide synthase-mediated oxidative coupling as the pivotal metabolic bottleneck governing EGT biosynthetic flux. Addressing this rate-limiting step allowed the initial plasmid-bearing strain, EGT04, reaching an EGT titer of 156.35mg/L during shake-flask fermentation. A multicopy chromosomal integration CRISPR-associated transposase strategy was implemented for stable multicopy chromosomal integration. This approach yielded a genetically robust, plasmid-free, and marker-free chassis, EGT15, which achieved an EGT titer of 287.14mg/L, representing a 127.47% improvement over the initial prototype. Subsequent refinement of the fermentation landscape, integrating optimized glycerol feeding and strategic cysteine supplementation with a two-stage thermal control strategy (biomass accumulation at 37 °C followed by induction at 20 °C), further elevated the shake-flask titer to 353.69mg/L. The final scale-up in a 5 L-fed-batch bioreactor culminated in a peak EGT concentration of 8.36g/L with a volumetric productivity of 0.12g/L/h. By eliminating the requirements for antibiotics and plasmid maintenance, this high-yielding and stable platform minimizes metabolic drag and enhances the industrial production potential. This study established a robust, plasmid-free, and resistance-free E. coli platform for sustainable microbial manufacturing of EGT, providing a scalable strategy for the high-level production of value-added sulfur-containing compounds.",
-          "authors": "Ding X, Li Y, Yao H, Dong M, Wei D, Wang FQ.",
-          "journal": "Journal of biotechnology",
-          "doi": "10.1016/j.jbiotec.2026.11.007",
-          "pmid": "43044767",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43044767",
-          "url": "https://doi.org/10.1016/j.jbiotec.2026.11.007",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:38.171Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.ymben.2026.102591",
-          "title": "Microliter to liter scale engineering of cell-free 1,2,4-butanetriol biosynthesis.",
-          "abstract": "Biomanufacturing offers sustainable alternatives to traditional chemical synthesis under milder temperatures and pressures. However, the slow pace and iterative engineering bottlenecks of cell strain development restrict the feasible biological design space. Cell-free systems circumvent these constraints, providing a flexible and high-throughput screening approach to accelerate pathway prototyping and enzyme optimization, yet they are not typically used for manufacturing scale-up. To evaluate the scalability of cell-free biosynthesis, we establish an end-to-end fully cell-free architecture to discover, develop, and scale the biosynthesis of 1,2,4-butanetriol (BT), a high-value industrial platform chemical. First, we systematically screened ∼150 enzymes across the 4-step pathway from xylose to BT to identify highly active homologs for each reaction. Next, we applied statistical Design of Experiments to optimize reaction formulations for cost and titer. Finally, the maximum-titer and minimum-cost formulations were scaled up across five orders of magnitude, from 10 μL to 1 L reactions. This resulted in peak volumetric productivities of ∼1 g/L/h and titers over 13 g of BT in a single 1 L reaction, with reagent costs totaling just $3.00 per liter. This work expands the diversity of enzymes tested for BT synthesis and establishes a blueprint for advancing industrial biochemical manufacturing fully in vitro, opening future opportunities for bioreactor integration with continuous or fed-batch operation and online product recovery.",
-          "authors": "Rasor BJ, Rhea KA, Richardson ID, Tyler Lazar J, Lee MS, Walters EN, Biondo JR, Kragl FJ, Garcia DC, Zolkin K, Davies JP, Lux MW, Karim AS, Jewett MC.",
-          "journal": "Metabolic engineering",
-          "doi": "10.1016/j.ymben.2026.102591",
-          "pmid": "43044918",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43044918",
-          "url": "https://doi.org/10.1016/j.ymben.2026.102591",
-          "publishedAt": "2026-11-17",
-          "discoveredAt": "2026-11-19T15:27:32.150Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1039/d6np00031b",
-            "doi:10.64898/2026.11.10.765552",
-            "doi:10.1002/bit.70445",
-            "doi:10.1038/s41392-026-03122-4"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1111/nph.71760",
-            "doi:10.1016/j.biotechadv.2026.109100",
-            "doi:10.1016/j.tibtech.2026.10.020"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1002/bit.70444",
-            "doi:10.1016/j.jbiotec.2026.11.007",
-            "doi:10.1016/j.ymben.2026.102591"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-11-19T15:27:42.703Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "workflow_dispatch",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/44554943634"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 344,
-        "uniqueCount": 344,
-        "candidateCount": 46,
         "selectedCount": 10,
         "sectionCount": 3
       }
