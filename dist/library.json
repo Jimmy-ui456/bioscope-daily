@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-03T22:08:23.142Z",
+  "fetchedAt": "2026-12-04T11:33:24.602Z",
   "papers": [
     {
       "id": "doi:10.1007/s10482-026-02474-9",
@@ -24,6 +24,112 @@
       "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acssynbio.6c00722",
+      "title": "Quorum Sensing and Recombinase Based Bifunctional Dynamic Control Network for Improved Chitin Oligosaccharides Production in Bacillus subtilis.",
+      "abstract": "Chitin oligosaccharides (CTOSs) are valuable functional oligosaccharides with broad applications in nutraceuticals and pharmaceuticals. In previous work, we achieved the first de novo synthesis of structurally defined CTOSs in Bacillus subtilis by combinatorial pathway engineering. However, further titer improvement is constrained by strong metabolic competition from endogenous pathways. In this study, we further improved CTOSs titer via dynamic regulation of B. subtilis. Specifically, an autonomous bifunctional dynamic regulation tool was developed in B. subtilis by integrating the Lux quorum sensing (QS) system and recombinase. The Lux QS-mediated upregulation function and the QS- and recombinase-mediated downregulation function were systematically verified and characterized. We applied this dynamic control network to regulate the biosynthesis of CTOSs in B. subtilis and achieved a balance between cell growth and product synthesis. This allowed CTOSs biosynthesis to reach 3 g/L in shake-flask cultures, the highest reported to date for B. subtilis. To our knowledge, this is the first report of the autonomous bifunctional dynamic tool based on QS and recombinase in B. subtilis. The engineering strategy described herein may be useful for the production of other value-added biochemicals, and the versatile recombinase-based DNA manipulation toolbox validated in this study is expected to facilitate future synthetic biology research in B. subtilis.",
+      "authors": "Ling M, Tian R, Wu Y, Liu Y, Du G.",
+      "journal": "ACS synthetic biology",
+      "doi": "10.1021/acssynbio.6c00722",
+      "pmid": "43131462",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43131462",
+      "url": "https://doi.org/10.1021/acssynbio.6c00722",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-04T11:33:09.591Z",
+      "topics": [
+        "synthetic",
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.20944/preprints202609.0471.v2",
+      "title": "The Pariza Decision Tree for Safety Assessment of Microbial Enzymes: A Silver Anniversary Update",
+      "abstract": "This review critically updates the Pariza microbial enzyme safety evaluation decision tree, which has been used by industry since the turn of the century, to reflect current biotechnology tools and microbial safety assessment practices. The updated decision tree preserves the principle that enzyme safety depends primarily on the safety of the selected microbial production organism. Our review adds refinements to be more inclusive of production organisms improved by random or targeted mutagenesis. Its questions are redesigned to consider current technologies, such as gene synthesis, gene editing, whole genome sequencing, and safety concepts such as Qualified Presumption of Safety (QPS) status of production organisms. With these updates, the decision tree continues to support the view that responsible genetic improvement poses few, if any, safety concerns. It also provides a robust and globally relevant framework for assessing the safety of food and feed enzymes and may serve as model for other microbially produced ingredients and dietary proteins.",
+      "authors": "Sewalt VJ, Pariza MW.",
+      "journal": "预印本平台",
+      "doi": "10.20944/preprints202609.0471.v2",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1384513",
+      "url": "https://doi.org/10.20944/preprints202609.0471.v2",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-04T11:32:52.666Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/advs.79104",
+      "title": "The Promise and the Paradox of Agricultural Microbial Biotechnology: Three Decades of Failure Modes, a Convergence Roadmap, and the Path to Lasting Field Success.",
+      "abstract": "Microbial technologies for sustainable agriculture frequently fail to translate laboratory success into field reliability. This review examines three decades of evidence across single strains, synthetic communities (SynComs), and engineered biofactories, identifying four mechanistically distinct failure modes such as priority effects, functional silencing, the stress paradox, and genetic instability. Contrary to prevailing assumptions, SynComs do not inherently outperform single strains, their advantages depend on ecologically informed design and field validation. Abiotic stresses, including drought, salinity, and heat, simultaneously impair crop performance and microbial survival, creating a distinct challenge for stress-mitigation products. To address these limitations, we propose a convergence framework integrating microbial ecology, synthetic biology, and artificial intelligence-driven prediction. Three paradigm shifts are essential. First, ecological realism must guide product development, with field validation embedded from the outset. Second, regulatory frameworks should move beyond binary genetically modified organism (GMO) classification toward risk-proportionate, tiered systems. Third, end-users must become active partners in innovation rather than passive recipients. Without these systemic changes, microbial technologies risk perpetuating decades of high expectations and inconsistent delivery. Progress requires shifting from discovery to delivery, treating failure as actionable data, designing for ecosystem complexity, and prioritizing reliable field performance as the ultimate measure of technological success.",
+      "authors": "Imran M, Alghabban IAM, Ijaz B, Zhang G, Qi Y, Feng X, Ali H, Aldayel MF, Sun Z, Abo-Elyousr KAM, Li C.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "doi": "10.1002/advs.79104",
+      "pmid": "43128245",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43128245",
+      "url": "https://doi.org/10.1002/advs.79104",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-04T11:33:09.591Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.12.01.767726",
+      "title": "Zero-shot methionine removal enables protein expression in compact, tunable polycistronic circuits",
+      "abstract": "Leaky ribosomal scanning (LRS) offers a tunable and compact framework for expressing multi-gene constructs in mammalian cells. Yet the modularity of genetic parts in LRS-based circuits is severely limited for proteins containing internal methionines. Removing such methionines typically requires time-consuming and costly screening of mutant libraries. Here, we introduce a computational pipeline for zero-shot methionine removal and demonstrate its ability to generate methionine-free proteins for tunable polycistronic expression. We implement and compare the effectiveness of several protein language models and structure-based methods to predict successful substitutions and then use our pipeline to generate active methionine-free mutants of Renilla Luciferase and five proteins required for the assembly of gas vesicles. We then use these methionine-less genetic parts to compose LRS-based polycistronic circuits for the expression of gas vesicles, achieving an order of magnitude improvement in acoustic contrast compared to previously reported systems. Our zero-shot mutagenesis pipeline facilitates the implementation of more complex synthetic biology in mammalian cells and provides a broader framework for replacing genetically or chemically undesirable amino acids in proteins while preserving their function.",
+      "authors": "Dev I, Phung N, Ibrahim N, Duan M, Goel A, Kwon JH, Sujaritchai GT, Ramesh P, Shapiro MG.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.01.767726",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1385154",
+      "url": "https://doi.org/10.64898/2026.12.01.767726",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-04T11:33:09.591Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -198,7 +304,7 @@
       "journal": "Molecular horticulture",
       "doi": "10.1186/s43897-026-00286-z",
       "pmid": "43120618",
-      "pmcid": null,
+      "pmcid": "PMC13825481",
       "source": "MED",
       "sourceId": "43120618",
       "url": "https://doi.org/10.1186/s43897-026-00286-z",
@@ -212,7 +318,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -615,7 +721,7 @@
     {
       "id": "doi:10.64898/2026.11.29.768976",
       "title": "Characterization of Halotolerant Yeasts as Platforms for Sustainable, High-salinity Industrial Fermentation",
-      "abstract": "Biomanufacturing plays a vital role in chemical production. Using seawater and other high-salinity waste streams for microbial fermentation increases the economic viability and environmental sustainability of these processes. Conventional yeasts, such as Saccharomyces cerevisiae used in biofuel production, are not suitable for high-salinity environments. Therefore, developing novel salt-tolerant (halotolerant) yeasts for industrial applications offers great opportunities. In this work, we characterize over 80 halotolerant yeast strains for utilization of sugars derived from corn and next-generation lignocellulosic/algal biomass. Based on growth performance in different carbon sources and increasing salt concentrations, a narrow selection of yeasts were further characterized for their ability to grow and produce ethanol at high-salinities. This led to the identification of strains with growth rates and ethanol yields comparable to S. cerevisiae in freshwater glucose media. We found these yeasts to be more salt-tolerant than the well-characterized halotolerant yeast Debaryomyces hansenii NRRL Y-7426. Additionally, we provide evidence supporting assimilation of fucose, fucoidan, and alginate by multiple different species, all of which are unreported in literature. Thus, this work establishes the potential of uncharacterized halotolerant yeasts for development into industrial hosts for sustainable, high-salinity fermentation.",
+      "abstract": "Biomanufacturing plays a vital role in chemical production. Using seawater and other high-salinity waste streams for microbial fermentation increases the economic viability and environmental sustainability of these processes. Conventional yeasts, such as Saccharomyces cerevisiae used in biofuel production, are not suitable for high-salinity environments. Therefore, developing novel salt-tolerant (halotolerant) yeasts for industrial applications offers great opportunities. In this work, we characterize over 80 halotolerant yeast strains for utilization of sugars derived from corn and next-generation lignocellulosic/algal biomass. Based on growth performance in different carbon sources and increasing salt concentrations, a narrowed selection of yeasts were further characterized for their ability to grow and produce ethanol at high-salinities. This led to the identification of strains with growth rates and ethanol yields comparable to S. cerevisiae in freshwater glucose media. We found these yeasts to be more salt-tolerant than the well-characterized halotolerant yeast Debaryomyces hansenii NRRL Y-7426. Additionally, we provide evidence supporting assimilation of fucose, fucoidan, and alginate by multiple different species, all of which are unreported in literature. Thus, this work establishes the potential of uncharacterized halotolerant yeasts for development into industrial hosts for sustainable, high-salinity fermentation.",
       "authors": "Resheidat M, Garcia Echauri S, Oh J, Avalos JL.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.11.29.768976",
@@ -726,7 +832,7 @@
       "journal": "Microbial cell factories",
       "doi": "10.1186/s12934-026-03161-0",
       "pmid": "43120576",
-      "pmcid": null,
+      "pmcid": "PMC13825774",
       "source": "MED",
       "sourceId": "43120576",
       "url": "https://doi.org/10.1186/s12934-026-03161-0",
@@ -6990,13 +7096,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 414,
+        "count": 416,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-03T22:08:22.975Z",
+        "fetchedAt": "2026-12-04T11:33:24.411Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -7010,7 +7116,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-03T22:08:22.845Z"
+        "checkedAt": "2026-12-04T11:33:24.249Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -7023,7 +7129,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-03T22:08:22.845Z"
+      "downloadRefreshLastAttemptAt": "2026-12-04T11:33:24.249Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -19909,13 +20015,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 553,
+        "count": 557,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-12-03T22:08:23.101Z",
+        "fetchedAt": "2026-12-04T11:33:24.564Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
         "coverageEnd": "2026-12",
@@ -19940,9 +20046,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-03T22:08:22.845Z"
+        "checkedAt": "2026-12-04T11:33:24.249Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-03T22:08:22.845Z"
+      "downloadRefreshLastAttemptAt": "2026-12-04T11:33:24.249Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -20436,7 +20542,7 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 115,
+      "hitCount": 118,
       "count": 50,
       "truncated": true
     },
@@ -20448,7 +20554,7 @@
     },
     {
       "topic": "微生物制造",
-      "hitCount": 89,
+      "hitCount": 90,
       "count": 50,
       "truncated": true
     }
@@ -25717,11 +25823,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-03T22:08:23.142Z",
+    "lastRunAt": "2026-12-04T11:33:24.602Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47214034045"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47326143128"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -25735,7 +25841,7 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-03T22:08:23.224Z"
+    "completedAt": "2026-12-04T11:33:24.690Z"
   },
   "crossrefSupplement": {
     "version": 1,
@@ -25745,7 +25851,7 @@
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6344,
+        "hits": 6445,
         "received": 20,
         "eligible": 5,
         "fresh": 2,
@@ -25765,7 +25871,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 27369,
+        "hits": 27889,
         "received": 20,
         "eligible": 1,
         "fresh": 0,
