@@ -1,8 +1,247 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-04T11:33:24.602Z",
+  "fetchedAt": "2026-12-05T04:24:06.299Z",
   "papers": [
+    {
+      "id": "doi:10.1128/aem.01408-26",
+      "title": "Engineering the hyperthermophilic archaeon Pyrococcus furiosus for 2,3-butanediol production informed by metabolic modeling and metabolomics.",
+      "abstract": "2,3-Butanediol (2,3-BDO) is a platform chemical traditionally synthesized from fossil fuels. To date, microbial production of 2,3-BDO has not seen industrial application due to factors including cost, insufficient yield, native producer pathogenicity, and product inhibition. This work explores the engineering of the hyperthermophilic archaeon Pyrococcus furiosus, which has an optimum growth temperature ( T opt ) of 100°C, as a host for 2,3-BDO production. P. furiosus natively produces acetoin (3-hydroxybutanone) in a temperature-dependent manner, being most highly produced at temperatures below 80°C. In biological systems, acetoin is the precursor to 2,3-BDO. In this work, we harness this temperature-dependent acetoin production by P. furiosus to produce 2,3-BDO by the heterologous expression of a secondary alcohol dehydrogenase from the archaeon Thermococcus guaymasensis ( T opt 88°C). By also overexpressing the P. furiosus enzyme responsible for acetoin production, acetolactate synthase, 2,3-BDO production was significantly increased up to 15.7 mM without pH control and up to 21.3 mM in a pH-controlled fermenter. Using systems-level metabolic modeling and metabolomics techniques, we observed large metabolic readjustments in the product forming strain, including increased glycolytic flux, depletion of lower glycolytic intermediates, and alterations in the abundance of nucleotides, polyamines, and amino acids. This work establishes a new bioproduct for this organism and an avenue for high temperature 2,3-BDO production. Importance 2,3-Butanediol is a high-value platform chemical with widespread industrial applications, with industrial-scale production of the chemical itself being currently reliant on petrochemicals. As these resources become more strained, a renewable alternative to 2,3-butanediol production becomes increasingly important. This work establishes a high-temperature platform for microbial production of 2,3-butanediol by engineering the hyperthermophilic archaeon Pyrococcus furiosus ( T opt 100°C). The strains generated in this study produce 2,3-butanediol at 78°C during growth on carbohydrates, with the more productive strain relying on overexpression of a native enzyme and one foreign enzyme from another hyperthermophile. After characterizing the growth and major product formation of these strains, we gained a deeper understanding of the system by integrating metabolic modeling and metabolomics. In doing so, we reveal how this archaeon balances carbon and redox demands during product formation, providing a systems-level framework for future engineering of high-temperature bioprocesses using hyperthermophilic hosts.",
+      "authors": "O'Quinn HC, Vailionis JL, Holandez-Lopez KS, Faltane M, Tanwee TNN, Ford KC, Poole FL, Louie KB, Bowen BP, Zhang Y, Kelly RM, Adams MWW.",
+      "journal": "Applied and environmental microbiology",
+      "doi": "10.1128/aem.01408-26",
+      "pmid": "43136596",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43136596",
+      "url": "https://doi.org/10.1128/aem.01408-26",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-05T04:23:43.311Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1080/19420862.2026.2769709",
+      "title": "Fragmentation of a bispecific antibody: mechanistic investigation and mitigation strategies for industrial formulation development.",
+      "abstract": "Recombinant protein therapeutics commonly suffer from proteolytic fragmentation, which severely compromises product quality and shelf-life. Bispecific antibodies (bsAbs) are particularly prone to such cleavage events due to their intrinsic structural flexibility. In this work, we systematically characterized a reproducible fragmentation phenomenon observed in a recombinant bsAb under thermal stress testing. Orthogonal analytical techniques collectively revealed substantial monomer loss and progressive accumulation of fragmented species upon thermal stress. Notably, this degradative pathway was unaffected by formulation excipients, agitation stress, or freeze-thaw cycling. Mass spectrometric mapping pinpointed two conserved cleavage sites located within the Fc CH2 domain. Combined results from selective protease inhibitor screening, mass spectrometry-based host cell protein proteomics, and cathepsin D spiking study unambiguously identified cathepsin D, an aspartyl protease, as the primary enzyme responsible for bsAb breakdown. Given the technical limitations of completely eliminating trace residual HCP proteases during industrial biomanufacturing, we validated several practical mitigation approaches: elevated formulation pH, reduced protein concentration, and lyophilization all effectively attenuated proteolytic fragmentation. Moreover, co-formulation with hyaluronidase enables low-concentration subcutaneous injection without exacerbating cleavage, addressing delivery hurdles of high-dose autoimmune bsAbs. Collectively, this study outlines a systematic workflow for identifying the proteolytic cause of antibody fragmentation and evaluates formulation-side mitigation strategies that may be useful for teams encountering similar challenges in early-stage bsAb development.",
+      "authors": "Liu F, Jia S, Zhang Q, Yin Y, Zhang X, Lyu C, Wang G, Shao Z, Wang S, Li H, Song W, Qu Y, Lu Y, Zheng S, Lu S, Yu R, Liu B, Zhang J.",
+      "journal": "mAbs",
+      "doi": "10.1080/19420862.2026.2769709",
+      "pmid": "43136181",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43136181",
+      "url": "https://doi.org/10.1080/19420862.2026.2769709",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-05T04:23:43.311Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "epmc:PMC:PMC13832091",
+      "title": "Metabolic Engineering of Yarrowia lipolytica to Enhance Erythritol Biosynthesis",
+      "abstract": "",
+      "authors": "Sun X, Li Z, Ye Q, Ding C, Rong L, Wang Y, Cao L, Liu C, Zhang C, Wei A, Zhao C, Meng G, Mao J, Yu A.",
+      "journal": "ACS omega",
+      "doi": null,
+      "pmid": null,
+      "pmcid": "PMC13832091",
+      "source": "PMC",
+      "sourceId": "PMC13832091",
+      "url": "https://europepmc.org/article/PMC/PMC13832091",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-05T04:23:44.183Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": "cc by-nc-nd",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.tibtech.2026.11.005",
+      "title": "Multimodal AI for scalable precision fermentation of alternative proteins.",
+      "abstract": "Alternative protein adoption is constrained by disparities in taste, texture, functionality, and cost relative to animal-derived products. Precision fermentation (PF) enables animal protein production, but economically viable scale-up is hindered by metabolic heterogeneity, strain instability, protein degradation, and reactive process control. This review examines AI/ machine learning (ML) integration across protein and strain engineering, bioprocess monitoring, and data generation to meet the distinctive requirements of PF for food. In related biomanufacturing systems, ML-guided engineering has improved protein expression and stability and identified stress-tolerance gene targets. We explain how multimodal sensing, digital twins, and physics-informed models can link process conditions to cellular stress, yield, and protein quality. Implementation requires overcoming PF- and food-specific data scarcity, limited standardization and interoperability, and insufficient cross-scale validation.",
+      "authors": "Sengupta P, Selle K, Shirwaiker RA.",
+      "journal": "Trends in biotechnology",
+      "doi": "10.1016/j.tibtech.2026.11.005",
+      "pmid": "43132721",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132721",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.005",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-05T04:23:43.311Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.tibtech.2026.10.019",
+      "title": "A universal CRISPR-associated transposon genome editing platform enables efficient engineering of Halomonas bluephagenesis for bioproduction.",
+      "abstract": "Extremophilic Halomonas bluephagenesis is a promising chassis for open, unsterile biomanufacturing, but its broader application has been constrained by the lack of efficient and flexible genome engineering tools. Here, we established a versatile CRISPR-associated transposon (VchCAST) system in H. bluephagenesis. The system enables multiplex DNA integration using multispacer CRISPR RNA arrays and, when combined with recombinase, large genomic fragment deletions, which greatly expands the genome engineering capacity of H. bluephagenesis. Using this platform, we rapidly identified bottleneck genes for 3-hydroxypropionate (3-HP) synthesis and integrated multiple pathway copies, achieving 106.26 g/l 3-HP. The platform also facilitated rapid engineering of strains for poly(3-hydroxybutyrate-co-4-hydroxybutyrate) and poly(3-hydroxybutyrate-co-lactate), with the lactate molar ratio increased from 12 to 25% in 100 l fed-batch fermentation. Overall, this work establishes VchCAST as a plug-and-play multiplex genome engineering platform for the rapid construction of customized cell factories, making this nonmodel chassis more practical and powerful for industrial biomanufacturing.",
+      "authors": "Cheng P, Sun J, Yang F, Wang K, Zhang Y, Liu L, Hu Q, Hu Z, Wen R, Chen GQ, Jiang XR.",
+      "journal": "Trends in biotechnology",
+      "doi": "10.1016/j.tibtech.2026.10.019",
+      "pmid": "43132723",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132723",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.10.019",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:43.312Z",
+      "topics": [
+        "synthetic",
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biotechadv.2026.109126",
+      "title": "Development of Bacillus subtilis chassis strains: addressing challenges and future perspectives.",
+      "abstract": "As biomanufacturing moves towards more sustainable production, Bacillus subtilis remains an important chassis because of its well-characterized genetics, product-specific safety record, protein-secretion capacity, and industrial fermentation experience. This review synthesizes enabling technologies for B. subtilis chassis development and examines how they have been applied to protein and chemical production. We survey advances in multi-omics resources, gene-expression control, genome editing, and high-throughput screening, and then evaluate engineering strategies targeting gene expression, secretion, protein folding and degradation, pathway catalysis, growth-production balance, and cofactor and energy supply. Representative studies illustrate both the performance gains achieved and the influence of product, strain background, and cultivation conditions on engineering outcomes. Building on this foundation, we assess the current contributions and future potential of data resources, mechanistic and hybrid models, artificial intelligence, and automation for predictive design and iterative optimization. Finally, we discuss how integrated strain and process engineering, scale-down testing, and reactor modeling can support scale-up and industrial application. Together, these perspectives connect established chassis-engineering strategies with emerging data- and intelligence-assisted approaches while identifying the experimental and process evidence needed for their broader use.",
+      "authors": "Chen Q, Ji X, Du G, Chen J, Zhang J, Peng Z.",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109126",
+      "pmid": "43132173",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132173",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109126",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:43.312Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biortech.2026.136414",
+      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "abstract": "Microalgal breeding for high-value products has long adhered to a retrospective logic. Diversity is generated, phenotypes are screened, and mechanisms are inferred post hoc. As breeding objectives shift toward complex and integrated traits, this empirical paradigm has reached diminishing returns. The bottleneck is neither mutagens nor algorithms; it is the weak causal integration of genotype, environment, and phenotype in non-model photosynthetic systems. This review posits that artificial intelligence can, and arguably should, serve as the organizing logic within a Design-Build-Test-Learn framework, formalizing iterative learning across design cycles. This role is prospective rather than demonstrated: no current microalgal study has yet closed an AI-guided DBTL loop. We contend that strain-level improvements in lipid productivity, carotenoid yield, or protein functionality should not be evaluated by titer alone, but by their net impact on water consumption, nutrient demand, and downstream energy expenditure. These life-cycle constraints ought to be embedded into the Design phase as explicit breeding objectives, rather than applied as post-hoc filters. Synthesizing advances in mutagenesis and screening, we overlay criteria from life-cycle assessment and, to a lesser extent, techno-economic analysis as design constraints. We also examine model reuse and transfer learning as a means of sharing, rather than eliminating, artificial intelligence training costs across projects, and show that net climate benefit depends on sufficient reuse. Redefining breeding success in resource terms, predictive microalgal breeding can transition from a laboratory concept to a true enabler of resource-efficient biomanufacturing.",
+      "authors": "Yuan Q, Sun X, Yang L, Zhu X, Mao B, Eltanahy E.",
+      "journal": "Bioresource technology",
+      "doi": "10.1016/j.biortech.2026.136414",
+      "pmid": "43132139",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132139",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:43.312Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biotechadv.2026.109125",
+      "title": "Fungal mycelium-derived functional materials: Programmable biofabrication, hierarchical structure engineering, and sustainable applications.",
+      "abstract": "Mycelium-based materials (MBMs) are biofabricated structures in which fungal growth converts renewable biomass into interconnected hyphal networks. Their material performance arises from the coupled effects of fungal species, cell-wall chemistry, substrate composition, cultivation conditions, and post-processing. This review develops a materials-engineering framework linking fungal biology and biofabrication to hierarchical structure formation, structure-property relationships, application-specific performance, and industrial translation. It examines how hyphal architecture, substrate-mycelium interfaces, pore structure, and post-processing influence mechanical, thermal, acoustic, barrier, and adsorptive functions. Applications in packaging, building insulation, leather-like sheets, and environmental separation are discussed in relation to relevant performance metrics, failure modes, and technological maturity; biomedical, bioelectronic, and food-related systems are considered more selectively where they inform material design. The review also evaluates key trade-offs, including porosity versus strength, moisture resistance versus biodegradability, and functional performance versus processing intensity. Finally, future directions are outlined for programmable mycelium manufacturing, including synthetic biology, AI-assisted process control, standardized testing, life-cycle assessment, cost reduction, and scale-up strategies. MBMs are positioned as adaptive biofabricated platforms for next-generation circular and low-carbon material systems with broad industrial relevance.",
+      "authors": "Qiu Z, Zhang X, Zhao J, Wang J, Zhi M, Shen X, Zhu M, Jiang B, Dong K, Bao B, An Y, Hou J, Li T, Li Y, Shu L.",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109125",
+      "pmid": "43132176",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132176",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109125",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:31.758Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.tibtech.2026.11.006",
+      "title": "Gravity-responsive metabolism improves space biomanufacturing in Saccharomyces cerevisiae.",
+      "abstract": "Microbial biomanufacturing could support long-duration space missions, yet the performance of engineered pathways under reduced gravity remains poorly understood. Here, we establish an environment-aware engineering framework by comparing simulated Martian, lunar, and microgravity conditions with true spaceflight using engineered and wild-type Saccharomyces cerevisiae. Simulated reduced gravity impaired growth and β-carotene production, whereas real microgravity aboard the International Space Station sustained engineered biosynthesis, highlighting limitations of ground-based models. Transcriptomic and metabolite analyses identified gravity-responsive regulatory modules, including mitogen-activated protein kinase signaling, sterol/lipid metabolism, and zinc homeostasis. Leveraging these insights, PKH1 overexpression enhanced β-carotene production, while zinc limitation increased β-carotene production by up to fourfold and naringenin by twofold. These findings establish an environment-aware metabolic engineering framework and suggest practical strategies for optimizing microbial production under spaceflight and other nonstandard conditions.",
+      "authors": "Lyman OJ, Tsai HY, Dhakal D, Hsieh ML, Huguet-Tapia JC, Siew EJ, Mills HJ, Holzhaus OG, Menezes AA, Ding Y.",
+      "journal": "Trends in biotechnology",
+      "doi": "10.1016/j.tibtech.2026.11.006",
+      "pmid": "43132722",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132722",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.006",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:43.312Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1007/s10482-026-02474-9",
       "title": "Microbial extracellular polymeric substances for dye removal from textile wastewater: bibliometric, mechanistic review and emerging strategies.",
@@ -31,6 +270,86 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.64898/2026.12.01.770590",
+      "title": "Microbial synthesis of process-advantaged oligomeric nylon precursors",
+      "abstract": "Polyamides, also known as nylons, are important polymers with broad industrial applications. Preassembled amide diads are promising precursors that outperform conventional nylon salts for synthesis of high-molecular-weight polyamides. Biological production of these amide diads could provide a more sustainable and simplified route by coupling monomer synthesis with amide-bond formation. However, direct intracellular production remains limited by the low activity of amide synthetases toward non-native substrates and the lack of an engineered microorganism that simultaneously produces both monomers and couples their biosynthesis with in vivo ligation. Here, we integrate enzyme engineering with metabolic engineering to enable in vivo oligoamide synthesis. Through homolog diversity screening, site-saturation mutagenesis, and high-throughput screening, we identified and engineered amide synthetases with improved activity and altered selectivity for synthesizing diad precursors of Nylon-6,6 and Nylon-5,5 from adipate and hexamethylenediamine, and from glutarate and cadaverine, respectively. In parallel, we engineered a Pseudomonas putida strain capable of producing both Nylon-5,5 monomers, cadaverine and glutarate, from L-lysine. Heterologous expression of an engineered amide synthetase enabled intracellular synthesis of the Nylon-5,5 diad directly from L-lysine in this strain. Together, this work establishes an integrated enzyme and metabolic engineering strategy for microbial oligoamide synthesis and provides a foundation for sustainable production of bioadvantaged nylon precursors from renewable feedstocks.",
+      "authors": "Qian L, Tang J, Zhu R, Capra N, Vasileva DP, Carper DL, Parks JM, Faria JP, Kertesz V, Ramanathan A, Henry CS, Giannone RJ, Cahill JF, Chen SH, Michener JK.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.01.770590",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1385968",
+      "url": "https://doi.org/10.64898/2026.12.01.770590",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:44.183Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.drudis.2026.104864",
+      "title": "Orthogonal post-translational modifications (oPTMs) as programmable tools for protein rewiring.",
+      "abstract": "Protein post-translational modifications (PTMs) are fundamental regulators of cellular function, expanding proteomic diversity and enabling dynamic control of signaling pathways. Unlike canonical reversible PTMs in eukaryotes, bacterial pathogens have evolved specialized virulence effectors that catalyze non-canonical covalent modifications on host proteins, termed orthogonal PTMs (oPTMs), to reprogram host signaling pathways and evade immune defenses. This review provides a comprehensive overview of the diverse oPTM chemistries employed by bacterial effectors on host proteins, underlying molecular mechanisms, and their roles in disrupting cellular homeostasis. We further highlight emerging translational potential of bacterial effectors for developing next-generation therapeutics, diagnostic platforms and synthetic biology tools.",
+      "authors": "Chopra V, Chaudhary SK.",
+      "journal": "Drug discovery today",
+      "doi": "10.1016/j.drudis.2026.104864",
+      "pmid": "43132268",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132268",
+      "url": "https://doi.org/10.1016/j.drudis.2026.104864",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:31.757Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1038/s41563-026-02810-4",
+      "title": "Programmable assembly of living materials via microbial consortia.",
+      "abstract": "Synthetic biology has made substantial progress in engineering single-species biofilms as living materials, yet controlling their macroscopic architecture and functional diversity remains a challenge. Here we present a modular platform that programmes microbial consortia to self-assemble into spatially organized, multifunctional living materials. We create discrete microbial niches by encapsulating microorganisms with stimulus-responsive polysaccharides. As these communities grow, their metabolic activity remodels the surrounding environment, triggering a phase transition that fuses the dispersed niches into a compartmentalized yet interconnected living assembly. We demonstrate the versatility of this framework by engineering materials capable of patterning, communication and division of labour. The functionality of the system can be expanded through integration with automation to serve as an evolutionary platform, or deployment as a living seed coating to enhance plant-based bioremediation and nitrogen fixation. Together, this approach bridges synthetic biology with materials science, offering a scalable and modular framework for tailoring next-generation living materials.",
+      "authors": "Wang L, Wang Y, Wang Q, Ding L, Sun J, Chen J, Zhu R, Tang J, Chen J, Lan Y, Yu S, Wang T, Yi X, Guan Y, Chen Y, Wang X, Dai Z.",
+      "journal": "Nature materials",
+      "doi": "10.1038/s41563-026-02810-4",
+      "pmid": "43132912",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132912",
+      "url": "https://doi.org/10.1038/s41563-026-02810-4",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:31.757Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1021/acssynbio.6c00722",
       "title": "Quorum Sensing and Recombinase Based Bifunctional Dynamic Control Network for Improved Chitin Oligosaccharides Production in Bacillus subtilis.",
       "abstract": "Chitin oligosaccharides (CTOSs) are valuable functional oligosaccharides with broad applications in nutraceuticals and pharmaceuticals. In previous work, we achieved the first de novo synthesis of structurally defined CTOSs in Bacillus subtilis by combinatorial pathway engineering. However, further titer improvement is constrained by strong metabolic competition from endogenous pathways. In this study, we further improved CTOSs titer via dynamic regulation of B. subtilis. Specifically, an autonomous bifunctional dynamic regulation tool was developed in B. subtilis by integrating the Lux quorum sensing (QS) system and recombinase. The Lux QS-mediated upregulation function and the QS- and recombinase-mediated downregulation function were systematically verified and characterized. We applied this dynamic control network to regulate the biosynthesis of CTOSs in B. subtilis and achieved a balance between cell growth and product synthesis. This allowed CTOSs biosynthesis to reach 3 g/L in shake-flask cultures, the highest reported to date for B. subtilis. To our knowledge, this is the first report of the autonomous bifunctional dynamic tool based on QS and recombinase in B. subtilis. The engineering strategy described herein may be useful for the production of other value-added biochemicals, and the versatile recombinase-based DNA manipulation toolbox validated in this study is expected to facilitate future synthetic biology research in B. subtilis.",
@@ -49,6 +368,33 @@
         "metabolic"
       ],
       "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.copbio.2026.103596",
+      "title": "Survival of the least productive: reconsidering approaches to limit evolution in biomanufacturing.",
+      "abstract": "Biomanufacturing provides a promising route toward more sustainable chemical production. However, its economic success and industrial implementation would be greatly benefited by improved volumetric productivity, which in turn depends on microbial hosts capable of sustained high-level biosynthesis. Because engineered chemical production often imposes a metabolic burden, nonproducing mutants can gain a selective advantage and eventually compromise productivity. In this perspective, we examine fundamental biological principles and draw on context from nature to explore how genome size, mutation rates, and mutational patterns influence evolution. Following, we revisit and reconsider historic efforts to slow evolution, discussing how emerging tools and technologies could provide a new angle to address the longstanding challenge of engineering robust microorganisms with prolonged productivity.",
+      "authors": "Guagliardo FG, Spangler AP, Biggs BW.",
+      "journal": "Current opinion in biotechnology",
+      "doi": "10.1016/j.copbio.2026.103596",
+      "pmid": "43131647",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43131647",
+      "url": "https://doi.org/10.1016/j.copbio.2026.103596",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:43.312Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -91,7 +437,7 @@
       "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
       "doi": "10.1002/advs.79104",
       "pmid": "43128245",
-      "pmcid": null,
+      "pmcid": "PMC13831328",
       "source": "MED",
       "sourceId": "43128245",
       "url": "https://doi.org/10.1002/advs.79104",
@@ -99,6 +445,34 @@
       "discoveredAt": "2026-12-04T11:33:09.591Z",
       "topics": [
         "synthetic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": "cc by",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biotechadv.2026.109124",
+      "title": "Yeast mitochondrial engineering for biomanufacturing: Pathway compatibility, physiological constraints, and design principles.",
+      "abstract": "Organelle engineering offers a strategic approach to spatially organize metabolic pathways for improved biosynthesis efficiency in yeast. Among intracellular compartments, mitochondria harbor central metabolic pathways and cofactor pools, making them attractive platforms for synthetic biology. However, their central roles in energy metabolism and cellular homeostasis impose important constraints on pathway integration. This review synthesizes recent progress in yeast mitochondrial engineering, encompassing the development of mitochondrial targeting sequences, metabolic applications, and emerging strategies for manipulating mitochondria. The efficacy of mitochondrial engineering depends on the compatibility between pathway configuration and the mitochondrial environment. Pathway-induced physiological burdens and incompletely characterized metabolite transport remain major barriers to robust application. Improved computational tools, systematic quantitative evaluation of engineering outcomes, alongside deeper mechanistic understanding of mitochondrial biology may help address these gaps, guiding selective localization of metabolic modules. Future efforts should evaluate biosynthetic performance together with mitochondrial functional fitness to facilitate more reliable deployment of mitochondria in yeast biomanufacturing.",
+      "authors": "Fan C, Yang H, Xia Y, Shen W, Zhou L, Chen X.",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109124",
+      "pmid": "43132174",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43132174",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109124",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-05T04:23:31.758Z",
+      "topics": [
+        "synthetic",
+        "metabolic",
         "microbial"
       ],
       "type": "综述",
@@ -221,7 +595,7 @@
     {
       "id": "doi:10.1007/s00299-026-04065-4",
       "title": "From physicochemical stress perception to adaptive signaling in plants: calcium, condensates, receptor kinases and growth-stress integration.",
-      "abstract": "Plant abiotic-stress perception relies on mechanosensitive channels, biomolecular condensation, and cell-wall receptor kinases, whose outputs are integrated, to varying degrees of certainty, by RAF-SnRK2, TOR, and DELLA hubs. Abiotic stresses such as drought, salinity, extreme temperatures, flooding, and nutrient deficiency are major constraints on crop productivity, with combined stresses estimated to reduce the potential productivity of major cereal crops by more than 50%. Recent advances in molecular genetics, structural biology, and live-cell imaging have illuminated three mechanistically distinct sensing systems: (1) mechanosensitive ion channels of the MscS-like (MSL), Mid1-complementing activity (MCA), and hyperosmolality-gated calcium-permeable channel (OSCA)/transmembrane protein 63 (TMEM63) families, of which MCA and OSCA/TMEM63 are Ca2+-permeable, that initiate or contribute to cytosolic Ca2+ transients within seconds of stress perception; (2) liquid-liquid phase separation (LLPS) of regulatory proteins, enabling reversible compartmentalization of stress-responsive machinery; and (3) cell wall-associated receptor-like kinases, particularly the FERONIA-rapid alkalinization factor (RALF) module, that integrate apoplastic cues with intracellular responses. Current evidence indicates that these systems feed into the RAF (rapidly accelerated fibrosarcoma-related)-SnRK2 (sucrose non-fermenting 1-related protein kinase 2) kinase cascade, DELLA proteins, and the TOR (target of rapamycin)-abscisic acid (ABA) regulatory axis, but whether they constitute a single, temporally coordinated signaling hierarchy or a set of partially overlapping, context-dependent modules remains unresolved; this review therefore distinguishes established mechanisms from emerging and proposed models throughout. We also examine how these pathways intersect with immune and growth-regulatory networks, identify knowledge gaps (including the molecular bridges between rapid and sustained Ca2+ signaling and the causal role of LLPS in stress sensing), and develop a mechanism-to-application framework connecting these discoveries to genomics, chemical biology, synthetic biology, and artificial-intelligence-guided strategies for engineering climate-resilient crops.",
+      "abstract": "Key message Plant abiotic-stress perception relies on mechanosensitive channels, biomolecular condensation, and cell-wall receptor kinases, whose outputs are integrated, to varying degrees of certainty, by RAF-SnRK2, TOR, and DELLA hubs. Abiotic stresses such as drought, salinity, extreme temperatures, flooding, and nutrient deficiency are major constraints on crop productivity, with combined stresses estimated to reduce the potential productivity of major cereal crops by more than 50%. Recent advances in molecular genetics, structural biology, and live-cell imaging have illuminated three mechanistically distinct sensing systems: (1) mechanosensitive ion channels of the MscS-like (MSL), Mid1-complementing activity (MCA), and hyperosmolality-gated calcium-permeable channel (OSCA)/transmembrane protein 63 (TMEM63) families, of which MCA and OSCA/TMEM63 are Ca 2+ -permeable, that initiate or contribute to cytosolic Ca 2+ transients within seconds of stress perception; (2) liquid-liquid phase separation (LLPS) of regulatory proteins, enabling reversible compartmentalization of stress-responsive machinery; and (3) cell wall-associated receptor-like kinases, particularly the FERONIA-rapid alkalinization factor (RALF) module, that integrate apoplastic cues with intracellular responses. Current evidence indicates that these systems feed into the RAF (rapidly accelerated fibrosarcoma-related)-SnRK2 (sucrose non-fermenting 1-related protein kinase 2) kinase cascade, DELLA proteins, and the TOR (target of rapamycin)-abscisic acid (ABA) regulatory axis, but whether they constitute a single, temporally coordinated signaling hierarchy or a set of partially overlapping, context-dependent modules remains unresolved; this review therefore distinguishes established mechanisms from emerging and proposed models throughout. We also examine how these pathways intersect with immune and growth-regulatory networks, identify knowledge gaps (including the molecular bridges between rapid and sustained Ca 2+ signaling and the causal role of LLPS in stress sensing), and develop a mechanism-to-application framework connecting these discoveries to genomics, chemical biology, synthetic biology, and artificial-intelligence-guided strategies for engineering climate-resilient crops.",
       "authors": "Mohamed G, Sun Y.",
       "journal": "Plant cell reports",
       "doi": "10.1007/s00299-026-04065-4",
@@ -481,6 +855,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.biortech.2026.136379",
+      "title": "Genomics and transcriptomics analysis of mutations leading to reduced growth and enhanced butanol production in Clostridium tyrobutyricum ACK overexpressing aldehyde/alcohol dehydrogenase.",
+      "abstract": "Clostridium tyrobutyricum ACK is a robust microorganism for producing butyrate and butanol. Initially, efforts were made to enhance butyrate production by deleting phosphotransacetylase and acetate kinase to eliminate the biosynthesis of acetate. However, re-sequencing the genome of ACK revealed the presence of an intact ack gene. Despite this, ACK exhibited distinct phenotypic differences from the wild type, including erythromycin resistance, slower growth, reduced acetate production, and increased production of butyrate and butanol, which was confirmed by overexpressing aldehyde/alcohol dehydrogenase (adhE2) under three different promoters with different expression strengths in fermentation kinetics analysis. To elucidate the underlying mechanisms and gene mutations leading to the observed phenotypic changes, nine SNV and four InDel mutations identified in the genome of ACK were investigated. Transcriptomics analysis revealed significant transcriptional changes in 157 genes in ACK vs. wild type. Mutations affecting molybdenum cofactor (Moco) biosynthesis, cell morphology, and stress responses, and upregulation of the MaoC family dehydratase and genes in the pathway leading to butyryl-CoA biosynthesis might have led to enhanced butyrate and butanol production in ACK and ACK-adhE2, respectively. Mutations in the orphan histidine kinase CTK_RS05850 and Spo0E affected sporulation, while downregulation of amino acid and vitamin biosynthesis might result in slower cell growth. The L32 insertion might contribute to erythromycin resistance by altering L32-23S rRNA interactions. Additionally, the EamA T245N substitution might disturb redox homeostasis and contribute to the increased H 2 O 2 sensitivity. This study provides new insights into potential candidate genes for metabolic engineering to further enhance butanol production in fermentation.",
+      "authors": "Wang G, Zhang Z, Feng J, Wang Q, Lu L, Yang ST.",
+      "journal": "Bioresource technology",
+      "doi": "10.1016/j.biortech.2026.136379",
+      "pmid": "43112960",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43112960",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136379",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-02T18:14:34.853Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": "cc by-nc-nd",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.biotechadv.2026.109121",
       "title": "Hybrid models for industrial biomanufacturing: From learned roles to deployment evidence.",
       "abstract": "Hybrid models combine mechanistic structure with data-driven components and are increasingly proposed for strain design, process prediction, and control. However, the term encompasses models with fundamentally different functions and deployment risks. Here, we propose a role-based classification that distinguishes five functions of data-driven learning within mechanistic models: parameter estimation, constraint inference, residual correction, surrogate modeling, or control. We further establish an evidence-based framework that grades model validation according to the decisions actually tested, progressing from retrospective prediction to prospective intervention, closed-loop operation, and qualified manufacturing. Our analysis shows that most published studies remain at retrospective validation, while prospective and operational demonstrations are limited and peer-reviewed evidence for routine manufacturing use remains scarce. These findings highlight that industrial deployment is constrained less by algorithmic sophistication than by the need for rigorous validation, uncertainty quantification, and lifecycle governance.",
@@ -498,6 +898,33 @@
         "microbial"
       ],
       "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/biot.70346",
+      "title": "Integrated Cordycepin Bioproduction in Komagataella phaffii Through Metabolic Engineering and a Glycerol-Pulse-Assisted Fed-Batch Strategy.",
+      "abstract": "Cordycepin is a high-value bioactive nucleoside whose microbial production is limited by metabolic constraints, fermentation-associated stress, and downstream processing. Here, an integrated production process was established in Komagataella phaffii. Guided by transcriptomic analysis, methanol assimilation and dissimilation were reinforced by overexpressing DAS1 and FDH, while precursor supply was enhanced by introducing a feedback-resistant BaPRS variant (L135I), generating strain LX08. Adaptive laboratory evolution yielded improved derivatives, while the genetically defined LX08 was selected for process optimization. Response surface methodology increased cordycepin production to 2.41 ± 0.01 g/L in shake flasks. To alleviate the combined stress associated with methanol induction and cordycepin accumulation, a glycerol-pulse-assisted fed-batch strategy was developed. Following 12 h of methanol induction, a 2 h glycerol pulse and a subsequent 1 h feeding pause were introduced before methanol re-induction. This strategy reduced cell mortality from 79.4% to 10.8% and enhanced CNS1 and CNS2 transcriptional responses after re-induction. The process achieved 12.97 ± 0.47 g/L cordycepin in a 5 L bioreactor, with a productivity of 0.077 ± 0.003 g/L h, 4.8-fold higher than that of the conventional glycerol-fed-batch/methanol-induction strategy. NKA-II resin purification yielded crystals with 98.2% HPLC peak-area purity, while residual biomass contained 45.96% ± 3.05% crude protein, indicating its valorization potential.",
+      "authors": "Zheng T, Yang Y, Jiang R, Li X, Zou G, Wang Q, Lu X, Zheng W, Xiang H, Li Q, Wang L, Guo J.",
+      "journal": "Biotechnology journal",
+      "doi": "10.1002/biot.70346",
+      "pmid": "43133762",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43133762",
+      "url": "https://doi.org/10.1002/biot.70346",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-05T04:23:43.312Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -556,6 +983,32 @@
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": "cc by-nc",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biortech.2026.136381",
+      "title": "Metabolic enhancement of bacterial cellulose production via modification of novel and key genes in Acetobacter oryzoeni MGC-N8819.",
+      "abstract": "A. oryzoeni MGC-N8819 exhibits a good capacity for bacterial cellulose (BC) synthesis; however, its underlying mechanism remains unclear. Whole-genome alignment against reported BC-producing Acetobacteraceae strains failed to identify genes encoding the BC synthase complex at a 50% identity threshold. Domain-based BLASTP and transcriptomic analyses identified HpnIA, ParAQ1, and ParAQ2 with low similarity to BCS-related proteins (21.08%-46.15% identity; 17%-81% query coverage); the corresponding genes were upregulated (1.481- to 4.370-fold) in glucose medium compared with glycerol. Gene disruption and complementation analyses suggested that hpnIA, parAQ1, and parAQ2 are important for BC synthesis. Overexpression of hpnIA and parAQ2 showed slight positive effects on BC production. This study first reports that hpnIA (formerly annotated as hpnI, involved in bacteriohopanetetrol glucosamine biosynthesis), parAQ1, and parAQ2 play important roles in BC synthesis. Homology modeling revealed that HpnIA contains only three transmembrane helices and lacks the PilZ domain, whereas ParAQ1 and ParAQ2 retain K 1 and K 2 residues associated with SIMIBI protein function and the D residue reported to facilitate BC secretion. Metabolic pathway analysis identified gs (encoding glycogen synthase) in the UDP-glucose branch pathway of BC-producing strains for the first time. Disruption of gs slightly increased BC production to 11.89 g/L, and subsequent overexpression of galU (encoding UDP-glucose pyrophosphorylase) further enhanced BC production to 15.21 g/L while generating a denser BC structure. Molecular docking suggested that HpnIA may preferentially bind short-chain glucans, whereas ParAQ1 and ParAQ2 showed potential binding interactions with Mg 2+ -ATP. This study provides insights into BC biosynthetic diversity and metabolic engineering strategies for BC production.",
+      "authors": "Nie W, Li X, Liu C, Miao L, Yu Y, Wang H, Hu T, Qiao P, Zhong W.",
+      "journal": "Bioresource technology",
+      "doi": "10.1016/j.biortech.2026.136381",
+      "pmid": "43112963",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43112963",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136381",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-02T18:14:34.853Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
       "version": null,
       "collection": "Europe PMC"
     },
@@ -773,58 +1226,6 @@
       "collection": "Europe PMC"
     },
     {
-      "id": "doi:10.1016/j.biortech.2026.136379",
-      "title": "Genomics and transcriptomics analysis of mutations leading to reduced growth and enhanced butanol production in Clostridium tyrobutyricum ACK overexpressing aldehyde/alcohol dehydrogenase.",
-      "abstract": "Clostridium tyrobutyricum ACK is a robust microorganism for producing butyrate and butanol. Initially, efforts were made to enhance butyrate production by deleting phosphotransacetylase and acetate kinase to eliminate the biosynthesis of acetate. However, re-sequencing the genome of ACK revealed the presence of an intact ack gene. Despite this, ACK exhibited distinct phenotypic differences from the wild type, including erythromycin resistance, slower growth, reduced acetate production, and increased production of butyrate and butanol, which was confirmed by overexpressing aldehyde/alcohol dehydrogenase (adhE2) under three different promoters with different expression strengths in fermentation kinetics analysis. To elucidate the underlying mechanisms and gene mutations leading to the observed phenotypic changes, nine SNV and four InDel mutations identified in the genome of ACK were investigated. Transcriptomics analysis revealed significant transcriptional changes in 157 genes in ACK vs. wild type. Mutations affecting molybdenum cofactor (Moco) biosynthesis, cell morphology, and stress responses, and upregulation of the MaoC family dehydratase and genes in the pathway leading to butyryl-CoA biosynthesis might have led to enhanced butyrate and butanol production in ACK and ACK-adhE2, respectively. Mutations in the orphan histidine kinase CTK_RS05850 and Spo0E affected sporulation, while downregulation of amino acid and vitamin biosynthesis might result in slower cell growth. The L32 insertion might contribute to erythromycin resistance by altering L32-23S rRNA interactions. Additionally, the EamA T245N substitution might disturb redox homeostasis and contribute to the increased H 2 O 2 sensitivity. This study provides new insights into potential candidate genes for metabolic engineering to further enhance butanol production in fermentation.",
-      "authors": "Wang G, Zhang Z, Feng J, Wang Q, Lu L, Yang ST.",
-      "journal": "Bioresource technology",
-      "doi": "10.1016/j.biortech.2026.136379",
-      "pmid": "43112960",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43112960",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136379",
-      "publishedAt": "2026-11-30",
-      "discoveredAt": "2026-12-02T18:14:34.853Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.biortech.2026.136381",
-      "title": "Metabolic enhancement of bacterial cellulose production via modification of novel and key genes in Acetobacter oryzoeni MGC-N8819.",
-      "abstract": "A. oryzoeni MGC-N8819 exhibits a good capacity for bacterial cellulose (BC) synthesis; however, its underlying mechanism remains unclear. Whole-genome alignment against reported BC-producing Acetobacteraceae strains failed to identify genes encoding the BC synthase complex at a 50% identity threshold. Domain-based BLASTP and transcriptomic analyses identified HpnIA, ParAQ1, and ParAQ2 with low similarity to BCS-related proteins (21.08%-46.15% identity; 17%-81% query coverage); the corresponding genes were upregulated (1.481- to 4.370-fold) in glucose medium compared with glycerol. Gene disruption and complementation analyses suggested that hpnIA, parAQ1, and parAQ2 are important for BC synthesis. Overexpression of hpnIA and parAQ2 showed slight positive effects on BC production. This study first reports that hpnIA (formerly annotated as hpnI, involved in bacteriohopanetetrol glucosamine biosynthesis), parAQ1, and parAQ2 play important roles in BC synthesis. Homology modeling revealed that HpnIA contains only three transmembrane helices and lacks the PilZ domain, whereas ParAQ1 and ParAQ2 retain K 1 and K 2 residues associated with SIMIBI protein function and the D residue reported to facilitate BC secretion. Metabolic pathway analysis identified gs (encoding glycogen synthase) in the UDP-glucose branch pathway of BC-producing strains for the first time. Disruption of gs slightly increased BC production to 11.89 g/L, and subsequent overexpression of galU (encoding UDP-glucose pyrophosphorylase) further enhanced BC production to 15.21 g/L while generating a denser BC structure. Molecular docking suggested that HpnIA may preferentially bind short-chain glucans, whereas ParAQ1 and ParAQ2 showed potential binding interactions with Mg 2+ -ATP. This study provides insights into BC biosynthetic diversity and metabolic engineering strategies for BC production.",
-      "authors": "Nie W, Li X, Liu C, Miao L, Yu Y, Wang H, Hu T, Qiao P, Zhong W.",
-      "journal": "Bioresource technology",
-      "doi": "10.1016/j.biortech.2026.136381",
-      "pmid": "43112963",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43112963",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136381",
-      "publishedAt": "2026-11-30",
-      "discoveredAt": "2026-12-02T18:14:34.853Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
       "id": "doi:10.1186/s12934-026-03161-0",
       "title": "Microbial and synthetic melanin: advances in production, surface functionalization strategies, photo-reactivity, and multifunctional biomedical applications.",
       "abstract": "Melanins are a group of heterogeneous pigments with unique optical, electrical, photophysical, and photochemical properties that enable broadband light absorption across the ultraviolet (UV), visible and near-infrared (NIR) regions. This review highlights the advances in microbial production through optimization and strain engineering, as well as synthetic melanins and melanin-like nanomaterials, particularly polydopamine (PDA) nanoparticles. We further discuss surface modification approaches for melanin and melanin-related materials, including polymer grafting, metal-ion coordination, ligand conjugation, and PDA-assisted interfacial functionalization, with emphasis on their ability to tune physicochemical and functional properties. Subsequently, the photoactive performance of these materials, including photosensitization, photothermal conversion, photoacoustic responses and photovoltaic properties, is linked to their emerging biomedical applications, such as photodynamic therapy (PDT), photothermal therapy (PTT) and multimodal bioimaging by photoacoustic imaging (PAI), magnetic resonance imaging (MRI), computed tomography (CT) and positron emission tomography (PET). This review links melanin production to surface engineering and photoactive functions to highlight the challenges in developing melanin-based materials as versatile platforms for photoactive biomedical applications.",
@@ -1030,7 +1431,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -1219,6 +1620,32 @@
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.ymben.2026.102598",
+      "title": "Engineering methylotrophy in Pseudomonas putida through the synthetic serine-threonine cycle.",
+      "abstract": "Methanol is a reduced, soluble one-carbon (C 1 ) feedstock for sustainable bioproduction, but converting this potential into robust microbial growth remains difficult. Several synthetic C 1 assimilation routes depend on autocatalytic cycles, whose operation requires coordinated control of redox balance, toxic intermediates, substrate regeneration, and host regulation. Here, we implemented the serine-threonine cycle (STC) in the soil bacterium Pseudomonas putida and used growth-coupled selection with adaptive laboratory evolution (ALE) to transition from mixotrophic C 1 incorporation to strict methylotrophy. The evolved strain grew with methanol as the sole carbon and energy source under atmospheric CO 2 with a doubling time of ca. 40 h. Whole-genome sequencing, reverse genetics, dedicated biosensors, high-resolution isotope labelling, and comparative RNA sequencing showed that evolution repeatedly targeted native pyrroloquinoline quinone (PQQ)-dependent methanol oxidation, membrane-bound transhydrogenase activity, glycine regeneration, STC enzyme balance, and global regulatory nodes. Additional ALE under glycine-methanol co-feeding increased growth rates and exposed further targets for improving cycle flux. These results establish P. putida as a chassis for strict synthetic methylotrophy and define actionable engineering routes toward C 1 biomanufacturing.",
+      "authors": "Puiggené Ò, Fricano M, Rossi R, Jansen LFM, Özdemir E, Kim SH, Lenhard C, Mohamed ET, Donati S, Singh S, Ahonen L, Förster J, Kandasamy V, Feist AM, Orsi E, Nikel PI.",
+      "journal": "Metabolic engineering",
+      "doi": "10.1016/j.ymben.2026.102598",
+      "pmid": "43085487",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43085487",
+      "url": "https://doi.org/10.1016/j.ymben.2026.102598",
+      "publishedAt": "2026-11-26",
+      "discoveredAt": "2026-11-27T05:04:10.536Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": "cc by-nc-nd",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -1540,32 +1967,6 @@
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.ymben.2026.102598",
-      "title": "Engineering methylotrophy in Pseudomonas putida through the synthetic serine-threonine cycle.",
-      "abstract": "Methanol is a reduced, soluble one-carbon (C 1 ) feedstock for sustainable bioproduction, but converting this potential into robust microbial growth remains difficult. Several synthetic C 1 assimilation routes depend on autocatalytic cycles, whose operation requires coordinated control of redox balance, toxic intermediates, substrate regeneration, and host regulation. Here, we implemented the serine-threonine cycle (STC) in the soil bacterium Pseudomonas putida and used growth-coupled selection with adaptive laboratory evolution (ALE) to transition from mixotrophic C 1 incorporation to strict methylotrophy. The evolved strain grew with methanol as the sole carbon and energy source under atmospheric CO 2 with a doubling time of ca. 40 h. Whole-genome sequencing, reverse genetics, dedicated biosensors, high-resolution isotope labelling, and comparative RNA sequencing showed that evolution repeatedly targeted native pyrroloquinoline quinone (PQQ)-dependent methanol oxidation, membrane-bound transhydrogenase activity, glycine regeneration, STC enzyme balance, and global regulatory nodes. Additional ALE under glycine-methanol co-feeding increased growth rates and exposed further targets for improving cycle flux. These results establish P. putida as a chassis for strict synthetic methylotrophy and define actionable engineering routes toward C 1 biomanufacturing.",
-      "authors": "Puiggené Ò, Fricano M, Rossi R, Jansen LFM, Özdemir E, Kim SH, Lenhard C, Mohamed ET, Donati S, Singh S, Ahonen L, Förster J, Kandasamy V, Feist AM, Orsi E, Nikel PI.",
-      "journal": "Metabolic engineering",
-      "doi": "10.1016/j.ymben.2026.102598",
-      "pmid": "43085487",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43085487",
-      "url": "https://doi.org/10.1016/j.ymben.2026.102598",
-      "publishedAt": "2026-11-25",
-      "discoveredAt": "2026-11-27T05:04:10.536Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc-nd",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -3466,6 +3867,33 @@
       "discoveredAt": "2026-11-19T15:27:31.951Z",
       "topics": [
         "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acsomega.6c04796",
+      "title": "Metabolic Engineering of Yarrowia lipolytica to Enhance Erythritol Biosynthesis.",
+      "abstract": "Erythritol is a four-carbon polyol found in fruits and fermented foods. As a natural sweetener, it is one of the most promising sugar substitutes in functional foods. Microbial fermentation by the yeast Yarrowia lipolytica offers sustainable, safe, and efficient industrial production of erythritol. In this study, we used a diploid industrial erythritol-producing strain of Y. lipolytica named YP060-3 as the chassis cell. To overcome the incomplete genetic manipulation system and low gene-editing efficiency of YP060-3, we first established an efficient genetic manipulation system for YP060-3 based on CRISPR-Cas9 gene-editing technology. Systematic optimization of gene editing in YP060-3 was performed across multiple dimensions: increasing sgRNA quantity, optimizing plasmid concentration, and modifying the 5' GT bases of sgRNAs. This enabled successful knockout of the KU70 gene in YP060-3. Concurrently, fermentation conditions were optimized to determine the optimal concentration of glucose and metal ions for erythritol production in YP060-3. Subsequently, systematic metabolic engineering modifications were conducted in order to improve the production of erythritol. First, the erythritol degradation pathway and competitive metabolic bypass were effectively blocked by knocking out the erythritol dehydrogenase gene ( EYD1 ) and the mannitol synthesis gene ( MDH2 ). Second, based on a multimodular metabolic engineering strategy, overexpression of key genes in each module revealed the hexose transport protein gene ( YHT3 ) and ribose-5-phosphate isomerase gene ( RPI ) as highly effective for enhancing erythritol titer. Third, rational design and protein engineering of the rate-limiting enzyme erythrose reductase ER25 resulted in the mutant ER25 K42R , with significantly enhanced catalytic activity. Fourth, the identified beneficial genes were expressed in a multigene cascade configuration. Finally, the verruconus hemoglobin gene ( VHb ) was introduced to optimize oxygen utilization efficiency, while the phosphoketolase gene ( Bbxfpk) from Bifidobacterium breve was integrated to redirect carbon flux. The resulting YP-32 strain achieved 278 g/L of erythritol after 104 h of fermentation, with a yield of 0.88 g/g and productivity of 2.67 g/L/h, representing the highest titer reported so far at the 5-L fermenter scale. Furthermore, phenotypic comparison results show that knockout of the KU70 gene does not induce adverse phenotypes. The metabolic engineering strategy in this study can alter the micromorphology of the high-yield strain and optimize its growth characteristics, providing support for high erythritol production.",
+      "authors": "Sun X, Li Z, Ye Q, Ding C, Rong L, Wang Y, Cao L, Liu C, Zhang CY, Wei A, Zhao C, Meng G, Mao J, Yu A.",
+      "journal": "ACS omega",
+      "doi": "10.1021/acsomega.6c04796",
+      "pmid": "43135648",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43135648",
+      "url": "https://doi.org/10.1021/acsomega.6c04796",
+      "publishedAt": "2026-11-16",
+      "discoveredAt": "2026-12-05T04:23:48.594Z",
+      "topics": [
+        "metabolic",
+        "microbial"
       ],
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
@@ -7096,13 +7524,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 416,
+        "count": 418,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-04T11:33:24.411Z",
+        "fetchedAt": "2026-12-05T04:24:06.129Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -7116,7 +7544,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-04T11:33:24.249Z"
+        "checkedAt": "2026-12-05T04:24:06.017Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -7129,7 +7557,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-04T11:33:24.249Z"
+      "downloadRefreshLastAttemptAt": "2026-12-05T04:24:06.017Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -20015,13 +20443,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 557,
+        "count": 568,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-12-04T11:33:24.564Z",
+        "fetchedAt": "2026-12-05T04:24:06.251Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
         "coverageEnd": "2026-12",
@@ -20046,9 +20474,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-04T11:33:24.249Z"
+        "checkedAt": "2026-12-05T04:24:06.017Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-04T11:33:24.249Z"
+      "downloadRefreshLastAttemptAt": "2026-12-05T04:24:06.017Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -20542,25 +20970,25 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 118,
+      "hitCount": 120,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 71,
+      "hitCount": 72,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 90,
+      "hitCount": 94,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "requests": 0
   },
   "receipts": {
@@ -25823,11 +26251,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-04T11:33:24.602Z",
+    "lastRunAt": "2026-12-05T04:24:06.299Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47326143128"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47478371557"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -25841,17 +26269,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-04T11:33:24.690Z"
+    "completedAt": "2026-12-05T04:24:06.417Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-05",
-    "through": "2026-12-04",
+    "from": "2026-11-06",
+    "through": "2026-12-05",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6445,
+        "hits": 6405,
         "received": 20,
         "eligible": 5,
         "fresh": 2,
@@ -25871,7 +26299,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 27889,
+        "hits": 27947,
         "received": 20,
         "eligible": 1,
         "fresh": 0,
@@ -25882,18 +26310,13 @@
         "status": "ok",
         "hits": 32,
         "received": 20,
-        "eligible": 9,
-        "fresh": 4,
+        "eligible": 8,
+        "fresh": 3,
         "records": [
           {
             "doi": "10.1038/s44222-026-00512-9",
             "date": "2026-11-09",
             "title": "Open-source hardware for biomanufacturing"
-          },
-          {
-            "doi": "10.1287/msom.2024.1395",
-            "date": "2026-11-05",
-            "title": "Integrating Upstream and Downstream Planning to Increase Biomanufacturing Profitability"
           },
           {
             "doi": "10.1021/acsmaterialslett.6c00653",
