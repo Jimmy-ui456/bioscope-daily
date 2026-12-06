@@ -1,8 +1,88 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-05T04:24:06.299Z",
+  "fetchedAt": "2026-12-06T03:58:00.428Z",
   "papers": [
+    {
+      "id": "doi:10.1016/j.tibtech.2026.11.008",
+      "title": "Customizing functional feed through low-carbon biomanufacturing to promote animal health and growth.",
+      "abstract": "Rising demand for sustainable and functional feed is outpacing the capacity of conventional agriculture, which is constrained by resource inputs and productivity. We report a CO2-to-nutraceutical-rich microbial feed platform coupling electrocatalytic CO2 reduction with microbial biomanufacturing. A two-step electrocatalytic process using nanostructured copper catalysts produced acetate from CO2 at 55% Faradaic efficiency and 600 mA cm-2. We reprogrammed the generally recognized as safe yeast Yarrowia lipolytica via multidimensional metabolic engineering to produce resveratrol from acetate, generating strains with tunable resveratrol-to-biomass ratios and uncovering genetic determinants governing heterologous resveratrol biosynthesis. The optimized strain reached 11.68 g/l resveratrol and 117.80 g/l biomass, with 359- to 106-fold higher spatiotemporal productivities than traditional agriculture. Multilevel organoid-mouse-poultry tests demonstrated the practical applicability of resveratrol-rich microbial feed in maintaining health and promoting growth. These results highlight synthetic microorganisms' potential to deliver customized nutrition, offering a sustainable pathway toward next-generation feed systems and a circular bioeconomy.",
+      "authors": "Shi Z, Cui K, Wu D, Xu X, He H, Rong W, Yang Y, Yuan Q, Zhou H, Yao Y, Zhang Z, Yu H, Zhou X, Huang Y, Zhang Z, Li S, Wang H, Yin Y, Zeng J, Wang G.",
+      "journal": "Trends in biotechnology",
+      "doi": "10.1016/j.tibtech.2026.11.008",
+      "pmid": "43139702",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43139702",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.008",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-06T03:57:41.359Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.jbiotec.2026.11.012",
+      "title": "Altered cell-surface properties and squalene recovery without cell disruption in a squalene-overproducing strain of Saccharomyces cerevisiae.",
+      "abstract": "Squalene, a triterpene hydrocarbon synthesized in the sterol biosynthetic pathway, is widely used in cosmetics, vaccine adjuvants, and other applications. Since the current supply largely depends on biological resources such as deep-sea sharks and olives, microbial production platforms are desirable for sustainable squalene production. Although various metabolic engineering strategies using the yeast Saccharomyces cerevisiae have been developed to increase squalene production, the physiology of squalene-overproducing yeast cells remains poorly understood. In this study, we constructed a squalene-overproducing strain (UHSQ) by increasing HMG1 expression and reducing ERG1 expression and investigated the associated cellular changes. Under squalene-accumulating conditions, UHSQ showed increased Congo red sensitivity and an approximately 20% reduction in the cell wall cross-sectional area ratio, as determined by electron microscopy. RNA-seq analysis revealed significant induction of genes normally expressed under anaerobic conditions, including DAN1, PAU2, PAU9, and PAU24. However, DAN1 was not required for the reduction in the cell wall area ratio associated with high-level squalene accumulation. We further showed that a portion of cellular squalene was recovered in the cell-surface fraction and that the amount recovered was increased by disruption of FKS1. We also showed that squalene could be extracted with acetone without prior cell disruption. These findings indicate that squalene-overproducing conditions are accompanied by changes in cell-surface properties and suggest a potential basis for developing simplified methods for squalene recovery from yeast.",
+      "authors": "Joho A, Kagiwada S.",
+      "journal": "Journal of biotechnology",
+      "doi": "10.1016/j.jbiotec.2026.11.012",
+      "pmid": "43139278",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43139278",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.11.012",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-06T03:57:41.359Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.jbiosc.2026.11.003",
+      "title": "Converting low-affinity modules into affinity-enhanced binders through rapamycin-induced FRB-FKBP oligomerization.",
+      "abstract": "On-demand control of molecular recognition is crucial for synthetic biology, yet conventional methods often require complex, multi-component genetic tagging. Here, we developed a target-unmodified chemically inducible system that converts low-affinity molecular modules into affinity-enhanced binders through rapamycin-induced FRB-FKBP oligomerization. By fusing low-affinity interaction modules, including histidine residues, a ubiquitin-associated (UBA) domain, and plasma membrane-binding domains, to the FRB-FKBP scaffold, we leveraged oligomerization-induced avidity to significantly enhance the overall binding affinity. Kinetic analyses indicated that this enhancement was primarily driven by a substantial decrease in apparent dissociation rates. This platform enabled the regulation of metal ion recognition, polyubiquitin chain capture, and plasma membrane translocation, as well as the chemical induction of necroptosis-like cell death. In summary, this target-unmodified system provides an effective method for basic biological research and synthetic cellular engineering.",
+      "authors": "Yamagishi M, Isobe M, Inobe T.",
+      "journal": "Journal of bioscience and bioengineering",
+      "doi": "10.1016/j.jbiosc.2026.11.003",
+      "pmid": "43139761",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43139761",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.003",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-06T03:57:33.783Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1128/aem.01408-26",
       "title": "Engineering the hyperthermophilic archaeon Pyrococcus furiosus for 2,3-butanediol production informed by metabolic modeling and metabolomics.",
@@ -100,6 +180,58 @@
         "microbial"
       ],
       "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1038/s41565-026-02336-5",
+      "title": "Programmable extension of β-barrel nanopores enhances analyte retention and resolution.",
+      "abstract": "β-Barrel nanopores underpin single-molecule sensing, yet functional advantages of their length remain largely unexplored. Here we systematically extend the 14-stranded, 5.2-nm β-barrel of staphylococcal α-haemolysin by inserting rationally designed peptide repeats into the extramembrane domain. The elongated variants assemble into extended β-barrel nanopores with estimated barrel lengths of up to 14.2 nm. Structural and functional integrity is confirmed by measurements of single-channel conductance, alternating side-chain orientation, analyte binding and electron microscopy. Barrel extension markedly increases the dwell times of non-translocating analytes, thereby resolving previously indistinguishable analytes. For example, the β-cyclodextrin dwell time increases by ~70-fold with a ~9-nm extension, and event durations for peptides of various lengths increase by up to ~4,000-fold with a ~3-nm extension, thereby enabling detection of peptide modifications. These findings establish nanopore length as a powerful and orthogonal design parameter for controlling molecular transport and interactions. Programmable β-barrel elongation therefore expands the nanopore engineering toolbox for high-resolution sensing, sequencing and synthetic biology applications.",
+      "authors": "He H, Tett JRN, Green FF, Yuan Y, Di L, Sou RC, Bayley H, Thorneywork AL, Qing Y.",
+      "journal": "Nature nanotechnology",
+      "doi": "10.1038/s41565-026-02336-5",
+      "pmid": "43139828",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43139828",
+      "url": "https://doi.org/10.1038/s41565-026-02336-5",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-06T03:57:33.781Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1007/s11538-026-01796-z",
+      "title": "Synergy and Complementarity: The Generative Basis of Chemical Organizations.",
+      "abstract": "Identifying structural features ensuring the persistence of a reaction network is fundamental for understanding the evolution and complexification of biological entities, from origins of life to metabolic engineering. By defining organizations as subsets of species that are closed and self-maintaining, Chemical Organization Theory (COT) shows that organizations enable filtering out the regions of the phase space where attractors can exist. This result and several variants of it open a promising path to study the constitutive, developmental, and adaptive aspects of metabolic and other kinds of complex reaction networks where traditional dynamical systems methods are intractable. Despite various theoretical explorations, current methods to compute the organizations are in general limited to dozens of species/reactions due to unclear combinatorial challenges. In this article we study the problem of generating organizations as non-redundant combinations of smaller components. We first analyze the combinatorial challenges leading to redundant combinations. Second, we identify the minimal building components for non-redundant combinations, called Elementary Reaction Closures (ERC), and characterize them as a hierarchy. Third, we show that all non-redundant generative processes of organizations can be made aggregating ERCs that hold either a synergetic or complementarity relationship. These two notions are novel and open very interesting routes to understand the internal composition of complex metabolisms. We next show that synergies and complementarities scale far more slowly than the structures used in previous combinatorial approaches. By computing these relationships for 438 biological reaction networks from the BioModels and BiGG databases, we obtain that ERCs grow sublinearly with reaction count while the proportion of synergies and complementarities shrinks as networks grow, confirming that larger biological networks achieve persistence through a progressively smaller set of irreducible generative relationships. We do not prescribe algorithms to compute organizations, but discuss how algorithms based on our results could make COT applicable to reaction networks containing thousands of reactions using regular desktop computers.",
+      "authors": "Veloz T, Bassi A.",
+      "journal": "Bulletin of mathematical biology",
+      "doi": "10.1007/s11538-026-01796-z",
+      "pmid": "43137829",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43137829",
+      "url": "https://doi.org/10.1007/s11538-026-01796-z",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-06T03:57:41.371Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -511,6 +643,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.bios.2026.119476",
+      "title": "An engineered signal-amplified biosensor platform for ultrasensitive detection of SOS-inducing genotoxicants.",
+      "abstract": "The rapid and sensitive detection of SOS-inducing genotoxic substances in the environment and food is crucial for public health. However, conventional whole-cell biosensors for DNA-damage are often limited by insufficient signal output and low sensitivity. To overcome these limitations, this study developed an ultrasensitive biosensor platform through systematic screening of SOS-related genes and multi-level synthetic biology design. Crucially, we discovered that incorporating the full-length RecN protein as a translational fusion significantly boosted the sensor's signal output. By coupling this optimized recN sensing module with a downstream RepL-mediated amplification strategy, we engineered a high-gain biosensing system. The optimized high-precision fluorescent sensor lowered the limit of detection (LOD) for a SOS-inducing genotoxicant, Ciprofloxacin (CIP), to the picomolar level (48 pM), exhibiting a sensitivity far exceeding the classic SOS/umu test. Furthermore, the sensor demonstrated high matrix tolerance, enabling reliable monitoring of SOS-inducing pollutants in various complex matrices such as surface water, wastewater, and milk. By introducing the concept of Equivalence Quantity (EQ), the integrated SOS-mediated toxic risk of mixed pollutants in actual wastewater was successfully quantified. To facilitate applications, the high-precision biosensor was transformed into two portable detection platforms via cell encapsulation (portable fluorescent beads-based sensing platform) and a colorimetric method (visual sensing platform). By integrating a cascade amplification system with diverse application platforms, this work provides an ultrasensitive, low-cost, easy-to-operate, and highly robust multifunctional \"toolbox\" for the detection of SOS-inducing genotoxicants in the environment and food.",
+      "authors": "Li J, Su Y, Chen Z, Xiong Y, Zhai J, Bian Y, Wang E, Fang X.",
+      "journal": "Biosensors & bioelectronics",
+      "doi": "10.1016/j.bios.2026.119476",
+      "pmid": "43138677",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43138677",
+      "url": "https://doi.org/10.1016/j.bios.2026.119476",
+      "publishedAt": "2026-12-02",
+      "discoveredAt": "2026-12-06T03:57:33.784Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1128/msystems.00331-26",
       "title": "Cell factories for antimicrobial peptide production: comparison of host systems and synthetic biology strategies.",
       "abstract": "Antimicrobial peptides (AMPs) have recently gained increasing attention due to the escalating antimicrobial resistance crisis. While natural extraction and chemical synthesis face limitations in scalability, cost, and environmental sustainability, the expression of AMPs in diverse cell factories provides a flexible and cost-effective approach for AMP preparation. This review systematically compares major bacterial and eukaryotic host systems alongside emerging platforms, evaluating their respective advantages, limitations, and optimization strategies. A multidimensional comparative framework, illustrated with representative case studies, is presented to guide host selection based on AMP structural features, physicochemical properties, and intended applications. Furthermore, recent advances in bridging the gap between computational prediction and experimental validation are reviewed. The possibility of integrating expression feasibility and manufacturability constraints upstream in artificial intelligence-driven mining and design of AMPs is discussed. Meanwhile, as high-throughput expression and screening platforms continue to accelerate the functional validation process, these efforts are expected to establish a closed-loop paradigm for efficient development of AMPs.",
@@ -699,7 +857,7 @@
     {
       "id": "doi:10.64898/2026.12.01.770195",
       "title": "Protist parasite infection alters phytoplankton-derived metabolites and restructures coastal bacterial communities",
-      "abstract": "Labile dissolved organic matter (DOM) released through phytoplankton mortality influences microbial production and biogeochemical cycling. Widespread protist parasites are likely to contribute to the turnover of this material through infection and lysis, yet their effects on DOM composition and subsequent microbial processing remain poorly understood. We applied a multi-omics approach to characterize host-parasite dynamics and exometabolites over a 4-d infection cycle in the parasite Amoebophrya sp. and the dinoflagellate host Scrippsiella acuminata . Field incubations then tested the impact of infection-derived filtrate on coastal bacterial communities using time-resolved DNA metabarcoding and RNA sequencing at the experimental endpoint (48 h). Infection significantly influenced exometabolite composition, which included 185 features enriched relative to host- and spore-only controls and was represented by compounds like benzoic acids, amino acids, and dicarboxylic acids. Exposure to host- and infection-derived filtrates increased heterotrophic bacterial abundance ~2.5-fold compared to the media control. Infection-derived filtrate led to greater restructuring of the bacterial community over time, marked by decreased diversity, a shift toward Rhodobacterales and Cytophagales, and a disproportionate contribution of Leptospirales to differential transcript abundance relative to their overall presence in the dataset (<1% of transcripts). Functional profiles were similar between host- and infection-derived DOM, although the latter elicited greater representation of differentially expressed genes associated with energy metabolism, signal transduction, cell wall/membrane biogenesis, lipid transport, and cell motility. These findings provide an experimental link between intracellular protist parasitism, labile DOM, and bacterial activity, supporting a pathway through which widespread protist parasites can influence carbon cycling within microbial food webs.",
+      "abstract": "Labile dissolved organic matter (DOM) released through phytoplankton mortality influences microbial production and biogeochemical cycling. Widespread protist parasites are likely to contribute to the turnover of this material through infection and lysis, yet their effects on DOM composition and subsequent microbial processing remain poorly understood. We applied a multi-omics approach to characterize host-parasite dynamics and exometabolites over a 4-d infection cycle in the parasite Amoebophrya sp. and the dinoflagellate host Scrippsiella acuminata . Field incubations then tested the impact of infection-derived filtrate on coastal bacterial communities using time-resolved DNA metabarcoding and RNA sequencing at the experimental endpoint (48 h). Infection significantly influenced exometabolite composition, which included 185 features enriched relative to host-and spore-only controls and was represented by compounds like benzoic acids, amino acids, and dicarboxylic acids. Exposure to host-and infection-derived filtrates increased heterotrophic bacterial abundance ∼2.5-fold compared to the media control. Infection-derived filtrate led to greater restructuring of the bacterial community over time, marked by decreased diversity, a shift toward Rhodobacterales and Cytophagales, and a disproportionate contribution of Leptospirales to differential transcript abundance relative to their overall presence in the dataset (<1% of transcripts). Functional profiles were similar between host- and infection-derived DOM, although the latter elicited greater representation of differentially expressed genes associated with energy metabolism, signal transduction, cell wall/membrane biogenesis, lipid transport, and cell motility. These findings provide an experimental link between intracellular protist parasitism, labile DOM, and bacterial activity, supporting a pathway through which widespread protist parasites can influence carbon cycling within microbial food webs.",
       "authors": "Anderson SR, Place PF, Cohen NR, Poulson-Ellestad KL, Harvey EL.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.12.01.770195",
@@ -718,7 +876,7 @@
       "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by-nc-nd",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -3885,7 +4043,7 @@
       "journal": "ACS omega",
       "doi": "10.1021/acsomega.6c04796",
       "pmid": "43135648",
-      "pmcid": null,
+      "pmcid": "PMC13832091",
       "source": "MED",
       "sourceId": "43135648",
       "url": "https://doi.org/10.1021/acsomega.6c04796",
@@ -3900,7 +4058,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by-nc-nd",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -7524,13 +7682,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 418,
+        "count": 427,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-05T04:24:06.129Z",
+        "fetchedAt": "2026-12-06T03:58:00.269Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -7544,7 +7702,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-05T04:24:06.017Z"
+        "checkedAt": "2026-12-06T03:58:00.019Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -7557,7 +7715,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-05T04:24:06.017Z"
+      "downloadRefreshLastAttemptAt": "2026-12-06T03:58:00.019Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -20443,13 +20601,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 568,
+        "count": 576,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-12-05T04:24:06.251Z",
+        "fetchedAt": "2026-12-06T03:58:00.380Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
         "coverageEnd": "2026-12",
@@ -20474,9 +20632,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-05T04:24:06.017Z"
+        "checkedAt": "2026-12-06T03:58:00.019Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-05T04:24:06.017Z"
+      "downloadRefreshLastAttemptAt": "2026-12-06T03:58:00.019Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -20970,25 +21128,25 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 120,
+      "hitCount": 119,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 72,
+      "hitCount": 71,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 94,
+      "hitCount": 93,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "requests": 0
   },
   "receipts": {
@@ -26251,11 +26409,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-05T04:24:06.299Z",
+    "lastRunAt": "2026-12-06T03:58:00.428Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47478371557"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47605795072"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -26269,17 +26427,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-05T04:24:06.417Z"
+    "completedAt": "2026-12-06T03:58:00.535Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-06",
-    "through": "2026-12-05",
+    "from": "2026-11-07",
+    "through": "2026-12-06",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6405,
+        "hits": 6381,
         "received": 20,
         "eligible": 5,
         "fresh": 2,
@@ -26299,7 +26457,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 27947,
+        "hits": 27878,
         "received": 20,
         "eligible": 1,
         "fresh": 0,
@@ -26310,7 +26468,7 @@
         "status": "ok",
         "hits": 32,
         "received": 20,
-        "eligible": 8,
+        "eligible": 7,
         "fresh": 3,
         "records": [
           {
