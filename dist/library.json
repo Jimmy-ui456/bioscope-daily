@@ -1,12 +1,93 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-06T03:58:00.428Z",
+  "fetchedAt": "2026-12-07T04:17:52.891Z",
   "papers": [
+    {
+      "id": "doi:10.1021/acssynbio.6c00380",
+      "title": "A Droplet Microfluidic-Based Platform for Enhanced DNA Delivery in Non-Model Organisms.",
+      "abstract": "Expanding genetic engineering beyond model microorganisms is critical to unlocking novel applications in biotechnology, yet the low efficiency of DNA delivery methods, like conjugation, remain a major bottleneck in non-model and environmental microbes. Here, we present an automated, high-throughput droplet microfluidic platform that enhances conjugation by encapsulating donor and recipient microbes in picoliter-scale water-in-oil microdroplets, stabilizing cell-cell contact and DNA transfer. Optimization of incubation time, donor to recipient ratio, and plasmid type yielded over a 100-fold increase in conjugation efficiency compared to conventional methods and enabled delivery of complex DNA libraries in low reaction volumes, demonstrating scalability for pooled plasmid library delivery. We further utilized a synthetic biology circuit for donor removal within microdroplets without antibiotic selection, eliminating the need for host-specific selection markers or engineered auxotrophs. When applied to a soil microbial community, this platform improved community-level conjugation, preserving microbial diversity and enabling the identification of genetically accessible chassis. Collectively, this platform establishes a scalable, generalizable solution for high-throughput DNA delivery in previously inaccessible microbial hosts.",
+      "authors": "Stibelman A, Tran A, Chappell J, Shamoo Y.",
+      "journal": "ACS synthetic biology",
+      "doi": "10.1021/acssynbio.6c00380",
+      "pmid": "43142738",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43142738",
+      "url": "https://doi.org/10.1021/acssynbio.6c00380",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-07T04:17:28.415Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acssynbio.6c00423",
+      "title": "Chimeric Ribosomal RNA Assembly Modules Allow Engineering and Expansion of Ribosome Function.",
+      "abstract": "Engineering the ribosomal RNA (rRNA) sequence is essential for both probing the fundamental mechanisms of protein biosynthesis and expanding the scope of synthetic biology. However, efforts to modify rRNA are often hampered by an incomplete understanding of its complex sequence-function relationships. Here, we use an in vitro ribosome synthesis, assembly, and translation system to investigate whether preserving rRNA secondary structure can guide rRNA engineering. Specifically, we explore the exchange of entire rRNA assembly modules from phylogenetically diverse bacteria into chimeric Escherichia coli ribosomes. We identify several regions, including the 16S rRNA head domain, the 23S rRNA domain V, and helices H37-39, H42-44, and H68-71, that support translation activity when exchanged. Surprisingly, an engineered ribosome containing 230 combined mutations across the 16S and 23S rRNAs retains 65 ± 7% activity as compared to a wild-type ribosome. We further demonstrate the versatility of this structural preservation approach by extending 16S rRNA h44 and 23S rRNA H68 with fluorescent RNA aptamers, successfully integrating new-to-nature functions. We anticipate that this framework will accelerate the study of rRNA sequence-function landscapes and facilitate the evolution of ribosomes with expanded capabilities.",
+      "authors": "Krüger A, Watkins AM, Kim Y, DeFoe A, Jewett MC.",
+      "journal": "ACS synthetic biology",
+      "doi": "10.1021/acssynbio.6c00423",
+      "pmid": "43142358",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43142358",
+      "url": "https://doi.org/10.1021/acssynbio.6c00423",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-07T04:17:28.415Z",
+      "topics": [
+        "synthetic",
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biortech.2026.136420",
+      "title": "Clostridium-based co-culture systems for sustainable chemical production from syngas.",
+      "abstract": "Acetogenic Clostridium has emerged as a promising platform for sustainable carbon recycling through syngas fermentation. However, the restricted metabolic capabilities of monocultures constrain carbon conversion efficiency and product diversity. Synthetic co-culture addresses these limitations by integrating complementary metabolisms to improve carbon conversion and expand product spectrum. This review summarizes recent advances in Clostridium-based co-culture systems for syngas bioconversion, covering metabolic interactions, consortium design principles, representative production of value-added chemicals, and engineering strategies for process optimization. Current challenges, including community stability, metabolic coordination, and scale-up production, are also discussed, together with emerging opportunities enabled by systems metabolic engineering, artificial intelligence, and hybrid bioprocesses. These advances provide a foundation for developing robust and scalable microbial consortia and highlight future directions toward industrial low-carbon biomanufacturing.",
+      "authors": "Li X, Xue Z, Yu F.",
+      "journal": "Bioresource technology",
+      "doi": "10.1016/j.biortech.2026.136420",
+      "pmid": "43143207",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43143207",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136420",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-07T04:17:28.118Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1016/j.tibtech.2026.11.008",
       "title": "Customizing functional feed through low-carbon biomanufacturing to promote animal health and growth.",
-      "abstract": "Rising demand for sustainable and functional feed is outpacing the capacity of conventional agriculture, which is constrained by resource inputs and productivity. We report a CO2-to-nutraceutical-rich microbial feed platform coupling electrocatalytic CO2 reduction with microbial biomanufacturing. A two-step electrocatalytic process using nanostructured copper catalysts produced acetate from CO2 at 55% Faradaic efficiency and 600 mA cm-2. We reprogrammed the generally recognized as safe yeast Yarrowia lipolytica via multidimensional metabolic engineering to produce resveratrol from acetate, generating strains with tunable resveratrol-to-biomass ratios and uncovering genetic determinants governing heterologous resveratrol biosynthesis. The optimized strain reached 11.68 g/l resveratrol and 117.80 g/l biomass, with 359- to 106-fold higher spatiotemporal productivities than traditional agriculture. Multilevel organoid-mouse-poultry tests demonstrated the practical applicability of resveratrol-rich microbial feed in maintaining health and promoting growth. These results highlight synthetic microorganisms' potential to deliver customized nutrition, offering a sustainable pathway toward next-generation feed systems and a circular bioeconomy.",
+      "abstract": "Rising demand for sustainable and functional feed is outpacing the capacity of conventional agriculture, which is constrained by resource inputs and productivity. We report a CO 2 -to-nutraceutical-rich microbial feed platform coupling electrocatalytic CO 2 reduction with microbial biomanufacturing. A two-step electrocatalytic process using nanostructured copper catalysts produced acetate from CO 2 at 55% Faradaic efficiency and 600 mA cm -2 . We reprogrammed the generally recognized as safe yeast Yarrowia lipolytica via multidimensional metabolic engineering to produce resveratrol from acetate, generating strains with tunable resveratrol-to-biomass ratios and uncovering genetic determinants governing heterologous resveratrol biosynthesis. The optimized strain reached 11.68 g/l resveratrol and 117.80 g/l biomass, with 359- to 10 6 -fold higher spatiotemporal productivities than traditional agriculture. Multilevel organoid-mouse-poultry tests demonstrated the practical applicability of resveratrol-rich microbial feed in maintaining health and promoting growth. These results highlight synthetic microorganisms' potential to deliver customized nutrition, offering a sustainable pathway toward next-generation feed systems and a circular bioeconomy.",
       "authors": "Shi Z, Cui K, Wu D, Xu X, He H, Rong W, Yang Y, Yuan Q, Zhou H, Yao Y, Zhang Z, Yu H, Zhou X, Huang Y, Zhang Z, Li S, Wang H, Yin Y, Zeng J, Wang G.",
       "journal": "Trends in biotechnology",
       "doi": "10.1016/j.tibtech.2026.11.008",
@@ -19,6 +100,58 @@
       "discoveredAt": "2026-12-06T03:57:41.359Z",
       "topics": [
         "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.lfs.2026.124823",
+      "title": "Gut microbiota and derived metabolites in acute kidney injury: From pathogenesis to candidate biomarkers.",
+      "abstract": "Aims To evaluate the potential of gut microbiota-related features and metabolites as candidate biomarkers for distinct applications in acute kidney injury (AKI), with emphasis on evidence limitations and renal-clearance confounding. Materials and methods This narrative review synthesized experimental and clinical studies on gut-kidney interactions, organizing microbiota-related findings according to potential applications in risk assessment, injury characterization, prognosis, and treatment-response monitoring. Key findings Experimental studies suggest that elevated indoxyl sulfate may reflect impaired renal excretion rather than increased microbial production. A small cardiac-surgery cohort suggested preoperative risk-prediction value for indole-3-aldehyde (I3A). In experimental AKI models, short-chain fatty acid depletion and opportunistic pathogen expansion have been associated with intestinal barrier dysfunction and immune disturbances. Limited human evidence links circulating trimethylamine N-oxide to AKI-to-CKD progression, although reduced renal clearance complicates interpretation. D-amino acids have primarily been investigated in experimental injury and repair. Microbiota-related features may inform future patient stratification and monitoring of microbiota-targeted interventions, but none has been validated for routine AKI management. Significance Gut microbiota-related features and metabolites represent promising but unvalidated candidate biomarkers for AKI. Interindividual variability, renal-clearance confounding, and insufficient clinical validation remain major barriers. Standardized longitudinal studies integrating multi-omics and machine learning are needed to establish their incremental clinical value and potential contribution to precision AKI management.",
+      "authors": "Liu C, Liu Q, Qiu L, Wang Y, Zhang F, Yu Y, Gao W, Peng F, Zhang Z, Zou X.",
+      "journal": "Life sciences",
+      "doi": "10.1016/j.lfs.2026.124823",
+      "pmid": "43143280",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43143280",
+      "url": "https://doi.org/10.1016/j.lfs.2026.124823",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-07T04:17:47.969Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.watres.2026.127433",
+      "title": "Volumetric flow imaging microscopy to enhance particle characterization.",
+      "abstract": "Flow imaging microscopy (FIM) is an important technology for high-throughput characterization of microscopic particles and microorganisms. However, conventional FIM relies on single-plane imaging (SPI), resulting in out-of-focus particles, reduced measurement precision, and incomplete characterization of irregularly shaped objects extending along the z-axis. To address these limitations, a volumetric flow imaging (VFI) framework was developed and implemented on the portable Autonomous Real-Time Microbial 'Scope (ARTiMiS) platform. This approach captures multiple frames along the z-axis and extracts the highest fidelity image for each particle, which can also be used for single image generation with all particles in focus (i.e., all in focus image) and for three-dimensional reconstruction of irregularly shaped objects. Benchmarking VFI with microspheres, live cells (Chlorella vulgaris), and filamentous cyanobacteria demonstrated increased fraction of particles in focus, reduced variability in particle size measurement, and increased resolvability of elongated particles in comparison to conventional SPI on commercially available FIM technologies. For C. vulgaris, VFI-derived size distributions closely matched curated FlowCam measurements without requiring post-processing to exclude out-of-focus particles. All-in-focus image reconstruction enabled simultaneous visualization of particles distributed across multiple depths and consistently resolved a greater proportion of filamentous structures as compared to SPI. For Aphanizomenon sp., Dolichospermum sp., and Planktothrix agardhii, the SPI approach captured only 84%, 61%, and 58%, respectively, of the total filament length resolved by AIF reconstruction. Beyond image-based characterization, VFI enabled estimation of dynamic particle properties such as sinking velocity and mass density. Application of this framework to C. vulgaris cultures revealed distinct mass-density trajectories under nitrogen-replete and nitrogen-deplete conditions, with cell mass density increasing over time under nitrogen-replete conditions and decreasing under nitrogen deprivation. Collectively, these results establish VFI as a next-generation framework for FIM that expands its analytical capabilities beyond conventional morphometric characterization and provides new opportunities for single-cell-enabled environmental monitoring and biomanufacturing.",
+      "authors": "Khan F, Gincley B, Khan F, Pinto AJ.",
+      "journal": "Water research",
+      "doi": "10.1016/j.watres.2026.127433",
+      "pmid": "43142781",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43142781",
+      "url": "https://doi.org/10.1016/j.watres.2026.127433",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-07T04:17:47.969Z",
+      "topics": [
         "microbial"
       ],
       "type": "期刊论文",
@@ -53,7 +186,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -210,7 +343,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -1531,6 +1664,32 @@
       "discoveredAt": "2026-11-29T03:45:23.419Z",
       "topics": [
         "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.isci.2026.118363",
+      "title": "Genetically encodable synthetic RNA nanostructures for cellular sensing, assembly, and control.",
+      "abstract": "RNA can be engineered as a programmable biomaterial that assembles into defined structures and responsive devices in living cells. This review highlights recent advances in synthetic and dynamic RNA nanotechnology, spanning genetically encodable architectures and conditionally activated systems from molecular to cellular length scales. We discuss RNA structural frameworks that control geometry, addressability, and valency; dynamic interaction networks that enable switchable assembly and molecular computation; and ligand-responsive modules that couple sensing to regulatory and catalytic outputs. We emphasize a materials-centric view in which performance is governed by collections of transient RNA structures and molecular interactions that vary with the surrounding cellular environments. Finally, we outline key needs, including context-aware modeling, stability-by-design strategies, and orthogonal parts libraries, to enable predictable and scalable RNA platforms for synthetic biology, smart diagnostics and therapeutics, and programmable cellular organization.",
+      "authors": "Qin J, Hecht A, You M.",
+      "journal": "iScience",
+      "doi": "10.1016/j.isci.2026.118363",
+      "pmid": "43140817",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43140817",
+      "url": "https://doi.org/10.1016/j.isci.2026.118363",
+      "publishedAt": "2026-11-27",
+      "discoveredAt": "2026-12-07T04:17:28.694Z",
+      "topics": [
+        "synthetic"
       ],
       "type": "综述",
       "status": "期刊记录 · 待核验",
@@ -3009,8 +3168,8 @@
     },
     {
       "id": "doi:10.1016/j.ymthe.2026.11.039",
-      "title": "The TWIST1 Regulatory Axis Links Mesenchymal Stem/Stromal Cell Potency to Indication-Specific Biomanufacturing.",
-      "abstract": "The clinical translation of mesenchymal stem/stromal cells (MSCs) is hindered by intrinsic functional heterogeneity and variable responses to manufacturing and environmental stress. This variability arises, in part, from complex transcriptional networks that remain poorly understood. The basic helix-loop-helix transcription factor TWIST1 is an evolutionarily conserved regulator of cellular plasticity with established roles in embryogenesis, physiological angiogenesis, and pathological tissue remodeling. This review synthesizes evidence from these biological contexts to establish a mechanistic framework for understanding how TWIST1 regulates MSC fate and function. By repressing lineage-specific transcriptional regulators, TWIST1 prevents premature lineage commitment and preserves MSC viability, proliferation, and multipotency. This intrinsic regulation of the progenitor state dictates the extrinsic secretome. High TWIST1 expression favors trophic and proangiogenic activity, whereas a low-TWIST1 state relieves repression of immunomodulatory mediators and is associated with an immunomodulatory secretome. Therefore, TWIST1 serves as a predictive biomarker for stratifying donor-derived MSC populations along this functional continuum. Building on these mechanistic insights, this review details how TWIST1 profiling can be operationalized to guide donor selection and inform bioprocessing strategies to precisely match MSC products to clinical indications, thereby improving the consistency and efficacy of MSC-based therapies.",
+      "title": "The TWIST1 regulatory axis links mesenchymal stem/stromal cell potency to indication-specific biomanufacturing.",
+      "abstract": "The clinical translation of mesenchymal stem/stromal cells (MSCs) is hindered by intrinsic functional heterogeneity and variable responses to manufacturing and environmental stress. This variability arises, in part, from complex transcriptional networks that remain poorly understood. The basic-helix-loop-helix transcription factor TWIST1 is an evolutionarily conserved regulator of cellular plasticity with established roles in embryogenesis, physiological angiogenesis, and pathological tissue remodeling. This review synthesizes evidence from these biological contexts to establish a mechanistic framework for understanding how TWIST1 regulates MSC fate and function. By repressing lineage-specific transcriptional regulators, TWIST1 prevents premature lineage commitment and preserves MSC viability, proliferation, and multipotency. This intrinsic regulation of the progenitor state dictates the extrinsic secretome. High TWIST1 expression favors trophic and proangiogenic activity, whereas a low TWIST1 state relieves repression of immunomodulatory mediators and is associated with an immunomodulatory secretome. Therefore, TWIST1 serves as a predictive biomarker for stratifying donor-derived MSC populations along this functional continuum. Building on these mechanistic insights, this review details how TWIST1 profiling can be operationalized to guide donor selection and inform bioprocessing strategies to precisely match MSC products to clinical indications, thereby improving the consistency and efficacy of MSC-based therapies.",
       "authors": "Phinney DG.",
       "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
       "doi": "10.1016/j.ymthe.2026.11.039",
@@ -3029,7 +3188,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -7682,13 +7841,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 427,
+        "count": 429,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-06T03:58:00.269Z",
+        "fetchedAt": "2026-12-07T04:17:52.727Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -7702,7 +7861,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-06T03:58:00.019Z"
+        "checkedAt": "2026-12-07T04:17:52.582Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -7715,7 +7874,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-06T03:58:00.019Z"
+      "downloadRefreshLastAttemptAt": "2026-12-07T04:17:52.582Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -20601,13 +20760,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 576,
+        "count": 585,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-12-06T03:58:00.380Z",
+        "fetchedAt": "2026-12-07T04:17:52.860Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-10",
         "coverageEnd": "2026-12",
@@ -20632,9 +20791,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-06T03:58:00.019Z"
+        "checkedAt": "2026-12-07T04:17:52.582Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-06T03:58:00.019Z"
+      "downloadRefreshLastAttemptAt": "2026-12-07T04:17:52.582Z"
     },
     {
       "id": "doi:10.1007/s11274-026-05339-5",
@@ -20870,283 +21029,30 @@
         "analysisStatus": "translation_only",
         "analysisFailureCode": "invalid_evidence"
       }
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109071",
-      "title": "Engineering microbial platforms for diversified biosynthesis of antidepressant tryptophan-derived neuroactive compounds.",
-      "abstract": "Tryptophan-drived neuroactive compounds, including serotonin, melatonin, 5-hydroxytryptophan (5-HTP), psilocybin, and related indole derivatives, represent an important class of therapeutics for depression and other neuropsychiatric disorders. However, conventional production through chemical synthesis or natural extraction remains limited by low sustainability, poor selectivity, and high manufacturing costs. Advances in synthetic biology, metabolic engineering, and enzyme engineering have enabled the development of microbial cell factories for the efficient biosynthesis of these high-value compounds. This Review highlights recent progress in engineering microbial platforms for antidepressant tryptophan derivatives, focusing on tryptophan overproduction, hydroxylation biocatalysts, downstream biosynthetic pathways, and cofactor engineering. We further discuss the emerging roles of bacterial heme-dependent tryptophan hydroxylases and AI-assisted enzyme and pathway engineering in expanding the biosynthetic toolbox. Finally, we outline current challenges and future opportunities for integrating intelligent strain design with advanced bioprocess engineering to advance the biomanufacturing of tryptophan-derived neuroactives.",
-      "authors": "Xu R, Yang F, Zhang L, Du G, Li J, Chen J, Kang Z.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109071",
-      "pmid": "42855022",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42855022",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109071",
-      "publishedAt": "2026-10-09",
-      "discoveredAt": "2026-10-28T16:24:51.994Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "工程化微生物平台用于多样化生物合成抗抑郁色氨酸衍生神经活性化合物",
-        "abstractZh": "色氨酸衍生的神经活性化合物，包括血清素、褪黑激素、5-羟基色氨酸（5-HTP）、裸盖菇素及相关吲哚衍生物，代表了一类重要的用于治疗抑郁症和其他神经精神疾病的疗法。然而，通过化学合成或天然提取的传统生产方式仍然受到可持续性低、选择性差和制造成本高的限制。合成生物学、代谢工程和酶工程的进步使得开发微生物细胞工厂以高效生物合成这些高价值化合物成为可能。本综述强调了在工程化微生物平台用于抗抑郁色氨酸衍生物方面的最新进展，重点在于色氨酸过量生产、羟基化生物催化剂、下游生物合成途径以及辅因子工程。我们进一步讨论了细菌血红素依赖性色氨酸羟化酶以及人工智能辅助的酶和途径工程在扩展生物合成工具箱中的新兴作用。最后，我们概述了将智能菌株设计与先进生物工艺工程相结合以推动色氨酸衍生神经活性物质生物制造的当前挑战和未来机遇。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Engineering microbial platforms for diversified biosynthesis of antidepressant tryptophan-derived neuroactive compounds.",
-        "sourceAbstract": "Tryptophan-drived neuroactive compounds, including serotonin, melatonin, 5-hydroxytryptophan (5-HTP), psilocybin, and related indole derivatives, represent an important class of therapeutics for depression and other neuropsychiatric disorders. However, conventional production through chemical synthesis or natural extraction remains limited by low sustainability, poor selectivity, and high manufacturing costs. Advances in synthetic biology, metabolic engineering, and enzyme engineering have enabled the development of microbial cell factories for the efficient biosynthesis of these high-value compounds. This Review highlights recent progress in engineering microbial platforms for antidepressant tryptophan derivatives, focusing on tryptophan overproduction, hydroxylation biocatalysts, downstream biosynthetic pathways, and cofactor engineering. We further discuss the emerging roles of bacterial heme-dependent tryptophan hydroxylases and AI-assisted enzyme and pathway engineering in expanding the biosynthetic toolbox. Finally, we outline current challenges and future opportunities for integrating intelligent strain design with advanced bioprocess engineering to advance the biomanufacturing of tryptophan-derived neuroactives.",
-        "sourceFingerprint": "ea9812fc-1360",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:55.208Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 663,
-          "outputTokens": 555,
-          "totalTokens": 1218,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.2174/0113895575478848261001093528",
-      "title": "Innovative Applications of The Coumarin Scaffold In Medicinal Chemistry: Design Strategies and Therapeutic Potential.",
-      "abstract": "Coumarin (1,2-benzopyran-2-one) is a naturally occurring benzopyrone that serves as the core scaffold of a diverse class of bioactive compounds produced by plants, fungi, and certain bacteria. Coumarin derivatives exhibit a broad spectrum of biological activities, including anticoagulant, antioxidant, anti-inflammatory, antimicrobial, and anticancer effects. Structural modifications such as hydroxylation, glycosylation, methoxylation, and prenylation improve their pharmacokinetic and therapeutic properties. Progress in synthetic chemistry, metabolic engineering, and biotransformation methods has enabled the production of new coumarin derivatives with greater solubility, bioavailability, and therapeutic relevance across multiple disease domains. This review highlights innovative strategies employed in the rational design of coumarin derivatives to enhance potency, selectivity, and pharmacokinetic properties. Emphasis is placed on structure-activity relationship (SAR) studies that underpin the development of coumarin hybrids with anticancer, antimicrobial, antioxidant, anti-inflammatory, anticoagulant, and neuroprotective activities. This review highlights recent advances in the rational design, synthesis, biocatalytic modification, metabolic engineering, structure-activity relationships, and therapeutic applications of coumarin derivatives.",
-      "authors": "Sharma M, Talwan P, Dalwal V, Gautam D, Kumar S.",
-      "journal": "Mini reviews in medicinal chemistry",
-      "doi": "10.2174/0113895575478848261001093528",
-      "pmid": "42872685",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42872685",
-      "url": "https://doi.org/10.2174/0113895575478848261001093528",
-      "publishedAt": "2026-10-09",
-      "discoveredAt": "2026-10-28T16:24:51.994Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "香豆素骨架在药物化学中的创新应用：设计策略与治疗潜力",
-        "abstractZh": "香豆素（1,2-苯并吡喃-2-酮）是一种天然存在的苯并吡喃酮，作为由植物、真菌和某些细菌产生的多种生物活性化合物的核心骨架。香豆素衍生物表现出广泛的生物活性，包括抗凝血、抗氧化、抗炎、抗菌和抗癌作用。羟基化、糖基化、甲氧基化和预nylation等结构修饰改善了其药代动力学和治疗特性。合成化学、代谢工程和生物转化方法的进展使得生产具有更高溶解度、生物利用度和跨多个疾病领域治疗相关性的新型香豆素衍生物成为可能。本综述强调了在合理设计香豆素衍生物以提高效力、选择性和药代动力学特性方面所采用的创新策略。重点介绍了支撑开发具有抗癌、抗菌、抗氧化、抗炎、抗凝血和神经保护活性的香豆素杂化物的构效关系（SAR）研究。本综述强调了香豆素衍生物的合理设计、合成、生物催化修饰、代谢工程、构效关系和治疗应用方面的最新进展。",
-        "question": {
-          "text": "香豆素骨架在药物化学中的创新应用、设计策略及其治疗潜力是什么？",
-          "evidence": "Innovative Applications of The Coumarin Scaffold In Medicinal Chemistry: Design Strategies and Therapeutic Potential.",
-          "source": "title",
-          "start": 0,
-          "end": 117
-        },
-        "methods": {
-          "text": "综述了香豆素的合成化学、代谢工程、生物转化方法、生物催化修饰以及构效关系（SAR）研究。",
-          "evidence": "Progress in synthetic chemistry, metabolic engineering, and biotransformation methods has enabled the production of new coumarin derivatives with greater solubility, bioavailability, and therapeutic relevance across multiple disease domains. ",
-          "source": "abstract",
-          "start": 513,
-          "end": 755
-        },
-        "findings": {
-          "text": "香豆素衍生物具有抗凝血、抗氧化、抗炎、抗菌和抗癌等多种生物活性；结构修饰可改善其药代动力学和治疗特性；新方法和设计策略提高了其溶解度、生物利用度、效力、选择性和治疗相关性。",
-          "evidence": "This review highlights innovative strategies employed in the rational design of coumarin derivatives to enhance potency, selectivity, and pharmacokinetic properties. ",
-          "source": "abstract",
-          "start": 755,
-          "end": 921
-        },
-        "limitations": [],
-        "sourceTitle": "Innovative Applications of The Coumarin Scaffold In Medicinal Chemistry: Design Strategies and Therapeutic Potential.",
-        "sourceAbstract": "Coumarin (1,2-benzopyran-2-one) is a naturally occurring benzopyrone that serves as the core scaffold of a diverse class of bioactive compounds produced by plants, fungi, and certain bacteria. Coumarin derivatives exhibit a broad spectrum of biological activities, including anticoagulant, antioxidant, anti-inflammatory, antimicrobial, and anticancer effects. Structural modifications such as hydroxylation, glycosylation, methoxylation, and prenylation improve their pharmacokinetic and therapeutic properties. Progress in synthetic chemistry, metabolic engineering, and biotransformation methods has enabled the production of new coumarin derivatives with greater solubility, bioavailability, and therapeutic relevance across multiple disease domains. This review highlights innovative strategies employed in the rational design of coumarin derivatives to enhance potency, selectivity, and pharmacokinetic properties. Emphasis is placed on structure-activity relationship (SAR) studies that underpin the development of coumarin hybrids with anticancer, antimicrobial, antioxidant, anti-inflammatory, anticoagulant, and neuroprotective activities. This review highlights recent advances in the rational design, synthesis, biocatalytic modification, metabolic engineering, structure-activity relationships, and therapeutic applications of coumarin derivatives.",
-        "sourceFingerprint": "b77465d0-1479",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:58.252Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 701,
-          "outputTokens": 436,
-          "totalTokens": 1137,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.08.757560",
-      "title": "MINT: Predicting Enzyme-Cofactor Specificity by Multimodal Knowledge Transfer from Protein–Ligand Interactions",
-      "abstract": "ABSTRACT Protein-cofactor selectivity prediction is important for enzyme annotation, metabolic engineering, and biocatalyst discovery, but it remains challenging because experimentally supported associations are limited and unevenly distributed, and because biologically relevant differences can be subtler than those captured by general protein-ligand interaction models. Here, we present MINT (Multimodal Interaction Network with Teacher supervision), a multimodal framework for cofactor specificity prediction. MINT combines protein sequence features with cofactor sequence and graph representations and is trained with a gradual adaptation strategy that transfers useful information from a pretrained protein-ligand interaction model to the cofactor prediction task. On a fixed balanced held-out test set, MINT achieved the best overall performance among all compared methods (AUC = 0.932), and this ranking was reproduced in an independent family-stratified evaluation at the natural positive rate (pooled AUC = 0.939). Further analyses suggest that the pretrained model provides transferable structural information, while the gradual training scheme helps adapt that information to cofactor specificity. In a case study of the chemically near-identical NAD/NADP pair, MINT recovered 95.0-98.6% of true binders and resolved a single-phosphate-level distinction with direct relevance to engineering enzyme cofactor specificity. These results show that gradual transfer learning is an effective approach to cofactor specificity prediction when annotation is limited. TOC",
-      "authors": "Ye Y, Li X, Duan H, An Y, Guo J.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.08.757560",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1338121",
-      "url": "https://doi.org/10.64898/2026.10.08.757560",
-      "publishedAt": "2026-10-09",
-      "discoveredAt": "2026-10-28T16:24:51.994Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "MINT：通过蛋白质-配体相互作用的多模态知识转移预测酶-辅因子特异性",
-        "abstractZh": "蛋白质-辅因子选择性预测对于酶注释、代谢工程和生物催化剂发现至关重要，但这一领域仍具有挑战性，因为经过实验验证的关联有限且分布不均，并且生物学相关的差异可能比一般蛋白质-配体相互作用模型所捕捉到的差异更为细微。在此，我们提出了MINT（带有教师监督的多模态交互网络），这是一种用于辅因子特异性预测的多模态框架。MINT结合了蛋白质序列特征与辅因子序列和图表示，并采用渐进式适应策略进行训练，该策略将预训练的蛋白质-配体相互作用模型中的有用信息转移到辅因子预测任务中。在一个固定的平衡保留测试集上，MINT在所有比较方法中实现了最佳的整体性能（AUC = 0.932），这一排名在自然阳性率下的独立家族分层评估中也得到了复现（合并 AUC = 0.939）。进一步的分析表明，预训练模型提供了可转移的结构信息，而渐进式训练方案有助于将这些信息适应于辅因子特异性。在一项针对化学上几乎相同的NAD/NADP对的案例研究中，MINT恢复了95.0-98.6%的真实结合者，并解决了与工程化酶辅因子特异性直接相关的单磷酸水平区分问题。这些结果表明，当注释有限时，渐进式迁移学习是辅因子特异性预测的一种有效方法。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "MINT: Predicting Enzyme-Cofactor Specificity by Multimodal Knowledge Transfer from Protein–Ligand Interactions",
-        "sourceAbstract": "ABSTRACT Protein-cofactor selectivity prediction is important for enzyme annotation, metabolic engineering, and biocatalyst discovery, but it remains challenging because experimentally supported associations are limited and unevenly distributed, and because biologically relevant differences can be subtler than those captured by general protein-ligand interaction models. Here, we present MINT (Multimodal Interaction Network with Teacher supervision), a multimodal framework for cofactor specificity prediction. MINT combines protein sequence features with cofactor sequence and graph representations and is trained with a gradual adaptation strategy that transfers useful information from a pretrained protein-ligand interaction model to the cofactor prediction task. On a fixed balanced held-out test set, MINT achieved the best overall performance among all compared methods (AUC = 0.932), and this ranking was reproduced in an independent family-stratified evaluation at the natural positive rate (pooled AUC = 0.939). Further analyses suggest that the pretrained model provides transferable structural information, while the gradual training scheme helps adapt that information to cofactor specificity. In a case study of the chemically near-identical NAD/NADP pair, MINT recovered 95.0-98.6% of true binders and resolved a single-phosphate-level distinction with direct relevance to engineering enzyme cofactor specificity. These results show that gradual transfer learning is an effective approach to cofactor specificity prediction when annotation is limited. TOC",
-        "sourceFingerprint": "4eb6bb2a-1684",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:57:01.592Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 754,
-          "outputTokens": 767,
-          "totalTokens": 1521,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.3389/fpls.2026.2003419",
-      "title": "Editorial: Biosynthetic pathways and metabolic engineering of bioactive natural products from medicinal plants.",
-      "abstract": "",
-      "authors": "Xie L.",
-      "journal": "Frontiers in plant science",
-      "doi": "10.3389/fpls.2026.2003419",
-      "pmid": "42923217",
-      "pmcid": "PMC13687251",
-      "source": "MED",
-      "sourceId": "42923217",
-      "url": "https://doi.org/10.3389/fpls.2026.2003419",
-      "publishedAt": "2026-10-08",
-      "discoveredAt": "2026-10-29T01:22:23.886Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "文献记录",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅题录",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1080/15592324.2026.2720310",
-      "title": "Mapping the proteome landscape in Euglena gracilis : global, phospho, and ubiquitin proteomes under anaerobic response.",
-      "abstract": "The photosynthetic flagellate Euglena gracilis (Euglena) exhibits a remarkable metabolic flexibility, enabling the dynamic coordination of energy production and resource partitioning during anaerobic adaptation. While the wax ester synthesis under hypoxia is well-documented, the regulatory interplay between protein abundance and post-translational modifications (PTMs) remains unexplored. A definitive understanding of this metabolic remodeling is hindered by the lack of high-depth proteomic resources and the fragmented genome annotations, which fail to capture Euglena's proteomic diversity and plasticity. Here, we provide a comprehensive Euglena proteome landscape through advanced LC-MS/MS analysis. By leveraging the recently refined proteome annotation, we identified 9,122 protein groups, 12,027 phospho-peptides, and 3,346 ubiquitinated peptides, establishing a comprehensive Euglena's proteome reference. Our results demonstrate that anaerobic adaptation is characterized by distinct phosphorylation and ubiquitination signatures that often occur independently of changes in global protein abundance, revealing a layer of PTM-mediated control over central metabolism during anaerobic adaptation in Euglena. This study provides a foundational resource that bridges the gap between genomic potential and functional metabolic in Euglena. By resolving the interplay between protein levels and PTM-driven regulation, our work offers a new resource for investigating environmental adaptation and provides a rigorous framework for future metabolic engineering in Euglena.",
-      "authors": "Yosua, Tamaki S, Nishino K, Ezoe A, Minami A, Kim JS, Firdaus ARR, Subroto T, Kosako H, Mochida K.",
-      "journal": "Plant signaling & behavior",
-      "doi": "10.1080/15592324.2026.2720310",
-      "pmid": "42850892",
-      "pmcid": "PMC13660438",
-      "source": "MED",
-      "sourceId": "42850892",
-      "url": "https://doi.org/10.1080/15592324.2026.2720310",
-      "publishedAt": "2026-10-08",
-      "discoveredAt": "2026-10-29T01:22:23.887Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "绿藻 Euglena gracilis 蛋白质组图谱：厌氧响应下的全局、磷酸化和泛素化蛋白质组",
-        "abstractZh": "光合鞭毛虫绿藻（Euglena）表现出显著的代谢灵活性，使其能够在厌氧适应过程中动态协调能量产生和资源分配。虽然缺氧下的蜡酯合成已有详尽记录，但蛋白质丰度与翻译后修饰（PTMs）之间的调控相互作用仍未被探索。缺乏高深度蛋白质组学资源和碎片化的基因组注释阻碍了对这种代谢重塑的明确理解，这些注释未能捕捉绿藻的蛋白质组多样性和可塑性。在此，我们通过先进的 LC-MS/MS 分析提供了全面的绿藻蛋白质组图谱。利用最近完善的蛋白质组注释，我们鉴定了 9,122 个蛋白群、12,027 个磷酸肽和 3,346 个泛素化肽，建立了全面的绿藻蛋白质组参考。我们的结果表明，厌氧适应的特征是独特的磷酸化和泛素化信号，这些信号通常独立于全局蛋白质丰度的变化而发生，揭示了在绿藻厌氧适应期间中心代谢受到 PTM 介导的控制。本研究提供了一个基础资源，弥合了绿藻基因组潜力与功能代谢之间的差距。通过解析蛋白水平与 PTM 驱动调控之间的相互作用，我们的工作为研究环境适应提供了新资源，并为绿藻未来的代谢工程提供了严谨的框架。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Mapping the proteome landscape in Euglena gracilis : global, phospho, and ubiquitin proteomes under anaerobic response.",
-        "sourceAbstract": "The photosynthetic flagellate Euglena gracilis (Euglena) exhibits a remarkable metabolic flexibility, enabling the dynamic coordination of energy production and resource partitioning during anaerobic adaptation. While the wax ester synthesis under hypoxia is well-documented, the regulatory interplay between protein abundance and post-translational modifications (PTMs) remains unexplored. A definitive understanding of this metabolic remodeling is hindered by the lack of high-depth proteomic resources and the fragmented genome annotations, which fail to capture Euglena's proteomic diversity and plasticity. Here, we provide a comprehensive Euglena proteome landscape through advanced LC-MS/MS analysis. By leveraging the recently refined proteome annotation, we identified 9,122 protein groups, 12,027 phospho-peptides, and 3,346 ubiquitinated peptides, establishing a comprehensive Euglena's proteome reference. Our results demonstrate that anaerobic adaptation is characterized by distinct phosphorylation and ubiquitination signatures that often occur independently of changes in global protein abundance, revealing a layer of PTM-mediated control over central metabolism during anaerobic adaptation in Euglena. This study provides a foundational resource that bridges the gap between genomic potential and functional metabolic in Euglena. By resolving the interplay between protein levels and PTM-driven regulation, our work offers a new resource for investigating environmental adaptation and provides a rigorous framework for future metabolic engineering in Euglena.",
-        "sourceFingerprint": "11ecb1d6-1697",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:57:01.266Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 753,
-          "outputTokens": 578,
-          "totalTokens": 1331,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 119,
+      "hitCount": 120,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 71,
+      "hitCount": 72,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 93,
+      "hitCount": 96,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "requests": 0
   },
   "receipts": {
@@ -26409,11 +26315,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-06T03:58:00.428Z",
+    "lastRunAt": "2026-12-07T04:17:52.891Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47605795072"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47748174627"
     },
     "downloadRefresh": {
       "supported": 2,
@@ -26427,17 +26333,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-06T03:58:00.535Z"
+    "completedAt": "2026-12-07T04:17:52.970Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-07",
-    "through": "2026-12-06",
+    "from": "2026-11-08",
+    "through": "2026-12-07",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6381,
+        "hits": 6342,
         "received": 20,
         "eligible": 5,
         "fresh": 2,
@@ -26457,7 +26363,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 27878,
+        "hits": 27968,
         "received": 20,
         "eligible": 1,
         "fresh": 0,
@@ -26466,7 +26372,7 @@
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 32,
+        "hits": 31,
         "received": 20,
         "eligible": 7,
         "fresh": 3,

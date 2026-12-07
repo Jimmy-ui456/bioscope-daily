@@ -2,6 +2,339 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-07",
+      "kind": "public_daily",
+      "date": "2026-12-07",
+      "windowStart": "2026-12-01",
+      "createdAt": "2026-12-07T04:17:26.967Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1021/acssynbio.6c00380",
+          "title": "A Droplet Microfluidic-Based Platform for Enhanced DNA Delivery in Non-Model Organisms.",
+          "abstract": "Expanding genetic engineering beyond model microorganisms is critical to unlocking novel applications in biotechnology, yet the low efficiency of DNA delivery methods, like conjugation, remain a major bottleneck in non-model and environmental microbes. Here, we present an automated, high-throughput droplet microfluidic platform that enhances conjugation by encapsulating donor and recipient microbes in picoliter-scale water-in-oil microdroplets, stabilizing cell-cell contact and DNA transfer. Optimization of incubation time, donor to recipient ratio, and plasmid type yielded over a 100-fold increase in conjugation efficiency compared to conventional methods and enabled delivery of complex DNA libraries in low reaction volumes, demonstrating scalability for pooled plasmid library delivery. We further utilized a synthetic biology circuit for donor removal within microdroplets without antibiotic selection, eliminating the need for host-specific selection markers or engineered auxotrophs. When applied to a soil microbial community, this platform improved community-level conjugation, preserving microbial diversity and enabling the identification of genetically accessible chassis. Collectively, this platform establishes a scalable, generalizable solution for high-throughput DNA delivery in previously inaccessible microbial hosts.",
+          "authors": "Stibelman A, Tran A, Chappell J, Shamoo Y.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.6c00380",
+          "pmid": "43142738",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43142738",
+          "url": "https://doi.org/10.1021/acssynbio.6c00380",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:28.415Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acssynbio.6c00423",
+          "title": "Chimeric Ribosomal RNA Assembly Modules Allow Engineering and Expansion of Ribosome Function.",
+          "abstract": "Engineering the ribosomal RNA (rRNA) sequence is essential for both probing the fundamental mechanisms of protein biosynthesis and expanding the scope of synthetic biology. However, efforts to modify rRNA are often hampered by an incomplete understanding of its complex sequence-function relationships. Here, we use an in vitro ribosome synthesis, assembly, and translation system to investigate whether preserving rRNA secondary structure can guide rRNA engineering. Specifically, we explore the exchange of entire rRNA assembly modules from phylogenetically diverse bacteria into chimeric Escherichia coli ribosomes. We identify several regions, including the 16S rRNA head domain, the 23S rRNA domain V, and helices H37-39, H42-44, and H68-71, that support translation activity when exchanged. Surprisingly, an engineered ribosome containing 230 combined mutations across the 16S and 23S rRNAs retains 65 ± 7% activity as compared to a wild-type ribosome. We further demonstrate the versatility of this structural preservation approach by extending 16S rRNA h44 and 23S rRNA H68 with fluorescent RNA aptamers, successfully integrating new-to-nature functions. We anticipate that this framework will accelerate the study of rRNA sequence-function landscapes and facilitate the evolution of ribosomes with expanded capabilities.",
+          "authors": "Krüger A, Watkins AM, Kim Y, DeFoe A, Jewett MC.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.6c00423",
+          "pmid": "43142358",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43142358",
+          "url": "https://doi.org/10.1021/acssynbio.6c00423",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:28.415Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.jbiosc.2026.11.003",
+          "title": "Converting low-affinity modules into affinity-enhanced binders through rapamycin-induced FRB-FKBP oligomerization.",
+          "abstract": "On-demand control of molecular recognition is crucial for synthetic biology, yet conventional methods often require complex, multi-component genetic tagging. Here, we developed a target-unmodified chemically inducible system that converts low-affinity molecular modules into affinity-enhanced binders through rapamycin-induced FRB-FKBP oligomerization. By fusing low-affinity interaction modules, including histidine residues, a ubiquitin-associated (UBA) domain, and plasma membrane-binding domains, to the FRB-FKBP scaffold, we leveraged oligomerization-induced avidity to significantly enhance the overall binding affinity. Kinetic analyses indicated that this enhancement was primarily driven by a substantial decrease in apparent dissociation rates. This platform enabled the regulation of metal ion recognition, polyubiquitin chain capture, and plasma membrane translocation, as well as the chemical induction of necroptosis-like cell death. In summary, this target-unmodified system provides an effective method for basic biological research and synthetic cellular engineering.",
+          "authors": "Yamagishi M, Isobe M, Inobe T.",
+          "journal": "Journal of bioscience and bioengineering",
+          "doi": "10.1016/j.jbiosc.2026.11.003",
+          "pmid": "43139761",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43139761",
+          "url": "https://doi.org/10.1016/j.jbiosc.2026.11.003",
+          "publishedAt": "2026-12-04",
+          "discoveredAt": "2026-12-06T03:57:33.783Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1038/s41565-026-02336-5",
+          "title": "Programmable extension of β-barrel nanopores enhances analyte retention and resolution.",
+          "abstract": "β-Barrel nanopores underpin single-molecule sensing, yet functional advantages of their length remain largely unexplored. Here we systematically extend the 14-stranded, 5.2-nm β-barrel of staphylococcal α-haemolysin by inserting rationally designed peptide repeats into the extramembrane domain. The elongated variants assemble into extended β-barrel nanopores with estimated barrel lengths of up to 14.2 nm. Structural and functional integrity is confirmed by measurements of single-channel conductance, alternating side-chain orientation, analyte binding and electron microscopy. Barrel extension markedly increases the dwell times of non-translocating analytes, thereby resolving previously indistinguishable analytes. For example, the β-cyclodextrin dwell time increases by ~70-fold with a ~9-nm extension, and event durations for peptides of various lengths increase by up to ~4,000-fold with a ~3-nm extension, thereby enabling detection of peptide modifications. These findings establish nanopore length as a powerful and orthogonal design parameter for controlling molecular transport and interactions. Programmable β-barrel elongation therefore expands the nanopore engineering toolbox for high-resolution sensing, sequencing and synthetic biology applications.",
+          "authors": "He H, Tett JRN, Green FF, Yuan Y, Di L, Sou RC, Bayley H, Thorneywork AL, Qing Y.",
+          "journal": "Nature nanotechnology",
+          "doi": "10.1038/s41565-026-02336-5",
+          "pmid": "43139828",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43139828",
+          "url": "https://doi.org/10.1038/s41565-026-02336-5",
+          "publishedAt": "2026-12-04",
+          "discoveredAt": "2026-12-06T03:57:33.781Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": "cc by",
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biortech.2026.136420",
+          "title": "Clostridium-based co-culture systems for sustainable chemical production from syngas.",
+          "abstract": "Acetogenic Clostridium has emerged as a promising platform for sustainable carbon recycling through syngas fermentation. However, the restricted metabolic capabilities of monocultures constrain carbon conversion efficiency and product diversity. Synthetic co-culture addresses these limitations by integrating complementary metabolisms to improve carbon conversion and expand product spectrum. This review summarizes recent advances in Clostridium-based co-culture systems for syngas bioconversion, covering metabolic interactions, consortium design principles, representative production of value-added chemicals, and engineering strategies for process optimization. Current challenges, including community stability, metabolic coordination, and scale-up production, are also discussed, together with emerging opportunities enabled by systems metabolic engineering, artificial intelligence, and hybrid bioprocesses. These advances provide a foundation for developing robust and scalable microbial consortia and highlight future directions toward industrial low-carbon biomanufacturing.",
+          "authors": "Li X, Xue Z, Yu F.",
+          "journal": "Bioresource technology",
+          "doi": "10.1016/j.biortech.2026.136420",
+          "pmid": "43143207",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43143207",
+          "url": "https://doi.org/10.1016/j.biortech.2026.136420",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:28.118Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.tibtech.2026.11.008",
+          "title": "Customizing functional feed through low-carbon biomanufacturing to promote animal health and growth.",
+          "abstract": "Rising demand for sustainable and functional feed is outpacing the capacity of conventional agriculture, which is constrained by resource inputs and productivity. We report a CO 2 -to-nutraceutical-rich microbial feed platform coupling electrocatalytic CO 2 reduction with microbial biomanufacturing. A two-step electrocatalytic process using nanostructured copper catalysts produced acetate from CO 2 at 55% Faradaic efficiency and 600 mA cm -2 . We reprogrammed the generally recognized as safe yeast Yarrowia lipolytica via multidimensional metabolic engineering to produce resveratrol from acetate, generating strains with tunable resveratrol-to-biomass ratios and uncovering genetic determinants governing heterologous resveratrol biosynthesis. The optimized strain reached 11.68 g/l resveratrol and 117.80 g/l biomass, with 359- to 10 6 -fold higher spatiotemporal productivities than traditional agriculture. Multilevel organoid-mouse-poultry tests demonstrated the practical applicability of resveratrol-rich microbial feed in maintaining health and promoting growth. These results highlight synthetic microorganisms' potential to deliver customized nutrition, offering a sustainable pathway toward next-generation feed systems and a circular bioeconomy.",
+          "authors": "Shi Z, Cui K, Wu D, Xu X, He H, Rong W, Yang Y, Yuan Q, Zhou H, Yao Y, Zhang Z, Yu H, Zhou X, Huang Y, Zhang Z, Li S, Wang H, Yin Y, Zeng J, Wang G.",
+          "journal": "Trends in biotechnology",
+          "doi": "10.1016/j.tibtech.2026.11.008",
+          "pmid": "43139702",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43139702",
+          "url": "https://doi.org/10.1016/j.tibtech.2026.11.008",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-06T03:57:41.359Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/s11538-026-01796-z",
+          "title": "Synergy and Complementarity: The Generative Basis of Chemical Organizations.",
+          "abstract": "Identifying structural features ensuring the persistence of a reaction network is fundamental for understanding the evolution and complexification of biological entities, from origins of life to metabolic engineering. By defining organizations as subsets of species that are closed and self-maintaining, Chemical Organization Theory (COT) shows that organizations enable filtering out the regions of the phase space where attractors can exist. This result and several variants of it open a promising path to study the constitutive, developmental, and adaptive aspects of metabolic and other kinds of complex reaction networks where traditional dynamical systems methods are intractable. Despite various theoretical explorations, current methods to compute the organizations are in general limited to dozens of species/reactions due to unclear combinatorial challenges. In this article we study the problem of generating organizations as non-redundant combinations of smaller components. We first analyze the combinatorial challenges leading to redundant combinations. Second, we identify the minimal building components for non-redundant combinations, called Elementary Reaction Closures (ERC), and characterize them as a hierarchy. Third, we show that all non-redundant generative processes of organizations can be made aggregating ERCs that hold either a synergetic or complementarity relationship. These two notions are novel and open very interesting routes to understand the internal composition of complex metabolisms. We next show that synergies and complementarities scale far more slowly than the structures used in previous combinatorial approaches. By computing these relationships for 438 biological reaction networks from the BioModels and BiGG databases, we obtain that ERCs grow sublinearly with reaction count while the proportion of synergies and complementarities shrinks as networks grow, confirming that larger biological networks achieve persistence through a progressively smaller set of irreducible generative relationships. We do not prescribe algorithms to compute organizations, but discuss how algorithms based on our results could make COT applicable to reaction networks containing thousands of reactions using regular desktop computers.",
+          "authors": "Veloz T, Bassi A.",
+          "journal": "Bulletin of mathematical biology",
+          "doi": "10.1007/s11538-026-01796-z",
+          "pmid": "43137829",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43137829",
+          "url": "https://doi.org/10.1007/s11538-026-01796-z",
+          "publishedAt": "2026-12-04",
+          "discoveredAt": "2026-12-06T03:57:41.371Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.lfs.2026.124823",
+          "title": "Gut microbiota and derived metabolites in acute kidney injury: From pathogenesis to candidate biomarkers.",
+          "abstract": "Aims To evaluate the potential of gut microbiota-related features and metabolites as candidate biomarkers for distinct applications in acute kidney injury (AKI), with emphasis on evidence limitations and renal-clearance confounding. Materials and methods This narrative review synthesized experimental and clinical studies on gut-kidney interactions, organizing microbiota-related findings according to potential applications in risk assessment, injury characterization, prognosis, and treatment-response monitoring. Key findings Experimental studies suggest that elevated indoxyl sulfate may reflect impaired renal excretion rather than increased microbial production. A small cardiac-surgery cohort suggested preoperative risk-prediction value for indole-3-aldehyde (I3A). In experimental AKI models, short-chain fatty acid depletion and opportunistic pathogen expansion have been associated with intestinal barrier dysfunction and immune disturbances. Limited human evidence links circulating trimethylamine N-oxide to AKI-to-CKD progression, although reduced renal clearance complicates interpretation. D-amino acids have primarily been investigated in experimental injury and repair. Microbiota-related features may inform future patient stratification and monitoring of microbiota-targeted interventions, but none has been validated for routine AKI management. Significance Gut microbiota-related features and metabolites represent promising but unvalidated candidate biomarkers for AKI. Interindividual variability, renal-clearance confounding, and insufficient clinical validation remain major barriers. Standardized longitudinal studies integrating multi-omics and machine learning are needed to establish their incremental clinical value and potential contribution to precision AKI management.",
+          "authors": "Liu C, Liu Q, Qiu L, Wang Y, Zhang F, Yu Y, Gao W, Peng F, Zhang Z, Zou X.",
+          "journal": "Life sciences",
+          "doi": "10.1016/j.lfs.2026.124823",
+          "pmid": "43143280",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43143280",
+          "url": "https://doi.org/10.1016/j.lfs.2026.124823",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:47.969Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.watres.2026.127433",
+          "title": "Volumetric flow imaging microscopy to enhance particle characterization.",
+          "abstract": "Flow imaging microscopy (FIM) is an important technology for high-throughput characterization of microscopic particles and microorganisms. However, conventional FIM relies on single-plane imaging (SPI), resulting in out-of-focus particles, reduced measurement precision, and incomplete characterization of irregularly shaped objects extending along the z-axis. To address these limitations, a volumetric flow imaging (VFI) framework was developed and implemented on the portable Autonomous Real-Time Microbial 'Scope (ARTiMiS) platform. This approach captures multiple frames along the z-axis and extracts the highest fidelity image for each particle, which can also be used for single image generation with all particles in focus (i.e., all in focus image) and for three-dimensional reconstruction of irregularly shaped objects. Benchmarking VFI with microspheres, live cells (Chlorella vulgaris), and filamentous cyanobacteria demonstrated increased fraction of particles in focus, reduced variability in particle size measurement, and increased resolvability of elongated particles in comparison to conventional SPI on commercially available FIM technologies. For C. vulgaris, VFI-derived size distributions closely matched curated FlowCam measurements without requiring post-processing to exclude out-of-focus particles. All-in-focus image reconstruction enabled simultaneous visualization of particles distributed across multiple depths and consistently resolved a greater proportion of filamentous structures as compared to SPI. For Aphanizomenon sp., Dolichospermum sp., and Planktothrix agardhii, the SPI approach captured only 84%, 61%, and 58%, respectively, of the total filament length resolved by AIF reconstruction. Beyond image-based characterization, VFI enabled estimation of dynamic particle properties such as sinking velocity and mass density. Application of this framework to C. vulgaris cultures revealed distinct mass-density trajectories under nitrogen-replete and nitrogen-deplete conditions, with cell mass density increasing over time under nitrogen-replete conditions and decreasing under nitrogen deprivation. Collectively, these results establish VFI as a next-generation framework for FIM that expands its analytical capabilities beyond conventional morphometric characterization and provides new opportunities for single-cell-enabled environmental monitoring and biomanufacturing.",
+          "authors": "Khan F, Gincley B, Khan F, Pinto AJ.",
+          "journal": "Water research",
+          "doi": "10.1016/j.watres.2026.127433",
+          "pmid": "43142781",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43142781",
+          "url": "https://doi.org/10.1016/j.watres.2026.127433",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:47.969Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.jbiotec.2026.11.012",
+          "title": "Altered cell-surface properties and squalene recovery without cell disruption in a squalene-overproducing strain of Saccharomyces cerevisiae.",
+          "abstract": "Squalene, a triterpene hydrocarbon synthesized in the sterol biosynthetic pathway, is widely used in cosmetics, vaccine adjuvants, and other applications. Since the current supply largely depends on biological resources such as deep-sea sharks and olives, microbial production platforms are desirable for sustainable squalene production. Although various metabolic engineering strategies using the yeast Saccharomyces cerevisiae have been developed to increase squalene production, the physiology of squalene-overproducing yeast cells remains poorly understood. In this study, we constructed a squalene-overproducing strain (UHSQ) by increasing HMG1 expression and reducing ERG1 expression and investigated the associated cellular changes. Under squalene-accumulating conditions, UHSQ showed increased Congo red sensitivity and an approximately 20% reduction in the cell wall cross-sectional area ratio, as determined by electron microscopy. RNA-seq analysis revealed significant induction of genes normally expressed under anaerobic conditions, including DAN1, PAU2, PAU9, and PAU24. However, DAN1 was not required for the reduction in the cell wall area ratio associated with high-level squalene accumulation. We further showed that a portion of cellular squalene was recovered in the cell-surface fraction and that the amount recovered was increased by disruption of FKS1. We also showed that squalene could be extracted with acetone without prior cell disruption. These findings indicate that squalene-overproducing conditions are accompanied by changes in cell-surface properties and suggest a potential basis for developing simplified methods for squalene recovery from yeast.",
+          "authors": "Joho A, Kagiwada S.",
+          "journal": "Journal of biotechnology",
+          "doi": "10.1016/j.jbiotec.2026.11.012",
+          "pmid": "43139278",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43139278",
+          "url": "https://doi.org/10.1016/j.jbiotec.2026.11.012",
+          "publishedAt": "2026-12-04",
+          "discoveredAt": "2026-12-06T03:57:41.359Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": "cc by",
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1021/acssynbio.6c00380",
+            "doi:10.1021/acssynbio.6c00423",
+            "doi:10.1016/j.jbiosc.2026.11.003",
+            "doi:10.1038/s41565-026-02336-5"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1016/j.biortech.2026.136420",
+            "doi:10.1016/j.tibtech.2026.11.008",
+            "doi:10.1007/s11538-026-01796-z"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1016/j.lfs.2026.124823",
+            "doi:10.1016/j.watres.2026.127433",
+            "doi:10.1016/j.jbiotec.2026.11.012"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-07T04:17:52.891Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47748174627"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 53,
+        "selectedCount": 10,
+        "sectionCount": 3
+      }
+    },
+    {
       "id": "public-daily-2026-12-06",
       "kind": "public_daily",
       "date": "2026-12-06",
@@ -4127,341 +4460,6 @@
         "inputCount": 378,
         "uniqueCount": 378,
         "candidateCount": 25,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-11-23",
-      "kind": "public_daily",
-      "date": "2026-11-23",
-      "windowStart": "2026-11-17",
-      "createdAt": "2026-11-23T03:28:10.558Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.64898/2026.11.20.768213",
-          "title": "Chemolithoautotrophic acidophile phenotyping by measuring metabolic byproduct formation in microplates",
-          "abstract": "Chemolithoautotrophic acidophiles can support several low-pH biotechnologies, but their phenotyping remains limited by throughput and inconsistent methods. This study used an assay to monitor metabolic byproduct formation using absorbance indicators in static, oxic cultures in 96-well microplates. In abiotic experiments, ferric iron and/or pH measurements from 51 microplates containing simulant solutions span total iron concentrations of 0–1 M, pH 0.3–7.0, and incubation temperatures of 4–75 °C. Of these, 30 microplates tested different UV-transparency and gas-permeable membrane configurations. Another 12 microplates tested indicator compatibility with growth media containing ferrous iron and (in)soluble sulfur substrates. Biological experiments measured 438 microplates containing Acidithiobacillus ferrooxidans ATCC 23270, Acidithiobacillus thiooxidans ATCC 19377, or Leptospirillum ferriphilum DSM 14647 with chemical additives across 1,400 concentration conditions, yielding 142,038 time-course points, including abiotic controls. Measurements of apparent substrate oxidation and/or growth from 96 culture tubes and 99 shake flasks provide context for microplate observations. The miniaturized assay and this dataset may be useful for microbiology, (critical-mineral) biotechnology development, and synthetic biology.",
-          "authors": "Dailey DA, Herishko MA, Wang W, Murray LN, Bavaresco ST, Banta S.",
-          "journal": "预印本平台",
-          "doi": "10.64898/2026.11.20.768213",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1373816",
-          "url": "https://doi.org/10.64898/2026.11.20.768213",
-          "publishedAt": "2026-11-21",
-          "discoveredAt": "2026-11-22T03:11:59.252Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109103",
-          "title": "Redesigning the bacterial envelope: Multi-layered genetic strategies for outer membrane vesicle production.",
-          "abstract": "Bacterial outer membrane vesicles (OMVs) are promising nanoplatforms for therapeutics, vaccines, and bioengineering; however, their industrial translation is constrained by low native yields and strain-dependent heterogeneity. Although static genetic knockouts can enhance vesicle shedding, they often provoke envelope fragility, premature cell lysis, and downstream contamination-creating a severe trade-off between vesicle yield and host cellular fitness. This review systematically outlines genetic strategies to optimise OMV yield, cargo selectivity, and biosafety across four biophysical dimensions: outer membrane layer remodelling, periplasmic waste accumulation and turgor stress, outer membrane-peptidoglycan tether disruption, and multi-layered combinatorial engineering. For each dimension, the molecular mechanisms, comparative merits, and operational bottlenecks are analysed alongside representative biomedical and industrial applications. Finally, we discuss autonomous dynamic circuits for mitigating yield-fitness trade-offs and the prospective role of artificial intelligence (AI)-guided systems design, which remains contingent on suitable datasets and experimental validation. We further consider chassis diversification and standardised orthogonal phenotyping as complementary directions for advancing OMV biomanufacturing. Harnessing these integrated synthetic biology toolkits may facilitate the development of robust and scalable OMV biomanufacturing platforms.",
-          "authors": "Lee JY, Yang IS, Yoo SM.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109103",
-          "pmid": "43064264",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43064264",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109103",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-22T03:11:59.253Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1128/spectrum.01261-26",
-          "title": "Assessing soluble and insoluble calcium sources for growth, biofilm formation, and biomineralization in Bacillus subtilis .",
-          "abstract": "Biofilms formed by soil microbes hold immense potential for bioremediation, carbon dioxide sequestration, and the development of sustainable cementitious materials. However, quantifying the complex temporal coupling among bacterial growth, extracellular matrix (ECM) production, and mineralization dynamics remains challenging because these processes are inherently non-linear and high-throughput assays introduce signal noise. To address this, we utilized an automated kinetic framework to evaluate the biomineralization competence of Bacillus subtilis under varying calcium regimes. Our results demonstrate that calcium carbonate promotes microbial growth as effectively as soluble calcium acetate, indicating that B. subtilis actively solubilizes the crystalline powder. Despite this growth efficacy, calcium carbonate was an inadequate source for macro-calcite production compared to organic salts. By quantifying expression from the sinI promoter, which initiates SinI production to activate matrix synthesis, we suggested that calcium-acetate-driven ECM expression significantly enhances the structural template required for robust biomineralization. Kinetic expression analysis and consolidation assays indicate that overproduced ECM partially mitigates crystalline calcite growth defects, offering a baseline for utilizing mineral-rich construction waste.IMPORTANCEBiomineralization in Bacillus subtilis has been studied as a potential avenue for developing engineered living materials (ELMs). However, organic calcium salts, such as calcium acetate and calcium lactate, typically yield higher bioconversion efficiencies than certain inorganic sources often used in construction. This advantage has been largely attributed to the metabolic utilization of the organic anion as a carbon source, thereby promoting local alkalinity. Here, our experiments indicate that this limitation is influenced by structural and regulatory constraints rather than purely chemical barriers. Moreover, we explored a targeted synthetic biology approach to address this by genetically decoupling matrix production from native environmental sensing, thereby engineering strains with increased matrix production that can partially overcome the limitations of non-inductive substrates. This approach can contribute to sustainable construction technologies, moving toward actively programmed ELMs.",
-          "authors": "Tchelet D, Nahami A, Ioshpe A, Murugan PA, Lapsker I, Dorfan Y, Kolodkin-Gal I.",
-          "journal": "Microbiology spectrum",
-          "doi": "10.1128/spectrum.01261-26",
-          "pmid": "43062015",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43062015",
-          "url": "https://doi.org/10.1128/spectrum.01261-26",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-21T03:59:20.380Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.21203/rs.3.rs-11374334/v1",
-          "title": "The Signal Peptide-like Sequence SP DrwH Mediates Membrane Targeting of DrwH and Confers Heterologous Toxicity toward the Escherichia coli Cell Envelope",
-          "abstract": "Abstract The subcellular localization of bacterial proteins depends on targeting sequences such as signal peptides. Whether signal peptide‑like motifs can be recognized to exert biological functions across species remains poorly understood. Here we characterized SP DrwH , an N‑terminal signal peptide‑like sequence of hydrophobic protein DrwH from Deinococcus radiodurans . Recombinant Escherichia coli BL21 strains producing full‑length DrwH, SP DrwH ‑deleted ΔSP mutant and their EGFP fusions were constructed for heterologous overexpression. Bioinformatic analysis predicted that conserved SP DrwH folds into an amphipathic α‑helix. Confocal microscopy verified that SP DrwH mediates DrwH targeting to the E. coli cell envelope. Full‑length DrwH triggered sequential outer‑to‑inner membrane disruption and severe host cytotoxicity, whereas the ΔSP mutant showed negligible damage phenotypes. Our results demonstrate that SP DrwH acts as a functional heterologous membrane‑targeting signal and confers DrwH‑associated cytotoxicity toward the bacterial cell envelope. This work expands our understanding of cross‑host recognition of extremophile‑derived targeting elements and inspires the development of minimal synthetic‑biology membrane‑targeting tools. Our findings lay a solid foundation for further mechanistic investigations of signal peptide‑like motifs from radiation‑resistant microorganisms.",
-          "authors": "Tang N, Liang Z, Yang H, Fu Q, Lai J, Li H, Zhang Y, Zhou Z, Jiang S.",
-          "journal": "预印本平台",
-          "doi": "10.21203/rs.3.rs-11374334/v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1372765",
-          "url": "https://doi.org/10.21203/rs.3.rs-11374334/v1",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-21T03:59:20.380Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1093/plphys/kiag876",
-          "title": "Moss is more: The moss Physcomitrium patens as an ideal chassis for plant synthetic biology.",
-          "abstract": "Physcomitrium patens, commonly known as the spreading earthmoss or Physco, has gained increasing attention as a chassis for synthetic biology in plants. This review explores its advantages over flowering plants traditionally used more often for biotechnology, such as Arabidopsis thaliana and maize, including shorter life cycles and ease to handle experimentally, being haploid, and much higher efficiency for integration of transgenes into its genome by homologous recombination. In addition, Physco's ability to maintain episomes also introduces an additional possibility for transgene expression and manipulation. With these advantageous traits, Physco has already been used for synthetic genomes, recombinant protein production, metabolic engineering and artificial organelle engineering. These applications have been enabled by various toolkits developed for construction of transformation cassettes, DNA and RNA editing, as well as different reporters to allow microscopy imaging or quantification of gene expression. While Physco does have limitations, such as its high number of duplicated genes which can present issues when tweaking of native genes is involved, these certainly do not prevent Physco becoming a useful synthetic biology model for further applications on Earth and future space explorations.",
-          "authors": "Wolters R, Tse SW, Lloyd JPB.",
-          "journal": "Plant physiology",
-          "doi": "10.1093/plphys/kiag876",
-          "pmid": "43063008",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43063008",
-          "url": "https://doi.org/10.1093/plphys/kiag876",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-22T03:11:59.253Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s00775-026-02183-8",
-          "title": "Structure and function of iron-sulfur cluster enzymes used in isoprenoid biosynthesis.",
-          "abstract": "Bioproducts and bioplastics produced from microbes provide a sustainable alternative to fossil fuel derived products. In particular, isoprenoids are chemically suitable for production of various value-added products as well as biofuel as an alternative to fossil fuel derived products. Isoprenoid precursors are synthesized through the mevalonic acid pathway or the methyl erythritol phosphate pathway. Iron sulfur cluster containing enzymes IspG (4-hydroxy-3-methylbut-2-enyl diphosphate synthase) and IspH (4-hydroxy-3-methylbut-2-enyl diphosphate reductase) are the key bottleneck steps in the metabolic engineering of the methyl erythritol phosphate pathway for production of isoprenoid precursors. In this mini review, we summarize the previous reports on the structure and catalytic activity of both IspG and IspH enzymes. We also briefly describe on the biotechnological potential of these iron sulfur cluster containing enzymes of the methyl erythritol phosphate pathway.",
-          "authors": "Misra J, Arora P, Mishra S, Lal PB, Sharma A, Sah B.",
-          "journal": "Journal of biological inorganic chemistry : JBIC : a publication of the Society of Biological Inorganic Chemistry",
-          "doi": "10.1007/s00775-026-02183-8",
-          "pmid": "43055966",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43055966",
-          "url": "https://doi.org/10.1007/s00775-026-02183-8",
-          "publishedAt": "2026-11-19",
-          "discoveredAt": "2026-11-21T03:59:20.453Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109100",
-          "title": "Enzymatic strategies for PET valorization: Advances in discovery, engineering, and cyanobacterial chassis development.",
-          "abstract": "The global accumulation of plastic waste has intensified the need for sustainable technologies capable of replacing conventional mechanical and chemical recycling. During the past decade, enzymatic plastic biodegradation has rapidly evolved from the identification of individual depolymerases to an interdisciplinary research field integrating environmental microbiology, artificial intelligence, protein engineering, systems biology, and synthetic biology. Despite remarkable progress, current research remains largely fragmented, with enzyme discovery, catalytic optimization, and downstream plastic valorization often being developed independently, thereby limiting the establishment of integrated plastic biomanufacturing platforms. In this review, we critically synthesize advances in plastic-degrading enzymes, covering meta-omics and AI-assisted enzyme discovery, protein engineering strategies that improve catalytic efficiency, thermostability, and substrate specificity, and metabolic engineering approaches for assimilating plastic-derived monomers into value-added products. Rather than viewing these advances as separate research directions, we propose an integrated biotechnology framework that connects environmental enzyme mining, AI-driven protein engineering, microbial metabolic rewiring, and photosynthetic cell factories into a unified plastic-to-product strategy. Recent progress in heterologous protein secretion and metabolic engineering in cyanobacteria supports the continued exploration of solar-powered microbial platforms; however, complete PET-to-product bioconversion in cyanobacteria remains conceptual and has not yet been experimentally demonstrated. We anticipate that the convergence of multi-omics, artificial intelligence, enzyme engineering, and synthetic biology will shift the field from improving individual plastic-degrading enzymes toward constructing complete microbial plastic bioconversion systems, thereby accelerating the realization of a sustainable circular plastic bioeconomy.",
-          "authors": "Zhang J, Yang Q, Chen H, Wang Q.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109100",
-          "pmid": "43044896",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43044896",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109100",
-          "publishedAt": "2026-11-18",
-          "discoveredAt": "2026-11-19T15:27:31.950Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.21203/rs.3.rs-11472297/v1",
-          "title": "A validated sfGFP fluorescence assay to monitor Escherichia coli extract productivity for cell- free biomanufacturing",
-          "abstract": "Abstract Cell-free protein synthesis represents a rapidly developing class of manufacturing technologies reported to enable rapid, scalable, decentralized, and versatile protein production for drug products. However, the batch-to-batch variability of the cell extract raw material used for the cell-free reaction may affect the production consistency and product quality. Therefore, we developed and validated an in vitro superfolder green fluorescent protein (sfGFP) productivity assay to quantify and compare the protein-synthesis output of Escherichia coli (E. coli) –derived cell extract batches for suitability prior to their use in establishing a cell-free manufacturing platform. Here, we report a validated quantitative fluorometric assay that is fit-for-purpose for monitoring batch-to-batch variation in extract productivity. This method was evaluated following International Council for Harmonisation (ICH) Q2(R2) and Q14 guidelines to support reproducibility and comparability across laboratories. Assay performance was assessed for specificity, linearity, limit of detection, limit of quantitation, accuracy, robustness, and precision. The assay exhibited a working range of (6.25 to 200) mg/L for sfGFP produced by the cell free reaction with linearity (R² ≥ 0.99) and intermediate precision ( in vitro sfGFP assay to characterize extract productivity and to inform strategies for monitoring extract performance in E. coli cell-free manufacturing workflows.",
-          "authors": "Huang B, Kohnhorst C, Houchens T, Petrovskaya S, Ortega-Rodriguez U, Pritts JD, Pedras-Vasconcelos J, Flores M, Lynch P, Rao VA, McWilliams IL, Faison T, Zidan Y, Piorino F, Romantseva EF, Strychalski E, Lee J, Rhea K, Cole S, Ju T, Biel TG.",
-          "journal": "预印本平台",
-          "doi": "10.21203/rs.3.rs-11472297/v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1373795",
-          "url": "https://doi.org/10.21203/rs.3.rs-11472297/v1",
-          "publishedAt": "2026-11-21",
-          "discoveredAt": "2026-11-22T03:11:59.260Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1038/s44161-026-00914-3",
-          "title": "Fermentable dietary fiber controls blood pressure by lowering large intestinal pH and activating the proton-sensing receptor GPR65.",
-          "abstract": "High blood pressure (BP) is the most common cause of death globally due to increased risk of cardiovascular disease. Fermentable dietary fibers regulate BP through gut microbial production of short-chain fatty acids (SCFAs), acidic metabolites. How SCFAs regulate BP remains unclear. Here we show that, in a phenome-wide association study, the proton-sensing G protein-coupled receptor GPR65 gene is associated with human hypertension and cardiorenal phenotypes. Fermentable dietary fibers, delivered as a type 2 resistant starch (RS2), regulated luminal and interstitial tissue pH in the large intestine through gut microbial SCFA production in mice. High RS2 intake reduced pH, increased cAMP production via GPR65 signaling and CREB phosphorylation, and restricted the release of pro-hypertensive inflammatory cytokines by CD8 + T cells. Gpr65 -/- mice spontaneously developed hypertension, cardiac and renal hypertrophy, and fibrosis. The benefits of a high-RS2 diet, which prevented these effects, were reduced in Gpr65 -/- mice. Adoptive transfers revealed that GPR65 deficiency in CD8 + T cells explained this phenotype.",
-          "authors": "Xie L, R Muralitharan R, Dinakis E, Antonacci S, Leung KC, McArdle Z, Mirabito Colafella K, Nakai M, Paterson M, Peh A, Jama HA, Salimova E, Anderson D, Barbaro-Wahl A, Knezic A, Ang C, Alam MJ, Yap YA, Creek DJ, Robert R, O'Donnell JA, Mackay CR, Marques FZ.",
-          "journal": "Nature cardiovascular research",
-          "doi": "10.1038/s44161-026-00914-3",
-          "pmid": "43064734",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43064734",
-          "url": "https://doi.org/10.1038/s44161-026-00914-3",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-22T03:11:59.260Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1039/d6np00031b",
-          "title": "Construction of cell factories, and multi-enzymatic and chemoenzymatic cascades to enable the efficient production of alkaloids.",
-          "abstract": "Covering: up to 2025Alkaloids constitute an invaluable reservoir for pharmaceutical discovery. However, their therapeutic development has long been constrained by the inefficiencies of plant extraction, as well as the economic impracticality of total chemical synthesis. In recent years, biomanufacturing has emerged as a transformative paradigm, enabling sustainable and scalable access to these complex molecules. This review provides an overview of the pivotal advances in alkaloid biosynthesis, delineated across de novo biosynthesis in prokaryotic and eukaryotic systems, concise multi-enzyme cascades, and chemoenzymatic synthesis. By discussing these pioneering examples, analyzing the strategic lessons, inherent limitations, and corresponding solutions for these platforms, this review illuminates how synthetic biology and biocatalysis are collectively reshaping the landscape of alkaloid production and paving the way for their expanded pharmaceutical applications.",
-          "authors": "Yuan Z, Liu H, Li F, Xiong Q, Liu S, Gao Y, Rao Y.",
-          "journal": "Natural product reports",
-          "doi": "10.1039/d6np00031b",
-          "pmid": "42578823",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "42578823",
-          "url": "https://doi.org/10.1039/d6np00031b",
-          "publishedAt": "2026-11-18",
-          "discoveredAt": "2026-11-19T15:27:31.950Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.64898/2026.11.20.768213",
-            "doi:10.1016/j.biotechadv.2026.109103",
-            "doi:10.1128/spectrum.01261-26",
-            "doi:10.21203/rs.3.rs-11374334/v1"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1093/plphys/kiag876",
-            "doi:10.1007/s00775-026-02183-8",
-            "doi:10.1016/j.biotechadv.2026.109100"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.21203/rs.3.rs-11472297/v1",
-            "doi:10.1038/s44161-026-00914-3",
-            "doi:10.1039/d6np00031b"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-11-23T03:28:24.232Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "workflow_dispatch",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/45106137778"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 368,
-        "uniqueCount": 368,
-        "candidateCount": 31,
         "selectedCount": 10,
         "sectionCount": 3
       }
