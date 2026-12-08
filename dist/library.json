@@ -1,8 +1,167 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-07T04:17:52.891Z",
+  "fetchedAt": "2026-12-08T08:14:36.278Z",
   "papers": [
+    {
+      "id": "doi:10.1021/acs.jafc.6c13551",
+      "title": "Breaking the Activity-Thermostability Trade-Off: Rational Engineering of Prenyltransferase AmbP1 for Dual-Performance Enhancement.",
+      "abstract": "Natural prenyltransferases feature an inherent trade-off between catalytic activity and thermostability, limiting green biomanufacturing of high-value prenylated phenolics. Herein, we engineered prenyltransferase AmbP1 via an integrated semirational strategy combining high-throughput fluorescence screening, computational prediction, deep learning-aided kinetic forecasting, and molecular dynamics simulation. Two variants M9 and M10 broke this trade-off, with thermostability elevated by over 20 °C and catalytic efficiency improved 1.58-fold versus wild-type AmbP1. Mechanistically, rationally introduced disulfide bonds, tuned surface electrostatic potential, and enlarged substrate channels rigidified protein conformation, synchronously boosting catalysis and thermal resistance. This work offers a robust engineering paradigm to overcome enzymatic performance antagonism and advances scalable green biosynthesis of functional phenolics.",
+      "authors": "Huang Y, Wen L, Wang J, Chen J, Li Y, Wang H, Yang B.",
+      "journal": "Journal of agricultural and food chemistry",
+      "doi": "10.1021/acs.jafc.6c13551",
+      "pmid": "43145940",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43145940",
+      "url": "https://doi.org/10.1021/acs.jafc.6c13551",
+      "publishedAt": "2026-12-07",
+      "discoveredAt": "2026-12-08T08:13:29.466Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/anie.1208907",
+      "title": "Chemical Control of Formation and Function in Engineered Living Materials.",
+      "abstract": "Engineered living materials (ELMs) integrate living cells with biogenic or abiotic material architectures to enable sensing, adaptation, regulation, and biomanufacturing. In recent years, chemically governed processes at cell-material interfaces have emerged as powerful drivers of ELM formation, enabling living cells to assemble within, remodel, and functionalize abiotic material architectures. In this review, we examine ELMs as chemically coupled systems in which microbial metabolic chemistry, abiotic material chemistry, and bio-abiotic interfacial chemistry translate molecular-level events into material formation and life-like functions. For ELM formation, we move beyond the simple distinction between bio-ELMs and hybrid-ELMs and classify formation modes according to the extent of microbial participation in matrix construction, including material-dominated hybrid-ELMs, interface-mediated hybrid-ELMs, microbe-assisted hybrid-ELMs, and bio-ELMs. For ELM function, we classify functional behaviors according to the primary object being transformed, including information states in perception, material states in adaptation, local microenvironments in regulation, and matter or energy states in biomanufacturing. By connecting the chemical processes of material formation with those governing functional outputs, this framework highlights the opportunities and challenges for developing chemically programmable living materials.",
+      "authors": "Yang Z, Li S, Hu J, Wang J, Zhong R, Yu Z.",
+      "journal": "Angewandte Chemie (International ed. in English)",
+      "doi": "10.1002/anie.1208907",
+      "pmid": "43146591",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43146591",
+      "url": "https://doi.org/10.1002/anie.1208907",
+      "publishedAt": "2026-12-07",
+      "discoveredAt": "2026-12-08T08:13:29.465Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1007/s11684-026-1254-7",
+      "title": "Oncolytic viruses in cancer treatment: mechanisms, clinical progress, and future perspectives.",
+      "abstract": "Oncolytic virotherapy has emerged as a promising strategy for cancer treatment by harnessing the natural ability of viruses to selectively infect and lyse tumor cells while sparing normal tissues. Beyond direct oncolysis, oncolytic viruses (OVs) reshape the tumor immune microenvironment to stimulate systemic antitumor immunity. This review outlines the development and current progress of OVs, highlighting major viral platforms such as herpes simplex virus, adenovirus, vaccinia virus, and reovirus. Genetic engineering has enhanced viral selectivity, replication efficiency, and immunogenicity, while preclinical and clinical studies demonstrate that OVs can induce durable tumor regression and synergize with immune checkpoint inhibitors and adoptive cell therapies. Mechanistic insights into OV-host interactions have guided the rational design of combination strategies. Despite challenges in systemic delivery, antiviral immunity, and safety optimization, advances in synthetic biology and immune modulation are expected to accelerate clinical translation and establish oncolytic virotherapy as a key component of next-generation cancer immunotherapy.",
+      "authors": "Xia L, Tu C, Shen Y, Liang T.",
+      "journal": "MedScience",
+      "doi": "10.1007/s11684-026-1254-7",
+      "pmid": "43145236",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43145236",
+      "url": "https://doi.org/10.1007/s11684-026-1254-7",
+      "publishedAt": "2026-12-07",
+      "discoveredAt": "2026-12-08T08:13:29.428Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1128/aem.00491-25",
+      "title": "Production of diverse retinal analogs in engineered Escherichia coli through promiscuous carotenoid cleavage by Blh.",
+      "abstract": "Retinal and its analogs are high-value apocarotenoids, serving as the chromophores of rhodopsins and as precursors to pharmaceutical retinoids. While microbial production of retinal via β-carotene cleavage is now well established, microbial routes to structurally diverse retinal analogs remain largely unexplored, as production has focused almost exclusively on β-carotene as the substrate. Blh, a bacterial carotenoid cleavage enzyme widely used for microbial retinal production, was first identified in microbial rhodopsin gene clusters and has been assumed to act primarily on β-carotene. In this study, we demonstrate a pathway engineering approach in Escherichia coli for the biosynthesis of diverse retinal analogs through promiscuous carotenoid cleavage of Blh. While initial co-expression of Blh with carotenoid pathway genes often resulted in the production of retinal (by cleavage of β-carotene intermediate), we found that by optimizing the expression level of Blh, carotenoids, such as astaxanthin or canthaxanthin, were cleaved efficiently. Structure-guided engineering of Blh, informed by its predicted substrate-binding cavity, further improved the cleavage of zeaxanthin. This expanded catalytic activity suggests that Blh can serve as a versatile biocatalyst for the production of diverse retinal analogs, potentially yielding compounds with a range of biological activities. Furthermore, our findings raise the possibility of diverse biological roles for these enzymes in their native biological contexts.IMPORTANCEThis study demonstrated the successful biosynthesis of a diverse array of retinal analogs in engineered Escherichia coli through the heterologous expression of Blh, a β-carotene cleavage dioxygenase, together with several carotenoid pathways. Careful design of the Blh expression construct enabled modulation of retinoid proportions in the engineered pathway. This work uncovers previously unrecognized substrate promiscuity of Blh, revealing its capacity to accept carotenoids beyond β-carotene as substrates. For the first time, the predicted structure of Blh revealed the enzyme's substrate cavity. Rational engineering by amino acid substitution designed to expand the cavity enabled the improved cleavage of hydroxylated carotenoids. These findings open new avenues for both fundamental research and biotechnological applications and have the potential to impact the microbial production of valuable retinoids.",
+      "authors": "Furubayashi M.",
+      "journal": "Applied and environmental microbiology",
+      "doi": "10.1128/aem.00491-25",
+      "pmid": "43146984",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43146984",
+      "url": "https://doi.org/10.1128/aem.00491-25",
+      "publishedAt": "2026-12-07",
+      "discoveredAt": "2026-12-08T08:13:29.465Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1080/14786419.2026.2772065",
+      "title": "Ergot alkaloids in the convolvulaceae- Periglandula symbiosis : integrating biosynthesis, evolution, ecology and multi-omics for future biotechnological applications.",
+      "abstract": "Ergot alkaloids have been used in various medical systems for hundreds of years. The peptide alkaloid ergotamine and its derivatives such as ergonovine and methylergonovine are used in the treatment of migraine, female infertility, and haemorrhage. The nootropic drugs Hydergine, Bromocriptine and Nicergoline are derived from ergot and popularly known as Smart drugs, used to improve cognitive function and memory and for the treatment of behavioural disorders in adults. Furthermore, the ergot alkaloids showed potential effects in the treatment of Parkinson's disease, Alzheimer's disease, dementia, hyperprolactinaemia, type II diabetes and cancer. The ergot alkaloid synthesising capacity completely resides within the clavicipitaceous epibiotic fungus associated with Convolvulaceae species. Over the past two decades, substantial evidence has emerged proving the presence of obligate mutualistic symbiosis between the epibiotic fungi of the genus Periglandula and the members of the family Convolvulaceae ultimately responsible for the production of ergot alkaloids in these plant species. The present study critically reviewed the existing findings regarding the taxonomy and evolution of Periglandula, chemical diversity of ergot alkaloids among the host species, ecological significance of the plant- fungal symbiosis, and therapeutic potential of the ergot alkaloids. Moreover, the review also discusses the recent findings regarding the newly characterised Periglandula species, advances in metabolomic profiling and future prospects, including synthetic biology, genome mining, and biotechnological application of novel ergoline compounds.",
+      "authors": "Biswal B, Jena B, Acharya L.",
+      "journal": "Natural product research",
+      "doi": "10.1080/14786419.2026.2772065",
+      "pmid": "43144598",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43144598",
+      "url": "https://doi.org/10.1080/14786419.2026.2772065",
+      "publishedAt": "2026-12-06",
+      "discoveredAt": "2026-12-08T08:13:29.429Z",
+      "topics": [
+        "synthetic",
+        "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1038/s41467-026-80023-8",
+      "title": "Powering next-generation synthetic biology by de novo protein design.",
+      "abstract": "Synthetic biology is moving beyond the repurposing and reconfiguration of natural components toward the design and construction of programmable biological systems from first principles. De novo protein design supports this transition by enabling proteins with defined structures and functions. Here, we propose a hierarchical framework in which designed proteins function across input, processing, actuator, and infrastructure layers, mediating molecular recognition, signal processing, cellular control, and spatial organization. This framework organizes designed proteins by system-level role and connectivity, clarifying their integration into cellular information processing and architecture. We review advances, design principles, and challenges in reliability, validation, and system-level integration.",
+      "authors": "Li Z, Ma D, Ledesma-Amaro R, Chen J, Lv X, Liu L.",
+      "journal": "Nature communications",
+      "doi": "10.1038/s41467-026-80023-8",
+      "pmid": "43145113",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43145113",
+      "url": "https://doi.org/10.1038/s41467-026-80023-8",
+      "publishedAt": "2026-12-06",
+      "discoveredAt": "2026-12-08T08:13:29.429Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1021/acssynbio.6c00380",
       "title": "A Droplet Microfluidic-Based Platform for Enhanced DNA Delivery in Non-Model Organisms.",
@@ -264,7 +423,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by-nc",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -291,6 +450,33 @@
       "isRetraction": false,
       "readingScope": "仅题录",
       "license": "cc by-nc-nd",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.20944/preprints202612.0588.v1",
+      "title": "Molluscan Bioactive Compounds in Drug Discovery: from Molecular Mechanisms to Precision Therapeutics",
+      "abstract": "Molluscs are a phylogenetically diverse and chemically rich group of organisms that provide an important source of structurally novel bioactive compounds with considerable pharmacological relevance. In response to ecological pressures, their specialised metabolic adaptations enable the production of secondary metabolites with anti-inflammatory, antimicrobial, antioxidant, immunomodulatory, and anticancer properties. These compounds include brominated indoles, conotoxins, polyunsaturated fatty acids, and bioactive peptides. Their therapeutic potential arises from their ability to influence important biological processes, including NF-κB-mediated inflammatory signalling, microbial membrane integrity, oxidative-stress responses, and ion-channel regulation. Despite promising in vitro findings, translation remains limited by methodological constraints, including the use of crude extracts, incomplete compound characterisation, and a lack of standardised extraction procedures. The limited availability of pharmacokinetic data, safety assessments, in vivo studies, and clinical investigations also makes it difficult to establish therapeutic efficacy. In addition, the relationship between contemporary biochemical evidence and traditional ethnomedical applications remains insufficiently explored. Addressing these limitations will require integrated approaches involving metabolomics, omics based elucidation of biosynthetic pathways, and high resolution analytical techniques. Sustainable biotechnological strategies, including aquaculture and synthetic biology, will also be important for conserving natural resources and enabling scalable production. Overall, molluscs represent a promising but underexplored resource for medicinal applications. Interdisciplinary research is needed to translate their biochemical diversity into therapeutic agents suitable for clinical development. We will attempt to compile some information about molluscan bioactive compounds and their applications to medicine, particularly precision medicine, in this review.",
+      "authors": "Saha R, Dutta SM.",
+      "journal": "预印本平台",
+      "doi": "10.20944/preprints202612.0588.v1",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1386317",
+      "url": "https://doi.org/10.20944/preprints202612.0588.v1",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-08T08:13:29.429Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
       "version": null,
       "collection": "Europe PMC"
     },
@@ -913,7 +1099,7 @@
       "id": "doi:10.64898/2026.11.30.770293",
       "title": "Generalizable biosensor design using multidrug regulators as versatile scaffolds",
       "abstract": "Genetically encoded small-molecule biosensors underpin a wide range of synthetic biology applications. Their applications are limited by the time required for typical evolution campaigns and the lack of generalizability to other chemical targets. Here we characterize two bacterial multidrug regulators, RamR and MtrR, as broadly binding and evolvable biosensor scaffolds. We profiled their response to over 3,000 diverse pharmaceuticals, defining the chemical landscape accessible to each protein. Using this dataset, we benchmarked four classes of computational approaches for predicting compound response from chemical structure: structure-based co-folding, similarity in fingerprint and learned-embedding space, classical supervised learning, and a deep learning model. To map the mutational space available for engineering, we assessed over 10⁶ binding-pocket variants for each regulator and identified the substitutions that disrupt DNA binding. A single round of evolution identified biosensors that improved in sensitivity and/or selectivity for 13 chiral drug targets from RamR, and 8 steroid targets and 1 chiral drug target from MtrR. From RamR, we identified enantioselective biosensors for both enantiomers of praziquantel, bupivacaine, ketamine, and vesamicol and enantioselective sensors for only one enantiomer of citalopram, omeprazole, and tomoxetine. From MtrR, improvements were concentrated in sensitivity towards steroids, with improved variants for formestane, androstenedione, exemestane, boldione, ethinyl estradiol, 16-epiestriol, estradiol, estriol, and an enantioselective biosensor for R-Bay-K-8644. Our methods present RamR and MtrR as two complementary scaffolds for biosensor engineering and establish a route towards a broader panel of promiscuous, highly evolvable scaffolds for chemical-agnostic biosensor design.",
-      "authors": "Zhao NN, Funk J, Gazizov A, Silver PA, d'Oelsnitz S.",
+      "authors": "Zhao N, Funk J, Gazizov A, Silver PA, d’Oelsnitz S.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.11.30.770293",
       "pmid": null,
@@ -1043,7 +1229,7 @@
     {
       "id": "doi:10.64898/2026.12.01.768171",
       "title": "Two-stage Dynamic Control Enabled by Computationally Designed Nanobody Based Enzyme Inhibitors",
-      "abstract": "Two-stage dynamic metabolic regulation optimizes biosynthesis by decoupling growth from product synthesis, but current abundance-based controls lack fine resolution and portability. To address this, we report a protein-level regulatory strategy using computationally designed nanobodies (VHHs) as enzyme inhibitors to modulate catalytic activity directly without altering protein abundance. Using glucose 1-dehydrogenase (Gdh) as a model system in E. coli, candidate VHHs targeting key functional epitopes (substrate, catalytic, and cofactor sites) were generated via the RFantibody framework and prioritized through in silico molecular dynamics and energetic ranking. Nine lead candidates were successfully expressed and tested. The top VHH effectively replaced abundance-based control, enabling equivalent two-stage production of myo-inositol in 2-stage microfermentations. This work establishes a versatile, programmable framework for direct enzymatic control with broad applications in metabolic engineering.",
+      "abstract": "Two-stage dynamic metabolic regulation optimizes biosynthesis by decoupling growth from product synthesis, but current abundance-based controls lack fine resolution and portability. To address this, we report a protein-level regulatory strategy using computationally designed nanobodies (VHHs) as enzyme inhibitors to modulate catalytic activity directly without altering protein abundance. Using glucose 1-dehydrogenase (Gdh) as a model system in E. coli , candidate VHHs targeting key functional epitopes (substrate, catalytic, and cofactor sites) were generated via the RFantibody framework and prioritized through in silico molecular dynamics and energetic ranking. Nine lead candidates were successfully expressed and tested. The top VHH effectively replaced abundance-based control, enabling equivalent two-stage production of myo -inositol in 2-stage microfermentations. This work establishes a versatile, programmable framework for direct enzymatic control with broad applications in metabolic engineering.",
       "authors": "Kim Y, Sarkar P, Yeo C, Golovsky M, Lynch MD.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.12.01.768171",
@@ -1065,6 +1251,43 @@
       "license": null,
       "version": null,
       "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acsabm.6c01317",
+      "title": "Biomimetic Nanosystems as Emerging Catalysts for Translational Innovation in Healthcare.",
+      "abstract": "Biomimetic nanosystems are engineered platforms at the nanoscale range that emulate selected structural and compositional features to reproduce their advantageous interactions with the complex biological environments. These systems, inspired by the biological cell membrane(s), have emerged as a promising technology with a variety of biomedical applications. However, they are still in their early stage of clinical development. Biomimetic nanosystems may be produced by incorporating the desired nanoparticles into synthesized membrane(s). Such nanosystems exhibit greater immunocompatibility, immune evasion, and extended circulation times. Therefore, this study examines the latest advancements in the design and engineering of biomimetic nanosystems, focusing on membrane insertion/integration, hybridization, surface functionalization and modification, and metabolic engineering that could enhance the multifunctionality, hybrid membrane engineering, stimulus-responsive behavior, and scalability of these systems. The unique characteristics of these nanosystems have been investigated and applied in various fields, including medicine delivery, vaccine research, antidote(s) manufacturing, imaging, and sensing, which are critically discussed. Furthermore, this review has summarized the practical challenges related to translation, such as stability, reproducibility, functionality, regulatory complexity, and efficacy. This review also highlights both the opportunities and limitations of these emerging platforms and outlines key directions for the development of clinically relevant nanomedicine. As a result, this study serves as the foundation for future research into the multifunctional nanobiomimetic system.",
+      "authors": "Singhal S, Mandal S, Gupta A.",
+      "journal": "ACS applied bio materials",
+      "doi": "10.1021/acsabm.6c01317",
+      "pmid": "42994094",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "42994094",
+      "url": "https://doi.org/10.1021/acsabm.6c01317",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-11-10T04:38:04.423Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC",
+      "enrichment": {
+        "titleZh": "仿生纳米系统：推动医疗健康转化创新的新兴力量",
+        "abstractZh": "仿生纳米系统是纳米尺度的工程化平台，通过模拟特定的结构和组成特征，重现其与复杂生物环境之间的有利相互作用。这些受生物细胞膜启发的系统已成为一种具有多种生物医学应用前景的技术，但仍处于临床开发的早期阶段。仿生纳米系统可通过将所需的纳米颗粒整合入合成膜而制备。这类系统表现出更高的免疫相容性、更强的免疫逃逸能力以及更长的循环时间。因此，本研究考察了仿生纳米系统设计与工程化的最新进展，重点关注膜插入与整合、杂合化、表面功能化与修饰，以及代谢工程；这些策略有望增强系统的多功能性，改进杂合膜工程，并提高刺激响应性和可规模化能力。这些纳米系统的独特特征已在药物递送、疫苗研究、解毒剂制造、成像和传感等多个领域得到研究与应用，本文对这些应用进行了批判性讨论。此外，本综述总结了转化过程中面临的实际挑战，包括稳定性、可重复性、功能性、监管复杂性和有效性。综述还强调了这些新兴平台的机遇与局限，并概述了开发具有临床应用意义的纳米药物的关键方向。因此，本研究为未来开展多功能纳米仿生系统研究提供了基础。",
+        "sourceTitle": "Biomimetic Nanosystems as Emerging Catalysts for Translational Innovation in Healthcare.",
+        "sourceAbstract": "Biomimetic nanosystems are engineered platforms at the nanoscale range that emulate selected structural and compositional features to reproduce their advantageous interactions with the complex biological environments. These systems, inspired by the biological cell membrane(s), have emerged as a promising technology with a variety of biomedical applications. However, they are still in their early stage of clinical development. Biomimetic nanosystems may be produced by incorporating the desired nanoparticles into synthesized membrane(s). Such nanosystems exhibit greater immunocompatibility, immune evasion, and extended circulation times. Therefore, this study examines the latest advancements in the design and engineering of biomimetic nanosystems, focusing on membrane insertion/integration, hybridization, surface functionalization and modification, and metabolic engineering that could enhance the multifunctionality, hybrid membrane engineering, stimulus-responsive behavior, and scalability of these systems. The unique characteristics of these nanosystems have been investigated and applied in various fields, including medicine delivery, vaccine research, antidote(s) manufacturing, imaging, and sensing, which are critically discussed. Furthermore, this review has summarized the practical challenges related to translation, such as stability, reproducibility, functionality, regulatory complexity, and efficacy. This review also highlights both the opportunities and limitations of these emerging platforms and outlines key directions for the development of clinically relevant nanomedicine. As a result, this study serves as the foundation for future research into the multifunctional nanobiomimetic system.",
+        "sourceFingerprint": "6cb288d0-1813",
+        "origin": "assistant_translation",
+        "createdAt": "2026-11-12T15:16:39.986Z",
+        "reviewed": false,
+        "scope": "abstract_only"
+      }
     },
     {
       "id": "doi:10.1021/acssynbio.5c00917",
@@ -1304,6 +1527,33 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1002/biot.70348",
+      "title": "Omics-Guided Sugar Transporter Discovery for Microbial Biomass Conversion.",
+      "abstract": "Lignocellulosic biomass is one of the most abundant renewable feedstocks for the sustainable microbial production of value-added chemicals. However, widely used industrial microorganisms generally lack the capacity to efficiently import and metabolize the pentose sugars xylose and arabinose, the second and third most abundant sugars after glucose. They also frequently exhibit limited utilization of cellobiose, the main product released during cellulose hydrolysis. Although extensive metabolic engineering has enabled pentose and cellobiose utilization, improving their uptake remains a critical bottleneck in advancing lignocellulosic bioprocesses. Additionally, there is also a need for transporters capable of supporting the co-consumption of glucose and pentose sugars. To address these challenges, omics-driven strategies have significant potential to reveal putative sugar transporters across fungi, yeasts, and bacteria, particularly given that substantial underexplored ecological niches and publicly available datasets remain largely untapped. In this review, we discuss bioinformatic workflows, in silico analyses, and experimental methods relevant for sugar transporter discovery and characterization, followed by an overview of recent discoveries of promising transporters for xylose, arabinose, and cellobiose uptake identified through the application of these computational and experimental methods in combination with omics technologies.",
+      "authors": "Lambrecht L, Van Bogaert INA.",
+      "journal": "Biotechnology journal",
+      "doi": "10.1002/biot.70348",
+      "pmid": "43146422",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43146422",
+      "url": "https://doi.org/10.1002/biot.70348",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-08T08:13:29.467Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1021/acs.jafc.6c12812",
       "title": "Protein-Glutaminase-Mediated Deamidation for Food Protein Modification: Molecular Basis, Enzyme Engineering, and Structure-Function Relationships.",
       "abstract": "Protein-glutaminase (PG; EC 3.5.1.44) catalyzes the hydrolytic deamidation of protein-bound glutamine residues to glutamate without peptide-bond cleavage, thereby modifying local charge and hydrogen-bonding capacity while largely preserving protein-chain continuity. This Review integrates PG enzymology, precursor-dependent maturation, microbial production, structural determinants of substrate recognition, enzyme engineering, and food applications within an enzyme-substrate-matrix framework. Particular emphasis is placed on how catalytic-cleft properties, Gln accessibility, processing history, and deamidation pattern jointly influence protein hydration, aggregation, interfacial behavior, network formation, and flavor interactions. Current evidence shows that bulk degree of deamidation (DD) and model-substrate activity alone cannot predict matrix-level functionality and that excessive or poorly distributed deamidation may introduce functional trade-offs. We therefore highlight site-resolved deamidation mapping, substrate-matched PG engineering, food-compatible production, and multilevel validation as priorities for developing more predictable PG-informed food-protein modification. Overall, this framework provides a molecular basis for more rational and substrate-specific use of PG in food protein modification.",
@@ -1513,6 +1763,32 @@
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": "cc by-nc-nd",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.2174/0113895575518530261114070819",
+      "title": "Ganglioside GM3: A Review of Disease Associations and Targeted Therapeutic Strategies.",
+      "abstract": "Ganglioside GM3, a core sialylated glycosphingolipid located in cell membrane lipid rafts, participates in the regulation of multiple crucial biological processes, including signal transduction, metabolism, and immunity. Its abnormal expression and function are closely associated with various human diseases, contributing to tumor progression, metabolic disorders, inflammatory responses, neurodevelopmental abnormalities, and infectious diseases, and serving as potential diagnostic and prognostic biomarkers. Serving as a promising therapeutic target, GM3 has attracted extensive research attention, and multiple targeted intervention strategies, such as specific antibodies, glycoconjugate vaccines, optimized analogues and targeted delivery systems, as well as emerging metabolic engineering and gene therapy approaches, have shown encouraging preclinical and preliminary clinical effects. However, the clinical translation of GM3-targeted therapy is still restricted by functional duality, insufficient tissue specificity, and unclear long-term safety profiles. This review summarizes the biological functions and disease regulatory mechanisms of GM3, focuses on the latest progress and translational bottlenecks of GM3-based therapeutic strategies, and puts forward future research directions to promote the clinical transformation and application of GM3-targeted glycolipid therapeutics.",
+      "authors": "Wang X, Zhang L, Guan X, Deng L, Du S, Lu L, Zhou D.",
+      "journal": "Mini reviews in medicinal chemistry",
+      "doi": "10.2174/0113895575518530261114070819",
+      "pmid": "43145915",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43145915",
+      "url": "https://doi.org/10.2174/0113895575518530261114070819",
+      "publishedAt": "2026-11-30",
+      "discoveredAt": "2026-12-08T08:13:29.477Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
       "version": null,
       "collection": "Europe PMC"
     },
@@ -7698,43 +7974,6 @@
       }
     },
     {
-      "id": "doi:10.1021/acsabm.6c01317",
-      "title": "Biomimetic Nanosystems as Emerging Catalysts for Translational Innovation in Healthcare.",
-      "abstract": "Biomimetic nanosystems are engineered platforms at the nanoscale range that emulate selected structural and compositional features to reproduce their advantageous interactions with the complex biological environments. These systems, inspired by the biological cell membrane(s), have emerged as a promising technology with a variety of biomedical applications. However, they are still in their early stage of clinical development. Biomimetic nanosystems may be produced by incorporating the desired nanoparticles into synthesized membrane(s). Such nanosystems exhibit greater immunocompatibility, immune evasion, and extended circulation times. Therefore, this study examines the latest advancements in the design and engineering of biomimetic nanosystems, focusing on membrane insertion/integration, hybridization, surface functionalization and modification, and metabolic engineering that could enhance the multifunctionality, hybrid membrane engineering, stimulus-responsive behavior, and scalability of these systems. The unique characteristics of these nanosystems have been investigated and applied in various fields, including medicine delivery, vaccine research, antidote(s) manufacturing, imaging, and sensing, which are critically discussed. Furthermore, this review has summarized the practical challenges related to translation, such as stability, reproducibility, functionality, regulatory complexity, and efficacy. This review also highlights both the opportunities and limitations of these emerging platforms and outlines key directions for the development of clinically relevant nanomedicine. As a result, this study serves as the foundation for future research into the multifunctional nanobiomimetic system.",
-      "authors": "Singhal S, Mandal S, Gupta A.",
-      "journal": "ACS applied bio materials",
-      "doi": "10.1021/acsabm.6c01317",
-      "pmid": "42994094",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42994094",
-      "url": "https://doi.org/10.1021/acsabm.6c01317",
-      "publishedAt": "2026-11-06",
-      "discoveredAt": "2026-11-10T04:38:04.423Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "仿生纳米系统：推动医疗健康转化创新的新兴力量",
-        "abstractZh": "仿生纳米系统是纳米尺度的工程化平台，通过模拟特定的结构和组成特征，重现其与复杂生物环境之间的有利相互作用。这些受生物细胞膜启发的系统已成为一种具有多种生物医学应用前景的技术，但仍处于临床开发的早期阶段。仿生纳米系统可通过将所需的纳米颗粒整合入合成膜而制备。这类系统表现出更高的免疫相容性、更强的免疫逃逸能力以及更长的循环时间。因此，本研究考察了仿生纳米系统设计与工程化的最新进展，重点关注膜插入与整合、杂合化、表面功能化与修饰，以及代谢工程；这些策略有望增强系统的多功能性，改进杂合膜工程，并提高刺激响应性和可规模化能力。这些纳米系统的独特特征已在药物递送、疫苗研究、解毒剂制造、成像和传感等多个领域得到研究与应用，本文对这些应用进行了批判性讨论。此外，本综述总结了转化过程中面临的实际挑战，包括稳定性、可重复性、功能性、监管复杂性和有效性。综述还强调了这些新兴平台的机遇与局限，并概述了开发具有临床应用意义的纳米药物的关键方向。因此，本研究为未来开展多功能纳米仿生系统研究提供了基础。",
-        "sourceTitle": "Biomimetic Nanosystems as Emerging Catalysts for Translational Innovation in Healthcare.",
-        "sourceAbstract": "Biomimetic nanosystems are engineered platforms at the nanoscale range that emulate selected structural and compositional features to reproduce their advantageous interactions with the complex biological environments. These systems, inspired by the biological cell membrane(s), have emerged as a promising technology with a variety of biomedical applications. However, they are still in their early stage of clinical development. Biomimetic nanosystems may be produced by incorporating the desired nanoparticles into synthesized membrane(s). Such nanosystems exhibit greater immunocompatibility, immune evasion, and extended circulation times. Therefore, this study examines the latest advancements in the design and engineering of biomimetic nanosystems, focusing on membrane insertion/integration, hybridization, surface functionalization and modification, and metabolic engineering that could enhance the multifunctionality, hybrid membrane engineering, stimulus-responsive behavior, and scalability of these systems. The unique characteristics of these nanosystems have been investigated and applied in various fields, including medicine delivery, vaccine research, antidote(s) manufacturing, imaging, and sensing, which are critically discussed. Furthermore, this review has summarized the practical challenges related to translation, such as stability, reproducibility, functionality, regulatory complexity, and efficacy. This review also highlights both the opportunities and limitations of these emerging platforms and outlines key directions for the development of clinically relevant nanomedicine. As a result, this study serves as the foundation for future research into the multifunctional nanobiomimetic system.",
-        "sourceFingerprint": "6cb288d0-1813",
-        "origin": "assistant_translation",
-        "createdAt": "2026-11-12T15:16:39.986Z",
-        "reviewed": false,
-        "scope": "abstract_only"
-      }
-    },
-    {
       "id": "doi:10.3390/plants15213466",
       "title": "Biosynthetic Gene Clusters of Astragalus Triterpenoid Saponins: From Genome Discovery to Synthetic Biology and Biomanufacturing Prospects.",
       "abstract": "Astragaloside IV is the best-characterized cycloartane-type triterpenoid saponin and the pharmacopoeial quality marker of Astragali Radix, with documented cardioprotective, antitumor, and immunomodulatory effects. Supply is constrained by long cultivation cycles that vary with production practice, replant disease, and phytochemical variability. Six representative genome assemblies are summarized for the genus, and they show that triterpenoid tailoring genes are partly, but not universally, clustered: a ~4 Mb biosynthetic gene cluster houses the oxidative and glycosylating enzymes, whereas the backbone synthase gene AmOSC3 lies outside it. The core route from 2,3-oxidosqualene to astragaloside IV has been reconstituted enzyme by enzyme; the in planta downstream routing, the acetylation steps forming astragalosides I and II, and the regulation, compartmentalization, transport, and storage of these saponins remain unresolved. Heterologous production is at the proof-of-concept stage: 1.04 mg/L cycloastragenol in yeast (versus the 25 g/L artemisinic acid precedent), 2.224 mg astragaloside IV/g dry weight in Nicotiana benthamiana , and a 4.2-fold total-astragaloside increase in AmUGT15 -overexpressing hairy roots. This review consolidates genome mining, pathway biochemistry, and synthetic-biology engineering; benchmarks current platforms against pharmacopoeial quality requirements; and maps the bottlenecks between proof of concept and sustainable biomanufacturing.",
@@ -7841,13 +8080,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 429,
+        "count": 440,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-07T04:17:52.727Z",
+        "fetchedAt": "2026-12-08T08:14:36.232Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -7861,7 +8100,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-07T04:17:52.582Z"
+        "checkedAt": "2026-12-08T08:14:36.185Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -7874,7 +8113,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-07T04:17:52.582Z"
+      "downloadRefreshLastAttemptAt": "2026-12-08T08:14:36.185Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -20491,568 +20730,33 @@
         "analysisStatus": "translation_only",
         "analysisFailureCode": "invalid_evidence"
       }
-    },
-    {
-      "id": "doi:10.3390/cimb48101054",
-      "title": "Chalcone Synthase in Flavonoid Biosynthesis: Structural Features, Regulatory Mechanisms, and Functions in Plant Defense.",
-      "abstract": "Chalcone synthase (CHS, EC 2.3.1.74) is a key entrance enzyme in the biosynthesis of flavonoids from the common phenylpropanoid precursor into a specific flavonoid branch. Beyond its catalytic role, CHS functions as a metabolic hub linking flavonoid production, hormone signaling, and biotic stress defense, and contributes to pigmentation, ultraviolet protection, plant growth, development, and environmental adaptation. Recent structural studies further suggest that chalcone isomerase-like proteins can modulate CHS catalytic efficiency and product specificity, although the physiological significance of this interaction remains incompletely understood across plant species. This review summarizes recent advances in CHS structure and function, with emphasis on metabolic regulation, gene family evolution, disease resistance, and metabolic engineering. Future research should prioritize metabolic flux quantification, functional validation of CHS family members, causal analysis of disease resistance, and precision breeding applications.",
-      "authors": "Liu R, Ding G, Zhao C.",
-      "journal": "Current issues in molecular biology",
-      "doi": "10.3390/cimb48101054",
-      "pmid": "42939592",
-      "pmcid": "PMC13703760",
-      "source": "MED",
-      "sourceId": "42939592",
-      "url": "https://doi.org/10.3390/cimb48101054",
-      "publishedAt": "2026-10-13",
-      "discoveredAt": "2026-10-28T16:24:51.993Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "查尔酮合成酶在类黄酮生物合成中的作用：结构特征、调控机制及在植物防御中的功能",
-        "abstractZh": "查尔酮合成酶（CHS，EC 2.3.1.74）是类黄酮生物合成的关键入口酶，负责将通用的苯丙烷前体转化为特定的类黄酮分支。除了催化作用外，CHS还作为代谢枢纽，连接类黄酮生产、激素信号传导和生物胁迫防御，并参与色素形成、紫外线防护、植物生长发育以及环境适应。近期的结构研究表明，查尔酮异构酶样蛋白可以调节CHS的催化效率和产物特异性，尽管这种相互作用在不同植物物种中的生理意义尚未完全阐明。本综述总结了CHS结构与功能的最新进展，重点在于代谢调控、基因家族进化、抗病性以及代谢工程。未来的研究应优先进行代谢通量定量、CHS家族成员的功能验证、抗病性的因果分析以及精准育种应用。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Chalcone Synthase in Flavonoid Biosynthesis: Structural Features, Regulatory Mechanisms, and Functions in Plant Defense.",
-        "sourceAbstract": "Chalcone synthase (CHS, EC 2.3.1.74) is a key entrance enzyme in the biosynthesis of flavonoids from the common phenylpropanoid precursor into a specific flavonoid branch. Beyond its catalytic role, CHS functions as a metabolic hub linking flavonoid production, hormone signaling, and biotic stress defense, and contributes to pigmentation, ultraviolet protection, plant growth, development, and environmental adaptation. Recent structural studies further suggest that chalcone isomerase-like proteins can modulate CHS catalytic efficiency and product specificity, although the physiological significance of this interaction remains incompletely understood across plant species. This review summarizes recent advances in CHS structure and function, with emphasis on metabolic regulation, gene family evolution, disease resistance, and metabolic engineering. Future research should prioritize metabolic flux quantification, functional validation of CHS family members, causal analysis of disease resistance, and precision breeding applications.",
-        "sourceFingerprint": "d33e4036-1164",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:36.141Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 625,
-          "outputTokens": 503,
-          "totalTokens": 1128,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.ymben.2026.102568",
-      "title": "Design-for-scale: Engineering strategies for robust microbial chassis to ensure good performance in industrial application.",
-      "abstract": "What does microbial robustness mean in the context of industrial bioprocesses, and which cellular design principles are required to maintain strain performance from laboratory to industrial scale? This review addresses these questions by presenting an integrated systems metabolic engineering perspective on microbial chassis design. Robust production hosts must maintain viability, metabolic function, production capacity, and population stability throughout the entire process trajectory, including the seed train, biomass formation, production, product accumulation, and late-stage stress exposure. The relevant engineering target is therefore not an isolated gene or pathway, but the coordinated cellular system as a whole. Genome architecture, expression control, stress regulation, metabolic flux distribution, membrane physiology, product export, and population stability must be aligned with the intended process and evaluated under dynamic, process-relevant conditions. Accordingly, robustness engineering should begin with the industrial objective in mind while remaining centered on the microbial host.",
-      "authors": "Sihler N, Takors R.",
-      "journal": "Metabolic engineering",
-      "doi": "10.1016/j.ymben.2026.102568",
-      "pmid": "42863654",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42863654",
-      "url": "https://doi.org/10.1016/j.ymben.2026.102568",
-      "publishedAt": "2026-10-13",
-      "discoveredAt": "2026-10-28T16:24:51.993Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "面向规模化设计：确保工业应用中良好性能的稳健微生物底盘的工程策略",
-        "abstractZh": "在工业生物过程的背景下，微生物稳健性意味着什么？从实验室规模到工业规模维持菌株性能所需的细胞设计原则有哪些？本综述通过展示关于微生物底盘设计的集成系统代谢工程视角来解答这些问题。稳健的生产宿主必须在整个工艺轨迹中（包括种子培养、生物质形成、生产、产物积累和晚期应激暴露）维持活力、代谢功能、生产能力及群体稳定性。因此，相关的工程目标不是孤立的基因或通路，而是作为一个整体的协调细胞系统。基因组架构、表达控制、应激调节、代谢通量分布、膜生理、产物输出和群体稳定性必须与预期工艺相一致，并在动态的、与工艺相关的条件下进行评估。因此，稳健性工程应以工业目标为出发点，同时以微生物宿主为中心。",
-        "question": {
-          "text": "在工业生物过程的背景下，微生物稳健性意味着什么？从实验室规模到工业规模维持菌株性能所需的细胞设计原则有哪些？",
-          "evidence": "What does microbial robustness mean in the context of industrial bioprocesses, and which cellular design principles are required to maintain strain performance from laboratory to industrial scale? ",
-          "source": "abstract",
-          "start": 0,
-          "end": 197
-        },
-        "methods": {
-          "text": "通过展示关于微生物底盘设计的集成系统代谢工程视角进行综述分析。",
-          "evidence": "This review addresses these questions by presenting an integrated systems metabolic engineering perspective on microbial chassis design. ",
-          "source": "abstract",
-          "start": 197,
-          "end": 334
-        },
-        "findings": {
-          "text": "稳健的生产宿主必须在整个工艺轨迹（包括种子培养、生物质形成、生产、产物积累和晚期应激暴露）中维持活力、代谢功能、生产能力及群体稳定性；相关工程目标应关注作为整体的协调细胞系统而非孤立基因或通路；基因组架构、表达控制、应激调节、代谢通量分布、膜生理、产物输出和群体稳定性需与预期工艺一致并在动态工艺相关条件下评估；稳健性工程应以工业目标为出发点并围绕微生物宿主进行。",
-          "evidence": "Robust production hosts must maintain viability, metabolic function, production capacity, and population stability throughout the entire process trajectory, including the seed train, biomass formation, production, product accumulation, and late-stage stress exposure. ",
-          "source": "abstract",
-          "start": 334,
-          "end": 602
-        },
-        "limitations": [],
-        "sourceTitle": "Design-for-scale: Engineering strategies for robust microbial chassis to ensure good performance in industrial application.",
-        "sourceAbstract": "What does microbial robustness mean in the context of industrial bioprocesses, and which cellular design principles are required to maintain strain performance from laboratory to industrial scale? This review addresses these questions by presenting an integrated systems metabolic engineering perspective on microbial chassis design. Robust production hosts must maintain viability, metabolic function, production capacity, and population stability throughout the entire process trajectory, including the seed train, biomass formation, production, product accumulation, and late-stage stress exposure. The relevant engineering target is therefore not an isolated gene or pathway, but the coordinated cellular system as a whole. Genome architecture, expression control, stress regulation, metabolic flux distribution, membrane physiology, product export, and population stability must be aligned with the intended process and evaluated under dynamic, process-relevant conditions. Accordingly, robustness engineering should begin with the industrial objective in mind while remaining centered on the microbial host.",
-        "sourceFingerprint": "61ad93e-1237",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:38.084Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 609,
-          "outputTokens": 418,
-          "totalTokens": 1027,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.21203/rs.3.rs-9654696/v2",
-      "title": "Multi-omics analyses reveal environmentally adaptive cell-state remodeling during human iPSC biomanufacturing",
-      "abstract": "Abstract Human induced pluripotent stem cells can retain conventional markers of pluripotency while acquiring environmentally dependent molecular states that may influence their developmental competence. Yet, how biomanufacturing conditions reorganize the interconnected networks governing cell state remains poorly characterized. Here, we first examined compensation of hiPSCs to static aggregation and dynamic agitation by proteomics. We then examined hiPSCs during single-passage culture in stirred-suspension bioprocesses under varying oxygen and agitation conditions. Intracellular metabolomic and transcriptomic profiling revealed distinct responses across culture configuration, hydrodynamic exposure, and oxygenation. Transition into dynamic culture broadly remodeled mitochondrial organization, carbon allocation, mechanotransduction, proteostasis, and developmental regulation. Increasing agitation produced a persistent response involving cellular architecture, growth-factor signaling, genome maintenance, and Epiblast- and lineage-aligned programs, whereas oxygenation elicited a smaller and more transient metabolic and transcriptional response. Through comparison with a human gastrulation reference, we show that these adaptations intersect with natural developmental programs without reproducing coherent epiblast state or lineage commitment. These findings demonstrate that bioprocess conditions can preserve core pluripotent identity while remodeling broader molecular states associated with developmental responsiveness, providing perspective on evaluating and optimizing hiPSC quality in biomanufacturing beyond restricted marker panels.",
-      "authors": "Colter J, Dang T, Gysel EJ, Young D, Dufour A, Lewis I, Murari K, Kallos MS.",
-      "journal": "预印本平台",
-      "doi": "10.21203/rs.3.rs-9654696/v2",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1341098",
-      "url": "https://doi.org/10.21203/rs.3.rs-9654696/v2",
-      "publishedAt": "2026-10-13",
-      "discoveredAt": "2026-10-29T01:22:23.815Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "多组学分析揭示人类iPSC生物制造过程中环境适应性细胞状态重塑",
-        "abstractZh": "人类诱导多能干细胞（hiPSC）在保留传统多能性标志物的同时，可能会获得影响其发育潜能的、与环境相关的分子状态。然而，生物制造条件如何重组调控细胞状态的相互关联网络，目前仍缺乏充分表征。在此，我们首先通过蛋白质组学检查了hiPSCs对静态聚集和动态搅动的补偿情况。随后，我们在不同氧气和搅动条件下的搅拌悬浮生物工艺中，检查了单代培养期间的hiPSCs。细胞内代谢组和转录组谱分析揭示了在不同培养配置、流体动力学暴露和充氧条件下存在不同的反应。进入动态培养广泛重塑了线粒体组织、碳分配、机械传导、蛋白质稳态和发育调节。增加搅动产生了涉及细胞架构、生长因子信号传导、基因组维持以及上胚层（Epiblast）和谱系对齐程序的持续性反应，而充氧则引发了较小且更短暂的代谢和转录反应。通过与人类原肠胚形成参考数据的比较，我们表明这些适应与自然发育程序相交，但未重现连贯的上胚层状态或谱系承诺。这些发现证明，生物工艺条件可以在保持核心多能性身份的同时，重塑与发育响应性相关的更广泛的分子状态，为超越受限标志物面板来评估和优化生物制造中的hiPSC质量提供了视角。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Multi-omics analyses reveal environmentally adaptive cell-state remodeling during human iPSC biomanufacturing",
-        "sourceAbstract": "Abstract Human induced pluripotent stem cells can retain conventional markers of pluripotency while acquiring environmentally dependent molecular states that may influence their developmental competence. Yet, how biomanufacturing conditions reorganize the interconnected networks governing cell state remains poorly characterized. Here, we first examined compensation of hiPSCs to static aggregation and dynamic agitation by proteomics. We then examined hiPSCs during single-passage culture in stirred-suspension bioprocesses under varying oxygen and agitation conditions. Intracellular metabolomic and transcriptomic profiling revealed distinct responses across culture configuration, hydrodynamic exposure, and oxygenation. Transition into dynamic culture broadly remodeled mitochondrial organization, carbon allocation, mechanotransduction, proteostasis, and developmental regulation. Increasing agitation produced a persistent response involving cellular architecture, growth-factor signaling, genome maintenance, and Epiblast- and lineage-aligned programs, whereas oxygenation elicited a smaller and more transient metabolic and transcriptional response. Through comparison with a human gastrulation reference, we show that these adaptations intersect with natural developmental programs without reproducing coherent epiblast state or lineage commitment. These findings demonstrate that bioprocess conditions can preserve core pluripotent identity while remodeling broader molecular states associated with developmental responsiveness, providing perspective on evaluating and optimizing hiPSC quality in biomanufacturing beyond restricted marker panels.",
-        "sourceFingerprint": "c0f2096b-1768",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:42.166Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 725,
-          "outputTokens": 599,
-          "totalTokens": 1324,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1088/1758-5090/aea7dc",
-      "title": "Optogenetic-enabled biomanufacturing of long-projecting motor tracts for neural reconstruction.",
-      "abstract": "Tissue-engineered spinal tracts (TE-STs), a subclass of micro-tissue-engineered neural networks, are designed to replace long-range axonal pathways but are limited by the slow intrinsic growth of many neuronal subtypes, particularly spinal motor neurons. Optogenetic stimulation provides cell-type-specific, precise control of activity that may accelerate neurite extension during biofabrication. Accordingly, this study evaluates whether integrating optogenetic stimulation into the biomanufacturing process enhances motor axonal outgrowth within tailored hydrogel micro-columns in vitro. Motor neuron aggregates from embryonic rat spinal cord were generated by forced aggregation and encased within agarose micro-columns (701 µ m OD, ∼300 µ m ID; 3-12 mm length) to create TE-STs. Neurons were transduced to express the red-shifted channelrhodopsin ChrimsonR. Stimulation parameters were first optimized in planar cultures, where a 1-hour red-light train at 10 Hz (625 nm) maximized neurite outgrowth without significant heating. TE-STs were then stimulated at 10 Hz for 1 h at 7 d in vitro (DIV) and then fixed at 21 DIV. Groups included transduced and non-transduced neurons, each with and without light stimulation. Axonal extension was quantified within the micro-column lumen, and two-way analysis of variance was used for analysis. TE-STs exhibited robust axonal growth with organized tract architecture, preserved neuronal health, and stable motor neuron phenotype. Transduced neurons with and without light stimulation extended axons faster than non-transduced controls, whereas no differences were observed between non-transduced neurons with or without light. Notably, transduced neurons exposed to a single round of optogenetic stimulation at 7 DIV reached ∼5.5 mm of growth by 21 DIV, representing a ∼2.5-fold increase over baseline controls. Brief, targeted optogenetic activation is sufficient to accelerate axonal growth of engineered spinal motor tracts during in vitro biomanufacturing. These findings establish optogenetic stimulation as a programmable biomanufacturing input that accelerates axonal assembly through activity-dependent mechanisms while remaining compatible with scalable three-dimensional tissue fabrication.",
-      "authors": "Burrell JC, Tien VJ, Vu PT, Clizbe DR, Spadola M, Ghenbot Y, Ozturk AK, Cullen DK.",
-      "journal": "Biofabrication",
-      "doi": "10.1088/1758-5090/aea7dc",
-      "pmid": "42743986",
-      "pmcid": "PMC13659052",
-      "source": "MED",
-      "sourceId": "42743986",
-      "url": "https://doi.org/10.1088/1758-5090/aea7dc",
-      "publishedAt": "2026-10-13",
-      "discoveredAt": "2026-10-29T01:22:23.815Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "光遗传学赋能的长投射运动束生物制造以用于神经重建",
-        "abstractZh": "组织工程脊髓束（TE-STs）是微组织工程神经网络的一个子类，旨在替代长距离轴突通路，但受限于许多神经元亚型（特别是脊髓运动神经元）固有的缓慢生长。光遗传刺激提供了细胞类型特异性的活动精确控制，可能加速生物制造过程中的神经突起延伸。因此，本研究评估了在体外定制水凝胶微柱的生物制造过程中整合光遗传刺激是否能增强运动轴突的生长。通过强制聚集生成来自胚胎大鼠脊髓的运动神经元聚集体，并将其包裹在琼脂糖微柱中（外径701 µm，内径约300 µm；长度3-12 mm）以创建TE-STs。神经元被转导以表达红移视紫红质ChrimsonR。首先在平面培养物中优化刺激参数，其中10 Hz（625 nm）的1小时红光脉冲在不引起显著加热的情况下最大化了神经突起生长。然后在体外第7天（DIV）以10 Hz对TE-STs进行1小时刺激，并在体外第21天固定。组别包括转导和非转导神经元，每种均有和没有光刺激。在微柱腔内量化轴突延伸，并使用双因素方差分析进行分析。TE-STs表现出强大的轴突生长、有序的束结构、保存完好的神经元健康和稳定的运动神经元表型。有和无光刺激的转导神经元比非转导对照组更快地延伸轴突，而在有或没有光的非转导神经元之间未观察到差异。值得注意的是，在第7 DIV接受单轮光遗传刺激的转导神经元到第21 DIV时达到了约5.5 mm的生长，代表比基线对照增加了约2.5倍。简短、靶向的光遗传激活足以加速体外生物制造期间工程化脊髓运动束的轴突生长。这些发现确立了光遗传刺激作为一种可编程的生物制造输入，通过活动依赖性机制加速轴突组装，同时与可扩展的三维组织制造兼容。",
-        "question": {
-          "text": "在体外定制水凝胶微柱的生物制造过程中整合光遗传刺激是否能增强运动轴突的生长？",
-          "evidence": "Accordingly, this study evaluates whether integrating optogenetic stimulation into the biomanufacturing process enhances motor axonal outgrowth within tailored hydrogel micro-columns in vitro. ",
-          "source": "abstract",
-          "start": 397,
-          "end": 590
-        },
-        "methods": {
-          "text": "通过强制聚集生成来自胚胎大鼠脊髓的运动神经元聚集体，将其包裹在琼脂糖微柱（外径701 µm，内径约300 µm，长度3-12 mm）中创建TE-STs；神经元转导表达ChrimsonR；在平面培养中优化刺激参数（10 Hz，625 nm红光1小时）；在体外第7天对TE-STs进行1小时光刺激，体外第21天固定；比较转导/非转导及有/无光刺激的组别，量化微柱腔内的轴突延伸并进行统计分析。",
-          "evidence": "Motor neuron aggregates from embryonic rat spinal cord were generated by forced aggregation and encased within agarose micro-columns (701 µ m OD, ∼300 µ m ID; 3-12 mm length) to create TE-STs. ",
-          "source": "abstract",
-          "start": 590,
-          "end": 783
-        },
-        "findings": {
-          "text": "TE-STs表现出强大的轴突生长、有序结构、神经元健康及稳定表型；转导神经元（无论有无光刺激）比非转导对照组更快延伸轴突；非转导神经元间无差异；在第7 DIV接受单轮光遗传刺激的转导神经元在第21 DIV达到约5.5 mm生长，较基线对照增加约2.5倍。",
-          "evidence": "Notably, transduced neurons exposed to a single round of optogenetic stimulation at 7 DIV reached ∼5.5 mm of growth by 21 DIV, representing a ∼2.5-fold increase over baseline controls. ",
-          "source": "abstract",
-          "start": 1672,
-          "end": 1857
-        },
-        "limitations": [],
-        "sourceTitle": "Optogenetic-enabled biomanufacturing of long-projecting motor tracts for neural reconstruction.",
-        "sourceAbstract": "Tissue-engineered spinal tracts (TE-STs), a subclass of micro-tissue-engineered neural networks, are designed to replace long-range axonal pathways but are limited by the slow intrinsic growth of many neuronal subtypes, particularly spinal motor neurons. Optogenetic stimulation provides cell-type-specific, precise control of activity that may accelerate neurite extension during biofabrication. Accordingly, this study evaluates whether integrating optogenetic stimulation into the biomanufacturing process enhances motor axonal outgrowth within tailored hydrogel micro-columns in vitro. Motor neuron aggregates from embryonic rat spinal cord were generated by forced aggregation and encased within agarose micro-columns (701 µ m OD, ∼300 µ m ID; 3-12 mm length) to create TE-STs. Neurons were transduced to express the red-shifted channelrhodopsin ChrimsonR. Stimulation parameters were first optimized in planar cultures, where a 1-hour red-light train at 10 Hz (625 nm) maximized neurite outgrowth without significant heating. TE-STs were then stimulated at 10 Hz for 1 h at 7 d in vitro (DIV) and then fixed at 21 DIV. Groups included transduced and non-transduced neurons, each with and without light stimulation. Axonal extension was quantified within the micro-column lumen, and two-way analysis of variance was used for analysis. TE-STs exhibited robust axonal growth with organized tract architecture, preserved neuronal health, and stable motor neuron phenotype. Transduced neurons with and without light stimulation extended axons faster than non-transduced controls, whereas no differences were observed between non-transduced neurons with or without light. Notably, transduced neurons exposed to a single round of optogenetic stimulation at 7 DIV reached ∼5.5 mm of growth by 21 DIV, representing a ∼2.5-fold increase over baseline controls. Brief, targeted optogenetic activation is sufficient to accelerate axonal growth of engineered spinal motor tracts during in vitro biomanufacturing. These findings establish optogenetic stimulation as a programmable biomanufacturing input that accelerates axonal assembly through activity-dependent mechanisms while remaining compatible with scalable three-dimensional tissue fabrication.",
-        "sourceFingerprint": "7a1ff20c-2341",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:43.712Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 971,
-          "outputTokens": 758,
-          "totalTokens": 1729,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1371/journal.pbio.3003778",
-      "title": "PrimeStack editors enable efficient and site-specific integration of large multigene cargos in plants.",
-      "abstract": "Precise, site-specific integration of large DNA sequences into plant genomes is a long-standing goal of crop biotechnology and synthetic biology, yet remains constrained by random insertion, inefficient homologous recombination, and gene targeting. Here, we present PrimeStack, a DSB-independent platform that integrates PE with the unidirectional large serine integrase Bxb1, leveraging evolved variants for enhanced activity, to achieve the programmable insertion of multigene, multikilobase cargos at predefined genomic safe harbors (GSH) in rice (Oryza sativa). Optimized prime editors first install attP landing sites with high fidelity and heritability followed by Bxb1-mediated recombination that generates irreversible integration of genetic information. PrimeStack enabled targeted large-cargo integration in regenerated rice plants with efficiencies of up to 45%, as determined by junction-specific PCR analyses. No obvious morphological differences from WT plants were observed at 5 weeks after transfer to soil under the evaluated conditions. We validate its utility by achieving targeted insertion of a carotenoid cassette at an experimentally confirmed genomic safe harbor. PrimeStack delivers a modular, site-specific gene stacking platform that enables predictable, multigene trait pyramiding and pathway construction at GSH, thereby accelerating the development of improved and resilient crop varieties, as well as scalable plant-based biomanufacturing and a powerful chassis for synthetic biology.",
-      "authors": "Sánchez E, Sedeek K, Butt H, Mahfouz M.",
-      "journal": "PLoS biology",
-      "doi": "10.1371/journal.pbio.3003778",
-      "pmid": "42868167",
-      "pmcid": "PMC13693989",
-      "source": "MED",
-      "sourceId": "42868167",
-      "url": "https://doi.org/10.1371/journal.pbio.3003778",
-      "publishedAt": "2026-10-13",
-      "discoveredAt": "2026-10-29T01:22:23.815Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "downloadMetric": {
-        "count": 585,
-        "kind": "pdf_downloads",
-        "platform": "PLOS",
-        "window": "cumulative",
-        "sourceUrl": "https://journals.plos.org/plosbiology/article/metrics?id=10.1371%2Fjournal.pbio.3003778",
-        "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pbio.3003778/format/json",
-        "fetchedAt": "2026-12-07T04:17:52.860Z",
-        "provenance": "publisher_api",
-        "coverageStart": "2026-10",
-        "coverageEnd": "2026-12",
-        "coverageMonths": 3,
-        "reportedStart": "2026-10",
-        "reportedEnd": "2026-12",
-        "reportedMonths": 3,
-        "missingPdfMonths": [],
-        "unreportedMonths": [],
-        "coverageNote": "仅累加接口明确返回的逐篇 get-pdf 月计数，不含 HTML/XML，不代表独立读者；最近数据可能延迟48小时。"
-      },
-      "enrichment": {
-        "titleZh": "PrimeStack编辑器实现植物中大型多基因载荷的高效、位点特异性整合",
-        "abstractZh": "将大型DNA序列精确、定点地整合到植物基因组中，是作物生物技术和合成生物学长期追求的目标，但随机插入、同源重组效率低以及基因靶向方面的限制仍然存在。本研究提出PrimeStack，这是一种不依赖双链断裂（DSB）的平台，将先导编辑（PE）与单向大型丝氨酸整合酶Bxb1相结合，并利用进化所得的变体增强活性，从而在水稻（Oryza sativa）预先指定的基因组安全港（GSH）中，实现多基因、数千碱基载荷的可编程插入。优化后的先导编辑器首先以高保真性建立具有高遗传性的attP着陆位点，随后通过Bxb1介导的重组，实现遗传信息的不可逆整合。根据连接位点特异性PCR分析，PrimeStack在再生水稻植株中实现了大型载荷的定点整合，效率最高达45%。在所评估的条件下，移栽入土5周后，未观察到这些植株与野生型（WT）植株之间存在明显的形态学差异。研究者通过在一个经实验确认的基因组安全港中定点插入类胡萝卜素基因盒，验证了该平台的实用性。PrimeStack提供了模块化、位点特异性的基因堆叠平台，使基因组安全港中的多基因性状聚合与途径构建具有可预测性，从而加快改良型、抗逆作物品种的开发，并推动可规模化的植物生物制造及强大合成生物学底盘的构建。",
-        "sourceTitle": "PrimeStack editors enable efficient and site-specific integration of large multigene cargos in plants.",
-        "sourceAbstract": "Precise, site-specific integration of large DNA sequences into plant genomes is a long-standing goal of crop biotechnology and synthetic biology, yet remains constrained by random insertion, inefficient homologous recombination, and gene targeting. Here, we present PrimeStack, a DSB-independent platform that integrates PE with the unidirectional large serine integrase Bxb1, leveraging evolved variants for enhanced activity, to achieve the programmable insertion of multigene, multikilobase cargos at predefined genomic safe harbors (GSH) in rice (Oryza sativa). Optimized prime editors first install attP landing sites with high fidelity and heritability followed by Bxb1-mediated recombination that generates irreversible integration of genetic information. PrimeStack enabled targeted large-cargo integration in regenerated rice plants with efficiencies of up to 45%, as determined by junction-specific PCR analyses. No obvious morphological differences from WT plants were observed at 5 weeks after transfer to soil under the evaluated conditions. We validate its utility by achieving targeted insertion of a carotenoid cassette at an experimentally confirmed genomic safe harbor. PrimeStack delivers a modular, site-specific gene stacking platform that enables predictable, multigene trait pyramiding and pathway construction at GSH, thereby accelerating the development of improved and resilient crop varieties, as well as scalable plant-based biomanufacturing and a powerful chassis for synthetic biology.",
-        "sourceFingerprint": "faea736e-1618",
-        "origin": "assistant_translation",
-        "createdAt": "2026-10-29T00:00:00+08:00",
-        "reviewed": false,
-        "scope": "abstract_only"
-      },
-      "downloadRefresh": {
-        "status": "updated",
-        "checkedAt": "2026-12-07T04:17:52.582Z"
-      },
-      "downloadRefreshLastAttemptAt": "2026-12-07T04:17:52.582Z"
-    },
-    {
-      "id": "doi:10.1007/s11274-026-05339-5",
-      "title": "Recent progress in microbial succinic acid production: integrating genome engineering and fermentation strategies.",
-      "abstract": "Succinic acid is a four-carbon dicarboxylic acid and important platform chemical with diverse applications in food and feed, pharmaceutical, textile, and bio-based polymer industries. Growing demand for sustainable and economically viable production routes has stimulated increasing interest in microbial routes for succinic acid biosynthesis as an alternative to conventional petrochemical processes. This mini-review summarizes recent advances in microbial succinic acid production, with particular emphasis on strain development, metabolic engineering, and fermentation-process optimization. Significant progress has been achieved through engineering of both native producers, Actinobacillus succinogenes, Mannheimia succiniciproducens, and Corynebacterium glutamicum and non-native production hosts, such as Escherichia coli, Klebsiella oxytoca, and several yeast species, leading to marked improvements in succinate concentration, yield, and productivity. Emerging approaches, including adaptive-laboratory evolution, systems-level omics, and CRISPR-Cas9, have enabled more precise control of carbon flux toward succinic acid biosynthesis while improving cellular tolerance to low pH and elevated succinic acid concentrations. In parallel, advances in fermentation and bioprocess strategies, particularly low-pH fermentation and enhanced CO₂ fixation, together with the valorization of renewable feedstocks such as lignocellulosic hydrolysates, offer promising opportunities to improve process feasibility and sustainability. However, their economic competitiveness remains strongly influenced by feedstock pretreatment, hydrolysis, detoxification, fermentation performance, and downstream processing requirements. Finally, current challenges and future perspectives for industrial-scale succinic acid production are discussed, highlighting the importance of integrating strain engineering with innovative bioprocess design to develop robust, economically competitive, and environmentally sustainable production platforms.",
-      "authors": "Phosriran C, Jantama SS, Cheng KC, Jantama K.",
-      "journal": "World journal of microbiology & biotechnology",
-      "doi": "10.1007/s11274-026-05339-5",
-      "pmid": "42867715",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42867715",
-      "url": "https://doi.org/10.1007/s11274-026-05339-5",
-      "publishedAt": "2026-10-13",
-      "discoveredAt": "2026-10-28T16:24:51.993Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "微生物琥珀酸生产的最新进展：整合基因组工程与发酵策略",
-        "abstractZh": "琥珀酸是一种四碳二羧酸，是食品、饲料、制药、纺织和生物基聚合物工业中具有重要应用的平台化学品。对可持续且经济可行的生产路线的需求不断增长，刺激了对作为传统石化工艺替代方案的微生物琥珀酸生物合成途径的兴趣日益增加。这篇迷你综述总结了微生物琥珀酸生产的最新进展，特别强调菌株开发、代谢工程和发酵工艺优化。通过对天然生产者（如产琥珀酸肠杆菌、产琥珀酸曼氏菌和谷氨酸棒杆菌）和非天然生产宿主（如大肠杆菌、氧化克雷伯菌和几种酵母物种）的工程改造，在琥珀酸浓度、产率和生产率方面取得了显著改进。包括适应性实验室进化、系统水平组学和CRISPR-Cas9在内的新兴方法，实现了对向琥珀酸生物合成碳流的更精确控制，同时提高了细胞对低pH和高琥珀酸浓度的耐受性。与此同时，发酵和生物工艺策略的进步，特别是低pH发酵和增强的CO₂固定，以及木质纤维素水解液等可再生原料的价值化利用，为提高工艺可行性和可持续性提供了充满希望的机会。然而，其经济竞争力仍强烈受到原料预处理、水解、解毒、发酵性能和下游加工要求的影响。最后，讨论了工业规模琥珀酸生产的当前挑战和未来前景，强调了将菌株工程与创新生物工艺设计相结合以开发稳健、经济竞争力强和环境可持续的生产平台的重要性。",
-        "question": {
-          "text": "如何通过整合基因组工程与发酵策略提高微生物琥珀酸的生产效率及经济性？",
-          "evidence": "Recent progress in microbial succinic acid production: integrating genome engineering and fermentation strategies.",
-          "source": "title",
-          "start": 0,
-          "end": 114
-        },
-        "methods": {
-          "text": "对天然生产者（产琥珀酸肠杆菌、产琥珀酸曼氏菌、谷氨酸棒杆菌）和非天然宿主（大肠杆菌、氧化克雷伯菌、多种酵母）进行工程改造；采用适应性实验室进化、系统水平组学和CRISPR-Cas9技术；实施低pH发酵、增强CO₂固定及使用木质纤维素水解液等可再生原料的发酵工艺。",
-          "evidence": "Significant progress has been achieved through engineering of both native producers, Actinobacillus succinogenes, Mannheimia succiniciproducens, and Corynebacterium glutamicum and non-native production hosts, such as Escherichia coli, Klebsiella oxytoca, and several yeast species, leading to marked improvements in succinate concentration, yield, and productivity. ",
-          "source": "abstract",
-          "start": 595,
-          "end": 961
-        },
-        "findings": {
-          "text": "通过工程改造天然和非天然宿主，琥珀酸浓度、产率和生产率得到显著改善；适应性进化、组学和CRISPR-Cas9实现了碳流向琥珀酸合成的更精确控制并提高了细胞对低pH和高琥珀酸浓度的耐受性；低pH发酵、CO₂固定和可再生原料利用为提升工艺可行性与可持续性提供了机会。",
-          "evidence": "Emerging approaches, including adaptive-laboratory evolution, systems-level omics, and CRISPR-Cas9, have enabled more precise control of carbon flux toward succinic acid biosynthesis while improving cellular tolerance to low pH and elevated succinic acid concentrations. ",
-          "source": "abstract",
-          "start": 961,
-          "end": 1232
-        },
-        "limitations": [
-          {
-            "text": "经济竞争力仍强烈受到原料预处理、水解、解毒、发酵性能和下游加工要求的影响。",
-            "evidence": "However, their economic competitiveness remains strongly influenced by feedstock pretreatment, hydrolysis, detoxification, fermentation performance, and downstream processing requirements. ",
-            "source": "abstract",
-            "start": 1531,
-            "end": 1720
-          }
-        ],
-        "sourceTitle": "Recent progress in microbial succinic acid production: integrating genome engineering and fermentation strategies.",
-        "sourceAbstract": "Succinic acid is a four-carbon dicarboxylic acid and important platform chemical with diverse applications in food and feed, pharmaceutical, textile, and bio-based polymer industries. Growing demand for sustainable and economically viable production routes has stimulated increasing interest in microbial routes for succinic acid biosynthesis as an alternative to conventional petrochemical processes. This mini-review summarizes recent advances in microbial succinic acid production, with particular emphasis on strain development, metabolic engineering, and fermentation-process optimization. Significant progress has been achieved through engineering of both native producers, Actinobacillus succinogenes, Mannheimia succiniciproducens, and Corynebacterium glutamicum and non-native production hosts, such as Escherichia coli, Klebsiella oxytoca, and several yeast species, leading to marked improvements in succinate concentration, yield, and productivity. Emerging approaches, including adaptive-laboratory evolution, systems-level omics, and CRISPR-Cas9, have enabled more precise control of carbon flux toward succinic acid biosynthesis while improving cellular tolerance to low pH and elevated succinic acid concentrations. In parallel, advances in fermentation and bioprocess strategies, particularly low-pH fermentation and enhanced CO₂ fixation, together with the valorization of renewable feedstocks such as lignocellulosic hydrolysates, offer promising opportunities to improve process feasibility and sustainability. However, their economic competitiveness remains strongly influenced by feedstock pretreatment, hydrolysis, detoxification, fermentation performance, and downstream processing requirements. Finally, current challenges and future perspectives for industrial-scale succinic acid production are discussed, highlighting the importance of integrating strain engineering with innovative bioprocess design to develop robust, economically competitive, and environmentally sustainable production platforms.",
-        "sourceFingerprint": "87907427-2142",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:44.880Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 801,
-          "outputTokens": 622,
-          "totalTokens": 1423,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1021/acschembio.6c00661",
-      "title": "Identification and Functional Characterization of UbiA-Type Terpene Synthases in Inonotus obliquus.",
-      "abstract": "Inonotus obliquus (Chaga mushroom) is a medicinal basidiomycete rich in structurally diverse terpenoids, yet the biosynthetic enzymes responsible for sesquiterpene formation remain poorly understood. Here, we identified six UbiA-type terpene synthases (IoUbiA1-6) from the I. obliquus genome and functionally characterized them through heterologous expression in Aspergillus oryzae. GC-MS and NMR analyses demonstrated that IoUbiA1-4 catalyze the biosynthesis of bisabolane-type sesquiterpenes, including (+)-Z-α-bisabolene (1), (-)-β-curcumene (2), and (6R,7E)-α-bisabolene (3). Sequence alignment and mutational analyses revealed two highly conserved catalytic motifs, NQXXXXXXXED and QDXXDXXXD, that are essential for enzymatic activity, as alanine substitution of key residues completely abolished product formation. These results experimentally establish the catalytic significance of the conserved motifs in fungal UbiA-type terpene synthases. In addition, metabolic engineering of the mevalonate pathway in the A. oryzae expression host significantly increased 1 production from 3.99 to 61.13 mg/kg. This study expands the functional diversity of fungal UbiA-type terpene synthases, uncovers the molecular basis for bisabolane-type sesquiterpene biosynthesis in I. obliquus, and provides a foundation for the biotechnological production of valuable sesquiterpenoids.",
-      "authors": "Zhang L, Duan Y, Zhang Y, Wang C, Li C, Liu C.",
-      "journal": "ACS chemical biology",
-      "doi": "10.1021/acschembio.6c00661",
-      "pmid": "42857955",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42857955",
-      "url": "https://doi.org/10.1021/acschembio.6c00661",
-      "publishedAt": "2026-10-12",
-      "discoveredAt": "2026-10-28T16:24:51.994Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "白桦茸中UbiA型萜类合酶的鉴定与功能表征",
-        "abstractZh": "白桦茸（Chaga蘑菇）是一种富含结构多样萜类的药用担子菌，但负责倍半萜形成的生物合成酶仍知之甚少。在此，我们从白桦茸基因组中鉴定了六个UbiA型萜类合酶（IoUbiA1-6），并通过在米曲霉中进行异源表达对其进行了功能表征。GC-MS和NMR分析表明，IoUbiA1-4催化双环倍半萜的生物合成，包括(+)-Z-α-荜澄茄烯（1）、(-)-β-姜黄烯（2）和(6R,7E)-α-荜澄茄烯（3）。序列比对和突变分析揭示了两个高度保守的催化基序NQXXXXXXXED和QDXXDXXXD，它们对酶活性至关重要，因为关键残基的丙氨酸取代完全消除了产物形成。这些结果实验性地确立了真菌UbiA型萜类合酶中保守基序的催化重要性。此外，米曲霉表达宿主中甲羟戊酸途径的代谢工程显著提高了化合物1的产量，从3.99 mg/kg增加到61.13 mg/kg。本研究扩展了真菌UbiA型萜类合酶的功能多样性，阐明了白桦茸中双环倍半萜生物合成的分子基础，并为有价值倍半萜的生物技术生产提供了基础。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Identification and Functional Characterization of UbiA-Type Terpene Synthases in Inonotus obliquus.",
-        "sourceAbstract": "Inonotus obliquus (Chaga mushroom) is a medicinal basidiomycete rich in structurally diverse terpenoids, yet the biosynthetic enzymes responsible for sesquiterpene formation remain poorly understood. Here, we identified six UbiA-type terpene synthases (IoUbiA1-6) from the I. obliquus genome and functionally characterized them through heterologous expression in Aspergillus oryzae. GC-MS and NMR analyses demonstrated that IoUbiA1-4 catalyze the biosynthesis of bisabolane-type sesquiterpenes, including (+)-Z-α-bisabolene (1), (-)-β-curcumene (2), and (6R,7E)-α-bisabolene (3). Sequence alignment and mutational analyses revealed two highly conserved catalytic motifs, NQXXXXXXXED and QDXXDXXXD, that are essential for enzymatic activity, as alanine substitution of key residues completely abolished product formation. These results experimentally establish the catalytic significance of the conserved motifs in fungal UbiA-type terpene synthases. In addition, metabolic engineering of the mevalonate pathway in the A. oryzae expression host significantly increased 1 production from 3.99 to 61.13 mg/kg. This study expands the functional diversity of fungal UbiA-type terpene synthases, uncovers the molecular basis for bisabolane-type sesquiterpene biosynthesis in I. obliquus, and provides a foundation for the biotechnological production of valuable sesquiterpenoids.",
-        "sourceFingerprint": "6c4176b7-1473",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:49.480Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 789,
-          "outputTokens": 793,
-          "totalTokens": 1582,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1186/s13068-026-02831-w",
-      "title": "Metabolic engineering strategies for sustainable de novo isobutylamine production by Corynebacterium glutamicum.",
-      "abstract": "Background Short-chain primary amines are a versatile group of molecules in biological systems, derived from the decarboxylation of amino acids or the transamination of carbonyl-containing molecules. Isobutylamine, the decarboxylation product of L-valine, has applications in chemical synthesis of pharmaceuticals, herbicides, fungicides and specialized chemicals, where it is especially interesting as a substitute for petrochemical compounds. Since the chemical synthesis of short-chain primary amines is hazardous and environmentally unsustainable, we established an efficient biosynthetic approach in this work. Results The natural amino acid producer Corynebacterium glutamicum is an ideal chassis for the production of amino acid-derived molecules. In this study, we assessed the toxicity of several relevant short-chain primary amines on C. glutamicum. A crude extract assay demonstrated the decarboxylation of L-valine to isobutylamine by the L-valine decarboxylase VlmD Sv from Streptomyces viridifaciens. This enzyme was instrumental to extend production of pyruvate in three engineered strains to yield L-valine and subsequently isobutylamine. To ensure intracellular L-valine supply, the extracellular L-valine accumulation was decreased up to 20-fold by deletion of the genes for the branched-chain amino acid exporter BrnFE Cg and/or overexpression of the L-valine importer gene brnQ Cg . Surprisingly, expression of the transhydrogenase genes pntAB Ec from Escherichia coli did not improve but drastically reduced isobutylamine production. Biochemical analysis revealed that pntAB Ec expression depolarized the membrane potential. Conclusions This study demonstrated the highest production of isobutylamine and the highest production of any microbial short-chain primary amine in minimal medium. In shake flask cultivation, an isobutylamine titer of 12.1 g/L and a yield of 0.74 mol isobutylamine/mol glucose were obtained. Transfer to a 3 L fed-batch bioreactor fermentation was successful and a titer of 33.2 g/L was reached within 64 h with a yield of 0.47 mol/mol and a volumetric productivity of 0.52 g/l/h. Moreover, isobutylamine production on a second-generation feedstock was shown, highlighting the potential of sustainable bio-based production of isobutylamine.",
-      "authors": "Prasun T, Müller S, Stegelmann F, Blombach B, Wendisch VF.",
-      "journal": "Biotechnology for biofuels and bioproducts",
-      "doi": "10.1186/s13068-026-02831-w",
-      "pmid": "42859147",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42859147",
-      "url": "https://doi.org/10.1186/s13068-026-02831-w",
-      "publishedAt": "2026-10-11",
-      "discoveredAt": "2026-10-28T16:24:51.994Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "谷氨酸棒杆菌可持续从头生产异丁胺的代谢工程策略",
-        "abstractZh": "背景：短链伯胺是生物系统中一类多功能分子，由氨基酸脱羧或含羰基分子的转氨作用衍生而来。异丁胺是L-缬氨酸的脱羧产物，在药物、除草剂、杀菌剂和专用化学品化学合成中具有应用价值，作为石化化合物的替代品尤其引人注目。由于短链伯胺的化学合成具有危害性且环境不可持续，我们在本工作中建立了一种高效的生物合成方法。结果：天然氨基酸生产者谷氨酸棒杆菌是生产氨基酸衍生物的理想底盘。在本研究中，我们评估了多种相关短链伯胺对谷氨酸棒杆菌的毒性。粗提物实验表明，来自Viridifaciens链霉菌的L-缬氨酸脱羧酶VlmD Sv能将L-缬氨酸脱羧为异丁胺。该酶对于将三种工程菌株中的丙酮酸产量延长以产生L-缬氨酸并最终生成异丁胺至关重要。为确保细胞内L-缬氨酸供应，通过删除支链氨基酸外排蛋白BrnFE Cg基因和/或过表达L-缬氨酸转运蛋白基因brnQ Cg，将胞外L-缬氨酸积累量降低了高达20倍。令人惊讶的是，大肠杆菌来源的转氢酶基因pntAB Ec的表达并未改善反而大幅降低了异丁胺产量。生化分析显示，pntAB Ec的表达使膜电位去极化。结论：本研究展示了在最小培养基中异丁胺的最高产量以及任何微生物短链伯胺的最高产量。在摇瓶培养中，异丁胺效价为12.1 g/L，产率为每摩尔葡萄糖产生0.74摩尔异丁胺。转移至3 L补料分批发酵罐发酵成功，在64小时内达到33.2 g/L的效价，产率为0.47 mol/mol，体积生产率为0.52 g/l/h。此外，还展示了在第二代原料上生产异丁胺，突显了异丁胺可持续生物基生产的潜力。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Metabolic engineering strategies for sustainable de novo isobutylamine production by Corynebacterium glutamicum.",
-        "sourceAbstract": "Background Short-chain primary amines are a versatile group of molecules in biological systems, derived from the decarboxylation of amino acids or the transamination of carbonyl-containing molecules. Isobutylamine, the decarboxylation product of L-valine, has applications in chemical synthesis of pharmaceuticals, herbicides, fungicides and specialized chemicals, where it is especially interesting as a substitute for petrochemical compounds. Since the chemical synthesis of short-chain primary amines is hazardous and environmentally unsustainable, we established an efficient biosynthetic approach in this work. Results The natural amino acid producer Corynebacterium glutamicum is an ideal chassis for the production of amino acid-derived molecules. In this study, we assessed the toxicity of several relevant short-chain primary amines on C. glutamicum. A crude extract assay demonstrated the decarboxylation of L-valine to isobutylamine by the L-valine decarboxylase VlmD Sv from Streptomyces viridifaciens. This enzyme was instrumental to extend production of pyruvate in three engineered strains to yield L-valine and subsequently isobutylamine. To ensure intracellular L-valine supply, the extracellular L-valine accumulation was decreased up to 20-fold by deletion of the genes for the branched-chain amino acid exporter BrnFE Cg and/or overexpression of the L-valine importer gene brnQ Cg . Surprisingly, expression of the transhydrogenase genes pntAB Ec from Escherichia coli did not improve but drastically reduced isobutylamine production. Biochemical analysis revealed that pntAB Ec expression depolarized the membrane potential. Conclusions This study demonstrated the highest production of isobutylamine and the highest production of any microbial short-chain primary amine in minimal medium. In shake flask cultivation, an isobutylamine titer of 12.1 g/L and a yield of 0.74 mol isobutylamine/mol glucose were obtained. Transfer to a 3 L fed-batch bioreactor fermentation was successful and a titer of 33.2 g/L was reached within 64 h with a yield of 0.47 mol/mol and a volumetric productivity of 0.52 g/l/h. Moreover, isobutylamine production on a second-generation feedstock was shown, highlighting the potential of sustainable bio-based production of isobutylamine.",
-        "sourceFingerprint": "83164ea6-2400",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:54.523Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 1024,
-          "outputTokens": 1110,
-          "totalTokens": 2134,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.mtbio.2026.103743",
-      "title": "AICAR-induced energy supply and paracrine activity of endothelial cells accelerate chronic diabetic wound healing by promoting angiogenesis and modulating macrophage reprogramming.",
-      "abstract": "Chronic diabetic wound healing is severely hampered by endothelial cell (EC) dysfunction, defective angiogenesis, and a persistent inflammatory microenvironment, yet the crosstalk between EC energy metabolism and macrophage polarization in this process remains poorly understood. Here, we identified an AMPK-dependent metabolic pathway in ECs that orchestrated both angiogenic restoration and macrophage immune reprogramming for diabetic wound repair, and translated this mechanism into a functional three-dimensional (3D) scaffold (MEWs + GelMA@AI) fabricated by melt electrospinning writing technology. Acadesine (AICAR) efficiently induced a high-energy state in ECs by activating AMPK, preserving mitochondrial ultrastructure, enhancing respiratory-chain complex activity, and increasing VEGF expression and angiogenic potential. Notably, we discovered that AI-EXO, secreted by these metabolically activated ECs, delivered GAS6 to macrophages as a key paracrine factor, thereby triggering activation of the MER/AKT pathway and driving M1-to-M2 polarization. To our knowledge, this is the first report identifying exosomal GAS6 as a mediator of EC-macrophage crosstalk in diabetic wound healing. The MEWs + GelMA@AI scaffold, characterized by a porous structure and sustained AICAR release, exhibited excellent cytocompatibility and proangiogenic activity in vitro . In vivo , the scaffold significantly accelerated diabetic wound closure by promoting neovascularization, reducing inflammatory infiltration, and increasing the M2/M1 macrophage ratio, without detectable systemic toxicity in major organs. These findings establish a critical link between EC energy metabolism and immune microenvironment remodeling, providing a potentially translatable metabolic-engineering strategy for chronic diabetic wounds. This study opens new avenues for regenerative therapies targeting metabolic-immune interactions.",
-      "authors": "Su H, Liu C, Cheng Y, Cheng W, Xu A, Hu D, Shi H, Huang M, Yuan H, Huang C, Huang Y, Su S, Duan C, Feng X.",
-      "journal": "Materials today. Bio",
-      "doi": "10.1016/j.mtbio.2026.103743",
-      "pmid": "42899161",
-      "pmcid": "PMC13679375",
-      "source": "MED",
-      "sourceId": "42899161",
-      "url": "https://doi.org/10.1016/j.mtbio.2026.103743",
-      "publishedAt": "2026-10-09",
-      "discoveredAt": "2026-10-28T16:24:51.994Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "AICAR诱导的内皮细胞能量供应和旁分泌活性通过促进血管生成和调节巨噬细胞重编程加速慢性糖尿病伤口愈合",
-        "abstractZh": "慢性糖尿病伤口愈合严重受到内皮细胞（EC）功能障碍、血管生成缺陷和持续性炎症微环境的阻碍，然而在此过程中EC能量代谢与巨噬细胞极化之间的串扰仍知之甚少。在此，我们鉴定了EC中一种AMPK依赖性代谢通路，该通路协调了血管生成恢复和巨噬细胞免疫重编程以促进糖尿病伤口修复，并将此机制转化为一种由熔融电书写技术制备的功能性三维（3D）支架（MEWs + GelMA@AI）。腺苷酰肌氨酸（AICAR）通过激活AMPK有效诱导EC处于高能状态，保持线粒体超微结构，增强呼吸链复合物活性，并增加VEGF表达和血管生成潜能。值得注意的是，我们发现由这些代谢激活的EC分泌的AI-EXO将GAS6作为关键旁分泌因子递送至巨噬细胞，从而触发MER/AKT通路的激活并驱动M1向M2极化。据我们所知，这是首次报道外泌体GAS6是糖尿病伤口愈合中EC-巨噬细胞串扰的介质。具有多孔结构和持续AICAR释放特性的MEWs + GelMA@AI支架在体外表现出优异的细胞相容性和促血管生成活性。体内实验显示，该支架通过促进新生血管形成、减少炎症浸润以及增加M2/M1巨噬细胞比率，显著加速了糖尿病伤口的闭合，且在主要器官中未检测到系统性毒性。这些发现确立了EC能量代谢与免疫微环境重塑之间的关键联系，为慢性糖尿病伤口提供了一种潜在可转化的代谢工程策略。本研究为针对代谢-免疫相互作用的再生疗法开辟了新的途径。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "AICAR-induced energy supply and paracrine activity of endothelial cells accelerate chronic diabetic wound healing by promoting angiogenesis and modulating macrophage reprogramming.",
-        "sourceAbstract": "Chronic diabetic wound healing is severely hampered by endothelial cell (EC) dysfunction, defective angiogenesis, and a persistent inflammatory microenvironment, yet the crosstalk between EC energy metabolism and macrophage polarization in this process remains poorly understood. Here, we identified an AMPK-dependent metabolic pathway in ECs that orchestrated both angiogenic restoration and macrophage immune reprogramming for diabetic wound repair, and translated this mechanism into a functional three-dimensional (3D) scaffold (MEWs + GelMA@AI) fabricated by melt electrospinning writing technology. Acadesine (AICAR) efficiently induced a high-energy state in ECs by activating AMPK, preserving mitochondrial ultrastructure, enhancing respiratory-chain complex activity, and increasing VEGF expression and angiogenic potential. Notably, we discovered that AI-EXO, secreted by these metabolically activated ECs, delivered GAS6 to macrophages as a key paracrine factor, thereby triggering activation of the MER/AKT pathway and driving M1-to-M2 polarization. To our knowledge, this is the first report identifying exosomal GAS6 as a mediator of EC-macrophage crosstalk in diabetic wound healing. The MEWs + GelMA@AI scaffold, characterized by a porous structure and sustained AICAR release, exhibited excellent cytocompatibility and proangiogenic activity in vitro . In vivo , the scaffold significantly accelerated diabetic wound closure by promoting neovascularization, reducing inflammatory infiltration, and increasing the M2/M1 macrophage ratio, without detectable systemic toxicity in major organs. These findings establish a critical link between EC energy metabolism and immune microenvironment remodeling, providing a potentially translatable metabolic-engineering strategy for chronic diabetic wounds. This study opens new avenues for regenerative therapies targeting metabolic-immune interactions.",
-        "sourceFingerprint": "f7ce1c2-2092",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:56:53.570Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 837,
-          "outputTokens": 863,
-          "totalTokens": 1700,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 120,
-      "count": 50,
-      "truncated": true
+      "hitCount": 124,
+      "count": 25,
+      "truncated": true,
+      "error": "后续分页中断：Europe PMC 连接失败或超时，已保留前面取得的 25 篇。"
     },
     {
       "topic": "代谢工程",
-      "hitCount": 72,
-      "count": 50,
-      "truncated": true
+      "hitCount": 73,
+      "count": 25,
+      "truncated": true,
+      "error": "后续分页中断：Europe PMC 连接失败或超时，已保留前面取得的 25 篇。"
     },
     {
       "topic": "微生物制造",
-      "hitCount": 96,
-      "count": 50,
-      "truncated": true
+      "hitCount": 100,
+      "count": 25,
+      "truncated": true,
+      "error": "后续分页中断：Europe PMC 连接失败或超时，已保留前面取得的 25 篇。"
     }
   ],
   "modelUsage": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "requests": 0
   },
   "receipts": {
@@ -26315,16 +26019,16 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-07T04:17:52.891Z",
-    "failedTopics": 0,
+    "lastRunAt": "2026-12-08T08:14:36.278Z",
+    "failedTopics": 3,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47748174627"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48017502986"
     },
     "downloadRefresh": {
-      "supported": 2,
-      "attempted": 2,
-      "updated": 2,
+      "supported": 1,
+      "attempted": 1,
+      "updated": 1,
       "failed": 0,
       "notAvailable": 0,
       "skipped": 0
@@ -26333,17 +26037,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-07T04:17:52.970Z"
+    "completedAt": "2026-12-08T08:14:36.375Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-08",
-    "through": "2026-12-07",
+    "from": "2026-11-09",
+    "through": "2026-12-08",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6342,
+        "hits": 6616,
         "received": 20,
         "eligible": 5,
         "fresh": 2,
@@ -26363,16 +26067,22 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 27968,
+        "hits": 28901,
         "received": 20,
-        "eligible": 1,
-        "fresh": 0,
-        "records": []
+        "eligible": 2,
+        "fresh": 1,
+        "records": [
+          {
+            "doi": "10.3390/foods15234399",
+            "date": "2026-12-05",
+            "title": "Advances in Metabolic Engineering of Escherichia coli for Methionine Biosynthesis"
+          }
+        ]
       },
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 31,
+        "hits": 32,
         "received": 20,
         "eligible": 7,
         "fresh": 3,

@@ -2,6 +2,344 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-08",
+      "kind": "public_daily",
+      "date": "2026-12-08",
+      "windowStart": "2026-12-02",
+      "createdAt": "2026-12-08T08:13:19.569Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1007/s11684-026-1254-7",
+          "title": "Oncolytic viruses in cancer treatment: mechanisms, clinical progress, and future perspectives.",
+          "abstract": "Oncolytic virotherapy has emerged as a promising strategy for cancer treatment by harnessing the natural ability of viruses to selectively infect and lyse tumor cells while sparing normal tissues. Beyond direct oncolysis, oncolytic viruses (OVs) reshape the tumor immune microenvironment to stimulate systemic antitumor immunity. This review outlines the development and current progress of OVs, highlighting major viral platforms such as herpes simplex virus, adenovirus, vaccinia virus, and reovirus. Genetic engineering has enhanced viral selectivity, replication efficiency, and immunogenicity, while preclinical and clinical studies demonstrate that OVs can induce durable tumor regression and synergize with immune checkpoint inhibitors and adoptive cell therapies. Mechanistic insights into OV-host interactions have guided the rational design of combination strategies. Despite challenges in systemic delivery, antiviral immunity, and safety optimization, advances in synthetic biology and immune modulation are expected to accelerate clinical translation and establish oncolytic virotherapy as a key component of next-generation cancer immunotherapy.",
+          "authors": "Xia L, Tu C, Shen Y, Liang T.",
+          "journal": "MedScience",
+          "doi": "10.1007/s11684-026-1254-7",
+          "pmid": "43145236",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43145236",
+          "url": "https://doi.org/10.1007/s11684-026-1254-7",
+          "publishedAt": "2026-12-07",
+          "discoveredAt": "2026-12-08T08:13:29.428Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1038/s41467-026-80023-8",
+          "title": "Powering next-generation synthetic biology by de novo protein design.",
+          "abstract": "Synthetic biology is moving beyond the repurposing and reconfiguration of natural components toward the design and construction of programmable biological systems from first principles. De novo protein design supports this transition by enabling proteins with defined structures and functions. Here, we propose a hierarchical framework in which designed proteins function across input, processing, actuator, and infrastructure layers, mediating molecular recognition, signal processing, cellular control, and spatial organization. This framework organizes designed proteins by system-level role and connectivity, clarifying their integration into cellular information processing and architecture. We review advances, design principles, and challenges in reliability, validation, and system-level integration.",
+          "authors": "Li Z, Ma D, Ledesma-Amaro R, Chen J, Lv X, Liu L.",
+          "journal": "Nature communications",
+          "doi": "10.1038/s41467-026-80023-8",
+          "pmid": "43145113",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43145113",
+          "url": "https://doi.org/10.1038/s41467-026-80023-8",
+          "publishedAt": "2026-12-06",
+          "discoveredAt": "2026-12-08T08:13:29.429Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1080/14786419.2026.2772065",
+          "title": "Ergot alkaloids in the convolvulaceae- Periglandula symbiosis : integrating biosynthesis, evolution, ecology and multi-omics for future biotechnological applications.",
+          "abstract": "Ergot alkaloids have been used in various medical systems for hundreds of years. The peptide alkaloid ergotamine and its derivatives such as ergonovine and methylergonovine are used in the treatment of migraine, female infertility, and haemorrhage. The nootropic drugs Hydergine, Bromocriptine and Nicergoline are derived from ergot and popularly known as Smart drugs, used to improve cognitive function and memory and for the treatment of behavioural disorders in adults. Furthermore, the ergot alkaloids showed potential effects in the treatment of Parkinson's disease, Alzheimer's disease, dementia, hyperprolactinaemia, type II diabetes and cancer. The ergot alkaloid synthesising capacity completely resides within the clavicipitaceous epibiotic fungus associated with Convolvulaceae species. Over the past two decades, substantial evidence has emerged proving the presence of obligate mutualistic symbiosis between the epibiotic fungi of the genus Periglandula and the members of the family Convolvulaceae ultimately responsible for the production of ergot alkaloids in these plant species. The present study critically reviewed the existing findings regarding the taxonomy and evolution of Periglandula, chemical diversity of ergot alkaloids among the host species, ecological significance of the plant- fungal symbiosis, and therapeutic potential of the ergot alkaloids. Moreover, the review also discusses the recent findings regarding the newly characterised Periglandula species, advances in metabolomic profiling and future prospects, including synthetic biology, genome mining, and biotechnological application of novel ergoline compounds.",
+          "authors": "Biswal B, Jena B, Acharya L.",
+          "journal": "Natural product research",
+          "doi": "10.1080/14786419.2026.2772065",
+          "pmid": "43144598",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43144598",
+          "url": "https://doi.org/10.1080/14786419.2026.2772065",
+          "publishedAt": "2026-12-06",
+          "discoveredAt": "2026-12-08T08:13:29.429Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acssynbio.6c00380",
+          "title": "A Droplet Microfluidic-Based Platform for Enhanced DNA Delivery in Non-Model Organisms.",
+          "abstract": "Expanding genetic engineering beyond model microorganisms is critical to unlocking novel applications in biotechnology, yet the low efficiency of DNA delivery methods, like conjugation, remain a major bottleneck in non-model and environmental microbes. Here, we present an automated, high-throughput droplet microfluidic platform that enhances conjugation by encapsulating donor and recipient microbes in picoliter-scale water-in-oil microdroplets, stabilizing cell-cell contact and DNA transfer. Optimization of incubation time, donor to recipient ratio, and plasmid type yielded over a 100-fold increase in conjugation efficiency compared to conventional methods and enabled delivery of complex DNA libraries in low reaction volumes, demonstrating scalability for pooled plasmid library delivery. We further utilized a synthetic biology circuit for donor removal within microdroplets without antibiotic selection, eliminating the need for host-specific selection markers or engineered auxotrophs. When applied to a soil microbial community, this platform improved community-level conjugation, preserving microbial diversity and enabling the identification of genetically accessible chassis. Collectively, this platform establishes a scalable, generalizable solution for high-throughput DNA delivery in previously inaccessible microbial hosts.",
+          "authors": "Stibelman A, Tran A, Chappell J, Shamoo Y.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.6c00380",
+          "pmid": "43142738",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43142738",
+          "url": "https://doi.org/10.1021/acssynbio.6c00380",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:28.415Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jafc.6c13551",
+          "title": "Breaking the Activity-Thermostability Trade-Off: Rational Engineering of Prenyltransferase AmbP1 for Dual-Performance Enhancement.",
+          "abstract": "Natural prenyltransferases feature an inherent trade-off between catalytic activity and thermostability, limiting green biomanufacturing of high-value prenylated phenolics. Herein, we engineered prenyltransferase AmbP1 via an integrated semirational strategy combining high-throughput fluorescence screening, computational prediction, deep learning-aided kinetic forecasting, and molecular dynamics simulation. Two variants M9 and M10 broke this trade-off, with thermostability elevated by over 20 °C and catalytic efficiency improved 1.58-fold versus wild-type AmbP1. Mechanistically, rationally introduced disulfide bonds, tuned surface electrostatic potential, and enlarged substrate channels rigidified protein conformation, synchronously boosting catalysis and thermal resistance. This work offers a robust engineering paradigm to overcome enzymatic performance antagonism and advances scalable green biosynthesis of functional phenolics.",
+          "authors": "Huang Y, Wen L, Wang J, Chen J, Li Y, Wang H, Yang B.",
+          "journal": "Journal of agricultural and food chemistry",
+          "doi": "10.1021/acs.jafc.6c13551",
+          "pmid": "43145940",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43145940",
+          "url": "https://doi.org/10.1021/acs.jafc.6c13551",
+          "publishedAt": "2026-12-07",
+          "discoveredAt": "2026-12-08T08:13:29.466Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1128/aem.00491-25",
+          "title": "Production of diverse retinal analogs in engineered Escherichia coli through promiscuous carotenoid cleavage by Blh.",
+          "abstract": "Retinal and its analogs are high-value apocarotenoids, serving as the chromophores of rhodopsins and as precursors to pharmaceutical retinoids. While microbial production of retinal via β-carotene cleavage is now well established, microbial routes to structurally diverse retinal analogs remain largely unexplored, as production has focused almost exclusively on β-carotene as the substrate. Blh, a bacterial carotenoid cleavage enzyme widely used for microbial retinal production, was first identified in microbial rhodopsin gene clusters and has been assumed to act primarily on β-carotene. In this study, we demonstrate a pathway engineering approach in Escherichia coli for the biosynthesis of diverse retinal analogs through promiscuous carotenoid cleavage of Blh. While initial co-expression of Blh with carotenoid pathway genes often resulted in the production of retinal (by cleavage of β-carotene intermediate), we found that by optimizing the expression level of Blh, carotenoids, such as astaxanthin or canthaxanthin, were cleaved efficiently. Structure-guided engineering of Blh, informed by its predicted substrate-binding cavity, further improved the cleavage of zeaxanthin. This expanded catalytic activity suggests that Blh can serve as a versatile biocatalyst for the production of diverse retinal analogs, potentially yielding compounds with a range of biological activities. Furthermore, our findings raise the possibility of diverse biological roles for these enzymes in their native biological contexts.IMPORTANCEThis study demonstrated the successful biosynthesis of a diverse array of retinal analogs in engineered Escherichia coli through the heterologous expression of Blh, a β-carotene cleavage dioxygenase, together with several carotenoid pathways. Careful design of the Blh expression construct enabled modulation of retinoid proportions in the engineered pathway. This work uncovers previously unrecognized substrate promiscuity of Blh, revealing its capacity to accept carotenoids beyond β-carotene as substrates. For the first time, the predicted structure of Blh revealed the enzyme's substrate cavity. Rational engineering by amino acid substitution designed to expand the cavity enabled the improved cleavage of hydroxylated carotenoids. These findings open new avenues for both fundamental research and biotechnological applications and have the potential to impact the microbial production of valuable retinoids.",
+          "authors": "Furubayashi M.",
+          "journal": "Applied and environmental microbiology",
+          "doi": "10.1128/aem.00491-25",
+          "pmid": "43146984",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43146984",
+          "url": "https://doi.org/10.1128/aem.00491-25",
+          "publishedAt": "2026-12-07",
+          "discoveredAt": "2026-12-08T08:13:29.465Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.tibtech.2026.11.008",
+          "title": "Customizing functional feed through low-carbon biomanufacturing to promote animal health and growth.",
+          "abstract": "Rising demand for sustainable and functional feed is outpacing the capacity of conventional agriculture, which is constrained by resource inputs and productivity. We report a CO 2 -to-nutraceutical-rich microbial feed platform coupling electrocatalytic CO 2 reduction with microbial biomanufacturing. A two-step electrocatalytic process using nanostructured copper catalysts produced acetate from CO 2 at 55% Faradaic efficiency and 600 mA cm -2 . We reprogrammed the generally recognized as safe yeast Yarrowia lipolytica via multidimensional metabolic engineering to produce resveratrol from acetate, generating strains with tunable resveratrol-to-biomass ratios and uncovering genetic determinants governing heterologous resveratrol biosynthesis. The optimized strain reached 11.68 g/l resveratrol and 117.80 g/l biomass, with 359- to 10 6 -fold higher spatiotemporal productivities than traditional agriculture. Multilevel organoid-mouse-poultry tests demonstrated the practical applicability of resveratrol-rich microbial feed in maintaining health and promoting growth. These results highlight synthetic microorganisms' potential to deliver customized nutrition, offering a sustainable pathway toward next-generation feed systems and a circular bioeconomy.",
+          "authors": "Shi Z, Cui K, Wu D, Xu X, He H, Rong W, Yang Y, Yuan Q, Zhou H, Yao Y, Zhang Z, Yu H, Zhou X, Huang Y, Zhang Z, Li S, Wang H, Yin Y, Zeng J, Wang G.",
+          "journal": "Trends in biotechnology",
+          "doi": "10.1016/j.tibtech.2026.11.008",
+          "pmid": "43139702",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43139702",
+          "url": "https://doi.org/10.1016/j.tibtech.2026.11.008",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-06T03:57:41.359Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/anie.1208907",
+          "title": "Chemical Control of Formation and Function in Engineered Living Materials.",
+          "abstract": "Engineered living materials (ELMs) integrate living cells with biogenic or abiotic material architectures to enable sensing, adaptation, regulation, and biomanufacturing. In recent years, chemically governed processes at cell-material interfaces have emerged as powerful drivers of ELM formation, enabling living cells to assemble within, remodel, and functionalize abiotic material architectures. In this review, we examine ELMs as chemically coupled systems in which microbial metabolic chemistry, abiotic material chemistry, and bio-abiotic interfacial chemistry translate molecular-level events into material formation and life-like functions. For ELM formation, we move beyond the simple distinction between bio-ELMs and hybrid-ELMs and classify formation modes according to the extent of microbial participation in matrix construction, including material-dominated hybrid-ELMs, interface-mediated hybrid-ELMs, microbe-assisted hybrid-ELMs, and bio-ELMs. For ELM function, we classify functional behaviors according to the primary object being transformed, including information states in perception, material states in adaptation, local microenvironments in regulation, and matter or energy states in biomanufacturing. By connecting the chemical processes of material formation with those governing functional outputs, this framework highlights the opportunities and challenges for developing chemically programmable living materials.",
+          "authors": "Yang Z, Li S, Hu J, Wang J, Zhong R, Yu Z.",
+          "journal": "Angewandte Chemie (International ed. in English)",
+          "doi": "10.1002/anie.1208907",
+          "pmid": "43146591",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43146591",
+          "url": "https://doi.org/10.1002/anie.1208907",
+          "publishedAt": "2026-12-07",
+          "discoveredAt": "2026-12-08T08:13:29.465Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biortech.2026.136420",
+          "title": "Clostridium-based co-culture systems for sustainable chemical production from syngas.",
+          "abstract": "Acetogenic Clostridium has emerged as a promising platform for sustainable carbon recycling through syngas fermentation. However, the restricted metabolic capabilities of monocultures constrain carbon conversion efficiency and product diversity. Synthetic co-culture addresses these limitations by integrating complementary metabolisms to improve carbon conversion and expand product spectrum. This review summarizes recent advances in Clostridium-based co-culture systems for syngas bioconversion, covering metabolic interactions, consortium design principles, representative production of value-added chemicals, and engineering strategies for process optimization. Current challenges, including community stability, metabolic coordination, and scale-up production, are also discussed, together with emerging opportunities enabled by systems metabolic engineering, artificial intelligence, and hybrid bioprocesses. These advances provide a foundation for developing robust and scalable microbial consortia and highlight future directions toward industrial low-carbon biomanufacturing.",
+          "authors": "Li X, Xue Z, Yu F.",
+          "journal": "Bioresource technology",
+          "doi": "10.1016/j.biortech.2026.136420",
+          "pmid": "43143207",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43143207",
+          "url": "https://doi.org/10.1016/j.biortech.2026.136420",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:28.118Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.lfs.2026.124823",
+          "title": "Gut microbiota and derived metabolites in acute kidney injury: From pathogenesis to candidate biomarkers.",
+          "abstract": "Aims To evaluate the potential of gut microbiota-related features and metabolites as candidate biomarkers for distinct applications in acute kidney injury (AKI), with emphasis on evidence limitations and renal-clearance confounding. Materials and methods This narrative review synthesized experimental and clinical studies on gut-kidney interactions, organizing microbiota-related findings according to potential applications in risk assessment, injury characterization, prognosis, and treatment-response monitoring. Key findings Experimental studies suggest that elevated indoxyl sulfate may reflect impaired renal excretion rather than increased microbial production. A small cardiac-surgery cohort suggested preoperative risk-prediction value for indole-3-aldehyde (I3A). In experimental AKI models, short-chain fatty acid depletion and opportunistic pathogen expansion have been associated with intestinal barrier dysfunction and immune disturbances. Limited human evidence links circulating trimethylamine N-oxide to AKI-to-CKD progression, although reduced renal clearance complicates interpretation. D-amino acids have primarily been investigated in experimental injury and repair. Microbiota-related features may inform future patient stratification and monitoring of microbiota-targeted interventions, but none has been validated for routine AKI management. Significance Gut microbiota-related features and metabolites represent promising but unvalidated candidate biomarkers for AKI. Interindividual variability, renal-clearance confounding, and insufficient clinical validation remain major barriers. Standardized longitudinal studies integrating multi-omics and machine learning are needed to establish their incremental clinical value and potential contribution to precision AKI management.",
+          "authors": "Liu C, Liu Q, Qiu L, Wang Y, Zhang F, Yu Y, Gao W, Peng F, Zhang Z, Zou X.",
+          "journal": "Life sciences",
+          "doi": "10.1016/j.lfs.2026.124823",
+          "pmid": "43143280",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43143280",
+          "url": "https://doi.org/10.1016/j.lfs.2026.124823",
+          "publishedAt": "2026-12-05",
+          "discoveredAt": "2026-12-07T04:17:47.969Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1007/s11684-026-1254-7",
+            "doi:10.1038/s41467-026-80023-8",
+            "doi:10.1080/14786419.2026.2772065",
+            "doi:10.1021/acssynbio.6c00380"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1021/acs.jafc.6c13551",
+            "doi:10.1128/aem.00491-25",
+            "doi:10.1016/j.tibtech.2026.11.008"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1002/anie.1208907",
+            "doi:10.1016/j.biortech.2026.136420",
+            "doi:10.1016/j.lfs.2026.124823"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-08T08:14:36.278Z",
+      "sourceCollection": {
+        "status": "partial",
+        "failedTopics": [
+          "合成生物学",
+          "代谢工程",
+          "微生物制造"
+        ],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48017502986"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 47,
+        "selectedCount": 10,
+        "sectionCount": 3
+      }
+    },
+    {
       "id": "public-daily-2026-12-07",
       "kind": "public_daily",
       "date": "2026-12-07",
@@ -4122,343 +4460,6 @@
       "metrics": {
         "inputCount": 385,
         "uniqueCount": 385,
-        "candidateCount": 25,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-11-24",
-      "kind": "public_daily",
-      "date": "2026-11-24",
-      "windowStart": "2026-11-18",
-      "createdAt": "2026-11-24T06:57:52.093Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1002/bit.70426",
-          "title": "Reactivation of Epigenetically Silenced Metabolic Pathways in Continuously Subcultured Taxus Plant Cell Lines.",
-          "abstract": "Plant cell culture (PCC) is a promising way to harness the biosynthetic capabilities of plants for biomanufacturing. However, most plant cell lines undergo changes over time that reduce productivity and yield of specialized metabolites. Recently, epigenetic mechanisms like increased DNA methylation of biosynthetic genes and regulators have been implicated in these changes. Here, it is demonstrated that DNA methylation causes loss of paclitaxel productivity in Taxus PCC and shown that methylation inhibitors can rescue production. To do this, a longitudinal study of a newly initiated Taxus chinensis cell line and a 26-year-old Taxus cuspidata cell line was conducted. Continuous subculturing over 30 months resulted in a 10.5-fold reduction in paclitaxel accumulation in the new cell line and a 3.5-fold reduction in the old cell line. Treatment with 5-azacytidine (5AC), a DNA methyltransferase inhibitor, along with methyl jasmonate recovered production of paclitaxel in the old cell line to levels greater than the new cell line. To elucidate the genetic basis of this remarkable change, expression level changes of major taxane biosynthetic pathway genes and regulators were measured. It was found that global DNA demethylation increased expression of many taxane biosynthetic pathway genes in the old cell line, especially taxadiene synthase (TASY), taxane-2α-O-benzoyltransferase (TBT), 10-deacetylbaccatin III 10-O-acetyltransferase (DBAT), and phenylalanine aminomutase (PAM). These data indicate that both demethylation and upregulation with elicitation is vital to achieving high productivity. Therefore, this approach is a global transcriptional and epigenetic \"on\" switch for secondary metabolism that could enable stable, high productivity in many different PCC systems.",
-          "authors": "Newton CB, Mazzoni G, Fiore T, Sassano AM, Young EM, Roberts SC.",
-          "journal": "Biotechnology and bioengineering",
-          "doi": "10.1002/bit.70426",
-          "pmid": "43070098",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43070098",
-          "url": "https://doi.org/10.1002/bit.70426",
-          "publishedAt": "2026-11-23",
-          "discoveredAt": "2026-11-24T06:58:07.424Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.64898/2026.11.20.768213",
-          "title": "Chemolithoautotrophic acidophile phenotyping by measuring metabolic byproduct formation in microplates",
-          "abstract": "Chemolithoautotrophic acidophiles can support several low-pH biotechnologies, but their phenotyping remains limited by throughput and inconsistent methods. This study used an assay to monitor metabolic byproduct formation using absorbance indicators in static, oxic cultures in 96-well microplates. In abiotic experiments, ferric iron and/or pH measurements from 51 microplates containing simulant solutions span total iron concentrations of 0–1 M, pH 0.3–7.0, and incubation temperatures of 4–75 °C. Of these, 30 microplates tested different UV-transparency and gas-permeable membrane configurations. Another 12 microplates tested indicator compatibility with growth media containing ferrous iron and (in)soluble sulfur substrates. Biological experiments measured 438 microplates containing Acidithiobacillus ferrooxidans ATCC 23270, Acidithiobacillus thiooxidans ATCC 19377, or Leptospirillum ferriphilum DSM 14647 with chemical additives across 1,400 concentration conditions, yielding 142,038 time-course points, including abiotic controls. Measurements of apparent substrate oxidation and/or growth from 96 culture tubes and 99 shake flasks provide context for microplate observations. The miniaturized assay and this dataset may be useful for microbiology, (critical-mineral) biotechnology development, and synthetic biology.",
-          "authors": "Dailey DA, Herishko MA, Wang W, Murray LN, Bavaresco ST, Banta S.",
-          "journal": "预印本平台",
-          "doi": "10.64898/2026.11.20.768213",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1373816",
-          "url": "https://doi.org/10.64898/2026.11.20.768213",
-          "publishedAt": "2026-11-21",
-          "discoveredAt": "2026-11-22T03:11:59.252Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109103",
-          "title": "Redesigning the bacterial envelope: Multi-layered genetic strategies for outer membrane vesicle production.",
-          "abstract": "Bacterial outer membrane vesicles (OMVs) are promising nanoplatforms for therapeutics, vaccines, and bioengineering; however, their industrial translation is constrained by low native yields and strain-dependent heterogeneity. Although static genetic knockouts can enhance vesicle shedding, they often provoke envelope fragility, premature cell lysis, and downstream contamination-creating a severe trade-off between vesicle yield and host cellular fitness. This review systematically outlines genetic strategies to optimise OMV yield, cargo selectivity, and biosafety across four biophysical dimensions: outer membrane layer remodelling, periplasmic waste accumulation and turgor stress, outer membrane-peptidoglycan tether disruption, and multi-layered combinatorial engineering. For each dimension, the molecular mechanisms, comparative merits, and operational bottlenecks are analysed alongside representative biomedical and industrial applications. Finally, we discuss autonomous dynamic circuits for mitigating yield-fitness trade-offs and the prospective role of artificial intelligence (AI)-guided systems design, which remains contingent on suitable datasets and experimental validation. We further consider chassis diversification and standardised orthogonal phenotyping as complementary directions for advancing OMV biomanufacturing. Harnessing these integrated synthetic biology toolkits may facilitate the development of robust and scalable OMV biomanufacturing platforms.",
-          "authors": "Lee JY, Yang IS, Yoo SM.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109103",
-          "pmid": "43064264",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43064264",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109103",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-22T03:11:59.253Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1093/plphys/kiag876",
-          "title": "Moss is more: The moss Physcomitrium patens as an ideal chassis for plant synthetic biology.",
-          "abstract": "Physcomitrium patens, commonly known as the spreading earthmoss or Physco, has gained increasing attention as a chassis for synthetic biology in plants. This review explores its advantages over flowering plants traditionally used more often for biotechnology, such as Arabidopsis thaliana and maize, including shorter life cycles and ease to handle experimentally, being haploid, and much higher efficiency for integration of transgenes into its genome by homologous recombination. In addition, Physco's ability to maintain episomes also introduces an additional possibility for transgene expression and manipulation. With these advantageous traits, Physco has already been used for synthetic genomes, recombinant protein production, metabolic engineering and artificial organelle engineering. These applications have been enabled by various toolkits developed for construction of transformation cassettes, DNA and RNA editing, as well as different reporters to allow microscopy imaging or quantification of gene expression. While Physco does have limitations, such as its high number of duplicated genes which can present issues when tweaking of native genes is involved, these certainly do not prevent Physco becoming a useful synthetic biology model for further applications on Earth and future space explorations.",
-          "authors": "Wolters R, Tse SW, Lloyd JPB.",
-          "journal": "Plant physiology",
-          "doi": "10.1093/plphys/kiag876",
-          "pmid": "43063008",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43063008",
-          "url": "https://doi.org/10.1093/plphys/kiag876",
-          "publishedAt": "2026-11-20",
-          "discoveredAt": "2026-11-22T03:11:59.253Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/bit.70447",
-          "title": "Comparative Functional Characterization of Plant Squalene Synthases and Application of Olive Squalene Synthase for Squalene Production in Saccharomyces cerevisiae.",
-          "abstract": "Numerous studies have focused on studying enzymes involved in squalene biosynthesis, yet comparative functional characterization of squalene synthases (SQSs) in squalene-rich plants, such as Olea europaea, Zea mays, and Ginkgo biloba, remains largely unexplored. Moreover, the strategic implementation of plant-derived SQS genes for optimized squalene biosynthesis in engineered microbial hosts remains poorly understood. In this study, we systematically investigated function of the three-plant homologous SQSs through genes clone, heterologous expression, and comprehensive enzymatic characterization, and explored their efficient utilization for squalene production in Saccharomyces cerevisiae through metabolic engineering. Following successful recombinant expression and purification of the three homologous proteins OeSQS1, ZmSQS, and GbSQS, in vitro enzyme activity analysis demonstrated OeSQS exhibiting relatively high enzyme activity-more than 1.5-fold higher than that of Z. mays and G. biloba counterparts. Remarkably, metabolic engineering strategies combining OeSQS1 overexpression with precursor pathway optimization ultimately enabled a squalene titer of 704 mg/L in shake-flask cultures, corresponding to a 478-fold enhancement relative to the parental BY4742 strain (1.47 mg/L). This study complemented previous findings on the industrial potential of plant-derived enzymes for the heterologous production of terpenoids in microbial hosts.",
-          "authors": "Chi H, Li Z, Liu S, He Q, Yang X, Yang X, Sun S, Deng Y, Hou C.",
-          "journal": "Biotechnology and bioengineering",
-          "doi": "10.1002/bit.70447",
-          "pmid": "43070094",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43070094",
-          "url": "https://doi.org/10.1002/bit.70447",
-          "publishedAt": "2026-11-23",
-          "discoveredAt": "2026-11-24T06:57:53.478Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.21203/rs.3.rs-11603582/v1",
-          "title": "Governed Synchronization of Adaptive Digital Twins for Industrial Biomanufacturing: Application to Penicillin Fermentation",
-          "abstract": "Abstract Digital twins are increasingly used in biomanufacturing to support real-time monitoring and decision-making. However, maintaining long-term synchronization between the digital twin and the physical twin remains a significant challenge because biological processes continuously evolve due to batch-to-batch variability, process drift, and measurement uncertainty. Existing approaches rely on repeated model retraining or high-dimensional adaptive models, increasing computational complexity and reducing interpretability and industrial deployability. This work proposes a Governed Adaptive Digital Twin (GADT) framework for industrial penicillin fermentation that relies on a validated symbolic process model synchronized through a low-dimensional governed adaptation layer. The structural model is developed offline using multi-gene genetic programming (MGGP), while online synchronization is achieved by adaptively updating only two interpretable parameters, gain and bias, using normalized prediction error. The adaptation process incorporates scheduling, innovation filtering, guardrail constraints, parameter bounding, and batch lifecycle management to ensure robust industrial operation. The proposed framework was evaluated using pseudo-online streaming data generated from 90 simulated fed-batch fermentation campaigns based on the industrial-scale IndPenSim benchmark, labelled as representing approximately three years of simulated production campaigns in the IndPenSim benchmark. Compared with a conventional digital twin, the proposed GADT achieved higher prediction accuracy and trajectory-level synchronization while effectively compensating for long-term process drift without recursive model correction or structural model retraining. Ablation studies further demonstrate that the proposed governance mechanisms are essential for stable and physically consistent adaptation. The results demonstrate that governed synchronization, rather than continuous structural model evolution, enables sustained digital twin performance and provides an interpretable, computationally, industrially deployable architecture for adaptive digital twins in biomanufacturing.",
-          "authors": "Banerjee¹ S, Giri S, Paul M, Lahiri SK.",
-          "journal": "预印本平台",
-          "doi": "10.21203/rs.3.rs-11603582/v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1375055",
-          "url": "https://doi.org/10.21203/rs.3.rs-11603582/v1",
-          "publishedAt": "2026-11-23",
-          "discoveredAt": "2026-11-24T06:58:07.424Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/advs.78798",
-          "title": "Discovery and Biocatalytic Application of Legume Isoflavonoid 2'/3'-Hydroxylases for Astrapterocarpan Pathway.",
-          "abstract": "C10-hydroxylated pterocarpans, such as astrapterocarpan, predominantly accumulate in the genus Astragalus and exhibit distinct antioxidant and anti-inflammatory activities. However, their biosynthetic pathways remain unclear, particularly regarding the C10-hydroxylase and its catalytic timing. Hypothesizing that C10-hydroxylation originates from the C3'-hydroxylation of isoflavonoids, we investigated the isoflavonoid 3'-hydroxylase (I3'H) and 2'-hydroxylase (I2'H) in Astragalus membranaceus alongside three other medicinal legumes. Through synteny-guided genome mining, we characterized two I3'Hs and four I2'Hs. Notably, AmI3'H and PlI2'H1 exhibit the broadest substrate spectra for characterized CYP81 enzymes involved in isoflavonoid biosynthesis, accepting 5-substituted (2) and 4'-unsubstituted (6) isoflavones. Subsequent homology modeling-guided engineering of PlI2'H1 yielded variants G312A and S127T, accommodating 6-substituted (5) and 2,3-dihydroisoflavone (7) scaffolds, respectively. Leveraging these enzymes, we developed an Escherichia coli whole-cell biocatalytic platform to produce eight hydroxylated isoflavonoids, achieving a pratensein (3b) titer of 188.76 ± 4.53 mg/L. Furthermore, combinatorial enzymatic reconstitution revealed a putative biosynthetic pathway for a C10-hydroxylated astrapterocarpan precursor, wherein the exceptional substrate promiscuity of AmI3'H plays a pivotal role. This study not only uncovers the conserved metabolic framework for isoflavonoid biosynthesis across legumes but also provides a versatile hydroxylase toolbox and a scalable platform for tailored isoflavonoid biomanufacturing.",
-          "authors": "Wang L, Zhou M, Xiong M, Song C, Tan S, Zhang N, Zhang E, Huang Y, Zhang X, Ye M, Qiao X.",
-          "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
-          "doi": "10.1002/advs.78798",
-          "pmid": "43068884",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43068884",
-          "url": "https://doi.org/10.1002/advs.78798",
-          "publishedAt": "2026-11-22",
-          "discoveredAt": "2026-11-24T06:58:07.424Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s10532-026-10398-4",
-          "title": "A critical exploration of microbial extracellular polymeric substances in the bioremediation of heavy metal-contaminated sites.",
-          "abstract": "Heavy metal contamination from industrialization, mining, agricultural activities, and improper waste disposal represents a critical environmental and public health challenge due to the persistence, toxicity, and bioaccumulative potential of metals such as Cd, Pb, Hg, Cr, As, Ni, and Cu. Conventional physicochemical remediation approaches, although effective, are constrained by high operational costs, secondary waste generation, limited selectivity, and sustainability concerns. Microbial extracellular polymeric substances (EPS) have therefore emerged as promising bio-based materials for sustainable heavy metal remediation. This review critically evaluates the structural composition, physicochemical properties, and functional characteristics of microbial EPS involved in metal interactions through biosorption, ion exchange, complexation, precipitation, and biofilm-associated immobilization mechanisms. Particular attention is given to EPS functional groups, including carboxyl, hydroxyl, phosphate, amine, and thiol moieties, which contribute to metal-binding capacity and environmental stability. EPS-mediated applications in wastewater treatment, contaminated soils, sediments, and biofilm-based remediation systems are discussed, along with emerging strategies involving engineered microorganisms, EPS-based hybrid nanocomposites, biochar-integrated systems, magnetic biosorbents, and bioelectrochemical platforms. The review also highlights key challenges associated with EPS heterogeneity, process optimization, regeneration, environmental stability, and large-scale translation. Future research directions involving synthetic biology, molecular characterization, pilot-scale validation, circular bioeconomy integration, and multi-contaminant remediation are proposed to advance EPS-based environmental restoration technologies.",
-          "authors": "Praburaman L, Sivan VR, Ayyandurai M, Jayaraman N, Moovendhan M.",
-          "journal": "Biodegradation",
-          "doi": "10.1007/s10532-026-10398-4",
-          "pmid": "43069269",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43069269",
-          "url": "https://doi.org/10.1007/s10532-026-10398-4",
-          "publishedAt": "2026-11-23",
-          "discoveredAt": "2026-11-24T06:58:04.337Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.21203/rs.3.rs-11716461/v1",
-          "title": "Engineering Kluyveromyces marxianus for high-titer succinic acid production at elevated temperature and low pH from sugarcane bagasse hemicellulose hydrolysate and crude biodiesel glycerol",
-          "abstract": "Abstract Succinic acid is a high-priority platform chemical, yet industrial biomanufacturing is constrained by fermentation cooling duty, stoichiometric base neutralisers, and downstream calcium sulfate (gypsum) sludge. Here, thermotolerant, acidotolerant yeast Kluyveromyces marxianus was engineered for reductive tricarboxylic acid (rTCA) succinic acid production from non-food residues at 42°C and pH 3.65. Integrating Actinobacillus succinogenes PEP carboxykinase (AsPCK), Corynebacterium glutamicum malate dehydrogenase (CgMDH), native fumarase (KmFUM1), Trypanosoma brucei NADH-dependent fumarate reductase (TbFRD), and Schizosaccharomyces pombe dicarboxylate exporter (SpMAE1) established the synthetic conduit. Sequential CRISPR/Cas9 disruption of KmADH1 , KmGPD1 , KmSDH1 , and KmACH1 suppressed ethanol and glycerol overflow and converted acetate excretion into net uptake, raising succinic acid titre by 97.6% (2.51 to 4.96 g/L) and product-carbon selectivity from 7.0% to 64.3% C-mol on hydrolysate. Non-calcium Amberlite XAD-16N detoxification of sugarcane bagasse hemicellulose hydrolysate (SBH) avoided upstream gypsum, while Acidothermus cellulolyticus xylose isomerase (AcXI) with KmXKS1 , KmTAL1 , and KmTKL1 enabled pentose assimilation. In 2.5 L bioreactors (42°C, pH 3.65, KOH titration), the strain produced 23.50 g/L in batch (18 h) and 58.42 g/L in fed-batch (72 h; 0.379 g/g yield; 0.811 g/L/h). Glycerol-fed cultures combining Klebsiella pneumoniae glycerol dehydrogenase (KpGDH) and KmDAK1 with rTCA amplification expanded whole-cell NADH by 145.2% (1.15 to 2.82 µmol/g DCW), reaching 71.20 g/L on pure glycerol (0.486 g/g) and 65.18 g/L on crude biodiesel glycerol (0.463 g/g). KOH titration at pH 3.65 eliminates gypsum (0 vs 1,458 kg/t) and cuts base/acid demand by 78.0%, while 42°C operation removes mechanical chilling (113.7 kWhₑ/t) and saves 20.9% cooling water.",
-          "authors": "Kumaravel A, Chandran L, shanmughan P.",
-          "journal": "预印本平台",
-          "doi": "10.21203/rs.3.rs-11716461/v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1374320",
-          "url": "https://doi.org/10.21203/rs.3.rs-11716461/v1",
-          "publishedAt": "2026-11-23",
-          "discoveredAt": "2026-11-24T06:58:07.424Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biortech.2026.136305",
-          "title": "Selective and efficient microbial electrosynthesis of acetate from CO 2 via hierarchical ZIF-67-CNTs@Cu cathode.",
-          "abstract": "Microbial electrosynthesis (MES) converts carbon dioxide (CO2) to acetate for carbon-neutral biomanufacturing, yet is commonly constrained by sluggish extracellular electron transfer (EET) and inefficient cathode-microbe interfaces. Here, we construct a hierarchical ZIF-67-CNTs@Cu cathode by integrating carbon nanotubes (CNTs), zeolitic imidazolate framework‑67 (ZIF-67), and Cu nanoparticles onto carbon felt to synergistically engineer conductivity, porosity, and redox activity at the bioelectrode interface. As a result, the optimized cathode achieved a maximum acetate titer of 599.4 mg L-1, representing a 36.5-fold increase over unmodified carbon felt, accompanied by a 10-fold increase in Brunauer-Emmett-Teller (BET) surface area and an approximately threefold higher initial current. Mechanistically, CNT networks provide a three-dimensional electron-conducting scaffold, ZIF-67-derived porous microenvironments enhance CO2 accessibility and biofilm attachment, and Cu promotes the formation of redox-active sites that facilitate interfacial electron transfer. As a result, Cu incorporation enriches electroactive genera (Sporomusa, Shewanella, and Pseudomonas). PICRUSt2-based functional prediction further suggests enrichment of EET-associated genes and Wood-Ljungdahl pathway genes (e.g., cooS, pta, acsE), consistent with strengthened electron uptake and CO2-to-acetyl-CoA potential. Overall, this work demonstrates a rational, multiscale cathode design strategy that couples materials engineering with microbial function to accelerate MES-driven CO2 valorization to acetate.",
-          "authors": "Zheng X, Lin X, Cao P, Jin J, Long M, Wang X, Zou Y, Han Z, Wu Y, Chen Y.",
-          "journal": "Bioresource technology",
-          "doi": "10.1016/j.biortech.2026.136305",
-          "pmid": "43068776",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43068776",
-          "url": "https://doi.org/10.1016/j.biortech.2026.136305",
-          "publishedAt": "2026-11-22",
-          "discoveredAt": "2026-11-24T06:58:07.424Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1002/bit.70426",
-            "doi:10.64898/2026.11.20.768213",
-            "doi:10.1016/j.biotechadv.2026.109103",
-            "doi:10.1093/plphys/kiag876"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1002/bit.70447",
-            "doi:10.21203/rs.3.rs-11603582/v1",
-            "doi:10.1002/advs.78798"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1007/s10532-026-10398-4",
-            "doi:10.21203/rs.3.rs-11716461/v1",
-            "doi:10.1016/j.biortech.2026.136305"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-11-24T06:58:33.369Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/45344321170"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 378,
-        "uniqueCount": 378,
         "candidateCount": 25,
         "selectedCount": 10,
         "sectionCount": 3
