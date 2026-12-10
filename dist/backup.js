@@ -1,5 +1,5 @@
-import { TOPICS, isValidPaper, mergePapersWithIdMap, validPublicationDate } from './core.js?v=0.2.50';
-import { indexPaperReferences } from './paper-references.js?v=0.2.50';
+import { TOPICS, isValidPaper, mergePapersWithIdMap, validPublicationDate } from './core.js?v=0.2.51';
+import { indexPaperReferences } from './paper-references.js?v=0.2.51';
 
 function record(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
 function validTime(value) {

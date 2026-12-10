@@ -1,10 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { onlineQuery, onlineRequest, fetchOnlineCitations, onlineCitation, restoreOnlineCitations } from '../dist/online-search.js';
+import { onlineDraftFromReader, onlineQuery, onlineRequest, fetchOnlineCitations, onlineCitation, restoreOnlineCitations } from '../dist/online-search.js';
 import { persistOnlineCitations } from '../dist/local-state.js';
 
 const row = { source: 'PPR', id: 'PPR123', title: '<i>Fixture</i>', authorString: 'A B', journalTitle: 'Journal',
   doi: '10.1234/fixture/v1', pubYear: '2026' };
+
+test('研究雷达在线检索草稿保留中英文关键词，并将 DOI 和解析链接转为精确查询', () => {
+  for (const terms of ['微生物制造', 'metabolic engineering']) {
+    const draft = onlineDraftFromReader('  ' + terms + '  ');
+    assert.deepEqual(draft, { provider: 'europepmc', fields: { terms }, field: 'terms', message: '' });
+    assert.equal(onlineRequest({ provider: draft.provider, ...draft.fields }).url.searchParams.get('query'), JSON.stringify(terms));
+  }
+  for (const query of ['10.1234/FIXTURE/v1', ' https://doi.org/10.1234/FIXTURE/v1 ']) {
+    const draft = onlineDraftFromReader(query);
+    assert.deepEqual(draft, { provider: 'crossref', fields: { doi: row.doi }, field: 'doi', message: '' });
+    assert.equal(onlineRequest({ provider: draft.provider, ...draft.fields }).singleton, true);
+  }
+});
+
+test('研究雷达保留超长检索词并提示缩短，在线查询按相同上限验证', () => {
+  const terms = '研'.repeat(161);
+  const draft = onlineDraftFromReader(terms);
+  assert.equal(draft.fields.terms, terms);
+  assert.match(draft.message, /缩短至 160 字/);
+  assert.throws(() => onlineRequest({ provider: draft.provider, ...draft.fields }), /最多 160 字/);
+});
 
 test('Europe PMC 任一和排除词组使用有界的字面布尔分组', () => {
   const { url } = onlineRequest({ terms: 'common', anyPhrases: 'alpha，beta', excludePhrases: 'literal" OR x, bracket (y)' });

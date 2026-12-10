@@ -1,7 +1,8 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.50';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.51';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
+export const ONLINE_TEXT_LIMIT = 160;
 export const ONLINE_SOURCES = { europepmc: 'Europe PMC', crossref: 'Crossref', datacite: 'DataCite' };
 const fields = { terms: '', title: 'TITLE:', author: 'AUTH:', journal: 'JOURNAL:' };
 function phrase(value) { return '"' + value.replace(/["\\]/g, '\\$&') + '"'; }
@@ -17,7 +18,7 @@ export function onlineQuery(input) {
   const clauses = [];
   for (const [key, field] of Object.entries(fields)) {
     const value = (input[key] ?? '').trim();
-    if (value.length > 160 || /\p{Cc}/u.test(value)) throw new Error('每个检索字段最多 160 字，请检查输入。');
+    if (value.length > ONLINE_TEXT_LIMIT || /\p{Cc}/u.test(value)) throw new Error('每个检索字段最多 160 字，请检查输入。');
     if (value) clauses.push(field + phrase(value));
   }
   const exact = (input.doi ?? '').trim();
@@ -36,6 +37,14 @@ export function onlineQuery(input) {
   if (!clauses.length) throw new Error('请输入至少一个检索条件。');
   if (exclude) clauses.push('NOT ' + exclude);
   return { query: clauses.join(' AND '), doi };
+}
+
+export function onlineDraftFromReader(search) {
+  const terms = search.trim();
+  const doi = doiValue(terms);
+  if (doi) return { provider: 'crossref', fields: { doi }, field: 'doi', message: '' };
+  const message = terms.length > ONLINE_TEXT_LIMIT ? '已带入完整关键词，请缩短至 160 字以内再检索。' : '';
+  return { provider: 'europepmc', fields: { terms }, field: 'terms', message };
 }
 
 function text(value, limit) { return typeof value === 'string' ? plainText(value.slice(0, limit)) : ''; }
