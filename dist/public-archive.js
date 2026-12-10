@@ -1,4 +1,4 @@
-import { isValidPaper, validPublicationDate } from './core.js?v=0.2.49';
+import { isValidPaper, validPublicationDate } from './core.js?v=0.2.50';
 
 function record(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
 function validTime(value) {
@@ -66,16 +66,16 @@ export function preparePublicArchive(data, previous = { reports: [], status: 'un
 
 export function publicArchiveNotice(archive) {
   if (archive?.status === 'stale') {
-    return '本次收到较旧的公共日报档案，继续显示上次已校验的较新期次。请稍后重试。';
+    return '已保留较新的简报。可稍后重试更新。';
   }
   if (archive?.status === 'unavailable') {
     return Array.isArray(archive.reports) && archive.reports.length
-      ? '公共日报档案本次未能读取，继续显示上次已校验的期次；暂时无法确认档案是否更新，请稍后重试。'
-      : '公共日报档案本次未能读取，暂时无法确认有无可用期次；请稍后重试。';
+      ? '暂时无法更新简报档案。可继续阅读已加载的期次。'
+      : '暂时无法读取简报档案。请稍后重试。';
   }
   if (archive?.status === 'partial') {
-    const count = Number.isSafeInteger(archive.skipped) && archive.skipped > 0 ? ` ${archive.skipped} 条` : '';
-    return `公共日报档案部分期次未通过校验，已跳过${count}无效或重复记录；只显示已校验的期次，上次有效期次不会因此清空。不能据此认定本次档案完整更新。`;
+    const count = Number.isSafeInteger(archive.skipped) && archive.skipped > 0 ? `${archive.skipped} 条档案记录待处理。` : '';
+    return `简报档案已部分更新。${count}可继续阅读已加载的期次。`;
   }
   return '';
 }

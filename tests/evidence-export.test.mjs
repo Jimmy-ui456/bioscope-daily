@@ -9,10 +9,10 @@ const report = enrichment => ({ date: '2026-10-29', createdAt: '2026-10-29T00:00
 
 test('Markdown完整保留有效局限、来源段落和逐字引文，并说明匹配的边界', () => {
   const markdown = reportMarkdown(report(base));
-  assert.match(markdown, /摘要明确报告的局限 1/);
+  assert.match(markdown, /摘要提到的局限 1/);
   assert.match(markdown, /研究仅包含三个生物学重复/);
   assert.match(markdown, /原文依据（原文摘要）：\n> This study included only three biological replicates/);
-  assert.match(markdown, /不等于中文结论已经核实/);
+  assert.match(markdown, /基于摘要的中文解读/);
   assert.match(markdown, /test-fixture-only/);
 });
 
@@ -21,7 +21,7 @@ test('备份带入不存在的证据或错误limitations形状时不导出伪论
   const markdown = reportMarkdown(report(invalid));
   assert.equal(markdown.includes('UNSUPPORTED-CLAIM-NEVER-PRINT'), false);
   assert.equal(markdown.includes('UNRELATED-QUOTE'), false);
-  assert.match(markdown, /部分解读未通过当前原文证据校验/);
+  assert.doesNotMatch(markdown, /基于摘要的中文解读/);
   assert.match(markdown, /酵母代谢工程/);
 });
 

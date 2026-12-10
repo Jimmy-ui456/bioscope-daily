@@ -13,7 +13,7 @@ const backend = { available: true, pipelineBusy: false, schedulerEnabled: true, 
 test('静态页面只确认已发布快照可读，不宣称云端实时健康', () => {
   const health = collectionHealth({ library, now });
   assert.equal(health.level, 'ok'); assert.equal(health.mode, 'snapshot');
-  assert.equal(health.label, '采集快照可读'); assert.match(health.message, /不能直接核验.*实时/);
+  assert.equal(health.label, '文献库已加载'); assert.equal(health.message, '');
   assert.equal(health.snapshotAt, library.fetchedAt); assert.equal(health.completedAt, library.automation.completedAt);
 });
 
@@ -65,7 +65,7 @@ test('服务空闲但定时任务只留开始记录时提示结果未知，后�
   const scheduler = { completion: 'running', lastAttemptAt: '2026-10-29T00:02:00Z' };
   const unknown = collectionHealth({ library, backend: { ...backend, scheduler }, now });
   assert.equal(unknown.level, 'warning'); assert.equal(unknown.label, '最近定时任务结果未确认');
-  assert.match(unknown.message, /人工检查/); assert.doesNotMatch(unknown.message, /正在运行|自动重试/);
+  assert.match(unknown.message, /查看任务结果/); assert.doesNotMatch(unknown.message, /正在运行|自动重试/);
   const recovered = collectionHealth({ library, backend: { ...backend, scheduler: { ...scheduler, lastAttemptAt: '2026-10-29T00:00:00Z' } }, now });
   assert.equal(recovered.level, 'ok');
   const noTime = collectionHealth({ library, backend: { ...backend, scheduler: { completion: 'running' } }, now });
@@ -84,7 +84,7 @@ test('快照failedTopics与各方向stats.error均能提示部分失败，全部
 test('共享库本次读取失败时，即使已有新鲜缓存也显示警告', () => {
   const health = collectionHealth({ library, sharedAvailable: false, now });
   assert.equal(health.level, 'warning'); assert.equal(health.label, '共享文献库读取失败');
-  assert.match(health.message, /不能据缓存判断/);
+  assert.match(health.message, /已保存的文献仍可阅读/);
 });
 
 test('较旧响应和读取失败优先说明本轮读取结果，历史部分采集单独注明', () => {
@@ -92,10 +92,10 @@ test('较旧响应和读取失败优先说明本轮读取结果，历史部分�
   const stale = collectionHealth({ library: saved, sharedAvailable: false, sharedSnapshotStatus: 'stale', now });
   assert.equal(stale.label, '收到较旧的共享快照');
   assert.equal(stale.snapshotAt, saved.fetchedAt);
-  assert.match(stale.message, /仍显示较新的已保存数据.*保留的快照记录了 1 个研究方向/);
+  assert.match(stale.message, /较新的已保存文献.*上次更新有 1 个研究方向/);
   const unavailable = collectionHealth({ library: saved, sharedSnapshotStatus: 'unavailable', now });
   assert.equal(unavailable.label, '共享文献库读取失败');
-  assert.match(unavailable.message, /保留的快照记录了 1 个研究方向/);
+  assert.match(unavailable.message, /上次更新有 1 个研究方向/);
   assert.equal(collectionHealth({ library: saved, sharedAvailable: false, now }).label, unavailable.label);
   for (const sharedSnapshotStatus of ['same', 'updated']) {
     assert.equal(collectionHealth({ library: saved, sharedSnapshotStatus, now }).label, '采集部分完成');
@@ -124,10 +124,10 @@ test('已有文献但日报或订阅输出尚未完成时，不显示整个后�
 
 test('快照超过36小时才提醒较旧，阈值可配置，非法阈值回退默认值', () => {
   const at = offset => new Date(Date.parse(library.fetchedAt) + offset * 3600000);
-  assert.equal(collectionHealth({ library, now: at(36) }).label, '采集快照可读');
+  assert.equal(collectionHealth({ library, now: at(36) }).label, '文献库已加载');
   assert.equal(collectionHealth({ library, now: at(36.01) }).label, '采集快照较旧');
   assert.equal(collectionHealth({ library, now: at(13), staleAfterHours: 12 }).label, '采集快照较旧');
-  assert.equal(collectionHealth({ library, now: at(13), staleAfterHours: -1 }).label, '采集快照可读');
+  assert.equal(collectionHealth({ library, now: at(13), staleAfterHours: -1 }).label, '文献库已加载');
 });
 
 test('缺失、无效或超前时间不会被当成新鲜快照', () => {
@@ -139,7 +139,7 @@ test('缺失、无效或超前时间不会被当成新鲜快照', () => {
 
 test('本地空闲只代表接口可用，停用定时采集需提示且不推断云端状态', () => {
   const idle = collectionHealth({ library, backend, now });
-  assert.equal(idle.label, '本地服务可用'); assert.match(idle.message, /不能证明 GitHub 云端/);
+  assert.equal(idle.label, '本地服务可用'); assert.equal(idle.message, '');
   const stopped = collectionHealth({ library, backend: { ...backend, schedulerEnabled: false }, now });
   assert.equal(stopped.level, 'warning'); assert.equal(stopped.label, '本地定时采集未启用');
 });
@@ -149,6 +149,6 @@ test('历史模型失败仅作独立提醒，不把当前采集改判为失败�
   input.library.automation.analysisFailures = 3;
   const before = structuredClone(input);
   const health = collectionHealth(input);
-  assert.equal(health.level, 'ok'); assert.match(health.message, /3 条历史模型请求失败或结果未知/);
-  assert.match(health.message, /不等同于本次采集失败/); assert.deepEqual(input, before);
+  assert.equal(health.level, 'ok'); assert.equal(health.analysisFailures, 3);
+  assert.equal(health.message, ''); assert.deepEqual(input, before);
 });

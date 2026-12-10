@@ -71,7 +71,7 @@ export async function fetchPlosMetric(paper, fetchImpl = fetch) {
     coverageStart: months[0], coverageEnd: months.at(-1), coverageMonths: months.length,
     reportedStart: reportedPeriods[0], reportedEnd: reportedPeriods.at(-1),
     reportedMonths, missingPdfMonths, unreportedMonths,
-    coverageNote: '仅累加接口明确返回的逐篇 get-pdf 月计数，不含 HTML/XML，不代表独立读者；最近数据可能延迟48小时。'
+    coverageNote: '按自然月统计 PDF 下载次数，近期数据可能延迟 48 小时。'
       + (missingPdfMonths.length ? `另有${missingPdfMonths.length}个报告月份未返回PDF字段，未将缺失推定为0。` : '')
       + (unreportedMonths.length ? `平台首末已报告月份之间另有${unreportedMonths.length}个月份完全未返回，未将缺报推定为0。` : ''),
   };

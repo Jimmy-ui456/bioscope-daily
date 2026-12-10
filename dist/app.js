@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.49';
-import { collectionHealth } from './health.js?v=0.2.49';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.49';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.49';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.49';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.49';
-import { evidenceContext } from './evidence.js?v=0.2.49';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.49';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.49';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.49';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.49';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.49';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.49';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.49';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.49';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.49';
-import { reportRis } from './report-ris.js?v=0.2.49';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.49';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.49';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.49';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.49';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.49';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, knownRetraction, isRetracted } from './core.js?v=0.2.49';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.50';
+import { collectionHealth } from './health.js?v=0.2.50';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.50';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.50';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.50';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.50';
+import { evidenceContext } from './evidence.js?v=0.2.50';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.50';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.50';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.50';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.50';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.50';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.50';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.50';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.50';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.50';
+import { reportRis } from './report-ris.js?v=0.2.50';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.50';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.50';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.50';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.50';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.50';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.50';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.49';
+import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.50';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -121,7 +121,7 @@ const paths = {
 function icon(name, size = 16, cls = '') { return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.file}</svg>`; }
 function topicOf(id) { return TOPICS.find(t => t.id === id) || TOPICS[0]; }
 function shortDate(value) { return value ? value.replaceAll('-', '.') : '日期未提供'; }
-function originLabel() { return state.containsImported ? '含个人导入的文献库' : state.origin === 'sample' ? '文献样本' : '实时采集缓存'; }
+function originLabel() { return state.containsImported ? '含个人导入的文献库' : state.origin === 'sample' ? '文献样本' : '已发布文献库'; }
 function activePapers() { return state.papers.filter(p => p.topics.some(t => state.settings.topics.includes(t))); }
 function topicTag(id) { const t = topicOf(id); return `<span class="tag ${t.color}">${t.name}</span>`; }
 function toast(message) {
@@ -138,7 +138,7 @@ function localRecoveryMarkup() {
   if (!protectedStorageKeys.size) return '';
   const issues = localState.issues.filter(issue => protectedStorageKeys.has(issue.key));
   const labels = { settings: '监控设置', cache: '文献缓存', readerFilters: '阅读筛选', readerPresets: '搜索预设', onlineCitations: '在线收藏', recommendationVotes: '推荐偏好', localTopics: '本机关注主题', readMarks: '已读标记', bookmarks: '收藏', selected: '精选', reports: '个人简报', displayMode: '中英显示' };
-  return '<section class="report-warning" role="status" aria-live="polite" aria-label="本机数据恢复提示"><strong>部分本机数据需要核对</strong><p>已恢复可读内容，异常原始记录尚未覆盖。请先导出原始副本，再决定是否用当前恢复内容替换异常记录；确认前，相关改动仅保留在当前页面。收藏编号不会因论文暂未载入而删除。</p><details><summary>查看恢复情况</summary><ul>' + issues.map(issue => '<li><strong>' + esc(labels[issue.key] || '本机记录') + '：</strong>' + esc(issue.message) + '</li>').join('') + '</ul></details>' + (localRecoveryMessage ? '<p>' + esc(localRecoveryMessage) + '</p>' : '') + '<div class="settings-buttons"><button class="button small" data-action="export-local-recovery">导出原始副本</button><button class="button small" data-action="resume-local-storage">用恢复内容替换异常记录</button></div></section>';
+  return '<section class="report-warning" role="status" aria-live="polite" aria-label="本机数据恢复提示"><strong>部分本机数据需要核对</strong><p>已恢复可读内容，异常原始记录尚未覆盖。建议先导出原始副本，再用恢复后的内容继续保存。从恢复提示出现起，相关修改只保留在当前页面。</p><details><summary>查看恢复情况</summary><ul>' + issues.map(issue => '<li><strong>' + esc(labels[issue.key] || '本机记录') + '：</strong>' + esc(issue.message) + '</li>').join('') + '</ul></details>' + (localRecoveryMessage ? '<p>' + esc(localRecoveryMessage) + '</p>' : '') + '<div class="settings-buttons"><button class="button small" data-action="export-local-recovery">导出原始副本</button><button class="button small" data-action="resume-local-storage">用恢复内容替换异常记录</button></div></section>';
 }
 
 
@@ -161,36 +161,32 @@ function paperAbstract(p, reading, compact = false) {
   if (!reading.hasAbstract) return sourceHint;
   const original = esc(p.abstract);
   if (displayMode === 'en' || !reading.bilingual) return sourceHint + '<p class="' + (compact ? 'paper-abstract' : 'original-abstract') + '" lang="en">' + original + '</p>';
-  return sourceHint + '<div class="bilingual-abstract ' + (compact ? 'compact' : '') + '"><section><span class="language-label">中文 · 辅助译文，未审核</span><p lang="zh-CN">' + esc(t.abstractZh) + '</p></section><section><span class="language-label">ENGLISH · 原文摘要</span><p lang="en">' + original + '</p></section></div>';
+  return sourceHint + '<div class="bilingual-abstract ' + (compact ? 'compact' : '') + '"><section><span class="language-label">中文 · 辅助译文</span><p lang="zh-CN">' + esc(t.abstractZh) + '</p></section><section><span class="language-label">ENGLISH · 原文摘要</span><p lang="en">' + original + '</p></section></div>';
 }
 function evidenceBlock(paper, claim, expanded = false) {
   const context = evidenceContext(paper, claim);
   if (!context) return '';
-  const label = '核对英文依据 · ' + (context.source === 'title' ? '原文题名' : '原文摘要');
+  const label = '查看原文依据 · ' + (context.source === 'title' ? '原文题名' : '原文摘要');
   const quote = '<blockquote lang="en">' + (context.truncatedBefore ? '…' : '') + esc(context.before) + '<mark>' + esc(context.match) + '</mark>' + esc(context.after) + (context.truncatedAfter ? '…' : '') + '</blockquote>';
   return expanded ? '<div class="evidence-context"><span class="help">' + label + '</span>' + quote + '</div>' : '<details><summary>' + label + '</summary>' + quote + '</details>';
 }
 function interpretationBlock(p, reading, { report = false } = {}) {
   if (!reading.hasAbstract) return '';
   const t = reading.interpretation;
-  if (!reading.cited) {
-    return reading.translation?.analysisStatus === 'translation_only' || t
-      ? '<p class="evidence-warning">本条没有通过原文证据校验的解读。</p>' : '';
-  }
+  if (!reading.cited) return '';
   const fields = [['question', '研究问题'], ['methods', '研究方法'], ['findings', '主要结果']];
-  const warning = t.rejectedFields.length ? '<p class="evidence-warning">部分解读未通过当前原文证据校验，已隐藏；辅助译文仍需核对。</p>' : '';
   const rows = fields.filter(([key]) => t[key]).map(([key, label]) => '<div class="interpretation-row"><strong>' + label + '</strong><p>' + esc(t[key].text) + '</p>' + evidenceBlock(p, t[key], report) + '</div>').join('');
-  const limitations = t.limitations.length ? '<div class="interpretation-row"><strong>摘要明确报告的局限</strong>' + t.limitations.map(item => '<p>' + esc(item.text) + '</p>' + evidenceBlock(p, item, report)).join('') + '</div>' : '';
+  const limitations = t.limitations.length ? '<div class="interpretation-row"><strong>摘要提到的局限</strong>' + t.limitations.map(item => '<p>' + esc(item.text) + '</p>' + evidenceBlock(p, item, report)).join('') + '</div>' : '';
   const generatedAt = t.createdAt ? esc(formatReaderTime(t.createdAt)) + '（北京）' : '记录未注明';
-  return '<section class="interpretation"><h3>自动中文解读 <span class="tag warn">基于摘要 · 未审核</span></h3>' + warning + rows + limitations + '<div class="help">模型：' + esc(t.model || '记录未注明') + ' · 生成：' + generatedAt + '<br>引文与原文逐字匹配，不等于中文结论已经核实；请结合上下文和全文判断。</div></section>';
+  return '<section class="interpretation"><h3>自动中文解读 <span class="tag warn">基于摘要</span></h3>' + rows + limitations + '<div class="help">模型：' + esc(t.model || '记录未注明') + ' · 生成：' + generatedAt + '</div></section>';
 }
 
 const views = {
   recommendations: { name: '为你推荐', en: 'FOR YOU', subtitle: '按题名中的相似词和你的阅读偏好排序。' },
-  online: { name: '在线检索', en: 'ONLINE SEARCH', subtitle: '按关键词、题录字段或完整 DOI 查找 Europe PMC 文献。' },
+  online: { name: '在线检索', en: 'ONLINE SEARCH', subtitle: '按关键词、题名或 DOI 检索多个学术来源。' },
   overview: { name: '研究雷达', en: 'YOUR RESEARCH, IN FOCUS', subtitle: '从海量文献里，发现与你的研究有关的新线索。' },
   hot: { name: '文献下载量', en: 'PUBLISHER DOWNLOADS', subtitle: '按原出版平台的真实下载量，观察文献的使用情况。' },
-  daily: { name: '每日简报', en: 'THE DAILY EDITION', subtitle: '把亲手精选的研究，整理成一份可追溯的简报。' },
+  daily: { name: '每日简报', en: 'THE DAILY EDITION', subtitle: '浏览按主题整理的每日文献，也可生成自己的简报。' },
   bookmarks: { name: '我的收藏', en: 'YOUR READING SHELF', subtitle: '值得细读的研究，留在你的书架上。' },
   topics: { name: '研究主题', en: 'FOLLOW YOUR CURIOSITY', subtitle: '从研究方向出发，建立自己的文献视野。' },
   sources: { name: '信源管理', en: 'TRACE EVERY FINDING', subtitle: '每一条研究，都应该能回到它的出处。' },
@@ -260,7 +256,7 @@ function activeReaderLabels() {
   const labels = [];
   if (filters.journal !== 'all') labels.push(filters.journal);
   if (filters.days) labels.push(`${filters.dateBasis === 'discovered' ? '发现' : '发表'} · ${filters.days === 1 ? '今天' : `最近 ${filters.days} 个日历日`}`);
-  else if (filters.dateBasis === 'discovered') labels.push('按本库首次发现排序');
+  else if (filters.dateBasis === 'discovered') labels.push('按收录日期排序');
   if (filters.kind !== 'all') labels.push(({ article: '期刊研究论文', review: '综述', preprint: '预印本', other: '其他记录' })[filters.kind]);
   if (filters.abstract !== 'all') labels.push(filters.abstract === 'available' ? '有摘要' : '仅题录');
   if (filters.progress !== 'all') labels.push(filters.progress === 'read' ? '已读' : '待读');
@@ -269,9 +265,9 @@ function activeReaderLabels() {
 function hasReaderConditions() { return activeReaderLabels().length || state.topic !== 'all' || state.filter !== 'all' || state.search.trim(); }
 function readerSummaryContent() {
   const conditions = [state.topic !== 'all' ? topicOf(state.topic).name : '', ({ translated: '中英对照', cited: '附原文引文', selected: '人工精选', research: '期刊论文', preprint: '预印本' })[state.filter] || '', ...activeReaderLabels(), state.search.trim() ? `搜索：${state.search.trim()}` : ''].filter(Boolean);
-  return `<div><span class="reader-result-count" role="status" aria-live="polite">找到 <strong>${filteredPapers().length}</strong> 篇 / 当前${state.view === 'bookmarks' ? '收藏' : '关注方向'} ${readerBasePapers().length} 篇</span>${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">可按发表或本库首次发现的日期筛选和排序。</p>'}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
+  return `<div><span class="reader-result-count" role="status" aria-live="polite">找到 <strong>${filteredPapers().length}</strong> 篇 / 当前${state.view === 'bookmarks' ? '收藏' : '关注方向'} ${readerBasePapers().length} 篇</span>${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">可按发表日期或收录日期筛选和排序。</p>'}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
 }
-function readerSortLabel() { return state.readerFilters.dateBasis === 'discovered' ? '按本库首次发现排序' : '按发表日期排序'; }
+function readerSortLabel() { return state.readerFilters.dateBasis === 'discovered' ? '按收录日期排序' : '按发表日期排序'; }
 function readerPresetTools() {
   const disabled = readerPresets.length ? '' : 'disabled';
   return `<section class="reader-presets" aria-labelledby="reader-presets-title"><h3 id="reader-presets-title">搜索预设</h3>
@@ -294,7 +290,7 @@ function readerTools() {
   if (filters.journal !== 'all' && !counts.has(filters.journal)) counts.set(filters.journal, 0);
   const journals = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b, 'en'));
   const activeCount = activeReaderLabels().length;
-  return `<label class="reader-date-basis" for="reader-date-basis"><span>日期与排序</span><select id="reader-date-basis" aria-describedby="reader-date-help"><option value="published">发表日期</option><option value="discovered" ${filters.dateBasis === 'discovered' ? 'selected' : ''}>本库首次发现</option></select></label><p class="reader-date-help" id="reader-date-help">${filters.dateBasis === 'discovered' ? '按记录首次进入文献库的时间查找，也能看到较早发表的论文。' : '按文献来源提供的发表日期查找。'}</p><details id="reading-filters" class="reading-filters" ${state.filtersOpen ? 'open' : ''}><summary id="reading-filters-summary">${icon('filter', 13)}精细筛选 <span>${activeCount ? `已应用 ${activeCount} 项` : '期刊 · 日期 · 类型 · 摘要 · 阅读进度'}</span></summary><div class="reader-filter-grid"><label for="reader-journal"><span>期刊 / 来源</span><select id="reader-journal"><option value="all">全部期刊与来源（${journals.length}）</option>${journals.map(([journal, count]) => `<option value="${esc(journal)}" ${filters.journal === journal ? 'selected' : ''}>${esc(journal)} · ${count} 篇</option>`).join('')}</select></label><label for="reader-days"><span>日期范围（北京时间）</span><select id="reader-days">${[[0, '全部已载入文献'], [1, '今天'], [7, '最近 7 个日历日'], [30, '最近 30 个日历日'], [90, '最近 90 个日历日']].map(([value, label]) => `<option value="${value}" ${filters.days === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-kind"><span>内容类型</span><select id="reader-kind">${[['all', '全部类型'], ['article', '期刊研究论文'], ['review', '综述'], ['preprint', '预印本'], ['other', '其他文献记录']].map(([value, label]) => `<option value="${value}" ${filters.kind === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-abstract"><span>可阅读内容</span><select id="reader-abstract">${[['all', '摘要与题录均显示'], ['available', '只看有摘要的文献'], ['missing', '只看没有摘要的题录']].map(([value, label]) => `<option value="${value}" ${filters.abstract === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-progress"><span>阅读进度</span><select id="reader-progress">${[['all', '全部'], ['unread', '待读'], ['read', '已读']].map(([value, label]) => `<option value="${value}" ${filters.progress === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><p class="reader-filter-help">筛选适用于当前载入的文献。日期范围按上方所选日期计算。</p></div></details><div id="reader-summary" class="reader-summary">${readerSummaryContent()}</div>`;
+  return `<label class="reader-date-basis" for="reader-date-basis"><span>日期与排序</span><select id="reader-date-basis" aria-describedby="reader-date-help"><option value="published">发表日期</option><option value="discovered" ${filters.dateBasis === 'discovered' ? 'selected' : ''}>收录日期</option></select></label><p class="reader-date-help" id="reader-date-help">${filters.dateBasis === 'discovered' ? '按记录首次进入文献库的时间查找，也能看到较早发表的论文。' : '按文献来源提供的发表日期查找。'}</p><details id="reading-filters" class="reading-filters" ${state.filtersOpen ? 'open' : ''}><summary id="reading-filters-summary">${icon('filter', 13)}精细筛选 <span>${activeCount ? `已应用 ${activeCount} 项` : '期刊 · 日期 · 类型 · 摘要 · 阅读进度'}</span></summary><div class="reader-filter-grid"><label for="reader-journal"><span>期刊 / 来源</span><select id="reader-journal"><option value="all">全部期刊与来源（${journals.length}）</option>${journals.map(([journal, count]) => `<option value="${esc(journal)}" ${filters.journal === journal ? 'selected' : ''}>${esc(journal)} · ${count} 篇</option>`).join('')}</select></label><label for="reader-days"><span>日期范围（北京时间）</span><select id="reader-days">${[[0, '全部已载入文献'], [1, '今天'], [7, '最近 7 个日历日'], [30, '最近 30 个日历日'], [90, '最近 90 个日历日']].map(([value, label]) => `<option value="${value}" ${filters.days === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-kind"><span>内容类型</span><select id="reader-kind">${[['all', '全部类型'], ['article', '期刊研究论文'], ['review', '综述'], ['preprint', '预印本'], ['other', '其他文献记录']].map(([value, label]) => `<option value="${value}" ${filters.kind === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-abstract"><span>可阅读内容</span><select id="reader-abstract">${[['all', '摘要与题录均显示'], ['available', '只看有摘要的文献'], ['missing', '只看没有摘要的题录']].map(([value, label]) => `<option value="${value}" ${filters.abstract === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-progress"><span>阅读进度</span><select id="reader-progress">${[['all', '全部'], ['unread', '待读'], ['read', '已读']].map(([value, label]) => `<option value="${value}" ${filters.progress === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><p class="reader-filter-help">筛选适用于当前载入的文献。日期范围按上方所选日期计算。</p></div></details><div id="reader-summary" class="reader-summary">${readerSummaryContent()}</div>`;
 }
 function formatReaderTime(value) {
   if (!value || !Number.isFinite(Date.parse(value))) return '暂无记录';
@@ -302,11 +298,16 @@ function formatReaderTime(value) {
 }
 function collectionStatusMarkup() {
   const health = collectionHealth({ library: libraryMeta, backend: backendStatus, sharedAvailable, sharedSnapshotStatus });
-  const time = health.snapshotAt ? '<time datetime="' + esc(health.snapshotAt) + '">快照保存：' + esc(formatReaderTime(health.snapshotAt)) + '（北京）</time>' : '';
+  const time = health.snapshotAt ? '<time datetime="' + esc(health.snapshotAt) + '">文献更新于 ' + esc(formatReaderTime(health.snapshotAt)) + '（北京）</time>' : '';
   const source = libraryMeta?.automation?.collectionSource;
   const runUrl = validWorkflowRunUrl(source?.runUrl) ? source.runUrl : null;
   const link = runUrl || 'https://github.com/Jimmy-ui456/bioscope-daily/actions/workflows/pages.yml';
-  return '<section class="collection-health ' + health.level + '" aria-label="后台采集状态"><div class="collection-health-title">' + icon(health.level === 'running' ? 'refresh' : health.level === 'ok' ? 'check' : 'info', 14, health.level === 'running' ? 'spin' : '') + '<strong>' + esc(health.label) + '</strong>' + time + '</div><p>' + esc(health.message) + '</p><p class="help">快照来源：' + esc(collectionSourceLabel(source)) + ' · <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + (runUrl ? '查看该快照的运行记录' : '查看云端采集与发布记录') + ' ↗</a></p><p class="help download-refresh-summary">逐篇统计刷新：' + esc(downloadRefreshSummaryLabel(libraryMeta?.automation?.downloadRefresh)) + '</p></section>';
+  const diagnostics = downloadRefreshSummaryLabel(libraryMeta?.automation?.downloadRefresh);
+  const modelHistory = health.analysisFailures ? '<p>历史翻译请求中，' + health.analysisFailures + ' 次未成功或结果待确认。</p>' : '';
+  return '<section class="collection-health ' + health.level + '" aria-label="后台采集状态"><div class="collection-health-title">' + icon(health.level === 'running' ? 'refresh' : health.level === 'ok' ? 'check' : 'info', 14, health.level === 'running' ? 'spin' : '') + '<strong>' + esc(health.label) + '</strong>' + time + '</div>' + (health.message ? '<p>' + esc(health.message) + '</p>' : '')
+    + '<p class="help">' + (source ? esc(collectionSourceLabel(source)) + ' · ' : '') + '<a href="' + esc(link)
+    + '" target="_blank" rel="noopener noreferrer">查看更新记录 ↗</a></p>'
+    + '<details class="help"><summary>更新详情</summary><p>' + esc(diagnostics) + '</p>' + modelHistory + '</details></section>';
 }
 function updateHealthDisplay() {
   const node = $('#collection-health');
@@ -329,45 +330,45 @@ function updateHealthDisplay() {
   }
 }
 function sharedSnapshotNote(asOf) {
-  const availability = sharedAvailable ? '共享快照' : '最近一次可读的共享快照';
-  return `${availability} · ${asOf ? `截至 <time datetime="${esc(asOf)}">${esc(formatReaderTime(asOf))}（北京）</time>` : '保存时间未能核实'}`;
+  const availability = sharedAvailable ? '文献库更新' : '上次文献库更新';
+  return `${availability} · ${asOf ? `<time datetime="${esc(asOf)}">${esc(formatReaderTime(asOf))}（北京）</time>` : '时间暂无记录'}`;
 }
 function sharedCoverageContent() {
   const { asOf, total, days } = snapshotCoverage(libraryMeta);
-  if (total === null) return '<h2>共享快照覆盖</h2><p>尚未读取共享快照，覆盖数量未知。</p>';
-  return `<h2>共享快照覆盖</h2><p>${sharedSnapshotNote(asOf)}</p><dl class="reader-update-times">
-    <div><dt>去重文献</dt><dd>${total} 篇</dd></div>
-    ${days.map(({ date, count }, i) => `<div><dt>${i === 0 ? '今天' : '昨天'} ${date} 首次发现</dt><dd>${count === null ? '未知' : `${count} 篇`}</dd></div>`).join('')}
-    </dl><p>首次发现指文献首次进入共享库的日期。统计范围为当前共享快照。</p>`;
+  if (total === null) return '<h2>文献库概览</h2><p>暂无共享文献数据。</p>';
+  return `<h2>文献库概览</h2><p>${sharedSnapshotNote(asOf)}</p><dl class="reader-update-times">
+    <div><dt>已收录</dt><dd>${total} 篇</dd></div>
+    ${days.map(({ date, count }, i) => `<div><dt>${i === 0 ? '今天' : '昨天'} ${date} 新收录</dt><dd>${count === null ? '未知' : `${count} 篇`}</dd></div>`).join('')}
+    </dl>`;
 }
 function directionRows(rows) {
-  const labels = { failed: '采集失败', partial: '部分完成', capped: '达到分页上限', complete: '本轮遍历完成', unknown: '采集状态未知' };
+  const labels = { failed: '采集失败', partial: '部分完成', capped: '本轮收录已达上限', complete: '已更新', unknown: '采集状态未知' };
   return rows.map(({ topic, hits, received, status, error }) => `<div class="source-card"><div><h3>${esc(topic)}</h3>
-    <p>接口命中 ${hits === null ? '未知' : `${hits} 条`}</p><p>本轮取得并去重 ${received === null ? '未知' : `${received} 篇`}</p>
+    <p>本轮收录 ${received === null ? '待确认' : `${received} 篇`} · 来源匹配 ${hits === null ? '待确认' : `${hits} 条`}</p>
     ${error ? `<p>${esc(error)}</p>` : ''}</div><span class="source-state ${status === 'complete' ? '' : 'off'}">${labels[status]}</span></div>`).join('');
 }
 function sharedDirectionsContent() {
   const rows = snapshotDirections(libraryMeta?.stats);
-  return `<h2>共享快照各方向采集情况</h2>${libraryMeta ? `<p>${sharedSnapshotNote(snapshotCoverage(libraryMeta).asOf)}</p>` : ''}
+  return `<h2>各研究方向的更新情况</h2>${libraryMeta ? `<p>${sharedSnapshotNote(snapshotCoverage(libraryMeta).asOf)}</p>` : ''}
     ${rows.length ? '<p>各方向可能收录同一篇文献。</p>' + directionRows(rows) : '<p>尚无可用的分方向采集记录。</p>'}`;
 }
 function localDirectionsContent() {
   if (JSON.stringify(state.stats) === JSON.stringify(libraryMeta?.stats)) return '';
   const rows = snapshotDirections(state.stats);
-  return rows.length ? '<section class="settings-panel"><h2>当前会话或缓存的采集诊断</h2>' + directionRows(rows) + '</section>' : '';
+  return rows.length ? '<section class="settings-panel"><h2>本次阅读会话的更新情况</h2>' + directionRows(rows) + '</section>' : '';
 }
 function sourceCoverageContent() {
   return `<section class="settings-panel">${sharedDirectionsContent()}</section>${crossrefSupplementContent()}${localDirectionsContent()}`;
 }
 function crossrefSupplementContent() {
   const data = crossrefSupplementView(libraryMeta?.crossrefSupplement);
-  if (!data) return '<section class="settings-panel"><h2>Crossref 补充题录</h2><p>当前共享快照没有可读取的补充题录记录。</p></section>';
-  const labels = { failed: '读取失败', limited: '接口限流', skipped: '因前序限流未请求' };
-  return `<section class="settings-panel"><h2>Crossref 补充题录</h2>
+  if (!data) return '<section class="settings-panel"><h2>Crossref 补充文献</h2><p>暂无补充文献。可用在线检索查找 Crossref 文献。</p></section>';
+  const labels = { failed: '读取失败', limited: '接口限流', skipped: '本轮暂缓' };
+  return `<section class="settings-panel"><h2>Crossref 补充文献</h2>
     <p>${sharedSnapshotNote(snapshotCoverage(libraryMeta).asOf)} · 发表日期 ${data.from} 至 ${data.through}（北京时间）</p>
-    <p>仅核对每方向首批最多 ${CROSSREF_ROWS} 条期刊题录，每方向最多列出 ${CROSSREF_RECORD_LIMIT} 条主库以外的题录。方向间去重，不累加接口命中。此处是共享快照中保存的补充结果。${libraryMeta?.automation?.completedAt ? '' : '本次后台输出尚未确认完成。'}</p>
+    <details><summary>收录规则</summary><p>每个方向从首批最多 ${CROSSREF_ROWS} 条期刊记录中筛选，展示最多 ${CROSSREF_RECORD_LIMIT} 篇文献库之外的论文。同一篇论文只展示一次。</p></details>
     ${data.directions.map(row => `<article class="source-card"><div><h3>${esc(topicOf(row.id).name)} · ${esc(row.phrase)}</h3>
-      <p>${row.status === 'ok' ? `接口命中 ${row.hits} 条 · 首批返回 ${row.received} 条 · ${row.eligible} 条符合筛选 · ${row.fresh} 条主库以外的可补充题录` : labels[row.status]}</p>
+      <p>${row.status === 'ok' ? `展示 ${row.records.length} 篇补充文献` : labels[row.status]}</p>
       ${row.records?.length ? `<ul>${row.records.map(item => {
         const doi = encodeURIComponent(item.doi);
         return `<li><a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a> · ${item.date} · <a href="https://api.crossref.org/works/${doi}" target="_blank" rel="noopener noreferrer">来源题录 ↗</a></li>`;
@@ -377,9 +378,7 @@ function readingStatus() {
   const papers = activePapers();
   const translatedCount = papers.filter(p => readingAvailability(p, translations).bilingual).length;
   const automation = libraryMeta?.automation;
-  const modelConfigured = backendStatus?.modelConfigured ?? automation?.modelConfigured;
-  const modelMessage = automaticModelPaused() ? '最近一次定时采集已暂停自动模型；文献仍会更新，未译文献保留原文。' : manualCollectionOnly() ? '最近一次手动补采强制禁用模型，新文献暂保留原文；可在配置说明核对模型服务。' : modelConfigured === true ? '本次后台已取得模型配置；配置存在不代表翻译已验收通过，请核对运行记录中的实际请求及结果。' : modelConfigured === false ? '本次后台未启用模型或配置尚不完整，未译文献保留原文，不产生本次模型请求。' : '未取得模型配置状态，可前往监控设置核对。';
-  return `<section class="reading-status" aria-label="当前文献库与译文状态"><div class="reading-status-title"><strong>${translatedCount} / ${papers.length} 篇可中英对照阅读</strong><button class="button small" data-filter="translated" ${translatedCount ? '' : 'disabled'}>只看中英对照 ${icon('arrow', 11)}</button></div><p>${modelMessage} 现有译文是辅助翻译，尚未由领域专家审核。</p><dl class="reader-update-times"><div><dt>${state.containsImported ? '个人合并库更新时间' : state.origin === 'sample' ? '样本采集时间' : '当前库更新时间'}</dt><dd>${formatReaderTime(state.updatedAt)}（北京）</dd></div><div><dt>最近后台完成</dt><dd>${automation?.completedAt ? `${formatReaderTime(automation.completedAt)}（北京）` : '尚无完成记录'}</dd></div></dl></section>`;
+  return `<section class="reading-status" aria-label="当前文献库与译文状态"><div class="reading-status-title"><strong>${translatedCount} / ${papers.length} 篇可中英对照阅读</strong><button class="button small" data-filter="translated" ${translatedCount ? '' : 'disabled'}>只看中英对照 ${icon('arrow', 11)}</button></div><dl class="reader-update-times"><div><dt>${state.containsImported ? '个人合并库更新时间' : state.origin === 'sample' ? '样本采集时间' : '当前库更新时间'}</dt><dd>${formatReaderTime(state.updatedAt)}（北京）</dd></div><div><dt>最近后台完成</dt><dd>${automation?.completedAt ? `${formatReaderTime(automation.completedAt)}（北京）` : '尚无完成记录'}</dd></div></dl></section>`;
 }
 function feedList() {
   const papers = filteredPapers();
@@ -394,10 +393,10 @@ function feedList() {
   }
   return `${papers.slice(0, state.page * 8).map(paperCard).join('')}${papers.length > state.page * 8 ? `<button class="load-more" data-action="more">再看 8 篇研究 ${icon('arrow', 12)} <span>(${Math.min(state.page * 8, papers.length)} / ${papers.length})</span></button>` : `<div class="help" style="text-align:center;padding:20px">已展示 ${papers.length} 篇 · 每个发现，都有出处</div>`}`;
 }
-function sampleNotice() { return state.containsImported ? '<div class="sample-notice">' + icon('info', 12) + ' <strong>含个人导入记录</strong> · 导入来源尚未核验；刷新时保留并与共享文献合并，不代表所有记录均由本次采集取得。</div>' : state.origin === 'sample' ? `<div class="sample-notice">${icon('info', 12)} <strong>原型文献样本</strong> · 采集于 ${shortDate(state.updatedAt?.slice(0, 10))}，不是今日完整监控。点击「更新文献」可检索近期真实记录。</div>` : `<div class="sample-notice">${icon('check', 12)} <strong>Europe PMC 采集缓存</strong> · 采集记录按 DOI / PMID / PMCID 去重。分类为关键词匹配，研究价值请人工判断。</div>`; }
+function sampleNotice() { return state.containsImported ? '<div class="sample-notice">' + icon('info', 12) + ' <strong>含个人导入记录</strong> · 你的导入文献会随个人文献库保留。</div>' : state.origin === 'sample' ? `<div class="sample-notice">${icon('info', 12)} <strong>文献样本</strong> · 采集于 ${shortDate(state.updatedAt?.slice(0, 10))}。点击「更新文献」查找近期论文。</div>` : `<div class="sample-notice">${icon('check', 12)} <strong>Europe PMC</strong> · 按关键词归入研究方向。</div>`; }
 function topicPanel() {
   const papers = activePapers();
-  return `<section class="side-panel"><div class="panel-kicker">RESEARCH LANDSCAPE</div><h2 class="panel-title">研究视野</h2><p class="panel-copy">当前文献库的主题覆盖</p>${TOPICS.map(t => { const n = papers.filter(p => p.topics.includes(t.id)).length; return `<div class="topic-row"><span><i class="dot ${t.color}"></i>${t.name}</span><em>${n} 篇</em></div><div class="track"><i class="${t.color}" style="width:${papers.length ? Math.round(n / papers.length * 100) : 0}%"></i></div>`; }).join('')}<div class="panel-foot">一篇研究可属于多个方向。<br>主题覆盖不代表传播热度或研究质量。</div></section>`;
+  return `<section class="side-panel"><div class="panel-kicker">RESEARCH LANDSCAPE</div><h2 class="panel-title">研究视野</h2><p class="panel-copy">当前文献库的主题覆盖</p>${TOPICS.map(t => { const n = papers.filter(p => p.topics.includes(t.id)).length; return `<div class="topic-row"><span><i class="dot ${t.color}"></i>${t.name}</span><em>${n} 篇</em></div><div class="track"><i class="${t.color}" style="width:${papers.length ? Math.round(n / papers.length * 100) : 0}%"></i></div>`; }).join('')}<div class="panel-foot">一篇研究可属于多个方向。</div></section>`;
 }
 function aside() { const n = activePapers().filter(p => boundPaperIds('selected').has(p.id)).length; return `<aside class="aside" aria-label="研究概览">${topicPanel()}<section class="side-panel daily-panel"><div class="edition">THE DAILY EDITION / 每日一读</div><h2 class="panel-title">将发现，<br>整理成今天的简报。</h2><p class="panel-copy">${n ? `已有 ${n} 篇人工精选。` : '挑选值得读的论文，'}<br>保留原文摘要与出处，随时导出。</p><button class="button small" data-action="generate-report">生成简报 ${icon('arrow', 12)}</button></section><section class="side-panel"><div class="panel-kicker">CONNECTED TO THE SOURCE</div><h2 class="panel-title">信源状态</h2><div class="source-line"><span><i class="status-dot"></i>Europe PMC</span><small>已接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>bioRxiv 直接接口</span><small>待接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>原平台下载量</span><small>按来源可用性</small></div><div class="panel-foot">更新文献后会显示采集结果。<br>已部署云端任务后，关闭网页仍可采集。</div></section></aside>`; }
 function overview() { return `${hero()}${metrics()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><span class="minor">${readerSortLabel()} · ${filteredPapers().length} 篇</span></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs()}${sampleNotice()}${readerTools()}${readerPresetTools()}<div id="feed-list">${feedList()}</div></section>${aside()}</div>`; }
@@ -437,7 +436,7 @@ function onlinePage() {
       `<option value="${id}" ${id === online.provider ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
       ${fields.map(([id, label, type = 'text']) =>
       `<label for="online-${id}"><span>${label}</span><input id="online-${id}" name="${id}" type="${type}" value="${esc(online.fields[id])}" ${type === 'text' ? `maxlength="${id === 'doi' ? 400 : 160}"` : ''} ${id !== 'doi' && singleDoi ? 'disabled' : ''}></label>`).join('')}</div>
-      <p>${hint} ${online.provider === 'europepmc' ? '' : '填写 DOI 时仅查询 DOI，其他条件暂停使用。'} 切换来源后，提交时只使用当前可填写的字段。</p>
+      <p>${hint} ${online.provider === 'europepmc' ? '' : '填写 DOI 时仅查询 DOI，其他条件暂停使用。'} 切换来源会显示可用的检索字段。</p>
       <div class="settings-buttons"><button id="online-submit" class="button dark" type="submit">检索</button><button id="online-cancel" type="button" class="button" data-action="cancel-online" ${online.request ? '' : 'hidden'}>取消</button></div></form>
     <p id="online-status" role="status" aria-live="polite">${esc(onlineResults())}</p>
     <button id="online-choose-source" class="button small" type="button" data-action="choose-online-source" ${canChooseOnlineSource() ? '' : 'hidden'}>选择其他来源</button>
@@ -619,6 +618,12 @@ function changeLocalTopic(action, id) {
   if (remove) renderReaderControl('local-topic-name'); else render();
   toast(remove ? '已删除本机关注主题。' : topic.enabled ? '已停用主题。' : '已启用主题。');
 }
+function downloadCoverageNote(metric) {
+  const note = metric.coverageNote;
+  if (typeof note !== 'string') return '';
+  return note.startsWith('仅累加接口明确返回的逐篇 get-pdf 月计数')
+    ? '按自然月统计 PDF 下载次数，近期数据可能延迟 48 小时。' : note;
+}
 function downloadRefreshNote(paper) {
   const label = downloadRefreshLabel(paper);
   return label ? '<p class="help download-refresh">' + esc(label) + '</p>' : '';
@@ -626,10 +631,9 @@ function downloadRefreshNote(paper) {
 function downloadDetails(paper) {
   const heading = '<section class="detail-section download-statistics"><h3>' + icon('download', 15) + '原平台文献下载量</h3>' + downloadRefreshNote(paper);
   const metric = paper.downloadMetric;
-  if (!validateDownloadMetric(metric)) return heading + '<p class="help">尚无可核对的原出版平台逐篇下载数据，保持未知，不记为0，也不以引用或浏览量替代。</p></section>';
+  if (!validateDownloadMetric(metric)) return heading + '<p class="help">原出版平台下载量暂缺。</p></section>';
   const partial = !rankableDownloadMetric(metric);
-  const warning = partial ? '<p class="evidence-warning">这是部分已知计数，不参与完整累计排行；缺报月份和缺少PDF字段的月份均未视为0。</p>' : '';
-  return heading + '<p class="download-detail-count"><strong>' + metric.count.toLocaleString('zh-CN') + '</strong> 次' + (partial ? '（部分计数）' : '') + '</p><p class="help">' + esc(metricLabel(metric)) + '</p><p class="help">' + esc(metricCoverageLabel(metric)) + '</p><p class="help">采集时间：' + esc(metricFetchedAtLabel(metric)) + '</p>' + warning + '<a class="button small" href="' + esc(metric.sourceUrl) + '" target="_blank" rel="noopener noreferrer">核对原平台统计 ↗</a>' + (typeof metric.coverageNote === 'string' && metric.coverageNote ? '<p class="help">' + esc(metric.coverageNote) + '</p>' : '') + '<p class="help">累计量受发表时长和可用记录范围影响，不代表统一近7日下载量或独立读者数。</p></section>';
+  return heading + '<p class="download-detail-count"><strong>' + metric.count.toLocaleString('zh-CN') + '</strong> 次' + (partial ? '（部分计数）' : '') + '</p><p class="help">' + esc(metricLabel(metric)) + '</p><p class="help">' + esc(metricCoverageLabel(metric)) + '</p><p class="help">采集时间：' + esc(metricFetchedAtLabel(metric)) + '</p>' + '<a class="button small" href="' + esc(metric.sourceUrl) + '" target="_blank" rel="noopener noreferrer">核对原平台统计 ↗</a>' + (downloadCoverageNote(metric) ? '<p class="help">' + esc(downloadCoverageNote(metric)) + '</p>' : '') + '</section>';
 }
 function hotPage() {
   const papers = papersForDownloadRanking(activePapers());
@@ -637,23 +641,23 @@ function hotPage() {
   const knownCount = papers.filter(p => validateDownloadMetric(p.downloadMetric)).length;
   const partialCount = knownCount - available.length, unknownCount = papers.length - knownCount;
   const emptyDownloadTitle = partialCount ? '当前统计不足以完整排行' : '下载量需要真实的逐篇数据';
-  const emptyDownloadCopy = partialCount ? '有 ' + partialCount + ' 篇文献返回部分计数；缺报不视为0，未列入完整累计排行。<br>可在论文详情核对，其他缺失保持未知。' : '当前文献尚无可用的原平台下载统计。<br>缺失数据不记为 0，也不参与排名。';
+  const emptyDownloadCopy = partialCount ? '有 ' + partialCount + ' 篇文献提供部分统计，可在论文详情查看。' : '原出版平台的下载统计暂缺。';
   const groups = [...new Map(available.map(p => [metricGroup(p.downloadMetric), p.downloadMetric])).entries()];
   if (!groups.some(([key]) => key === downloadGroup)) downloadGroup = groups[0]?.[0] || '';
   const ranked = downloadGroup ? rankDownloads(papers, downloadGroup) : [];
-  return '<p class="page-intro">统计口径：原出版平台逐篇下载量。已知撤稿记录不进入此排行。不同平台、PDF／文件下载及不同统计窗口分别排名；引用量、浏览量与本站点击不计入。</p>' + (groups.length ? '<div class="report-tools"><label>统计来源与窗口 <select id="download-group" aria-label="下载统计口径">' + groups.map(([key, metric]) => '<option value="' + esc(key) + '" ' + (key === downloadGroup ? 'selected' : '') + '>' + esc(metricLabel(metric)) + '</option>').join('') + '</select></label></div>' : '') + '<div class="content-grid"><section>' + (ranked.length ? ranked.map((p, i) => '<article class="download-row"><div class="download-rank">' + String(i + 1).padStart(2, '0') + '</div><div><button class="paper-title" data-paper="' + esc(p.id) + '">' + paperHeading(p) + '</button><div class="paper-meta">' + esc(p.downloadMetric.platform) + ' · ' + esc(metricLabel(p.downloadMetric)) + '</div><a class="help" href="' + esc(p.downloadMetric.sourceUrl) + '" target="_blank" rel="noopener">统计出处 ↗ · 采集于 ' + esc(metricFetchedAtLabel(p.downloadMetric)) + '</a>' + '<p class="help download-coverage">' + esc(metricCoverageLabel(p.downloadMetric)) + '</p>' + downloadRefreshNote(p) + (typeof p.downloadMetric.coverageNote === 'string' && p.downloadMetric.coverageNote ? '<p class="help">' + esc(p.downloadMetric.coverageNote) + '</p>' : '') + '</div><div class="download-number">' + p.downloadMetric.count.toLocaleString('zh-CN') + '<small>次下载</small></div></article>').join('') : empty(emptyDownloadTitle, emptyDownloadCopy, '<a class="button small" href="./setup.html#downloads" target="_blank" rel="noopener">查看支持的数据接入方式</a>')) + '<div class="sample-notice">当前文献 ' + papers.length + ' 篇，其中 ' + available.length + ' 篇有可排行下载数据，' + partialCount + ' 篇有部分计数，' + unknownCount + ' 篇暂无可核对数据。PLOS 官方 PDF 月计数与 Zenodo 原论文记录支持接口同步；出版社导出可按配置导入。月份缺失的部分统计不参与完整累计排行。数据集或补充材料下载量不会冒充论文下载量。</div></section>' + aside() + '</div>';
+  return '<p class="page-intro">按原出版平台公布的下载次数排名。请选择平台、文件类型和统计时段。</p>' + (groups.length ? '<div class="report-tools"><label>统计来源与窗口 <select id="download-group" aria-label="下载统计口径">' + groups.map(([key, metric]) => '<option value="' + esc(key) + '" ' + (key === downloadGroup ? 'selected' : '') + '>' + esc(metricLabel(metric)) + '</option>').join('') + '</select></label></div>' : '') + '<div class="content-grid"><section>' + (ranked.length ? ranked.map((p, i) => '<article class="download-row"><div class="download-rank">' + String(i + 1).padStart(2, '0') + '</div><div><button class="paper-title" data-paper="' + esc(p.id) + '">' + paperHeading(p) + '</button><div class="paper-meta">' + esc(p.downloadMetric.platform) + ' · ' + esc(metricLabel(p.downloadMetric)) + '</div><a class="help" href="' + esc(p.downloadMetric.sourceUrl) + '" target="_blank" rel="noopener">统计出处 ↗ · 采集于 ' + esc(metricFetchedAtLabel(p.downloadMetric)) + '</a>' + '<p class="help download-coverage">' + esc(metricCoverageLabel(p.downloadMetric)) + '</p>' + downloadRefreshNote(p) + (downloadCoverageNote(p.downloadMetric) ? '<p class="help">' + esc(downloadCoverageNote(p.downloadMetric)) + '</p>' : '') + '</div><div class="download-number">' + p.downloadMetric.count.toLocaleString('zh-CN') + '<small>次下载</small></div></article>').join('') : empty(emptyDownloadTitle, emptyDownloadCopy, '<a class="button small" href="./setup.html#downloads" target="_blank" rel="noopener">查看支持的数据接入方式</a>')) + '<div class="sample-notice">当前文献 ' + papers.length + ' 篇，其中 ' + available.length + ' 篇有可排行下载数据，' + partialCount + ' 篇有部分计数，' + unknownCount + ' 篇暂缺统计。</div></section>' + aside() + '</div>';
 }
 
 function topicsPage() { return `<p class="page-intro">暂以三个方向搭建研究视野。主题根据题名和摘要中的关键词匹配，一篇论文可能同时出现在多个方向；分类仍需人工核对。</p><div class="topic-cards">${TOPICS.map((t, i) => `<article class="topic-card"><div class="topic-icon">${icon(['leaf', 'layers', 'globe'][i], 30)}</div><div class="eyebrow">0${i + 1} / RESEARCH FIELD</div><h2>${t.name}</h2><p>${t.en}</p><div class="topic-total">${state.papers.filter(p => p.topics.includes(t.id)).length}<small>篇文献</small></div><button class="button small" data-topic="${t.id}">查看研究 ${icon('arrow', 13)}</button></article>`).join('')}</div><div class="sample-notice" style="margin-top:25px">关注方向可在「监控设置」里启停。更细的基因、菌株、机构等主题，将在后续版本扩展。</div>`; }
-function sourcesPage() { return `<section class="settings-panel"><h2>可靠的起点，清晰的出处</h2><p>第一版使用官方学术接口读取题录和摘要。不采集或转载受限论文全文；每条记录都保留原文入口。</p><div class="source-card"><div><h3>Europe PMC</h3><p>已接入官方 REST 接口，按研究方向读取题录与摘要，并对取得的文献去重。</p><p>当前载入：${originLabel()} · ${state.papers.length} 篇；最近载入时间：${state.updatedAt ? esc(new Date(state.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚未采集'}。</p><a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">查看官方接口说明 ${icon('external', 11)}</a></div><span class="source-state">已接入</span></div><div class="source-card"><div><h3>bioRxiv / medRxiv</h3><p>后续可接入预印本版本、正式发表关联和更详细的状态。当前可能通过 Europe PMC 获取部分预印本记录，尚未直接同步平台的全部数据。</p><a href="https://api.biorxiv.org/" target="_blank" rel="noopener noreferrer">查看官方接口 ${icon('external', 11)}</a></div><span class="source-state off">计划接入</span></div><div class="source-card"><div><h3>原出版平台下载量</h3><p>已接入 PLOS 官方逐篇 PDF 月计数与 Zenodo 原论文记录下载统计；其他出版社可导入有授权的逐篇记录。仅匹配文献自身的原平台数据，缺失保持未知。</p></div><span class="source-state">接口已接入</span></div><div class="settings-buttons"><button class="button dark" data-action="collect" ${state.busy ? 'disabled' : ''}>${icon('refresh', 13)}更新文献</button><button class="button" data-view="settings">设置采集范围</button></div></section><div id="shared-coverage">${sourceCoverageContent()}</div>`; }
+function sourcesPage() { return `<section class="settings-panel"><h2>可靠的起点，清晰的出处</h2><p>查看文献来源、收录范围和最近更新。</p><div class="source-card"><div><h3>Europe PMC</h3><p>已接入官方 REST 接口，按研究方向读取题录与摘要，并对取得的文献去重。</p><p>当前载入：${originLabel()} · ${state.papers.length} 篇；最近载入时间：${state.updatedAt ? esc(new Date(state.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚未采集'}。</p><a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">查看官方接口说明 ${icon('external', 11)}</a></div><span class="source-state">已接入</span></div><div class="source-card"><div><h3>bioRxiv / medRxiv</h3><p>部分预印本通过 Europe PMC 收录。</p><a href="https://api.biorxiv.org/" target="_blank" rel="noopener noreferrer">查看官方接口 ${icon('external', 11)}</a></div><span class="source-state off">计划接入</span></div><div class="source-card"><div><h3>原出版平台下载量</h3><p>已接入 PLOS 官方逐篇 PDF 月计数与 Zenodo 原论文记录下载统计；其他出版社可导入有授权的逐篇记录。</p></div><span class="source-state">接口已接入</span></div><div class="settings-buttons"><button class="button dark" data-action="collect" ${state.busy ? 'disabled' : ''}>${icon('refresh', 13)}更新文献</button><button class="button" data-view="settings">设置采集范围</button></div></section><div id="shared-coverage">${sourceCoverageContent()}</div>`; }
 
 function automationPanel() {
   const a = libraryMeta?.automation;
   const configured = backendStatus?.modelConfigured ?? a?.modelConfigured ?? false;
-  return '<section class="settings-panel"><h2>后台采集与自动中文解读</h2><p>GitHub 云端任务每天北京时间 07:17 计划执行，平台可能排队延迟。云端运行后，关闭浏览器也会继续采集；本地使用时需保持服务或 worker 运行。</p><div class="automation-grid"><div><span class="help">最近后台运行</span><p>' + (a?.completedAt ? esc(new Date(a.completedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚无后台运行记录') + '</p></div><div><span class="help">模型服务</span><p>' + (automaticModelPaused() ? '自动模型已暂停 · 文献采集继续' : manualCollectionOnly() ? '本次手动补采 · 模型已禁用' : configured ? '已提供配置 · 尚需核对验收结果' : '本次未启用或尚待配置') + '</p></div><div><span class="help">中英对照</span><p>' + activePapers().filter(p => readingAvailability(p, translations).bilingual).length + ' / ' + activePapers().length + ' 篇</p></div></div><p class="help">每次最多解读 10 篇、每天最多 20 次模型请求。未变化的原文复用已有译文。请求结果不确定时停止自动重试，避免重复计费。</p><a class="button dark" href="./setup.html" target="_blank" rel="noopener">打开模型与部署配置说明</a></section>';
+  return '<section class="settings-panel"><h2>后台采集与自动中文解读</h2><p>GitHub 云端任务每天北京时间 07:17 计划执行，平台可能排队延迟。云端运行后，关闭浏览器也会继续采集；本地使用时需保持服务或 worker 运行。</p><div class="automation-grid"><div><span class="help">最近后台运行</span><p>' + (a?.completedAt ? esc(new Date(a.completedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚无后台运行记录') + '</p></div><div><span class="help">模型服务</span><p>' + (automaticModelPaused() ? '自动模型已暂停 · 文献采集继续' : manualCollectionOnly() ? '本次更新保留原文' : configured ? '已配置 · 可查看运行记录' : '本次未启用或尚待配置') + '</p></div><div><span class="help">中英对照</span><p>' + activePapers().filter(p => readingAvailability(p, translations).bilingual).length + ' / ' + activePapers().length + ' 篇</p></div></div><p class="help">每次最多解读 10 篇、每天最多 20 次模型请求。未变化的原文复用已有译文。请求结果不确定时停止自动重试，避免重复计费。</p><a class="button dark" href="./setup.html" target="_blank" rel="noopener">打开模型与部署配置说明</a></section>';
 }
 
-function settingsPage() { return `${automationPanel()}<form id="settings-form"><section class="settings-panel"><h2>你的研究坐标</h2><p>下列为当前浏览器的阅读和手动采集偏好。云端后台按仓库 config/monitor.json 运行；模型配置位于服务器环境或 GitHub Secrets。</p><div class="field"><label>关注研究方向</label>${TOPICS.map(t => `<label class="check-row"><input id="setting-topic-${t.id}" type="checkbox" name="topics" value="${t.id}" ${state.settings.topics.includes(t.id) ? 'checked' : ''}>${t.name}<span class="help">${t.en}</span></label>`).join('')}</div><div class="field"><label for="days">采集发表时间范围</label><select id="days" name="days">${[7, 14, 30, 90].map(d => `<option value="${d}" ${state.settings.days === d ? 'selected' : ''}>最近 ${d} 天</option>`).join('')}</select><p class="help">按论文发表日期检索，每主题最多读取 50 条。切换范围后点击更新文献生效。</p></div><div class="field"><label for="reportDays">简报覆盖范围</label><select id="reportDays" name="reportDays">${[[1, '今天（按北京日期）'], [7, '最近 7 天（适合初期试用）'], [30, '最近 30 天']].map(([d, name]) => `<option value="${d}" ${state.settings.reportDays === d ? 'selected' : ''}>${name}</option>`).join('')}</select><p class="help">仅收录范围内、由你手动精选的文献，按最新发表日期取前 10 篇。未提供精确时间的记录按日期筛选。</p></div><button id="settings-save" class="button dark" type="submit">${icon('check', 14)}保存设置</button></section></form><section class="settings-panel"><h2>数据与运行方式</h2><p>真实接口与本地文献样本可以切换。收藏、精选和简报保存在本机浏览器，不会上传到共享数据库，也不会跨设备同步。</p><div class="settings-buttons"><button class="button" data-action="load-sample">载入文献样本</button><button class="button" data-action="restore-live">恢复最近实时采集</button><button class="button" data-action="export-library">${icon('download', 13)}备份个人数据</button><button class="button" data-action="import-library">导入个人数据</button></div><input type="file" id="backup-file" accept=".json,application/json" hidden><p class="help" style="margin-top:20px">已支持后台定时采集与模型解读流程，需部署并配置密钥后启用。个人收藏仍保存在当前浏览器；完整版本、更正撤稿与自动发送待扩展。</p></section>`; }
+function settingsPage() { return `${automationPanel()}<form id="settings-form"><section class="settings-panel"><h2>你的研究坐标</h2><p>下列为当前浏览器的阅读和手动采集偏好。云端后台按仓库 config/monitor.json 运行；模型配置位于服务器环境或 GitHub Secrets。</p><div class="field"><label>关注研究方向</label>${TOPICS.map(t => `<label class="check-row"><input id="setting-topic-${t.id}" type="checkbox" name="topics" value="${t.id}" ${state.settings.topics.includes(t.id) ? 'checked' : ''}>${t.name}<span class="help">${t.en}</span></label>`).join('')}</div><div class="field"><label for="days">采集发表时间范围</label><select id="days" name="days">${[7, 14, 30, 90].map(d => `<option value="${d}" ${state.settings.days === d ? 'selected' : ''}>最近 ${d} 天</option>`).join('')}</select><p class="help">按论文发表日期检索，每主题最多读取 50 条。切换范围后点击更新文献生效。</p></div><div class="field"><label for="reportDays">简报覆盖范围</label><select id="reportDays" name="reportDays">${[[1, '今天（按北京日期）'], [7, '最近 7 天（适合初期试用）'], [30, '最近 30 天']].map(([d, name]) => `<option value="${d}" ${state.settings.reportDays === d ? 'selected' : ''}>${name}</option>`).join('')}</select><p class="help">仅收录范围内、由你手动精选的文献，按最新发表日期取前 10 篇。未提供精确时间的记录按日期筛选。</p></div><button id="settings-save" class="button dark" type="submit">${icon('check', 14)}保存设置</button></section></form><section class="settings-panel"><h2>数据与运行方式</h2><p>真实接口与本地文献样本可以切换。收藏、精选和简报保存在当前浏览器，可通过备份迁移。</p><div class="settings-buttons"><button class="button" data-action="load-sample">载入文献样本</button><button class="button" data-action="restore-live">恢复最近保存的文献库</button><button class="button" data-action="export-library">${icon('download', 13)}备份个人数据</button><button class="button" data-action="import-library">导入个人数据</button></div><input type="file" id="backup-file" accept=".json,application/json" hidden></section>`; }
 const readerTransferGroups = [['readerPresets', '搜索预设'], ['readMarks', '已读标记']];
 const readerTransferStale = '其他页面已更改阅读数据。请刷新后重新选择文件并预览。';
 function readerTransferPreviewContent() {
@@ -744,8 +748,8 @@ function exportReaderTransfer() {
 function reportRequestWarning() {
   if (!state.reportId?.startsWith('public-daily-') || publicReports.some(r => r.id === state.reportId)) return '';
   const message = publicArchive.status === 'ok'
-    ? '所请求的公共期次不在当前档案中；当前档案最多保留14天。请从现有简报中选择。'
-    : '暂时无法核对所请求的公共期次，不能据此判断该期已过期。请重试读取档案，或先阅读已载入的简报。';
+    ? '该期暂不可读。可从最近 14 天的档案中选择其他简报。'
+    : '暂时无法打开这期简报。可重试或阅读已加载的期次。';
   return '<div class="sample-notice">' + esc(message) + '</div>';
 }
 function publicArchiveStatusMarkup() {
@@ -754,16 +758,16 @@ function publicArchiveStatusMarkup() {
 }
 function reportRetractionWarning(paper) {
   const signal = knownRetraction(paper, state.papers);
-  return signal ? '<div class="report-warning"><strong>已知撤稿相关信号</strong> · 本库已记录此文献的撤稿相关状态。原刊快照保持原样；<a href="' + esc(signal.url) + '" target="_blank" rel="noopener noreferrer">请核对来源 ↗</a>。</div>' : '';
+  return signal ? '<div class="report-warning"><strong>撤稿相关提醒</strong> · <a href="' + esc(signal.url) + '" target="_blank" rel="noopener noreferrer">请核对来源 ↗</a>。</div>' : '';
 }
 function reportCollectionNotice(report) {
   if (report.kind !== 'public_daily') return '';
   const source = report.sourceCollection;
-  if (!source) return '<div class="report-warning">本期首刊未记录采集运行来源，不能用当前文献库反推本期采集结果。首刊保留原样。</div>';
+  if (!source) return '';
   const failed = Array.isArray(source.failedTopics) ? source.failedTopics.filter(topic => typeof topic === 'string').slice(0, 20) : [];
-  const status = source.status === 'partial' || failed.length ? '部分方向未更新' + (failed.length ? '：' + failed.join('、') : '') : source.status === 'complete' ? '本次各方向请求已完成（按配置读取上限）' : '本期采集完整性未记录';
+  const status = source.status === 'partial' || failed.length ? '部分方向未更新' + (failed.length ? '：' + failed.join('、') : '') : source.status === 'complete' ? '各方向已更新' : '更新状态暂无记录';
   const link = validWorkflowRunUrl(source.runUrl) ? ' · <a href="' + esc(source.runUrl) + '" target="_blank" rel="noopener noreferrer">本期采集运行 ↗</a>' : '';
-  return '<div class="report-warning"><strong>本期采集追溯</strong> · ' + esc(status) + '<br>来源：' + esc(collectionSourceLabel(source)) + link + '。首刊保留成刊时的数据，后续补采不重写本期。</div>';
+  return '<details class="report-desc"><summary>本期更新详情</summary><p>' + esc(status) + ' · ' + esc(collectionSourceLabel(source)) + link + '</p></details>';
 }
 function displayedReport() {
   const reports = allReports();
@@ -787,10 +791,10 @@ function paperLinkNotice() {
   const messages = {
     invalid: '这条文献链接的标识格式无效。',
     unavailable: '本次未能读取共享文献库，暂时无法核对这条链接。',
-    stale: '本次读取的快照较旧，暂时无法用它核对这条链接。',
-    missing: '当前共享快照中没有这条链接对应的记录。共享文献库会滚动更新。',
-    ambiguous: '当前共享快照中有多条记录使用此标识，无法确认链接指向。',
-    ready: '共享快照已找到这条链接对应的文献。',
+    stale: '已加载较新文献。请稍后重试打开链接。',
+    missing: '当前文献库找不到这篇论文。可按题名或 DOI 在线检索。',
+    ambiguous: '此链接匹配到多篇文献。可通过在线检索确认论文。',
+    ready: '已找到共享文献。',
   };
   return `<section class="sample-notice" aria-label="共享文献链接"><p>${messages[paperLinkStatus]}</p>${paperLinkStatus === 'ready' ? '<button class="button small" data-action="open-pending-paper">打开共享文献</button>' : ''}<button class="button small" data-action="dismiss-paper-link">关闭提示</button></section>`;
 }
@@ -848,9 +852,9 @@ function reportPage() {
   const isPublic = report?.kind === 'public_daily';
   if (!report) return `${publicArchiveStatusMarkup()}${reportRequestWarning()}${empty('第一份简报，由你的判断开始', '先在研究雷达中，把值得读的论文加入「精选」。<br>再将符合日期范围的研究，生成一份带原文出处的简报。', '<button class="button dark" data-action="generate-report">'+icon('file', 13)+'生成我的第一份简报</button>')}<div class="report-warning">简报使用你设定的发表日期范围（当前 ${state.settings.reportDays} 天）。它会同时导出已有中英对照及基于摘要的模型解读。缺少译文的记录会明确标注。</div>`;
   const comparisons = reportComparisons(report);
-  return `${publicArchiveStatusMarkup()}${reportRequestWarning()}<div class="report-tools"><button class="button dark" data-action="generate-report">${icon('refresh', 13)}生成我的简报</button><button class="button" data-action="export-report" data-report="${report.id}">${icon('download', 13)}导出 Markdown</button><button class="button" data-action="export-report-ris" data-report="${esc(report.id)}" ${report.papers.length ? '' : 'disabled'}>${icon('download', 13)}导出 RIS</button><button class="button" data-action="print-report">${icon('printer', 13)}打印 / PDF</button><a class="button" href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>${isPublic ? `<button class="button" data-action="copy-report-link" data-report="${report.id}">复制本期链接</button>` : ''}<select id="report-selector" aria-label="切换简报">${allReports().map(r => `<option value="${r.id}" ${r.id === report.id ? 'selected' : ''}>${r.date} · ${r.papers.length} 篇 · ${r.kind === 'public_daily' ? '公共自动日报' : '我的人工精选'}</option>`).join('')}</select></div><article class="report"><div class="report-top"><div class="report-name">${isPublic ? '公共生研日报' : '我的生研日报'}</div><div class="report-number">BIOSCOPE / DAILY BRIEF<br>${shortDate(report.date)} · ${report.papers.length} 篇${isPublic ? '文献' : '精选'}</div></div><div class="eyebrow">RESEARCH WORTH YOUR ATTENTION</div><h2 class="report-lead">今天的阅读，从这些研究开始。</h2><p class="report-desc">覆盖 ${shortDate(report.windowStart)} — ${shortDate(report.date)} 发表的${isPublic ? '自动整理文献' : '人工精选文献'}。<br>数据：${report.origin === 'sample' ? '文献样本或个人导入记录，来源需核对，不代表今日完整监控' : 'Europe PMC 采集缓存'} · 保留原文摘要与链接</p>${isPublic ? `<div class="report-warning"><strong>公共自动日报</strong> · ${esc(report.selectionPolicy?.description || '按规则自动整理，非人工科研价值精选。')}<br>${esc(report.selectionPolicy?.coverageNote || '只覆盖当前文献库。')}</div>` : ''}${report.papers.length ? '' : '<p class="report-desc">本期没有符合日期及主题规则的文献。</p>'}${reportCollectionNotice(report)}${report.papers.map((p, i) => { const reading = readingAvailability(p, translations); return `${isPublic && report.sections?.find(section => section.paperIds[0] === p.id) ? `<h3 class="public-report-section">${esc(report.sections.find(section => section.paperIds[0] === p.id).label)}</h3>` : ''}<section class="report-entry"><div class="eyebrow">${String(i + 1).padStart(2, '0')} / ${p.topics.map(t => topicOf(t).name).join(' · ')}</div><a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${paperHeading(p, reading)} ${icon('external', 13)}</a>${reportRetractionWarning(p)}<div data-shared-comparison="${i}">${reportComparisonMarkup(comparisons[i])}</div><p class="reading-availability">${reading.label}</p>${paperAbstract(p, reading, true)}${interpretationBlock(p, reading, { report: true })}<div class="paper-meta">${esc(p.journal)} <span class="sep">/</span>${shortDate(p.publishedAt)} <span class="sep">/</span>${esc(p.status)}</div></section>`; }).join('')}<div class="report-warning">阅读范围：仅题录或摘要，未进行全文核验。辅助译文和模型解读需核对原文；期刊记录不等于质量认证。生成时间：${esc(new Date(report.createdAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }))}。</div></article>`;
+  return `${publicArchiveStatusMarkup()}${reportRequestWarning()}<div class="report-tools"><button class="button dark" data-action="generate-report">${icon('refresh', 13)}生成我的简报</button><button class="button" data-action="export-report" data-report="${report.id}">${icon('download', 13)}导出 Markdown</button><button class="button" data-action="export-report-ris" data-report="${esc(report.id)}" ${report.papers.length ? '' : 'disabled'}>${icon('download', 13)}导出 RIS</button><button class="button" data-action="print-report">${icon('printer', 13)}打印 / PDF</button><a class="button" href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>${isPublic ? `<button class="button" data-action="copy-report-link" data-report="${report.id}">复制本期链接</button>` : ''}<select id="report-selector" aria-label="切换简报">${allReports().map(r => `<option value="${r.id}" ${r.id === report.id ? 'selected' : ''}>${r.date} · ${r.papers.length} 篇 · ${r.kind === 'public_daily' ? '公共日报' : '我的简报'}</option>`).join('')}</select></div><article class="report"><div class="report-top"><div class="report-name">${isPublic ? '公共生研日报' : '我的生研日报'}</div><div class="report-number">BIOSCOPE / DAILY BRIEF<br>${shortDate(report.date)} · ${report.papers.length} 篇${isPublic ? '文献' : '精选'}</div></div><div class="eyebrow">RESEARCH WORTH YOUR ATTENTION</div><h2 class="report-lead">今天的阅读，从这些研究开始。</h2><p class="report-desc">覆盖 ${shortDate(report.windowStart)} — ${shortDate(report.date)} 发表的${isPublic ? '自动整理文献' : '人工精选文献'}。<br>数据：${report.origin === 'sample' ? '文献样本或个人导入记录' : 'Europe PMC'} · 保留原文摘要与链接</p>${isPublic ? '<p class="report-desc">从当前文献库按研究方向整理，优先收录近期发表的论文。</p>' : ''}${report.papers.length ? '' : '<p class="report-desc">本期没有符合日期及主题规则的文献。</p>'}${reportCollectionNotice(report)}${report.papers.map((p, i) => { const reading = readingAvailability(p, translations); return `${isPublic && report.sections?.find(section => section.paperIds[0] === p.id) ? `<h3 class="public-report-section">${esc(report.sections.find(section => section.paperIds[0] === p.id).label)}</h3>` : ''}<section class="report-entry"><div class="eyebrow">${String(i + 1).padStart(2, '0')} / ${p.topics.map(t => topicOf(t).name).join(' · ')}</div><a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${paperHeading(p, reading)} ${icon('external', 13)}</a>${reportRetractionWarning(p)}<div data-shared-comparison="${i}">${reportComparisonMarkup(comparisons[i])}</div><p class="reading-availability">${reading.label}</p>${paperAbstract(p, reading, true)}${interpretationBlock(p, reading, { report: true })}<div class="paper-meta">${esc(p.journal)} <span class="sep">/</span>${shortDate(p.publishedAt)} <span class="sep">/</span>${esc(paperStatusLabel(p))}</div></section>`; }).join('')}<div class="report-desc">生成时间 ${esc(new Date(report.createdAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }))}。</div></article>`;
 }
-function footer() { return `<footer class="footer"><div><strong>生研观察 BioScope</strong> &nbsp; · &nbsp; 追踪进展，也保留判断。<br>原型 V${APP_VERSION} · 仅题录与摘要 · 每条研究均链接原始出处</div><div class="footer-right"><a href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a><a href="https://github.com/Jimmy-ui456/bioscope-daily" target="_blank" rel="noopener noreferrer">项目源码 ↗</a><button data-view="sources">信源与边界 ${icon('external', 10)}</button><a href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener noreferrer">架构参考 AIHOT ${icon('external', 10)}</a></div></footer>`; }
+function footer() { return `<footer class="footer"><div><strong>生研观察 BioScope</strong> &nbsp; · &nbsp; 追踪进展，也保留判断。<br>V${APP_VERSION} · 文献摘要与原文链接</div><div class="footer-right"><a href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a><a href="https://github.com/Jimmy-ui456/bioscope-daily" target="_blank" rel="noopener noreferrer">项目源码 ↗</a><button data-view="sources">文献来源 ${icon('external', 10)}</button><a href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener noreferrer">架构参考 AIHOT ${icon('external', 10)}</a></div></footer>`; }
 function syncNavigation() {
   applyNavigationState({ narrow: navigationMedia.matches, open: mobileMenuOpen,
     sidebar: $('.sidebar'), shade: $('.mobile-shade'), workspace: $('.workspace'),
@@ -868,7 +872,7 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const scroll = window.scrollY;
   const previousFocus = preserveFocus ? focusSnapshot($('#app')) : null;
   const healthMarkup = collectionStatusMarkup();
-  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">PROTOTYPE ${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
+  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   syncNavigation();
   healthMarkupByNode.set($('#collection-health'), healthMarkup);
   const coverage = $('#shared-coverage');
@@ -1065,7 +1069,7 @@ function showPaperRecord(p, { alreadyOpen = false, readOnly = false } = {}) {
   }
   const reading = readingAvailability(p, translations);
   const pmcid = paperPmcid(p);
-  dialog.innerHTML = `<div class="dialog-inner"><div class="dialog-header"><div class="tags">${p.topics.map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><button class="icon-button" data-action="close-dialog" aria-label="关闭论文详情">${icon('close', 20)}</button></div><h2 class="dialog-title" id="dialog-title">${paperHeading(p, reading)}</h2>${dialogReadOnly ? '<p class="help">共享文献 · 只读</p>' : ''}<div class="dialog-authors">${esc(p.authors)}</div><dl class="detail-meta"><div><dt>期刊 / 平台</dt><dd>${esc(p.journal)}</dd></div><div><dt>发表日期</dt><dd>${shortDate(p.publishedAt)}</dd></div><div><dt>DOI / 论文标识</dt><dd>${esc(p.doi || '接口未提供 DOI')}${p.pmid ? `<br>PMID ${esc(p.pmid)}` : ''}${pmcid ? `<br>PMCID ${esc(pmcid)}` : ''}</dd></div><div><dt>文献状态 / 阅读范围</dt><dd>${esc(p.status)}<br>${reading.label} · 未读取全文</dd></div></dl>${downloadDetails(p)}${reading.hasAbstract ? `<section class="detail-section"><h3>${icon('book', 15)}摘要</h3>${paperAbstract(p, reading)}${interpretationBlock(p, reading)}</section>` : paperAbstract(p, reading)}<div class="detail-tip">${isRetracted(p) ? '此记录带有撤稿相关类型，不会进入简报。请核对原文及撤稿通知。' : p.isPreprint ? '预印本未经同行评审，结论可能随版本更新。当前尚未自动核验版本及正式发表关系。' : '期刊记录标签来自接口元数据，不代表已核实评审或研究质量。当前未自动核验更正、撤稿、数据与代码。'} 中文解读仅基于摘要，不替代全文核验。</div><div class="dialog-actions">${paperDialogActions(p, dialogReadOnly)}</div><div id="dialog-status" class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="detail-source">${icon('globe', 12)}来源：Europe PMC · 本库首次发现 ${shortDate(discoveryDay(p))}（北京）<br>原型未将原文发表日、数据库收录日与平台版本更新日全部关联。</div></div>`;
+  dialog.innerHTML = `<div class="dialog-inner"><div class="dialog-header"><div class="tags">${p.topics.map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><button class="icon-button" data-action="close-dialog" aria-label="关闭论文详情">${icon('close', 20)}</button></div><h2 class="dialog-title" id="dialog-title">${paperHeading(p, reading)}</h2>${dialogReadOnly ? '<p class="help">共享文献 · 只读</p>' : ''}<div class="dialog-authors">${esc(p.authors)}</div><dl class="detail-meta"><div><dt>期刊 / 平台</dt><dd>${esc(p.journal)}</dd></div><div><dt>发表日期</dt><dd>${shortDate(p.publishedAt)}</dd></div><div><dt>DOI / 论文标识</dt><dd>${esc(p.doi || '接口未提供 DOI')}${p.pmid ? `<br>PMID ${esc(p.pmid)}` : ''}${pmcid ? `<br>PMCID ${esc(pmcid)}` : ''}</dd></div><div><dt>文献状态 / 阅读范围</dt><dd>${esc(paperStatusLabel(p))}<br>${reading.label}</dd></div></dl>${downloadDetails(p)}${reading.hasAbstract ? `<section class="detail-section"><h3>${icon('book', 15)}摘要</h3>${paperAbstract(p, reading)}${interpretationBlock(p, reading)}</section>` : paperAbstract(p, reading)}${isRetracted(p) ? '<div class="detail-tip">这篇文献有撤稿相关记录，可打开原文查看公告。</div>' : ''}<div class="dialog-actions">${paperDialogActions(p, dialogReadOnly)}</div><div id="dialog-status" class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="detail-source">${icon('globe', 12)}来源：Europe PMC · 文献库收录于 ${shortDate(discoveryDay(p))}（北京）</div></div>`;
   if (!alreadyOpen) dialog.showModal();
   else { restoreFocus(dialog, previousFocus); dialog.scrollTop = previousScroll; }
 }

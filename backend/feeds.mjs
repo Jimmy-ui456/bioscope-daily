@@ -3,7 +3,7 @@ import { attachEnrichment, translationOf } from '../dist/enrichment.js';
 // RSS 2.0: https://www.rssboard.org/rss-specification
 // Issues expose titles and source links only, not paper abstracts or full text.
 const DEFAULT_TITLE = '生研观察 BioScope · 公共日报';
-const DEFAULT_DESCRIPTION = '按规则自动整理的生物科研文献简报，保留题名和原文入口；不是人工科研价值精选。';
+const DEFAULT_DESCRIPTION = '按研究方向整理的近期文献，提供题名和原文链接。';
 
 function xmlText(value) {
   return String(value ?? '')
@@ -48,7 +48,8 @@ function publicIssues(reports) {
 }
 
 function issueDescription(report, papers) {
-  const policy = report.selectionPolicy?.description || DEFAULT_DESCRIPTION;
+  const policy = report.selectionPolicy?.description === '按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。'
+    ? DEFAULT_DESCRIPTION : report.selectionPolicy?.description || DEFAULT_DESCRIPTION;
   const window = validCalendarDate(report.windowStart) ? `${report.windowStart} — ${report.date}` : report.date;
   const entries = papers.map(paper => {
     const translated = translationOf(paper);

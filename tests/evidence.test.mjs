@@ -25,7 +25,7 @@ test('阅读状态区分题录、原文摘要与有当前译文但没有有效�
   for (const extra of [{}, { methods: { ...claim, evidence: 'Quote not present.' } },
     { analysisStatus: 'translation_only', findings: claim }]) {
     const result = readingAvailability(enriched(extra));
-    assert.equal(result.label, '中英对照 · 未审核');
+    assert.equal(result.label, '中英对照');
     assert.equal(result.cited, false);
     assert.equal(result.bilingual, true);
   }
@@ -35,7 +35,7 @@ test('有一条通过校验的引文即归入附引文，过期原文和无效�
   const catalog = { [paper.id]: { ...translated, sourceNote: '来源说明', findings: claim,
     methods: { ...claim, evidence: 'Quote not present.' } } };
   const current = readingAvailability(paper, catalog);
-  assert.equal(current.label, '解读附原文引文 · 未审核');
+  assert.equal(current.label, '中文解读 · 附原文依据');
   assert.equal(current.cited, true);
   assert.equal(current.interpretation.findings.start, paper.abstract.indexOf(claim.evidence));
   assert.equal(current.interpretation.methods, null);

@@ -29,7 +29,7 @@ test('合法备份的文字撤稿标记在个人与公共日报均被排除，�
     assert.equal(createPublicReport([candidate], { now }).papers.length, 0);
     assert.equal(knownRetraction(candidate), candidate);
     assert.equal(knownRetraction(paper, [candidate]), candidate);
-    assert.match(reportMarkdown(report, {}, [candidate]), /已知撤稿相关信号/);
+    assert.match(reportMarkdown(report, {}, [candidate]), /撤稿相关提醒/);
   }
   assert.deepEqual(report, before);
 });

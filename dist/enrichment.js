@@ -1,4 +1,4 @@
-import { checkEvidenceClaim } from './evidence.js?v=0.2.49';
+import { checkEvidenceClaim } from './evidence.js?v=0.2.50';
 
 // Shared by the static reader and the unattended collection job. No credentials here.
 export function sourceFingerprint(paper) {
@@ -65,7 +65,7 @@ export function readingAvailability(paper, catalog) {
   const interpretation = interpretationOf(enriched);
   const cited = Boolean(interpretation && (interpretation.question || interpretation.methods
     || interpretation.findings || interpretation.limitations.length));
-  const label = cited ? '解读附原文引文 · 未审核' : bilingual ? '中英对照 · 未审核' : hasAbstract ? '原文摘要' : '仅题录';
+  const label = cited ? '中文解读 · 附原文依据' : bilingual ? '中英对照' : hasAbstract ? '原文摘要' : '仅题录';
   return { hasAbstract, bilingual, cited, label, translation, interpretation };
 }
 function validMetricDate(value) {
@@ -161,13 +161,13 @@ export function metricFetchedAtLabel(metric) {
 export function downloadRefreshLabel(paper) {
   const refresh = paper?.downloadRefresh;
   if (!refresh || typeof refresh !== 'object' || Array.isArray(refresh)) return '';
-  const retained = validateDownloadMetric(paper.downloadMetric) ? '保留原先计数及其采集时间，不代表本次已更新。' : '下载量保持未知，不记为0。';
-  if (refresh.status === 'skipped' && refresh.reason === 'batch_limit') return `最近下载统计批次达到上限，此篇未请求。${retained}`;
+  const retained = validateDownloadMetric(paper.downloadMetric) ? '当前展示上次取得的统计。' : '下载量暂缺。';
+  if (refresh.status === 'skipped' && refresh.reason === 'batch_limit') return `等待下一轮下载统计。${retained}`;
   if (!validMetricTimestamp(refresh.checkedAt)) return '';
   const at = metricFetchedAtLabel({ fetchedAt: refresh.checkedAt });
-  if (refresh.status === 'updated' && validateDownloadMetric(paper.downloadMetric)) return `最近逐篇刷新：${at}，取得有效原平台统计。`;
-  if (refresh.status === 'failed') return `最近逐篇刷新：${at}，下载统计请求失败。${retained}`;
-  if (refresh.status === 'not_available') return `最近逐篇刷新：${at}，未返回有效的原平台逐篇统计。${retained}`;
+  if (refresh.status === 'updated' && validateDownloadMetric(paper.downloadMetric)) return `下载统计已更新 · ${at}`;
+  if (refresh.status === 'failed') return `下载统计更新失败（${at}）。${retained}`;
+  if (refresh.status === 'not_available') return `平台暂未提供下载统计（${at}）。${retained}`;
   return '';
 }
 export function validateDownloadRefreshSummary(summary) {
@@ -180,7 +180,7 @@ export function validateDownloadRefreshSummary(summary) {
     && attempted === summary.attempted && supported === summary.supported;
 }
 export function downloadRefreshSummaryLabel(summary) {
-  if (summary == null) return '本快照未记录运行级汇总，可查看逐篇结果或运行记录。';
-  if (!validateDownloadRefreshSummary(summary)) return '运行级汇总格式无效，请核对逐篇结果和运行记录。';
-  return `本次可自动查询的平台记录 ${summary.supported} 篇，已请求 ${summary.attempted} 篇；有效返回 ${summary.updated}、请求失败 ${summary.failed}、本次无有效返回 ${summary.notAvailable}、批次未请求 ${summary.skipped}。以上是文献篇数，不是下载次数。`;
+  if (summary == null) return '暂无下载统计更新记录。';
+  if (!validateDownloadRefreshSummary(summary)) return '暂时无法读取下载统计汇总。';
+  return `下载统计更新 · ${summary.updated} 篇已更新，${summary.failed} 篇更新失败，${summary.notAvailable} 篇平台暂无数据，${summary.skipped} 篇待查询。`;
 }

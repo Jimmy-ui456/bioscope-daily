@@ -189,9 +189,9 @@ test('北京时间日期边界和日期检索明确', () => {
 test('导出保留出处、证据状态和样本标记', () => {
   const p = normalizePaper(record, 'synthetic');
   const md = reportMarkdown({ date: '2026-10-27', createdAt: at.toISOString(), windowStart: '2026-10-20', origin: 'sample', papers: [p] });
-  assert.match(md, /不代表今日完整监控/);
+  assert.match(md, /文献样本或个人导入记录/);
   assert.match(md, /https:\/\/doi.org\/10.1234\/abc/);
-  assert.match(md, /未进行全文核验/);
+  assert.match(md, /阅读范围：仅摘要/);
   assert.match(md, /Evidence & conditions/);
 });
 test('清理普通标签和转义后的标签', () => {

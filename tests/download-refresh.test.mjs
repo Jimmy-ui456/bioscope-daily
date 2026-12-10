@@ -19,7 +19,7 @@ test('统计刷新失败保留原计数和采集时间，单独记录本次失�
   assert.deepEqual(output[0].downloadRefresh, { status: 'failed', checkedAt });
   assert.deepEqual(input, before);
   assert.equal(JSON.stringify(output).includes('private-upstream-detail'), false);
-  assert.match(downloadRefreshLabel(output[0]), /请求失败.*保留原先计数/);
+  assert.match(downloadRefreshLabel(output[0]), /更新失败.*上次取得的统计/);
   assert.match(downloadRefreshLabel(output[0]), /2026-10-30 02:00/);
 });
 
@@ -29,7 +29,7 @@ test('空值或无效新统计不覆盖旧记录，无历史数据时保持未�
     assert.deepEqual(output[0].downloadMetric, metric);
     assert.equal(output[1].downloadMetric, undefined);
     assert.equal(output[0].downloadRefresh.status, 'not_available');
-    assert.match(downloadRefreshLabel(output[1]), /保持未知，不记为0/);
+    assert.match(downloadRefreshLabel(output[1]), /下载量暂缺/);
   }
 });
 
@@ -38,7 +38,7 @@ test('明确0次是真实新统计，成功刷新可替换旧记录', async () =
   const [output] = await refreshPublisherMetrics([{ ...paper, downloadMetric: metric, downloadRefresh: { status: 'failed', checkedAt: metric.fetchedAt } }], { checkedAt, fetchMetric: async () => next });
   assert.deepEqual(output.downloadMetric, next);
   assert.deepEqual(output.downloadRefresh, { status: 'updated', checkedAt });
-  assert.match(downloadRefreshLabel(output), /取得有效原平台统计/);
+  assert.match(downloadRefreshLabel(output), /下载统计已更新/);
 });
 
 test('下载批次上限只约束支持的平台，未请求不冒充失败或更新', async () => {
@@ -50,7 +50,7 @@ test('下载批次上限只约束支持的平台，未请求不冒充失败或�
   assert.equal(output[0], unsupported);
   assert.deepEqual(output[2].downloadRefresh, { status: 'skipped', reason: 'batch_limit' });
   assert.deepEqual(output[2].downloadMetric, metric);
-  assert.match(downloadRefreshLabel(output[2]), /此篇未请求/);
+  assert.match(downloadRefreshLabel(output[2]), /等待下一轮下载统计/);
 });
 
 test('旧快照或损坏的刷新元数据不虚构本次成功、不导致页面崩溃', () => {

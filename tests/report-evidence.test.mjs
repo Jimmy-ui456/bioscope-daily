@@ -14,7 +14,7 @@ test('仅题录的首刊保留 PMCID 和原文链接，空白摘要也不生成�
     const output = reportMarkdown(issue);
     assert.match(output, /- PMCID：PMC13751451/);
     assert.match(output, /阅读范围：仅题录\n/);
-    assert.match(output, /接口未提供摘要/);
+    assert.match(output, /摘要暂缺/);
     assert.doesNotMatch(output, /待翻译|中文摘要|\*\*原文摘要\*\*/);
     const translated = { titleZh: '辅助中文题名', abstractZh: '不应显示的补写内容',
       sourceFingerprint: sourceFingerprint(source), sourceTitle: source.title, sourceAbstract: source.abstract };
@@ -29,11 +29,11 @@ test('已验证的双语摘要继续导出，空译文只留下原文和现有�
   const translated = { titleZh: '有效中文题名', abstractZh: '有效中文摘要。',
     sourceFingerprint: sourceFingerprint(paper), sourceTitle: paper.title, sourceAbstract: paper.abstract };
   const valid = reportMarkdown(report, { [paper.id]: translated });
-  assert.match(valid, /中文摘要（辅助译文，未审核）.*\n\n有效中文摘要。/);
+  assert.match(valid, /中文摘要（辅助译文）.*\n\n有效中文摘要。/);
   assert.match(valid, /\*\*原文摘要\*\*\n\nOriginal abstract/);
   const blank = reportMarkdown(report, { [paper.id]: { ...translated, abstractZh: '   ' } });
   assert.match(blank, /中文摘要：待翻译/);
-  assert.doesNotMatch(blank, /辅助译文，未审核/);
+  assert.doesNotMatch(blank, /辅助译文/);
 });
 
 test('历史快照保留原状态，同时按 DOI 或 PMID 叠加本库已知撤稿信号', () => {
@@ -43,9 +43,9 @@ test('历史快照保留原状态，同时按 DOI 或 PMID 叠加本库已知撤
   const byPmid = { ...byDoi, doi: null, pmid: paper.pmid };
   assert.equal(knownRetraction(paper, [byPmid]), byPmid);
   const markdown = reportMarkdown(report, {}, [byDoi]);
-  assert.match(markdown, /已知撤稿相关信号/);
-  assert.match(markdown, /原刊快照保持原样/);
-  assert.match(markdown, /期刊记录 · 待核验/);
+  assert.match(markdown, /撤稿相关提醒/);
+  assert.ok(markdown.includes(byDoi.url));
+  assert.match(markdown, /类型／状态：期刊论文／期刊记录/);
   assert.equal(JSON.stringify(report), before);
 });
 
@@ -53,6 +53,6 @@ test('不会把其他论文的撤稿状态关联到本篇，也不推断未发�
   const unrelated = { ...paper, id: 'unrelated', doi: '10.1234/unrelated', pmid: '456', isRetraction: true };
   assert.equal(knownRetraction(paper, [unrelated]), null);
   assert.equal(knownRetraction(paper, [{ ...paper, isRetraction: false }]), null);
-  assert.equal(reportMarkdown(report).includes('已知撤稿相关信号'), false);
+  assert.equal(reportMarkdown(report).includes('撤稿相关提醒'), false);
   assert.equal(knownRetraction({ ...paper, isRetraction: true }).isRetraction, true);
 });

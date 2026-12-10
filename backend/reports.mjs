@@ -3,7 +3,7 @@ import { attachEnrichment } from '../dist/enrichment.js';
 import { validWorkflowRunUrl } from '../dist/collection-source.js';
 
 export const PUBLIC_REPORT_RULE_VERSION = 'publication-calendar-topic-round-robin-v1';
-export const PUBLIC_REPORT_DESCRIPTION = '按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。';
+export const PUBLIC_REPORT_DESCRIPTION = '从当前文献库按研究方向整理，优先收录近期发表的论文。';
 
 function validCalendarDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -120,7 +120,7 @@ export function createPublicReport(papers, {
       limit: effectiveLimit,
       topicOrder: definitions.map(topic => topic.id),
       ordering: '各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。',
-      coverageNote: '仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。',
+      coverageNote: '收录范围为文献库当前关注的主题。',
     },
     metrics: {
       inputCount: Array.isArray(papers) ? papers.length : 0,

@@ -42,12 +42,12 @@ test('顶层读取失败或结构错误保留上次有效期次，不伪装成�
     assert.equal(result.status, 'unavailable');
     assert.equal(result.skipped, 0);
     assert.deepEqual(result.reports.map(r => r.date), ['2026-11-12', '2026-11-11']);
-    assert.match(publicArchiveNotice(result), /未能读取.*上次已校验/);
+    assert.match(publicArchiveNotice(result), /无法更新简报档案.*继续阅读已加载/);
   }
   assert.deepEqual(previous, before);
   const empty = preparePublicArchive(null);
   assert.deepEqual(empty, { reports: [], status: 'unavailable', skipped: 0 });
-  assert.match(publicArchiveNotice(empty), /暂时无法确认有无可用期次/);
+  assert.match(publicArchiveNotice(empty), /暂时无法读取简报档案/);
 });
 
 test('null、坏paper及日期/身份/时间/来源异常整期跳过，不删单篇冒充完整首刊', () => {
@@ -70,7 +70,7 @@ test('null、坏paper及日期/身份/时间/来源异常整期跳过，不删�
   assert.equal(result.skipped, invalid.length);
   assert.equal(result.reports.length, 1);
   assert.equal(result.reports[0].papers.length, 1);
-  assert.match(publicArchiveNotice(result), new RegExp(`跳过 ${invalid.length} 条`));
+  assert.match(publicArchiveNotice(result), new RegExp(`${invalid.length} 条档案记录待处理`));
   assert.deepEqual(data, before);
 });
 
@@ -107,7 +107,7 @@ test('部分坏档案只更新合法期次并保留上次缺失期次，失败�
   assert.equal(result.status, 'partial');
   assert.equal(result.skipped, 1);
   assert.deepEqual(result.reports, [latest, old]);
-  assert.match(publicArchiveNotice(result), /上次有效期次不会因此清空/);
+  assert.match(publicArchiveNotice(result), /继续阅读已加载的期次/);
   const failed = preparePublicArchive(null, result);
   assert.deepEqual(failed.reports, result.reports);
   const recovered = preparePublicArchive({ reports: [latest] }, failed);
@@ -135,7 +135,7 @@ test('较旧的完整档案即使期数相同也不会覆盖，较新响应仍�
   const previous = preparePublicArchive({ reports: [...recent].reverse() });
   const rollback = preparePublicArchive({ reports: [issue('2026-11-20'), issue('2026-11-21')] }, previous);
   assert.deepEqual(rollback, { reports: recent, status: 'stale', skipped: 0 });
-  assert.match(publicArchiveNotice(rollback), /较旧.*已校验的较新期次.*重试/);
+  assert.match(publicArchiveNotice(rollback), /保留较新的简报.*重试/);
   const same = issue('2026-11-22', { papers: [], sections: [] });
   assert.deepEqual(preparePublicArchive({ reports: [same] }, rollback), { reports: [same], status: 'ok', skipped: 0 });
   const newer = issue('2026-11-23');

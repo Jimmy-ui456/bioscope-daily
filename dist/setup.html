@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生研观察 · 部署与模型配置</title>
-<link rel="stylesheet" href="./styles.css?v=0.2.49">
-<link rel="stylesheet" href="./enrichment.css?v=0.2.49">
+<link rel="stylesheet" href="./styles.css?v=0.2.50">
+<link rel="stylesheet" href="./enrichment.css?v=0.2.50">
 <link rel="icon" href="./icon.svg">
 </head>
 <body>
@@ -25,16 +25,16 @@
 <li>按照<a href="https://help.aliyun.com/zh/model-studio/get-api-key" target="_blank" rel="noopener noreferrer">官方API Key指引</a>创建密钥。地域要与北京接口一致；不要把密钥发到聊天、截图或公开仓库。</li>
 <li>打开<a href="https://github.com/Jimmy-ui456/bioscope-daily/settings/secrets/actions/new" target="_blank" rel="noopener noreferrer">本仓库的新建Secret页面</a>，Name填写 <code>LLM_API_KEY</code>，Secret填写自己的百炼密钥并保存。其他两项已准备为 <code>LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1</code>、<code>LLM_MODEL=qwen3.7-flash</code>；无需再把密钥存入Variables。</li>
 <li>首次验收可在<a href="https://github.com/Jimmy-ui456/bioscope-daily/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">Actions运行入口</a>选择Run workflow，明确勾选“补采并最多翻译1篇”。这会真实补采并最多请求模型1次，可能计费；默认不勾选时仍禁用模型。</li>
-<li>核对运行摘要中的实际模型请求、通过校验的结果和失败次数；没有恰好1篇有效结果就不视为验收通过。流程绿勾不单独证明模型翻译成功，失败或未知请求不会自动重复收费。</li>
+<li>打开运行摘要，确认获得 1 篇通过校验的中文题名和摘要。失败或结果待确认时，先查百炼日志再决定是否重试。</li>
 <li>单篇结果真正验收通过后，再在仓库 Settings → Secrets and variables → Actions → Variables 把 <code>LLM_AUTO_ENABLED</code> 设为 <code>true</code>，开启定时翻译。默认 <code>false</code>；关闭自动模型时每天的文献采集与网站发布继续。</li>
 </ol>
-<p><strong>首次验收记录：</strong>2026-11-13北京时间21:43，已尝试1次但没有形成可用译文。维护者已核对百炼审计状态为200，平台成功返回不代表网站已接受译文。失败或未知回执保留，自动模型先关闭；旧回执没有具体校验原因，不逆填猜测，也不能据尝试次数确定真实计费。</p>
+<details><summary>历史测试记录</summary><p><strong>首次验收记录：</strong>2026-11-13北京时间21:43，已尝试1次但没有形成可用译文。维护者已核对百炼审计状态为200，网站未采纳本次结果。请求回执已保留，账单以百炼记录为准。</p>
 <p><strong>第二次验收：</strong>经明确授权于2026-11-13北京时间22:09新增最多1次试译，仍未通过，诊断为invalid_evidence（解读或局限的证据未通过校验）。原返回未保存，无法恢复旧译文或确定具体哪条引用出错；两次回执均保留，当日总尝试2次。新证据协议已提供原文片段编号、由后台还原逐字引文，尚未再次调用真实模型验证；自动模型继续关闭。</p>
 <p><strong>11月14日后续验证：</strong>15:37真实调用已取得完整中文题名与摘要，并完成首篇原文抽查及术语修正。研究解读证据不合格时，只保留基本校验通过的译文，明确标注且不展示相关论述；所有机器译文仍待人工核对。本次5元授权整库任务可单独手动执行，普通日常自动模型继续关闭。原定09:30截止未达成，后续补做会保留真实时间。</p>
-<p><strong>补做结果：</strong>294篇共享文献中，286篇有摘要的记录已全部具备中英对照，8篇没有原平台摘要。批量226次请求全部取得译文，另3篇先前失败记录已人工补译；本次任务原价保守估算约0.157429元，不是实际扣费。<a href="./translation-report.html">查看翻译覆盖、费用与未完成原因</a>。</p>
-<p>先做不生成文本的检查：打开<a href="https://github.com/Jimmy-ui456/bioscope-daily/actions/workflows/model-diagnostics.yml" target="_blank" rel="noopener noreferrer">模型目录配置检查</a>，选择Run workflow。它只查询一次官方模型目录；即使目录查询成功，也不代表生成权限、余额或翻译质量已经通过。</p>
+<p><strong>补做结果：</strong>294篇共享文献中，286篇有摘要的记录已全部具备中英对照，8篇没有原平台摘要。批量226次请求全部取得译文，另3篇先前失败记录已人工补译；本次任务原价保守估算约0.157429元，不是实际扣费。<a href="./translation-report.html">查看翻译与费用记录</a>。</p></details>
+<p>先做不生成文本的检查：打开<a href="https://github.com/Jimmy-ui456/bioscope-daily/actions/workflows/model-diagnostics.yml" target="_blank" rel="noopener noreferrer">模型目录配置检查</a>，选择Run workflow。检查分两步：先查看模型目录，再通过单篇试译确认权限和译文。</p>
 <p>查看供应商请求状态：在百炼控制台从“费用用量”页返回主菜单，选择<strong>运维管理 → 模型监控 → qwen3.7-flash的查看日志 → 审计日志</strong>，按调用时段筛选并核对状态码、错误码。注意选中密钥所属的北京地域和业务空间。审计日志默认开启，无需配置推理日志或日志投递。详见<a href="https://help.aliyun.com/zh/model-studio/model-telemetry/" target="_blank" rel="noopener noreferrer">官方监控与日志说明</a>。</p>
-<p>费用参考（2026-11-13）：北京地域、单请求输入不超过32K Token时，<a href="https://help.aliyun.com/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">官方原价</a>为每百万输入Token 0.2元、输出0.8元。Token是模型计费的文字片段，不等于汉字数。按每日20篇、每篇约2000输入及3000输出Token估算，30天约1.68元；这是示例估算，实际按用量及当期价格计费，不含未来调价或更多任务。无需为此购买包月套餐。</p>
+<p>费用参考（2026-11-13）：北京地域、单请求输入不超过32K Token时，<a href="https://help.aliyun.com/zh/model-studio/model-pricing" target="_blank" rel="noopener noreferrer">官方原价</a>为每百万输入Token 0.2元、输出0.8元。Token 是模型计费时使用的文本单位。按每日20篇、每篇约2000输入及3000输出Token估算，30天约1.68元；实际费用以当期价格和账单为准。</p>
 <dl class="detail-meta">
 <div>
 <dt>LLM_BASE_URL</dt>
@@ -53,13 +53,13 @@
 <dd>仅用于云端定时模型的Actions Variable；默认false，单篇真正验收通过后再设为true。本地模型调用仍按本机配置运行。</dd>
 </div>
 </dl>
-<p>自动任务整理中文题名、已返回摘要的中文译文、研究问题、方法、结果及摘要明确报告的局限，并附原文证据片段。没有摘要时跳过解读。所有解读带有未审核标记，译文按完整英文版本匹配，新原文不套用旧译文；旧版仍可匹配历史快照。接口摘要截断时不补造缺失阈值或结论，原文数值差异也分别保留并提示。</p>
-<p>后台将完整原摘要分为带编号的原文片段，模型返回选择的编号，后台按本次输入还原引文，再检查它是否逐字出现在英文题名或摘要中；不会改写英文或做模糊匹配。未知编号和无效证据拒绝发布，原v1失败回执在升级后仍阻止自动重试。页面与导出会再次核对引文；页面可查看上下文，导出保留原文与引文。编号选择与逐字匹配都不等于中文结论已经核实，也不代表读取或核验了全文。</p>
+<p>自动任务整理中文题名、已返回摘要的中文译文、研究问题、方法、结果及摘要明确报告的局限，并附原文证据片段。没有摘要时跳过解读。译文与对应英文版本一起展示，历史期次继续使用当时的版本。接口摘要截断时不补造缺失阈值或结论，原文数值差异也分别保留并提示。</p>
+<p>后台将完整原摘要分为带编号的原文片段，模型返回选择的编号，后台按本次输入还原引文，再检查它是否逐字出现在英文题名或摘要中；不会改写英文或做模糊匹配。未知编号和无效证据拒绝发布，原v1失败回执在升级后仍阻止自动重试。页面与导出会再次核对引文；页面可查看上下文，导出保留原文与引文。正文可展开原文依据，核对中文解读。</p>
 <p>默认先处理没有有效译文的论文，不重复付费翻译已有辅助译文。确需对已译论文补模型解读，可在 config/monitor.json 明确将 interpretTranslatedPapers 设为 true。定时每轮最多10次、每个北京日历日最多20次请求；明确选择的手动单篇验收最多1次，不能扩大配置限额。失败或结果未知也计入额度，异常预算不按0处理。已有回执不自动重试，需管理员先核对供应商记录。任务在保存前被强制终止等情况下，仍不能保证绝对不重复计费。</p>
 </section>
 <section class="settings-panel">
 <h2>2. 云端定时采集与公开网址</h2>
-<p>若未看到当天运行记录，可进入仓库 Actions → Collect research and publish website → Run workflow 手动补采。普通手动补采默认禁用模型；只有明确勾选单篇验收才最多调用1次，缺配置时直接拒绝验收。定时解读还需LLM_AUTO_ENABLED精确为true及完整配置，默认暂停；文献定时采集继续。请核对运行摘要中的失败方向、实际模型请求与结果及最终发布。网页会标明手动或定时来源；计划时间不能证明任务已实际运行。</p>
+<p>若未看到当天运行记录，可进入仓库 Actions → Collect research and publish website → Run workflow 手动补采。普通手动补采默认禁用模型；只有明确勾选单篇验收才最多调用1次，缺配置时直接拒绝验收。定时解读还需LLM_AUTO_ENABLED精确为true及完整配置，默认暂停；文献定时采集继续。请核对运行摘要中的失败方向、实际模型请求与结果及最终发布。网页会标明手动或定时来源；打开运行记录查看实际更新时间。</p>
 <p>上传完整项目到自己的 GitHub 仓库后，在 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions。网站部署任务会发布 dist/ 中的静态页面。</p>
 <p>在 Actions 中选择 “Collect research and publish website”，点击 Run workflow 可立即采集。默认定时为 UTC 23:17，即北京时间次日07:17；GitHub 可能排队延迟。文献数据经后台更新并发布，访客无需一直打开网页，你的电脑也不需要保持开机。</p>
 <p>仅将 dist/ 作为 GitHub Pages 发布目录。Pages 不能执行 Node.js 后端；自动采集和模型调用在 Actions 中执行。密钥不随页面发送给访客。</p>
@@ -73,10 +73,10 @@
 </section>
 <section class="settings-panel" id="downloads">
 <h2>3. 原出版平台下载量</h2>
-<p>当前采用原出版平台的逐篇下载次数。缺失数据保持未知，不记为0，不使用引用量、页面浏览或本站点击数。不同平台、PDF/文件下载、累计/期间数据分别排名。已知撤稿记录不进入排行。</p>
-<p>已提供 PLOS 官方逐篇 PDF 下载统计：只累计 get-pdf 月计数，不使用混合 total；缺失月份不记0，部分统计不参与完整累计排行。监控范围内的原始论文进入文献库后会自动适配；不会为了填榜加入无关旧论文。</p>
+<p>当前采用原出版平台的逐篇下载次数。缺失的次数显示为暂缺。按平台、文件格式和统计时段分别排名。</p>
+<p>已提供 PLOS 官方逐篇 PDF 下载统计：累计已发布的 get-pdf 月度次数。部分月份的统计可在论文详情查看。</p>
 <p>已提供 Zenodo 原论文记录的下载接口适配。仅当论文自身 DOI 与返回记录一致、资源类型为论文/预印本/报告时读取，标注为文件下载；关联数据集、补充文件不会当作论文下载量。</p>
-<p>每轮最多尝试刷新20篇受支持平台记录，优先尚未尝试或最久未尝试的文献；本批未请求不会清除历史尝试时间。详情和榜单在已有记录时区分已更新、请求失败、未返回有效统计和本批未请求。失败时保留旧计数及原采集时间，没有历史计数仍保持未知；文献采集完成不等于每篇下载量都已刷新。累计量受发表时长影响，不代表统一近7日热度或独立读者数。</p>
+<p>每轮最多查询 20 篇，优先查询等待时间最长的文献和新记录。更新失败时继续显示上次取得的统计与时间。</p>
 <p>PMC 逐篇使用报告需要出版社权限；bioRxiv 的公开 usage 接口为平台汇总，不能当作逐篇下载。对于有授权的出版社导出，在仓库 config/download-metrics.json 中添加如下结构，后台采集时会合并。下例为格式模板，不是实际统计：</p>
 <pre>{
   "records": [{
@@ -97,8 +97,8 @@
 </section>
 <section class="settings-panel">
 <h2>4. 原文、译文与解读</h2>
-<p>现有辅助译文随项目更新，当前可对照篇数显示在研究雷达顶部；尚未由领域专家审核。新采集文献在模型未配置或等待处理时保留待翻译。页面右上角可切换中英对照与英文，列表、详情、简报和Markdown导出均保留原文；接口来源提示也随对应英文版本保留。</p>
-<p>访客收藏和人工精选保存在各自浏览器。自动任务更新的是共享文献库；不会读取或上传访客的本地收藏。</p>
+<p>研究雷达显示可中英对照的篇数，中文摘要标为辅助译文。新采集文献在模型未配置或等待处理时保留待翻译。页面右上角可切换中英对照与英文，列表、详情、简报和Markdown导出均保留原文；接口来源提示也随对应英文版本保留。</p>
+<p>收藏和人工精选保存在当前浏览器，可从「监控设置」导出。</p>
 </section>
 <section class="settings-panel">
 <h2>5. 订阅公共日报</h2>
@@ -107,7 +107,7 @@
 <section class="settings-panel" id="backup">
 <h2>6. 个人备份与恢复</h2>
 <p>在监控设置 → 数据与运行方式中备份或导入个人数据。备份为JSON文件，导入上限5MB；先完成校验与合并再更新页面。无效日报逐项跳过并提示数量，已有同ID快照优先保留。</p>
-<p>导入独有的论文刷新后继续保留，仍受500篇库上限约束；不会被当作已验证的原型样本。切换到样本前会保存当前库，可用“恢复最近实时采集”按钮恢复最近一次本地保存的文献库。保存失败时保留当前内容。</p>
+<p>导入独有的论文刷新后继续保留，个人库最多保存 500 篇。切换到样本前会保存当前库，可用“恢复最近保存的文献库”按钮恢复最近一次本地保存的文献库。保存失败时保留当前内容。</p>
 <p>浏览器存储空间不足时，数据可能只保留在当前页；请保留原备份，换设备或清理浏览器前先导出。个人数据不自动跨设备同步，也不会上传公共库。更多检查步骤见<a href="./guide.html#troubleshooting">入门与故障排查</a>。</p>
 </section>
 </main>

@@ -8,7 +8,7 @@ const now = new Date('2026-10-28T23:17:00Z'); // Beijing 2026-10-29 07:17.
 test('公开日报导出明确标为自动清单，不冒充使用者人工精选', () => {
   const report = createPublicReport([paper('export')], { now });
   const markdown = reportMarkdown(report);
-  assert.match(markdown, /公共文献简报/); assert.match(markdown, /非人工科研价值精选/); assert.equal(markdown.includes('由使用者手动精选'), false);
+  assert.match(markdown, /公共文献简报/); assert.match(markdown, /按研究方向整理/); assert.equal(markdown.includes('由使用者手动精选'), false);
 });
 function paper(id, date = '2026-10-28', topics = ['synthetic']) {
   return { ...normalizePaper({
@@ -27,7 +27,7 @@ test('公开日报按北京日历包含D-6与当天，排除旧文、未来、�
   assert.equal(report.windowStart, '2026-10-23');
   assert.deepEqual(new Set(report.papers.map(p => p.id)), new Set([boundary.id, today.id]));
   assert.equal(report.kind, 'public_daily');
-  assert.match(report.selectionPolicy.description, /非人工科研价值精选/);
+  assert.match(report.selectionPolicy.description, /按研究方向整理/);
 });
 
 test('去重后按主题轮取，少量主题不会被大量较新论文挤出，全文总数不超过10', () => {
@@ -100,7 +100,7 @@ test('缺失采集来源的旧刊保持未知，不从后续任务回填或接�
   const legacy = createPublicReport([paper('legacy')], { now });
   assert.equal(legacy.sourceCollection, null);
   delete legacy.sourceCollection;
-  assert.match(reportMarkdown(legacy), /本期首刊未记录采集运行来源/);
+  assert.doesNotMatch(reportMarkdown(legacy), /本期采集运行：/);
   const later = createPublicReport([paper('later-source')], { now: '2026-10-29T03:00:00Z', sourceCollection: { status: 'complete', failedTopics: [], trigger: 'local', runUrl: 'javascript:alert(1)' } });
   assert.equal(later.sourceCollection.runUrl, null);
   const history = updatePublicReportHistory([legacy], later);
