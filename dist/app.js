@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.67';
-import { collectionHealth } from './health.js?v=0.2.67';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.67';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.67';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.67';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.67';
-import { evidenceContext } from './evidence.js?v=0.2.67';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.67';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.67';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.67';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.67';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.67';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.67';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.67';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.67';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.67';
-import { reportRis } from './report-ris.js?v=0.2.67';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.67';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.67';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.67';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.67';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.67';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.67';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.68';
+import { collectionHealth } from './health.js?v=0.2.68';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.68';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.68';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.68';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.68';
+import { evidenceContext } from './evidence.js?v=0.2.68';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.68';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.68';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.68';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.68';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.68';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.68';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.68';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.68';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.68';
+import { reportRis } from './report-ris.js?v=0.2.68';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.68';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.68';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.68';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.68';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.68';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.68';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.67';
+import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.68';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1086,8 +1086,8 @@ function toggleId(field, id) {
   if (status !== 'saved') { toast(referenceSaveMessage(field, status)); return; }
   render();
   if ($('#paper-dialog').open) {
-    if (field === 'bookmarks' && state.view === 'bookmarks' && !dialogReadOnly && dialogPaperId === id && previousIndex >= 0) {
-      dialogResultIndex = previousIndex;
+    if (!dialogReadOnly && dialogPaperId === id && previousIndex >= 0) {
+      dialogResultIndex ??= previousIndex;
     }
     refreshPaperDialogActions();
   }
