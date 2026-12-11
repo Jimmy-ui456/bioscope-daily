@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.66';
-import { collectionHealth } from './health.js?v=0.2.66';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.66';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.66';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.66';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.66';
-import { evidenceContext } from './evidence.js?v=0.2.66';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.66';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.66';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.66';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.66';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.66';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.66';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.66';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.66';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.66';
-import { reportRis } from './report-ris.js?v=0.2.66';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.66';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.66';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.66';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.66';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.66';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.66';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.67';
+import { collectionHealth } from './health.js?v=0.2.67';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.67';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.67';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.67';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.67';
+import { evidenceContext } from './evidence.js?v=0.2.67';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.67';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.67';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.67';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.67';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.67';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.67';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.67';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.67';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.67';
+import { reportRis } from './report-ris.js?v=0.2.67';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.67';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.67';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.67';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.67';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.67';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.67';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.66';
+import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.67';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -88,6 +88,7 @@ let toastTimer;
 const navigationMedia = window.matchMedia('(max-width: 760px)');
 let mobileMenuOpen = false;
 let dialogPaper = null, dialogResultIndex = null;
+let dialogRecommendationOpener = false, dialogRecommendationIndex = null;
 let dialogReturnFocus = null;
 let dialogPaperId = null;
 let dialogReadOnly = false;
@@ -605,6 +606,10 @@ function updateRecommendationVote(id, choice, paper = null) {
   const active = document.activeElement;
   const previousIndex = active?.dataset.action === 'recommendation-vote' && list?.contains(active)
     ? [...list.querySelectorAll('.paper-card')].indexOf(active.closest('.paper-card')) : -1;
+  if (list && dialogRecommendationOpener && $('#paper-dialog').open && paper?.id === dialogPaperId) {
+    const index = [...list.querySelectorAll('.paper-card .paper-title')].findIndex(button => button.dataset.paper === dialogPaperId);
+    if (index >= 0) dialogRecommendationIndex = index;
+  }
   render();
   if (manage && $('#recommendation-votes')) $('#recommendation-votes').open = true;
   if ($('#paper-dialog').open) refreshPaperDialogActions();
@@ -1119,10 +1124,10 @@ function focusAfterResultChange(previousIndex) {
     (progress || $('#reading-filters-summary') || $('#main'))?.focus({ preventScroll: true });
   }
 }
-function showPaper(id) {
+function showPaper(id, opener) {
   const p = state.papers.find(p => p.id === id);
   if (!p) return;
-  showPaperRecord(p);
+  showPaperRecord(p, { opener });
 }
 function paperDialogActions(paper, readOnly) {
   const original = `<a class="button dark" href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">阅读原文 ${icon('external', 13)}</a>`;
@@ -1145,9 +1150,11 @@ function refreshPaperDialogActions() {
   restoreFocus(actions, previousFocus);
   dialog.scrollTop = previousScroll;
 }
-function showPaperRecord(p, { readOnly = false } = {}) {
+function showPaperRecord(p, { readOnly = false, opener = null } = {}) {
   const dialog = $('#paper-dialog');
-  dialogReturnFocus = focusSnapshot($('#app'));
+  dialogRecommendationOpener = !!opener && !!$('#recommendation-list')?.contains(opener);
+  dialogRecommendationIndex = null;
+  dialogReturnFocus = dialogRecommendationOpener ? focusSnapshot($('#app'), opener) : focusSnapshot($('#app'));
   dialogPaperId = p.id;
   dialogPaper = p;
   dialogResultIndex = null;
@@ -1212,7 +1219,7 @@ document.addEventListener('click', async event => {
     if (['research', 'preprint'].includes(state.filter)) { state.readerFilters.kind = 'all'; write('readerFilters', state.readerFilters); }
     render(); $('.tabs .tab.active')?.focus({ preventScroll: true }); return;
   }
-  if (target.dataset.paper) { showPaper(target.dataset.paper); return; }
+  if (target.dataset.paper) { showPaper(target.dataset.paper, target); return; }
   if (target.dataset.select) { const paper = state.papers.find(p => p.id === target.dataset.select); if (isRetracted(paper)) { toast('撤稿相关记录不进入人工精选。'); return; } toggleId('selected', target.dataset.select); return; }
   if (target.dataset.bookmark) { toggleId('bookmarks', target.dataset.bookmark); return; }
   switch (target.dataset.action) {
@@ -1493,10 +1500,14 @@ $('#paper-dialog').addEventListener('close', () => {
     $('#main')?.focus({ preventScroll: true });
   } else if (!restoreFocus($('#app'), dialogReturnFocus)) {
     const opener = [...document.querySelectorAll('.paper-title[data-paper]')].find(button => button.dataset.paper === dialogPaperId);
-    if (!opener && dialogResultIndex !== null) focusAfterResultChange(dialogResultIndex);
-    else (opener || $('#main'))?.focus({ preventScroll: true });
+    if (opener) opener.focus({ preventScroll: true });
+    else if (dialogResultIndex !== null) focusAfterResultChange(dialogResultIndex);
+    else if (dialogRecommendationIndex === null || !focusNewResults($('#recommendation-list'), dialogRecommendationIndex)) {
+      $('#main')?.focus({ preventScroll: true });
+    }
   }
   dialogReturnFocus = null; dialogPaperId = null; dialogPaper = null; dialogResultIndex = null; dialogReadOnly = false;
+  dialogRecommendationOpener = false; dialogRecommendationIndex = null;
 });
 $('#paper-dialog').addEventListener('click', event => { if (event.target === $('#paper-dialog')) { const rect = event.target.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close(); } });
 window.addEventListener('hashchange', () => { const view = location.hash.slice(1); if (views[view]) navigate(view); });
