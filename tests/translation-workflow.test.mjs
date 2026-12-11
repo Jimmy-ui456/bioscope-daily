@@ -17,7 +17,7 @@ test('只传模型三字段，报告保留逾期/未知预留/非账单边界并
     run: async options => { received = options; return status; }, saveReport: async (...args) => saved.push(args) });
   assert.deepEqual(received.env, { LLM_BASE_URL: 'endpoint', LLM_MODEL: 'model', LLM_API_KEY: 'private-key' });
   const html = saved[0][1]; assert.ok(html.includes('0.000777')); assert.ok(html.includes('0.011200'));
-  assert.ok(html.includes('未在原定')); assert.ok(html.includes('不是百炼账单'));
+  assert.ok(html.includes('未在原定')); assert.ok(html.includes('实际扣费可在百炼账单中核对'));
   assert.equal(html.includes('<script>bad'), false); assert.ok(html.includes('&lt;script&gt;'));
   assert.equal(html.includes('private-key'), false);
 });
