@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.70';
-import { collectionHealth } from './health.js?v=0.2.70';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.70';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.70';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.70';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.70';
-import { evidenceContext } from './evidence.js?v=0.2.70';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.70';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.70';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.70';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.70';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.70';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.70';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.70';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.70';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.70';
-import { reportRis } from './report-ris.js?v=0.2.70';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.70';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.70';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.70';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.70';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.70';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.70';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.71';
+import { collectionHealth } from './health.js?v=0.2.71';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.71';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.71';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.71';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.71';
+import { evidenceContext } from './evidence.js?v=0.2.71';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.71';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.71';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.71';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.71';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.71';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.71';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.71';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.71';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.71';
+import { reportRis } from './report-ris.js?v=0.2.71';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.71';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.71';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.71';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.71';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.71';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.71';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.70';
+import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.71';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -602,11 +602,10 @@ function updateRecommendationVote(id, choice, paper = null) {
     return;
   }
   const management = $('#recommendation-votes');
-  const manage = management?.open;
   const list = $('#recommendation-list');
   const active = document.activeElement;
   const withdrawalSelector = 'button[data-action="clear-recommendation-vote"]';
-  const withdrawalIndex = manage && removed && active?.dataset.voteId === id
+  const withdrawalIndex = management?.open && removed && active?.dataset.voteId === id
     ? [...management.querySelectorAll(withdrawalSelector)].indexOf(active) : -1;
   const previousIndex = active?.dataset.action === 'recommendation-vote' && list?.contains(active)
     ? [...list.querySelectorAll('.paper-card')].indexOf(active.closest('.paper-card')) : -1;
@@ -615,11 +614,9 @@ function updateRecommendationVote(id, choice, paper = null) {
     if (index >= 0) dialogRecommendationIndex = index;
   }
   render();
-  const newManagement = $('#recommendation-votes');
-  if (manage && newManagement) newManagement.open = true;
   if ($('#paper-dialog').open) refreshPaperDialogActions();
   else if (withdrawalIndex >= 0) {
-    const buttons = newManagement?.querySelectorAll(withdrawalSelector);
+    const buttons = $('#recommendation-votes')?.querySelectorAll(withdrawalSelector);
     const nearest = buttons?.[Math.min(withdrawalIndex, buttons.length - 1)];
     (nearest || $('#main'))?.focus();
   }
@@ -950,9 +947,12 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const previousFocus = preserveFocus ? focusSnapshot($('#app')) : null;
   const healthMarkup = collectionStatusMarkup();
   const detailsOpen = $('#collection-health-details')?.open;
+  const votesOpen = state.view === 'recommendations' && $('#recommendation-votes')?.open;
   $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   updateOnlineConditionsNote();
   if (detailsOpen) $('#collection-health-details').open = true;
+  const votes = $('#recommendation-votes');
+  if (votesOpen && votes) votes.open = true;
   syncNavigation();
   healthMarkupByNode.set($('#collection-health'), healthMarkup);
   const coverage = $('#shared-coverage');
