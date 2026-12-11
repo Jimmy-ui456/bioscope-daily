@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.59';
-import { collectionHealth } from './health.js?v=0.2.59';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.59';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.59';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.59';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.59';
-import { evidenceContext } from './evidence.js?v=0.2.59';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.59';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.59';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.59';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.59';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.59';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.59';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.59';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.59';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.59';
-import { reportRis } from './report-ris.js?v=0.2.59';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.59';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.59';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.59';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.59';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.59';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.59';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.60';
+import { collectionHealth } from './health.js?v=0.2.60';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.60';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.60';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.60';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.60';
+import { evidenceContext } from './evidence.js?v=0.2.60';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.60';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.60';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.60';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.60';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.60';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.60';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.60';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.60';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.60';
+import { reportRis } from './report-ris.js?v=0.2.60';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.60';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.60';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.60';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.60';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.60';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.60';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.59';
+import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.60';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,7 +50,7 @@ let recommendationVotesRaw = localState.rawRecords.recommendationVotes ?? null;
 let localTopics = localState.localTopics, localTopicsRaw = localState.rawRecords.localTopics ?? null;
 let topicDraft = { id: null, name: '', phrases: '' };
 let viewedLocalTopic = null, localTopicPage = 1;
-const online = { fields: {}, provider: 'europepmc', items: [], hitCount: null, status: 'idle', message: '', request: null };
+const online = { fields: {}, provider: 'europepmc', items: [], hitCount: null, status: 'idle', message: '', request: null, submittedUrl: null };
 const lastOnlineRequestAt = new Map();
 const onlineFields = [['terms', '关键词'], ['title', '题名'], ['author', '作者'], ['journal', '期刊'], ['doi', '完整 DOI'],
   ['from', '最早发表日', 'date'], ['to', '最晚发表日', 'date']];
@@ -457,18 +457,33 @@ function onlinePage() {
       `<label for="online-${id}"><span>${label}</span><input id="online-${id}" name="${id}" type="${type}" value="${esc(online.fields[id])}" ${type === 'text' ? `maxlength="${id === 'doi' ? 400 : ONLINE_TEXT_LIMIT}"` : ''} ${id !== 'doi' && singleDoi ? 'disabled' : ''}></label>`).join('')}</div>
       <p>${hint} ${online.provider === 'europepmc' ? '' : '填写 DOI 时仅查询 DOI，其他条件暂停使用。'} 切换来源会显示可用的检索字段。</p>
       <div class="settings-buttons"><button id="online-submit" class="button dark" type="submit">检索</button><button id="online-cancel" type="button" class="button" data-action="cancel-online" ${online.request ? '' : 'hidden'}>取消</button>${readerReturnContext ? '<button type="button" class="button" data-action="return-to-reader">返回研究雷达</button>' : ''}</div></form>
-    <p id="online-status" role="status" aria-live="polite">${esc(onlineResults())}</p>
+    <p id="online-status" role="status" aria-live="polite"><span id="online-status-message">${esc(onlineResults())}</span><span id="online-conditions-note"></span></p>
     <button id="online-choose-source" class="button small" type="button" data-action="choose-online-source" ${canChooseOnlineSource() ? '' : 'hidden'}>选择其他来源</button>
     <div id="online-results">${onlineCitationCards(online.items)}</div></section>`;
 }
 function canChooseOnlineSource() {
   return online.status === 'error' || (online.status === 'ready' && online.items.length === 0);
 }
+function updateOnlineConditionsNote(form = $('#online-search-form')) {
+  if (!form) return;
+  let note = '';
+  if (online.submittedUrl && (online.status === 'loading' || online.status === 'ready')) {
+    let draftUrl;
+    try { draftUrl = onlineRequest(Object.fromEntries(new FormData(form))).url.href; }
+    catch { /* Invalid drafts also differ from the accepted query. */ }
+    if (draftUrl !== online.submittedUrl) {
+      note = online.status === 'loading' ? ' 条件已修改，仍在按上次提交的条件检索。' : ' 条件已修改，当前结果来自上次检索。';
+    }
+  }
+  const element = $('#online-conditions-note');
+  if (element.textContent !== note) element.textContent = note;
+}
 function updateOnlineResults() {
   const results = $('#online-results');
   if (!results) return;
   const focus = focusSnapshot(results);
-  $('#online-status').textContent = onlineResults();
+  $('#online-status-message').textContent = onlineResults();
+  updateOnlineConditionsNote();
   $('#online-cancel').hidden = !online.request;
   $('#online-choose-source').hidden = !canChooseOnlineSource();
   results.innerHTML = onlineCitationCards(online.items);
@@ -487,7 +502,8 @@ async function submitOnline(fields) {
   if (online.request && throttled) return;
   cancelOnline();
   online.items = [];
-  try { onlineRequest(fields); }
+  let submittedUrl;
+  try { submittedUrl = onlineRequest(fields).url.href; }
   catch (error) { online.status = 'idle'; online.message = error.message; updateOnlineResults(); return; }
   if (throttled) {
     online.status = 'idle'; online.message = '请间隔至少一秒再检索同一来源。'; updateOnlineResults(); return;
@@ -495,6 +511,7 @@ async function submitOnline(fields) {
   lastOnlineRequestAt.set(online.provider, now);
   const request = new AbortController();
   online.request = request;
+  online.submittedUrl = submittedUrl;
   online.status = 'loading'; online.message = `正在检索 ${ONLINE_SOURCES[online.provider]}…`; updateOnlineResults();
   let timedOut = false;
   const timer = setTimeout(() => { timedOut = true; request.abort(); }, 12000);
@@ -906,6 +923,7 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const healthMarkup = collectionStatusMarkup();
   const detailsOpen = $('#collection-health-details')?.open;
   $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
+  updateOnlineConditionsNote();
   if (detailsOpen) $('#collection-health-details').open = true;
   syncNavigation();
   healthMarkupByNode.set($('#collection-health'), healthMarkup);
@@ -1222,7 +1240,7 @@ document.addEventListener('click', async event => {
       };
       const { provider, fields, field, message } = onlineDraftFromReader(state.search);
       cancelOnline();
-      Object.assign(online, { provider, fields, items: [], hitCount: null, status: 'idle', message });
+      Object.assign(online, { provider, fields, items: [], hitCount: null, status: 'idle', submittedUrl: null, message });
       navigate('online');
       $(`#online-${field}`)?.focus();
       break;
@@ -1346,6 +1364,7 @@ document.addEventListener('input', event => {
     if (event.target.name === 'doi' && online.provider !== 'europepmc') {
       for (const input of event.target.form.querySelectorAll('input:not([name="doi"])')) input.disabled = Boolean(event.target.value.trim());
     }
+    updateOnlineConditionsNote(event.target.form);
   }
 });
 document.addEventListener('focusout', event => {
@@ -1372,7 +1391,7 @@ for (const type of ['input', 'compositionstart', 'compositionend']) {
 document.addEventListener('change', async event => {
   if (event.target.id === 'online-provider' && Object.hasOwn(ONLINE_SOURCES, event.target.value)) {
     cancelOnline();
-    Object.assign(online, { provider: event.target.value, items: [], hitCount: null, status: 'idle', message: '' });
+    Object.assign(online, { provider: event.target.value, items: [], hitCount: null, status: 'idle', submittedUrl: null, message: '' });
     renderReaderControl('online-provider');
     return;
   }
