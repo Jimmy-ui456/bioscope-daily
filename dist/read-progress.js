@@ -1,5 +1,5 @@
-import { cleanDoi } from './core.js?v=0.2.62';
-import { sourceFingerprint } from './enrichment.js?v=0.2.62';
+import { cleanDoi } from './core.js?v=0.2.63';
+import { sourceFingerprint } from './enrichment.js?v=0.2.63';
 
 export const READ_MARK_LIMIT = 5000;
 

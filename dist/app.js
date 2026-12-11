@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.62';
-import { collectionHealth } from './health.js?v=0.2.62';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.62';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.62';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.62';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.62';
-import { evidenceContext } from './evidence.js?v=0.2.62';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.62';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.62';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.62';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.62';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.62';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.62';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.62';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.62';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.62';
-import { reportRis } from './report-ris.js?v=0.2.62';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.62';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.62';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.62';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.62';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.62';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.62';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.63';
+import { collectionHealth } from './health.js?v=0.2.63';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.63';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.63';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.63';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.63';
+import { evidenceContext } from './evidence.js?v=0.2.63';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.63';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.63';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.63';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.63';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.63';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.63';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.63';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.63';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.63';
+import { reportRis } from './report-ris.js?v=0.2.63';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.63';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.63';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.63';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.63';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from './accessibility.js?v=0.2.63';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.63';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.62';
+import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.63';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -719,7 +719,7 @@ function automationPanel() {
   return '<section class="settings-panel"><h2>后台采集与自动中文解读</h2><p>GitHub 云端任务每天北京时间 07:17 计划执行，平台可能排队延迟。云端运行后，关闭浏览器也会继续采集；本地使用时需保持服务或 worker 运行。</p><div class="automation-grid"><div><span class="help">最近后台运行</span><p>' + (a?.completedAt ? esc(new Date(a.completedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚无后台运行记录') + '</p></div><div><span class="help">模型服务</span><p>' + (automaticModelPaused() ? '自动模型已暂停 · 文献采集继续' : manualCollectionOnly() ? '本次更新保留原文' : configured ? '已配置 · 可查看运行记录' : '本次未启用或尚待配置') + '</p></div><div><span class="help">中英对照</span><p>' + activePapers().filter(p => readingAvailability(p, translations).bilingual).length + ' / ' + activePapers().length + ' 篇</p></div></div><p class="help">每次最多解读 10 篇、每天最多 20 次模型请求。未变化的原文复用已有译文。请求结果不确定时停止自动重试，避免重复计费。</p><a class="button dark" href="./setup.html" target="_blank" rel="noopener">打开模型与部署配置说明</a></section>';
 }
 
-function settingsPage() { return `${automationPanel()}<form id="settings-form"><section class="settings-panel"><h2>你的研究坐标</h2><p>下列为当前浏览器的阅读和手动采集偏好。云端后台按仓库 config/monitor.json 运行；模型配置位于服务器环境或 GitHub Secrets。</p><div class="field"><label>关注研究方向</label>${TOPICS.map(t => `<label class="check-row"><input id="setting-topic-${t.id}" type="checkbox" name="topics" value="${t.id}" ${state.settings.topics.includes(t.id) ? 'checked' : ''}>${t.name}<span class="help">${t.en}</span></label>`).join('')}</div><div class="field"><label for="days">采集发表时间范围</label><select id="days" name="days">${[7, 14, 30, 90].map(d => `<option value="${d}" ${state.settings.days === d ? 'selected' : ''}>最近 ${d} 天</option>`).join('')}</select><p class="help">按论文发表日期检索，每主题最多读取 50 条。切换范围后点击更新文献生效。</p></div><div class="field"><label for="reportDays">简报覆盖范围</label><select id="reportDays" name="reportDays">${[[1, '今天（按北京日期）'], [7, '最近 7 天（适合初期试用）'], [30, '最近 30 天']].map(([d, name]) => `<option value="${d}" ${state.settings.reportDays === d ? 'selected' : ''}>${name}</option>`).join('')}</select><p class="help">仅收录范围内、由你手动精选的文献，按最新发表日期取前 10 篇。未提供精确时间的记录按日期筛选。</p></div><button id="settings-save" class="button dark" type="submit">${icon('check', 14)}保存设置</button></section></form><section class="settings-panel"><h2>数据与运行方式</h2><p>真实接口与本地文献样本可以切换。收藏、精选和简报保存在当前浏览器，可通过备份迁移。</p><div class="settings-buttons"><button class="button" data-action="load-sample">载入文献样本</button><button class="button" data-action="restore-live">恢复最近保存的文献库</button><button class="button" data-action="export-library">${icon('download', 13)}备份个人数据</button><button class="button" data-action="import-library">导入个人数据</button></div><input type="file" id="backup-file" accept=".json,application/json" hidden></section>`; }
+function settingsPage() { return `${automationPanel()}<form id="settings-form"><section class="settings-panel"><h2>你的研究坐标</h2><p>下列为当前浏览器的阅读和手动采集偏好。云端后台按仓库 config/monitor.json 运行；模型配置位于服务器环境或 GitHub Secrets。</p><div class="field"><label>关注研究方向</label>${TOPICS.map(t => `<label class="check-row"><input id="setting-topic-${t.id}" type="checkbox" name="topics" value="${t.id}" ${state.settings.topics.includes(t.id) ? 'checked' : ''}>${t.name}<span class="help">${t.en}</span></label>`).join('')}</div><div class="field"><label for="days">采集发表时间范围</label><select id="days" name="days">${[7, 14, 30, 90].map(d => `<option value="${d}" ${state.settings.days === d ? 'selected' : ''}>最近 ${d} 天</option>`).join('')}</select><p class="help">按论文发表日期检索，每主题最多读取 50 条。切换范围后点击更新文献生效。</p></div><div class="field"><label for="reportDays">简报覆盖范围</label><select id="reportDays" name="reportDays">${[[1, '今天（按北京日期）'], [7, '最近 7 天（适合初期试用）'], [30, '最近 30 天']].map(([d, name]) => `<option value="${d}" ${state.settings.reportDays === d ? 'selected' : ''}>${name}</option>`).join('')}</select><p class="help">仅收录范围内、由你手动精选的文献，按最新发表日期取前 10 篇。未提供精确时间的记录按日期筛选。</p></div><button id="settings-save" class="button dark" type="submit">${icon('check', 14)}保存设置</button></section></form><section class="settings-panel"><h2>数据与运行方式</h2><p>个人备份包含当前文献库、站内收藏、精选、个人简报和监控设置。在线收藏、推荐偏好和自定义主题仅保存在当前浏览器。</p><div class="settings-buttons"><button class="button" data-action="load-sample">载入文献样本</button><button class="button" data-action="restore-live">恢复最近保存的文献库</button><button class="button" data-action="export-library">${icon('download', 13)}备份个人数据</button><button class="button" data-action="import-library">导入个人数据</button></div><input type="file" id="backup-file" accept=".json,application/json" hidden></section>`; }
 const readerTransferGroups = [['readerPresets', '搜索预设'], ['readMarks', '已读标记']];
 const readerTransferStale = '其他页面已更改阅读数据。请刷新后重新选择文件并预览。';
 function readerTransferPreviewContent() {
@@ -739,7 +739,7 @@ function readerTransferPreviewContent() {
 }
 function readerTransferPanel() {
   return `<section class="settings-panel" aria-labelledby="reader-transfer-title">
-    <h2 id="reader-transfer-title">阅读数据转移</h2><p>此文件含搜索预设及其关键词和已读标记。文件由你保存在本地，可手动转移到其他浏览器。</p>
+    <h2 id="reader-transfer-title">阅读数据转移</h2><p>可将搜索预设（含关键词）和已读标记导出为 JSON 文件，手动转移到其他浏览器。</p>
     <div class="settings-buttons"><button type="button" class="button" data-action="export-reader-transfer">${icon('download', 13)}导出阅读数据</button>
     <button type="button" id="reader-transfer-choose" class="button" data-action="import-reader-transfer">选择阅读数据文件</button></div>
     <input type="file" id="reader-transfer-file" accept=".json,application/json" hidden>
@@ -1323,7 +1323,7 @@ document.addEventListener('click', async event => {
     }
     case 'load-sample': await loadSample(); break;
     case 'restore-live': restoreLive(); break;
-    case 'export-library': download(JSON.stringify({ app: 'bioscope', version: 1, exportedAt: new Date().toISOString(), papers: state.papers, origin: state.origin, updatedAt: state.updatedAt, selected: state.selected, bookmarks: state.bookmarks, reports: state.reports, settings: state.settings }, null, 2), `bioscope-backup-${beijingDay()}.json`, 'application/json'); toast('已导出文献库、收藏、精选和简报。'); break;
+    case 'export-library': download(JSON.stringify({ app: 'bioscope', version: 1, exportedAt: new Date().toISOString(), papers: state.papers, origin: state.origin, updatedAt: state.updatedAt, selected: state.selected, bookmarks: state.bookmarks, reports: state.reports, settings: state.settings }, null, 2), `bioscope-backup-${beijingDay()}.json`, 'application/json'); toast('已导出当前文献库、站内收藏、精选、个人简报和监控设置。'); break;
     case 'import-library': $('#backup-file').click(); break;
     case 'export-reader-transfer': exportReaderTransfer(); break;
     case 'import-reader-transfer': $('#reader-transfer-file').click(); break;
