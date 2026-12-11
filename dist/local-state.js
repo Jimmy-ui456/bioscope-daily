@@ -1,8 +1,8 @@
-import { TOPICS, isValidPaper, validPublicationDate } from './core.js?v=0.2.56';
-import { restoreReadMarks } from './read-progress.js?v=0.2.56';
-import { restoreOnlineCitations } from './online-search.js?v=0.2.56';
-import { restoreRecommendationVotes } from './recommendations.js?v=0.2.56';
-import { restoreLocalTopics } from './local-topics.js?v=0.2.56';
+import { TOPICS, isValidPaper, validPublicationDate } from './core.js?v=0.2.57';
+import { restoreReadMarks } from './read-progress.js?v=0.2.57';
+import { restoreOnlineCitations } from './online-search.js?v=0.2.57';
+import { restoreRecommendationVotes } from './recommendations.js?v=0.2.57';
+import { restoreLocalTopics } from './local-topics.js?v=0.2.57';
 
 const KEYS = ['settings', 'cache', 'readerFilters', 'readerPresets', 'readMarks', 'bookmarks', 'selected', 'reports', 'displayMode', 'onlineCitations', 'recommendationVotes', 'localTopics'];
 export const READER_PRESET_LIMITS = { count: 30, name: 60, search: 2000, journal: 500 };
