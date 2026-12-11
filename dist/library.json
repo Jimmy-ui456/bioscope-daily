@@ -1,8 +1,273 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-10T11:18:41.283Z",
+  "fetchedAt": "2026-12-11T06:45:17.357Z",
   "papers": [
+    {
+      "id": "doi:10.1016/j.biotechadv.2026.109132",
+      "title": "From metabolic versatility to microbial chassis development: Engineering Rhodopseudomonas palustris for biotechnology.",
+      "abstract": "",
+      "authors": "Yang G, Ding S, Yi W, Leng A, Jiang Y, Xin F, Jiang W, Jiang M",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109132",
+      "pmid": "43166845",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43166845",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109132",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "microbial",
+        "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1128/aem.01833-26",
+      "title": "Integrated metabolic engineering of Yarrowia lipolytica for de novo production of neoxanthin.",
+      "abstract": "",
+      "authors": "Phung NV, Wang X, Fan Y, Jiang E, Wang H, Liu L, Wang S, Li F",
+      "journal": "Applied and environmental microbiology",
+      "doi": "10.1128/aem.01833-26",
+      "pmid": "43164626",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43164626",
+      "url": "https://doi.org/10.1128/aem.01833-26",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1016/j.jbiosc.2026.11.008",
+      "title": "Metabolic engineering of Photobacterium sp. LN01 for high-titer poly(3-hydroxybutyrate-co-4-hydroxybutyrate) production from sucrose and glycerol.",
+      "abstract": "",
+      "authors": "Huo K, Li ZJ",
+      "journal": "Journal of bioscience and bioengineering",
+      "doi": "10.1016/j.jbiosc.2026.11.008",
+      "pmid": "43167156",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43167156",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.008",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1007/s00253-026-13998-5",
+      "title": "Mining rare actinomycetes for future medicines using omics and synthetic biology.",
+      "abstract": "",
+      "authors": "El-Enain IMA, Hegazy GE",
+      "journal": "Applied microbiology and biotechnology",
+      "doi": "10.1007/s00253-026-13998-5",
+      "pmid": "43164914",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43164914",
+      "url": "https://doi.org/10.1007/s00253-026-13998-5",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1016/j.yexmp.2026.105117",
+      "title": "Natural bioactive components, antitumor activity and molecular mechanisms of Asparagus (Asparagus officinalis L.): An update.",
+      "abstract": "",
+      "authors": "Zhou J, Ma Y, Jing B, Zhao Q, Qin Q, Zhang M, Yang N, Sun D, Ren Z, Dong Q, Wang Y, Ouyang Q",
+      "journal": "Experimental and molecular pathology",
+      "doi": "10.1016/j.yexmp.2026.105117",
+      "pmid": "43166458",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43166458",
+      "url": "https://doi.org/10.1016/j.yexmp.2026.105117",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1111/jipb.70473",
+      "title": "Rapid genome evolution and candidate genes associated with ephedrine biosynthesis in Ephedra monosperma.",
+      "abstract": "",
+      "authors": "Li CR, Ran JH, Du HL, Yu Q, Wang XY, Tang YF, Zhao H, Jiao YN, Liang CZ, Wang XQ",
+      "journal": "Journal of integrative plant biology",
+      "doi": "10.1111/jipb.70473",
+      "pmid": "43164435",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43164435",
+      "url": "https://doi.org/10.1111/jipb.70473",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "metabolic",
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1021/acs.jnatprod.6c01162",
+      "title": "Sponge Holobionts as Producers of Bioactive Natural Products and Strategies for Overcoming Supply Issue.",
+      "abstract": "",
+      "authors": "Kim H, Kang HS",
+      "journal": "Journal of natural products",
+      "doi": "10.1021/acs.jnatprod.6c01162",
+      "pmid": "43165751",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43165751",
+      "url": "https://doi.org/10.1021/acs.jnatprod.6c01162",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1007/s11274-026-05454-3",
+      "title": "Stress-driven metabolic reprogramming in lactic acid bacteria: survival-function trade-offs and biotechnological performance.",
+      "abstract": "",
+      "authors": "Nguyen TT, Nguyen HT, Nguyen PT",
+      "journal": "World journal of microbiology & biotechnology",
+      "doi": "10.1007/s11274-026-05454-3",
+      "pmid": "43165118",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43165118",
+      "url": "https://doi.org/10.1007/s11274-026-05454-3",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1128/mra.00885-26",
+      "title": "Targeted and untargeted metabolomics with absolute quantification of intracellular metabolites in the hyperthermophilic archaeon Pyrococcus furiosus during 2,3-butanediol production.",
+      "abstract": "",
+      "authors": "Vailionis JL, O'Quinn HC, Holandez-Lopez KS, Faltane M, Tanwee TNN, Ford KC, Poole FL, Louie KB, Bowen BP, Kelly RM, Adams MWW, Zhang Y",
+      "journal": "Microbiology resource announcements",
+      "doi": "10.1128/mra.00885-26",
+      "pmid": "43164456",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43164456",
+      "url": "https://doi.org/10.1128/mra.00885-26",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
+    {
+      "id": "doi:10.1016/j.biortech.2026.136470",
+      "title": "Thermal proteome profiling guided enhanced menaquinone-7 production in Yarrowia lipolytica.",
+      "abstract": "",
+      "authors": "Wang W, Liu S, Yang Y, Wu M, Liao W, Zhang L, Zhou J",
+      "journal": "Bioresource technology",
+      "doi": "10.1016/j.biortech.2026.136470",
+      "pmid": "43166758",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43166758",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136470",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-11T06:45:02.920Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "PubMed"
+    },
     {
       "id": "doi:10.1093/femsle/fnag144",
       "title": "Neutral integration sites for stable gene expression in Methanococcus maripaludis JJ.",
@@ -8561,13 +8826,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 451,
+        "count": 453,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-10T11:18:41.237Z",
+        "fetchedAt": "2026-12-11T06:45:17.315Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -8577,11 +8842,11 @@
         "reportedMonths": 2,
         "missingPdfMonths": [],
         "unreportedMonths": [],
-        "coverageNote": "仅累加接口明确返回的逐篇 get-pdf 月计数，不含 HTML/XML，不代表独立读者；最近数据可能延迟48小时。"
+        "coverageNote": "按自然月统计 PDF 下载次数，近期数据可能延迟 48 小时。"
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-10T11:18:41.180Z"
+        "checkedAt": "2026-12-11T06:45:16.883Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -8594,7 +8859,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-10T11:18:41.180Z"
+      "downloadRefreshLastAttemptAt": "2026-12-11T06:45:16.883Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -19655,577 +19920,30 @@
         "analysisStatus": "translation_only",
         "analysisFailureCode": "invalid_evidence"
       }
-    },
-    {
-      "id": "doi:10.1016/j.jbiotec.2026.10.014",
-      "title": "Mixed-Carbon Fermentation with Hydrocarbons and Fatty Acids for Enhanced Medium-Chain-Length Polyhydroxyalkanoate Production.",
-      "abstract": "Mixed-carbon streams containing fatty acids and hydrocarbons are relevant to polyhydroxyalkanoate (PHA) biomanufacturing, particularly for valorizing waste and upcycling plastics that yield chemically diverse substrates. This study evaluated fatty acids (C6-C18), hydrocarbons (C6-C18), and their mixtures for medium-chain-length polyhydroxyalkanoate (mcl-PHA) production by Pseudomonas putida (PP), Pseudomonas resinovorans (PR), and a PP-PR co-culture. Among individual fatty acids, decanoic acid (C10) resulted in the highest cell concentration (2.05g/L). Medium-chain-rich fatty-acid mixtures (C6-C12, with or without C14) promoted PHA accumulation, whereas C8-containing hydrocarbon feeds favored growth. The PP-PR co-culture grown on the mixed hydrocarbon-fatty-acid formulation HCFA-1 achieved the highest PHA content among the tested configurations (60.96wt%), with a titer of 2.11g/L. The polymers consisted predominantly of (R)-3-hydroxyoctanoic acid (HO) and (R)-3-hydroxydecanoic acid (HD), with (R)-3-hydroxydodecanoic acid (HDD) as a secondary component and variable amounts of (R)-3-hydroxyhexanoic acid (HHx) and (R)-3-hydroxytetradecanoic acid (HTD). C8-rich substrate mixtures favored HO, whereas C10-rich mixtures increased the HD fraction. Thus, feed composition can tailor polymer composition in addition to supporting microbial growth and PHA accumulation. Because HO and HD differ in side-chain length, these compositional shifts may affect chain packing and crystallization. Adjusting the HO:HD ratio could therefore help tailor flexibility and thermal behavior for packaging films, coatings, and other value-added bioplastics. Although PHA titers were modest, this study examined substrate-composition effects rather than high-titer process optimization. These findings link mixed-carbon utilization to tunable mcl-PHA composition and provide guidance for designing feed formulations for targeted bioplastic applications.",
-      "authors": "Bandara K, Mohandessi M, Bai X, Du X, Wan C.",
-      "journal": "Journal of biotechnology",
-      "doi": "10.1016/j.jbiotec.2026.10.014",
-      "pmid": "42887601",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42887601",
-      "url": "https://doi.org/10.1016/j.jbiotec.2026.10.014",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.309Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "利用烃类和脂肪酸的混合碳源发酵增强中链长度聚羟基烷酸酯生产",
-        "abstractZh": "含有脂肪酸和烃类的混合碳流与聚羟基烷酸酯（PHA）生物制造相关，特别是对于 valorizing 废物和升级回收产生化学多样性底物的塑料。本研究评估了脂肪酸（C6-C18）、烃类（C6-C18）及其混合物对假单胞菌属 putida（PP）、假单胞菌属 resinovorans（PR）以及 PP-PR 共培养物生产中链长度聚羟基烷酸酯（mcl-PHA）的作用。在单一脂肪酸中，癸酸（C10）产生了最高的细胞浓度（2.05 g/L）。富含中链的脂肪酸混合物（C6-C12，无论是否含 C14）促进了 PHA 积累，而含 C8 的烃类进料有利于生长。在混合烃类-脂肪酸配方 HCFA-1 上生长的 PP-PR 共培养物在测试的配置中实现了最高的 PHA 含量（60.96 wt%），滴度为 2.11 g/L。聚合物主要由 (R)-3-羟基辛酸（HO）和 (R)-3-羟基癸酸（HD）组成，(R)-3-羟基十二酸（HDD）为次要成分，并含有可变量的 (R)-3-羟基己酸（HHx）和 (R)-3-羟基十四酸（HTD）。富含 C8 的底物混合物有利于 HO，而富含 C10 的混合物增加了 HD 的比例。因此，除了支持微生物生长和 PHA 积累外，进料组成还可以定制聚合物组成。由于 HO 和 HD 的侧链长度不同，这些组成变化可能会影响链堆积和结晶。因此，调整 HO:HD 比例可能有助于定制用于包装薄膜、涂层和其他高附加值生物塑料的柔韧性和热行为。尽管 PHA 滴度适中，但本研究考察的是底物组成的影响，而非高滴度工艺优化。这些发现将混合碳利用与可调节的 mcl-PHA 组成联系起来，并为设计针对生物塑料应用的进料配方提供了指导。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Mixed-Carbon Fermentation with Hydrocarbons and Fatty Acids for Enhanced Medium-Chain-Length Polyhydroxyalkanoate Production.",
-        "sourceAbstract": "Mixed-carbon streams containing fatty acids and hydrocarbons are relevant to polyhydroxyalkanoate (PHA) biomanufacturing, particularly for valorizing waste and upcycling plastics that yield chemically diverse substrates. This study evaluated fatty acids (C6-C18), hydrocarbons (C6-C18), and their mixtures for medium-chain-length polyhydroxyalkanoate (mcl-PHA) production by Pseudomonas putida (PP), Pseudomonas resinovorans (PR), and a PP-PR co-culture. Among individual fatty acids, decanoic acid (C10) resulted in the highest cell concentration (2.05g/L). Medium-chain-rich fatty-acid mixtures (C6-C12, with or without C14) promoted PHA accumulation, whereas C8-containing hydrocarbon feeds favored growth. The PP-PR co-culture grown on the mixed hydrocarbon-fatty-acid formulation HCFA-1 achieved the highest PHA content among the tested configurations (60.96wt%), with a titer of 2.11g/L. The polymers consisted predominantly of (R)-3-hydroxyoctanoic acid (HO) and (R)-3-hydroxydecanoic acid (HD), with (R)-3-hydroxydodecanoic acid (HDD) as a secondary component and variable amounts of (R)-3-hydroxyhexanoic acid (HHx) and (R)-3-hydroxytetradecanoic acid (HTD). C8-rich substrate mixtures favored HO, whereas C10-rich mixtures increased the HD fraction. Thus, feed composition can tailor polymer composition in addition to supporting microbial growth and PHA accumulation. Because HO and HD differ in side-chain length, these compositional shifts may affect chain packing and crystallization. Adjusting the HO:HD ratio could therefore help tailor flexibility and thermal behavior for packaging films, coatings, and other value-added bioplastics. Although PHA titers were modest, this study examined substrate-composition effects rather than high-titer process optimization. These findings link mixed-carbon utilization to tunable mcl-PHA composition and provide guidance for designing feed formulations for targeted bioplastic applications.",
-        "sourceFingerprint": "719af194-2072",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:38.669Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 970,
-          "outputTokens": 1104,
-          "totalTokens": 2074,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.15.754060",
-      "title": "PRK introns provide modular tools for enhanced transgene expression in Chlamydomonas reinhardtii",
-      "abstract": "Summary Chlamydomonas reinhardtii is an attractive chassis for photosynthetic biotechnology, but reliable nuclear transgene expression remains a major limitation, despite continuing advances in genetic engineering. One effective strategy is the introduction of introns into transgene sequences to trigger Intron-Mediated Enhancement (IME). Genomic sequences retaining endogenous introns often show higher expression than their intronless counterparts, as we previously observed for the phosphoribulokinase (PRK) gene. Here, we investigated the IME activity of PRK introns, using the first intron of RBCS2 (RBCS2i1), the current reference IME element in Chlamydomonas, as a benchmark. The first two PRK introns, PRKi1 and PRKi2, emerged as the most active candidates. We assessed their IME activity using two reporter systems, two genetic backgrounds, and multiple promoter–terminator combinations, and observed enhancements up to 35-fold relative to their intronless counterparts. Finally, we validated their performance using patchoulol synthase, a challenging transgene whose expression requires introns and enables the production of the high-value sesquiterpene patchoulol. PRKi1 enabled detectable patchoulol production under conditions in which a single RBCS2i1 intron was insufficient. Overall, our results establish PRKi1 and PRKi2 as versatile, MoClo-compatible IME tools and provide a modular, Biofoundry-compatible framework for optimizing transgene expression for synthetic biology and biotechnological applications in C. reinhardtii .",
-      "authors": "Bertolini M, Jomat L, Gilard F, Gakiere B, Lemaire SD, Crozet P.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.15.754060",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1343905",
-      "url": "https://doi.org/10.64898/2026.10.15.754060",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.321Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc-nd",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "PRK内含子为增强莱茵衣藻转基因表达提供模块化工具",
-        "abstractZh": "摘要 莱茵衣藻是光合生物技术的理想底盘，尽管遗传工程不断进步，但可靠的核基因转基因表达仍是一个主要限制因素。一种有效策略是在转基因序列中引入内含子以触发内含子介导的增强作用（IME）。保留内源内含子的基因组序列通常比无内含子对应物表现出更高的表达水平，正如我们此前在磷酸核酮糖激酶（PRK）基因中所观察到的那样。在此，我们以莱茵衣藻当前的参考IME元件RBCS2的第一个内含子（RBCS2i1）作为基准，研究了PRK内含子的IME活性。前两个PRK内含子PRKi1和PRKi2成为最活跃的候选者。我们使用两种报告系统、两种遗传背景和多种启动子-终止子组合评估了它们的IME活性，并观察到相对于无内含子对应物的增强效果高达35倍。最后，我们利用广霍香 synthase 验证了其性能，这是一种具有挑战性的转基因，其表达需要内含子，并能生产高价值的倍半萜烯广霍香。在单个RBCS2i1内含子不足的情况下，PRKi1实现了可检测的广霍香产量。总体而言，我们的结果确立了PRKi1和PRKi2作为多功能、MoClo兼容的IME工具，并为优化C. reinhardtii中合成生物学和生物技术应用的转基因表达提供了一个模块化、生物铸造厂兼容的框架。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "PRK introns provide modular tools for enhanced transgene expression in Chlamydomonas reinhardtii",
-        "sourceAbstract": "Summary Chlamydomonas reinhardtii is an attractive chassis for photosynthetic biotechnology, but reliable nuclear transgene expression remains a major limitation, despite continuing advances in genetic engineering. One effective strategy is the introduction of introns into transgene sequences to trigger Intron-Mediated Enhancement (IME). Genomic sequences retaining endogenous introns often show higher expression than their intronless counterparts, as we previously observed for the phosphoribulokinase (PRK) gene. Here, we investigated the IME activity of PRK introns, using the first intron of RBCS2 (RBCS2i1), the current reference IME element in Chlamydomonas, as a benchmark. The first two PRK introns, PRKi1 and PRKi2, emerged as the most active candidates. We assessed their IME activity using two reporter systems, two genetic backgrounds, and multiple promoter–terminator combinations, and observed enhancements up to 35-fold relative to their intronless counterparts. Finally, we validated their performance using patchoulol synthase, a challenging transgene whose expression requires introns and enables the production of the high-value sesquiterpene patchoulol. PRKi1 enabled detectable patchoulol production under conditions in which a single RBCS2i1 intron was insufficient. Overall, our results establish PRKi1 and PRKi2 as versatile, MoClo-compatible IME tools and provide a modular, Biofoundry-compatible framework for optimizing transgene expression for synthetic biology and biotechnological applications in C. reinhardtii .",
-        "sourceFingerprint": "dd69f5e-1643",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:37.045Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 791,
-          "outputTokens": 582,
-          "totalTokens": 1373,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "epmc:PMC:PMC13658986",
-      "title": "Programmable synthetic engineering of adaptive microbial cell factories: from amide transforming enzymes to advanced biocatalytic systems",
-      "abstract": "",
-      "authors": "Fatima S, Alam S.",
-      "journal": "Frontiers in bioengineering and biotechnology",
-      "doi": null,
-      "pmid": null,
-      "pmcid": "PMC13658986",
-      "source": "PMC",
-      "sourceId": "PMC13658986",
-      "url": "https://europepmc.org/article/PMC/PMC13658986",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.309Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅题录",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.3390/ijms27209187",
-      "title": "Protein Self-Assembly as a Design Principle for Enzyme Immobilisation in Biocatalysis.",
-      "abstract": "Enzyme immobilisation is essential for translating biocatalytic processes from the laboratory to industrial applications by improving enzyme stability, recovery, and reuse. It underpins sustainable processes in pharmaceuticals, biofuels, and food production, but conventional immobilisation strategies involve inherent trade-offs. Covalent attachment prevents enzyme leaching but may distort the active site, whereas physical adsorption better preserves enzyme conformation but allows enzyme leaching. Furthermore, carrier-based methods frequently encounter mass-transfer limitations and may require external cross-linkers, hindering broader industrial application. Recent advances in synthetic biology and materials science have accelerated the development of protein-based materials for biocatalysis. This review examines protein self-assembly as a unifying design principle for enzyme immobilisation, enabling programmable assembly under relatively mild conditions to overcome key limitations of conventional strategies. We discuss naturally derived structures such as bacterial microcompartments and engineered systems including virus-like particles, elastin-like polypeptides, and SpyTag/SpyCatcher, which support programmable enzyme organisation and enable compartmentalised multi-enzyme cascade reactions. Building on this, a major focus is placed on catalytically active inclusion bodies (CatIBs). As robust, intrinsically self-immobilised protein aggregates, CatIBs represent a simplified, carrier-free platform offering potential process and cost advantages for industrial biocatalysis.",
-      "authors": "Vijayakumar S, Sunna A.",
-      "journal": "International journal of molecular sciences",
-      "doi": "10.3390/ijms27209187",
-      "pmid": "42941956",
-      "pmcid": "PMC13705265",
-      "source": "MED",
-      "sourceId": "42941956",
-      "url": "https://doi.org/10.3390/ijms27209187",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "蛋白质自组装作为生物催化中酶固定的设计原则",
-        "abstractZh": "酶的固定化对于通过将酶的稳定性、回收率和重复使用率来提高，从而将生物催化过程从实验室转化为工业应用至关重要。它在制药、生物燃料和食品生产中支撑着可持续工艺，但传统的固定化策略涉及固有的权衡。共价连接可防止酶泄漏，但可能会扭曲活性位点，而物理吸附更好地保留酶的构象，但允许酶泄漏。此外，基于载体的方法经常遇到传质限制，并可能需要外部交联剂，阻碍了更广泛的工业应用。合成生物学和材料科学的最新进展加速了用于生物催化的蛋白质基材料的开发。本综述考察了蛋白质自组装作为酶固定的统一设计原则，能够在相对温和的条件下实现可编程组装，以克服传统策略的关键局限性。我们讨论了天然衍生的结构（如细菌微室）和工程系统（包括病毒样颗粒、弹性蛋白样多肽以及 SpyTag/SpyCatcher），这些结构支持可编程的酶组织并实现区室化的多酶级联反应。在此基础上，重点放在具有催化活性的包涵体（CatIBs）上。作为稳健的、内在自固定的蛋白质聚集体，CatIBs 代表了一个简化的无载体平台，为工业生物催化提供了潜在的工艺和成本优势。",
-        "question": {
-          "text": "如何利用蛋白质自组装作为统一的设计原则来改进酶的固定化，以克服传统策略在稳定性、防泄漏、传质及成本方面的局限性？",
-          "evidence": "This review examines protein self-assembly as a unifying design principle for enzyme immobilisation, enabling programmable assembly under relatively mild conditions to overcome key limitations of conventional strategies. ",
-          "source": "abstract",
-          "start": 803,
-          "end": 1024
-        },
-        "methods": {
-          "text": "综述考察了蛋白质自组装原理，讨论了细菌微室、病毒样颗粒、弹性蛋白样多肽、SpyTag/SpyCatcher等天然或工程系统，以及具有催化活性的包涵体（CatIBs）。",
-          "evidence": "We discuss naturally derived structures such as bacterial microcompartments and engineered systems including virus-like particles, elastin-like polypeptides, and SpyTag/SpyCatcher, which support programmable enzyme organisation and enable compartmentalised multi-enzyme cascade reactions. ",
-          "source": "abstract",
-          "start": 1024,
-          "end": 1313
-        },
-        "findings": {
-          "text": "蛋白质自组装可在相对温和条件下实现可编程组装；天然衍生的细菌微室和工程的病毒样颗粒、弹性蛋白样多肽、SpyTag/SpyCatcher支持可编程的酶组织及区室化多酶级联反应；CatIBs是稳健的内在自固定蛋白质聚集体，作为无载体平台提供潜在的工艺和成本优势。",
-          "evidence": "Building on this, a major focus is placed on catalytically active inclusion bodies (CatIBs). ",
-          "source": "abstract",
-          "start": 1313,
-          "end": 1406
-        },
-        "limitations": [],
-        "sourceTitle": "Protein Self-Assembly as a Design Principle for Enzyme Immobilisation in Biocatalysis.",
-        "sourceAbstract": "Enzyme immobilisation is essential for translating biocatalytic processes from the laboratory to industrial applications by improving enzyme stability, recovery, and reuse. It underpins sustainable processes in pharmaceuticals, biofuels, and food production, but conventional immobilisation strategies involve inherent trade-offs. Covalent attachment prevents enzyme leaching but may distort the active site, whereas physical adsorption better preserves enzyme conformation but allows enzyme leaching. Furthermore, carrier-based methods frequently encounter mass-transfer limitations and may require external cross-linkers, hindering broader industrial application. Recent advances in synthetic biology and materials science have accelerated the development of protein-based materials for biocatalysis. This review examines protein self-assembly as a unifying design principle for enzyme immobilisation, enabling programmable assembly under relatively mild conditions to overcome key limitations of conventional strategies. We discuss naturally derived structures such as bacterial microcompartments and engineered systems including virus-like particles, elastin-like polypeptides, and SpyTag/SpyCatcher, which support programmable enzyme organisation and enable compartmentalised multi-enzyme cascade reactions. Building on this, a major focus is placed on catalytically active inclusion bodies (CatIBs). As robust, intrinsically self-immobilised protein aggregates, CatIBs represent a simplified, carrier-free platform offering potential process and cost advantages for industrial biocatalysis.",
-        "sourceFingerprint": "c2d2d571-1683",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:40.397Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 736,
-          "outputTokens": 526,
-          "totalTokens": 1262,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.16.759538",
-      "title": "Selective Recognition, Covalent Linkage and Chemical Exchange of Artificial Cells through Engineered α-Hemolysin",
-      "abstract": "Bottom-up synthetic biology aims not only to build individual artificial cells but also to connect them into higher-order systems that communicate with each other. Reported artificial cells communicate through partner recognition, physical connection, and chemical signaling that are typically implemented by separate molecular species. Here, we engineer the pore-forming protein α-hemolysin (AH) with the SpyTag–SpyCatcher (ST-SC) pair to integrate partner recognition, covalent linkage between cells, and nanopore-mediated connection of their lumens into a single protein system. Fusion of ST or SC to AH preserved heptamer assembly and pore formation, and allowed the two heptamers (AH-ST and AH-SC) to be covalently joined. Cryo-electron microscopy resolved the resulting head-to-head 14-mer assembly at 2.20 Å. Calcein leakage and single-channel recordings confirmed that the engineered pores remain functional. Mixing ST- and SC-displaying giant unilamellar vesicles (GUVs) resulted in partner-specific association between the two vesicle populations. Finally, photo-triggered release of a newly synthesized caged ethidium bromide (EtBr) in sender GUVs produced EtBr accumulation in receiver GUVs that required direct physical linkage between the two GUVs. This platform provides a modular route toward artificial-cell assemblies in which both connectivity and cargo exchange are programmable.",
-      "authors": "Han X, Ishii Y, Naito K, Ijuin A, Watanabe T, Zhang W, Kagawa A, Narita A, Yokoyama T, Osaki T, Takeuchi S, Kawano R, Tanaka Y, Matsuura T.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.16.759538",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1343924",
-      "url": "https://doi.org/10.64898/2026.10.16.759538",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.321Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "通过工程化α-溶血素实现人工细胞的特异性识别、共价连接与化学交换",
-        "abstractZh": "自下而上的合成生物学不仅旨在构建独立的人工细胞，还致力于将它们连接成能够相互通信的高阶系统。据报道，人工细胞通常通过由不同分子物种分别实现的伙伴识别、物理连接和化学信号进行通信。在此，我们将形成孔道的蛋白α-溶血素（AH）与SpyTag–SpyCatcher（ST-SC）对结合进行工程化改造，将伙伴识别、细胞间的共价连接以及通过纳米孔介导的腔室连接整合到一个单一的蛋白系统中。将ST或SC融合到AH上保留了七聚体组装和孔道形成，并使两个七聚体（AH-ST和AH-SC）能够共价连接。冷冻电镜解析了形成的头对头14聚体组装体的结构，分辨率为2.20 Å。钙黄绿素泄漏记录和单通道记录证实，工程化孔道仍具有功能。混合显示ST和SC的大单层囊泡（GUVs）导致两种囊泡群体之间发生伙伴特异性结合。最后，在发送者GUVs中光触发释放新合成的笼状溴乙锭（EtBr），导致EtBr在接收者GUVs中的积累，这一过程需要两个GUVs之间的直接物理连接。该平台为人工细胞组装提供了模块化途径，其中连通性和货物交换均可编程。（注：本文为预印本）",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Selective Recognition, Covalent Linkage and Chemical Exchange of Artificial Cells through Engineered α-Hemolysin",
-        "sourceAbstract": "Bottom-up synthetic biology aims not only to build individual artificial cells but also to connect them into higher-order systems that communicate with each other. Reported artificial cells communicate through partner recognition, physical connection, and chemical signaling that are typically implemented by separate molecular species. Here, we engineer the pore-forming protein α-hemolysin (AH) with the SpyTag–SpyCatcher (ST-SC) pair to integrate partner recognition, covalent linkage between cells, and nanopore-mediated connection of their lumens into a single protein system. Fusion of ST or SC to AH preserved heptamer assembly and pore formation, and allowed the two heptamers (AH-ST and AH-SC) to be covalently joined. Cryo-electron microscopy resolved the resulting head-to-head 14-mer assembly at 2.20 Å. Calcein leakage and single-channel recordings confirmed that the engineered pores remain functional. Mixing ST- and SC-displaying giant unilamellar vesicles (GUVs) resulted in partner-specific association between the two vesicle populations. Finally, photo-triggered release of a newly synthesized caged ethidium bromide (EtBr) in sender GUVs produced EtBr accumulation in receiver GUVs that required direct physical linkage between the two GUVs. This platform provides a modular route toward artificial-cell assemblies in which both connectivity and cargo exchange are programmable.",
-        "sourceFingerprint": "d2d03fcf-1512",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:44.297Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 753,
-          "outputTokens": 758,
-          "totalTokens": 1511,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.15.759203",
-      "title": "Synthetic biology-guided modular engineering of the secreted cutinase Fo Cut5a with a carbohydrate-binding module improves poly(ester-urethane) depolymerization in Yarrowia lipolytica",
-      "abstract": "Summary Poly(ester-urethane) bioconversion requires efficient polymer-degrading enzymes and microbial hosts capable of processing the resulting monomers. However, the optimal modular design of secreted cutinases for depolymerizing insoluble polyester-polyurethanes remains largely unexplored. Here, we established a combinatorial synthetic biology strategy in Yarrowia lipolytica based on the fungal cutinase FoCut5a from Fusarium oxysporum . A library of 96 Golden Gate-assembled constructs, combining four secretion signals, four interdomain linkers, and six substrate-binding domains, was integrated site-specifically into the genome and screened for depolymerization of the polyester-polyurethane dispersion Impranil DLN-SD. The best-performing variant fused Fo Cut5a to the carbohydrate-binding module Tr CBM1. LC-MS analysis demonstrated release of adipic acid, 1,6-hexanediol, and neopentyl glycol, confirming ester-bond hydrolysis within the polyester domains of the polymer and additionally detected 6-hydroxycaproate, indicating oxidation of polyurethane-derived 1,6-hexanediol by Y. lipolytica . Purified Fo Cut5a- Tr CBM1 displayed unchanged activity on p -nitrophenyl butyrate but reduced Impranil turbidity 5.6-fold faster and increased release of 1,6-hexanediol and adipic acid by 76-fold and 220-fold, respectively, compared to the unfused enzyme. These results highlight modular enzyme engineering as an effective strategy to enhance polyester-polyurethane deconstruction and support Y. lipolytica as a platform for polymer bioconversion and upcycling.",
-      "authors": "Messina E, Papi M, Barile S, De Rosa R, Scarcia P, Biundo A, Pisano I, Topakas E, Agrimi G.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.15.759203",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1344001",
-      "url": "https://doi.org/10.64898/2026.10.15.759203",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.321Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc-nd",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "合成生物学指导的分泌型壳聚糖酶FoCut5a与碳水化合物结合模块模块化工程改造提高解脂耶氏酵母中聚（酯-氨酯）解聚",
-        "abstractZh": "摘要 聚（酯-氨酯）的生物转化需要高效的聚合物降解酶以及能够处理所得单体的微生物宿主。然而，用于解聚不溶性聚酯-聚氨酯的分泌型壳聚糖酶的最佳模块化设计在很大程度上仍未被探索。在此，我们基于来自尖孢镰刀菌（Fusarium oxysporum）的真菌壳聚糖酶FoCut5a，在解脂耶氏酵母（Yarrowia lipolytica）中建立了一种组合合成生物学策略。一个包含96个Golden Gate组装构建体的文库，结合了四种分泌信号、四种结构域间连接子和六种底物结合结构域，被定点整合到基因组中，并针对聚酯-聚氨酯分散液Impranil DLN-SD的解聚进行了筛选。表现最佳的变体将FoCut5a与碳水化合物结合模块TrCBM1融合。LC-MS分析证明了己二酸、1,6-己二醇和新戊二醇的释放，确认了聚合物聚酯结构域内的酯键水解，并额外检测到6-羟基己酸盐，表明解脂耶氏酵母对聚氨酯衍生的1,6-己二醇进行了氧化。纯化的FoCut5a-TrCBM1在p-硝基苯基丁酸酯上的活性未改变，但与未融合酶相比，其使Impranil浊度降低的速度快了5.6倍，并且1,6-己二醇和己二酸的释放量分别增加了76倍和220倍。这些结果强调了模块化酶工程作为增强聚酯-聚氨酯拆解的有效策略，并支持将解脂耶氏酵母作为聚合物生物转化和升级回收的平台。",
-        "question": {
-          "text": "如何优化分泌型壳聚糖酶的模块化设计以有效解聚不溶性聚酯-聚氨酯？",
-          "evidence": "However, the optimal modular design of secreted cutinases for depolymerizing insoluble polyester-polyurethanes remains largely unexplored. ",
-          "source": "abstract",
-          "start": 154,
-          "end": 293
-        },
-        "methods": {
-          "text": "在解脂耶氏酵母中，基于真菌壳聚糖酶FoCut5a建立组合合成生物学策略；构建包含4种分泌信号、4种结构域间连接子和6种底物结合结构域的96个Golden Gate组装构建体文库，将其定点整合至基因组，并筛选针对聚酯-聚氨酯分散液Impranil DLN-SD的解聚能力；使用LC-MS分析产物；纯化最佳变体进行体外活性及解聚性能比较。",
-          "evidence": "Here, we established a combinatorial synthetic biology strategy in Yarrowia lipolytica based on the fungal cutinase FoCut5a from Fusarium oxysporum . ",
-          "source": "abstract",
-          "start": 293,
-          "end": 443
-        },
-        "findings": {
-          "text": "表现最佳的变体是将FoCut5a与碳水化合物结合模块TrCBM1融合的酶；该融合酶使Impranil浊度降低速度比未融合酶快5.6倍，1,6-己二醇和己二酸的释放量分别增加76倍和220倍，且在p-硝基苯基丁酸酯上的活性未改变；LC-MS证实了己二酸、1,6-己二醇和新戊二醇的释放及6-羟基己酸盐的检测。",
-          "evidence": "Purified Fo Cut5a- Tr CBM1 displayed unchanged activity on p -nitrophenyl butyrate but reduced Impranil turbidity 5.6-fold faster and increased release of 1,6-hexanediol and adipic acid by 76-fold and 220-fold, respectively, compared to the unfused enzyme. ",
-          "source": "abstract",
-          "start": 1107,
-          "end": 1364
-        },
-        "limitations": [],
-        "sourceTitle": "Synthetic biology-guided modular engineering of the secreted cutinase Fo Cut5a with a carbohydrate-binding module improves poly(ester-urethane) depolymerization in Yarrowia lipolytica",
-        "sourceAbstract": "Summary Poly(ester-urethane) bioconversion requires efficient polymer-degrading enzymes and microbial hosts capable of processing the resulting monomers. However, the optimal modular design of secreted cutinases for depolymerizing insoluble polyester-polyurethanes remains largely unexplored. Here, we established a combinatorial synthetic biology strategy in Yarrowia lipolytica based on the fungal cutinase FoCut5a from Fusarium oxysporum . A library of 96 Golden Gate-assembled constructs, combining four secretion signals, four interdomain linkers, and six substrate-binding domains, was integrated site-specifically into the genome and screened for depolymerization of the polyester-polyurethane dispersion Impranil DLN-SD. The best-performing variant fused Fo Cut5a to the carbohydrate-binding module Tr CBM1. LC-MS analysis demonstrated release of adipic acid, 1,6-hexanediol, and neopentyl glycol, confirming ester-bond hydrolysis within the polyester domains of the polymer and additionally detected 6-hydroxycaproate, indicating oxidation of polyurethane-derived 1,6-hexanediol by Y. lipolytica . Purified Fo Cut5a- Tr CBM1 displayed unchanged activity on p -nitrophenyl butyrate but reduced Impranil turbidity 5.6-fold faster and increased release of 1,6-hexanediol and adipic acid by 76-fold and 220-fold, respectively, compared to the unfused enzyme. These results highlight modular enzyme engineering as an effective strategy to enhance polyester-polyurethane deconstruction and support Y. lipolytica as a platform for polymer bioconversion and upcycling.",
-        "sourceFingerprint": "2ec541cd-1753",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:46.435Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 842,
-          "outputTokens": 697,
-          "totalTokens": 1539,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1177/08853282261483961",
-      "title": "Targeted immune modulation through smart biomaterials and programmable biopharmaceuticals: A review.",
-      "abstract": "Immune-mediated diseases remain a major global health challenge, while current immunotherapies are often limited by systemic toxicity, poor tissue selectivity, and insufficient control over immune responses. This review examines recent advances in targeted immune modulation through smart biomaterials, programmable biopharmaceuticals, and hybrid biomaterial-biologic systems. A structured literature review was conducted using peer-reviewed studies published between 2022 and 2026 from major biomedical databases. The reviewed evidence indicates that smart biomaterials can respond to disease-associated microenvironmental signals, such as pH changes, hypoxia, oxidative stress, and inflammatory enzymes, enabling localized and context-dependent therapeutic activity. Programmable biopharmaceuticals further enhance precision by directing immune-cell behavior and molecular signaling through engineered biological mechanisms. In addition, hybrid biomaterial-biologic platforms combine environmental responsiveness with the potency of biologic therapeutics, improving immune targeting and reducing unintended systemic effects. Collectively, these technologies support a transition from conventional systemic immunomodulation toward adaptive and site-specific immune control. Despite significant progress, important challenges remain, including biological complexity, manufacturing scalability, long-term safety assessment, and regulatory translation. Nevertheless, the convergence of biomaterials science, synthetic biology, and immunoengineering is creating new opportunities for precision immunotherapy. Targeted immune modulation through programmable and responsive therapeutic systems represents a promising framework for developing safer, more effective, and clinically durable next-generation immunomodulatory therapies.",
-      "authors": "Yousefi H, Moradian C.",
-      "journal": "Journal of biomaterials applications",
-      "doi": "10.1177/08853282261483961",
-      "pmid": "42886884",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42886884",
-      "url": "https://doi.org/10.1177/08853282261483961",
-      "publishedAt": "2026-10-16",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "通过智能生物材料和可编程生物制药实现靶向免疫调节：综述",
-        "abstractZh": "免疫介导的疾病仍然是全球主要的健康挑战，而目前的免疫疗法通常受限于全身毒性、组织选择性差以及对免疫反应控制不足。本综述考察了通过智能生物材料、可编程生物制药以及混合生物材料-生物制剂系统在靶向免疫调节方面的最新进展。采用结构化文献综述方法，检索了2022年至2026年间发表自主要生物医学数据库的同行评审研究。审查证据表明，智能生物材料能够响应与疾病相关的微环境信号（如pH变化、缺氧、氧化应激和炎症酶），从而实现局部且依赖于情境的治疗活性。可编程生物制药通过工程化的生物学机制进一步通过指导免疫细胞行为和分子信号传导来提高精确度。此外，混合生物材料-生物制剂平台结合了环境响应性与生物治疗剂的效力，改善了免疫靶向性并减少了非预期的全身效应。总体而言，这些技术支持从传统的全身免疫调节向适应性和位点特异性免疫控制的转变。尽管取得了显著进展，但仍存在重要挑战，包括生物复杂性、制造可扩展性、长期安全性评估以及监管转化。尽管如此，生物材料科学、合成生物学和免疫工程的融合正在为精准免疫治疗创造新的机遇。通过可编程和响应性治疗系统实现的靶向免疫调节代表了开发更安全、更有效且具有临床持久性的下一代免疫调节疗法的有前景的框架。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Targeted immune modulation through smart biomaterials and programmable biopharmaceuticals: A review.",
-        "sourceAbstract": "Immune-mediated diseases remain a major global health challenge, while current immunotherapies are often limited by systemic toxicity, poor tissue selectivity, and insufficient control over immune responses. This review examines recent advances in targeted immune modulation through smart biomaterials, programmable biopharmaceuticals, and hybrid biomaterial-biologic systems. A structured literature review was conducted using peer-reviewed studies published between 2022 and 2026 from major biomedical databases. The reviewed evidence indicates that smart biomaterials can respond to disease-associated microenvironmental signals, such as pH changes, hypoxia, oxidative stress, and inflammatory enzymes, enabling localized and context-dependent therapeutic activity. Programmable biopharmaceuticals further enhance precision by directing immune-cell behavior and molecular signaling through engineered biological mechanisms. In addition, hybrid biomaterial-biologic platforms combine environmental responsiveness with the potency of biologic therapeutics, improving immune targeting and reducing unintended systemic effects. Collectively, these technologies support a transition from conventional systemic immunomodulation toward adaptive and site-specific immune control. Despite significant progress, important challenges remain, including biological complexity, manufacturing scalability, long-term safety assessment, and regulatory translation. Nevertheless, the convergence of biomaterials science, synthetic biology, and immunoengineering is creating new opportunities for precision immunotherapy. Targeted immune modulation through programmable and responsive therapeutic systems represents a promising framework for developing safer, more effective, and clinically durable next-generation immunomodulatory therapies.",
-        "sourceFingerprint": "f87cdf25-1927",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:47.165Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 769,
-          "outputTokens": 646,
-          "totalTokens": 1415,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.3390/microorganisms14102360",
-      "title": "AI-Facilitated Discovery of Microbiome-Originated Antimicrobial Peptides: A Perspective on Combating Antibiotic Resistance Within Public Health and Food Safety Frameworks.",
-      "abstract": "The escalating crisis of antimicrobial resistance (AMR) demands innovative therapeutic strategies beyond conventional antibiotics. Antimicrobial peptides (AMPs), particularly those originating from the human, animal, and environmental microbiome, represent a promising frontier within public health microbiology and microbial food safety. Recent advances in artificial intelligence (AI) and machine learning (ML) have revolutionized the discovery pipeline, enabling high-throughput mining of metagenomic data and de novo generation of novel peptide sequences. This perspective review synthesizes recent breakthroughs in AI-driven discovery of microbiome-originated AMPs, examines their preclinical efficacy against multidrug-resistant (MDR) pathogens under One Health and climate-sensitive frameworks and application in infectious disease treatment and discusses translational challenges including pharmacokinetics, toxicity, manufacturing scalability, and applications in food preservation and water safety. We argue that the convergence of microbiome science, deep learning, and synthetic biology positions AI-discovered AMPs as viable next-generation interventions against antibiotic resistance across human, animal, and environmental domains.",
-      "authors": "Atuahene PY, Stevenson B, Sang Y.",
-      "journal": "Microorganisms",
-      "doi": "10.3390/microorganisms14102360",
-      "pmid": "42943597",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42943597",
-      "url": "https://doi.org/10.3390/microorganisms14102360",
-      "publishedAt": "2026-10-15",
-      "discoveredAt": "2026-10-29T01:22:23.804Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "人工智能促进的微生物组来源抗菌肽的发现：在公共卫生和食品安全框架下对抗抗生素耐药性的视角",
-        "abstractZh": "日益严重的抗生素耐药性（AMR）危机要求采取超越传统抗生素的创新治疗策略。抗菌肽（AMPs），特别是那些来源于人类、动物和环境微生物组的抗菌肽，代表了公共卫生微生物学和微生物食品安全领域的一个充满希望的前沿。人工智能（AI）和机器学习（ML）的最新进展彻底改变了发现流程，使得能够从宏基因组数据中进行高通量挖掘并从头生成新的肽序列。本观点综述综合了AI驱动的微生物组来源AMPs发现的最新突破，考察了它们在“同一健康”和气候敏感框架下对多重耐药（MDR）病原体的临床前疗效，以及在传染病治疗中的应用，并讨论了包括药代动力学、毒性、制造可扩展性以及在食品保鲜和水安全中应用在内的转化挑战。我们认为，微生物组科学、深度学习和合成生物学的融合，使AI发现的AMPs成为针对人类、动物和环境领域中抗生素耐药性的可行的下一代干预措施。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "AI-Facilitated Discovery of Microbiome-Originated Antimicrobial Peptides: A Perspective on Combating Antibiotic Resistance Within Public Health and Food Safety Frameworks.",
-        "sourceAbstract": "The escalating crisis of antimicrobial resistance (AMR) demands innovative therapeutic strategies beyond conventional antibiotics. Antimicrobial peptides (AMPs), particularly those originating from the human, animal, and environmental microbiome, represent a promising frontier within public health microbiology and microbial food safety. Recent advances in artificial intelligence (AI) and machine learning (ML) have revolutionized the discovery pipeline, enabling high-throughput mining of metagenomic data and de novo generation of novel peptide sequences. This perspective review synthesizes recent breakthroughs in AI-driven discovery of microbiome-originated AMPs, examines their preclinical efficacy against multidrug-resistant (MDR) pathogens under One Health and climate-sensitive frameworks and application in infectious disease treatment and discusses translational challenges including pharmacokinetics, toxicity, manufacturing scalability, and applications in food preservation and water safety. We argue that the convergence of microbiome science, deep learning, and synthetic biology positions AI-discovered AMPs as viable next-generation interventions against antibiotic resistance across human, animal, and environmental domains.",
-        "sourceFingerprint": "243858f6-1418",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:49.739Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 645,
-          "outputTokens": 519,
-          "totalTokens": 1164,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1093/nar/gkag1003",
-      "title": "CLEAN Database: providing enzyme function coverage for over 55 million sequences.",
-      "abstract": "Enzyme function annotation is critical for decoding biological systems and enabling rational enzyme design. However, experimentally characterized enzyme functions remain available for only a small fraction of known protein sequences, resulting in a widening gap between rapidly expanding sequence space and reliable functional assignments. Recent advances in artificial intelligence (AI) have accelerated enzyme function annotation by facilitating accurate and high-throughput prediction from protein sequences. Here, we present CLEAN Database (CLEAN DB), a comprehensive resource encompassing >55 million enzyme function annotations across 1 098 305 strains, predicted by the CLEAN AI model. The database features an intuitive web interface that enables users to efficiently search, explore, and download enzyme function data through flexible query options. Additionally, powered by a protein language model, CLEAN DB supports mutation effect prediction through interactive heatmaps, structural overlays, and tabular data visualizations. We anticipate that CLEAN DB will serve as a valuable platform for advancing enzyme discovery and applications in synthetic biology, metabolic engineering, enzyme engineering, retrosynthesis, and drug discovery. The database is freely available at https://cleandb.platform.moleculemaker.org/.",
-      "authors": "Yuan L, Li JC, Wen M, Bianchi DM, Arneson K, Guo B, Lambert S, Stephens C, Yu T, Fu L, Pond C, Berry MJ, Zhao H.",
-      "journal": "Nucleic acids research",
-      "doi": "10.1093/nar/gkag1003",
-      "pmid": "42876371",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42876371",
-      "url": "https://doi.org/10.1093/nar/gkag1003",
-      "publishedAt": "2026-10-15",
-      "discoveredAt": "2026-10-28T16:24:51.993Z",
-      "topics": [
-        "synthetic",
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "CLEAN数据库：为超过5500万条序列提供酶功能覆盖",
-        "abstractZh": "酶功能注释对于解码生物系统和实现理性酶设计至关重要。然而，实验表征的酶功能仅占已知蛋白质序列的一小部分，导致迅速扩张的序列空间与可靠的功能分配之间的差距不断扩大。人工智能（AI）的最新进展通过促进从蛋白质序列进行准确和高通量预测，加速了酶功能注释。在此，我们介绍了CLEAN数据库（CLEAN DB），这是一个综合资源，包含跨越1,098,305个菌株的超过5500万条酶功能注释，由CLEAN AI模型预测。该数据库具有直观的Web界面，使用户能够通过灵活的查询选项高效搜索、浏览和下载酶功能数据。此外，CLEAN DB由蛋白质语言模型提供支持，通过交互式热图、结构叠加和表格数据可视化支持突变效应预测。我们预计CLEAN DB将成为推进合成生物学、代谢工程、酶工程、逆合成分析和药物发现中酶发现和应用的宝贵平台。该数据库在 https://cleandb.platform.moleculemaker.org/ 免费获得。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "CLEAN Database: providing enzyme function coverage for over 55 million sequences.",
-        "sourceAbstract": "Enzyme function annotation is critical for decoding biological systems and enabling rational enzyme design. However, experimentally characterized enzyme functions remain available for only a small fraction of known protein sequences, resulting in a widening gap between rapidly expanding sequence space and reliable functional assignments. Recent advances in artificial intelligence (AI) have accelerated enzyme function annotation by facilitating accurate and high-throughput prediction from protein sequences. Here, we present CLEAN Database (CLEAN DB), a comprehensive resource encompassing >55 million enzyme function annotations across 1 098 305 strains, predicted by the CLEAN AI model. The database features an intuitive web interface that enables users to efficiently search, explore, and download enzyme function data through flexible query options. Additionally, powered by a protein language model, CLEAN DB supports mutation effect prediction through interactive heatmaps, structural overlays, and tabular data visualizations. We anticipate that CLEAN DB will serve as a valuable platform for advancing enzyme discovery and applications in synthetic biology, metabolic engineering, enzyme engineering, retrosynthesis, and drug discovery. The database is freely available at https://cleandb.platform.moleculemaker.org/.",
-        "sourceFingerprint": "3ad270fc-1412",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:51.593Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 674,
-          "outputTokens": 527,
-          "totalTokens": 1201,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1021/acssensors.6c01075",
-      "title": "Deep Learning and Domain Expertise for Fabricating High-Performance Biosensors.",
-      "abstract": "Transcription factor-based biosensors are essential for the scalable bioproduction of plant natural products. However, a major bottleneck in developing high-performance biosensors is the engineering of responsive promoters due to the vast sequence space and poorly understood sequence-function relationships. Here, we extend our previously published DeepSEED framework into an artificial intelligence-driven pipeline for efficient and extensible biosensor-responsive promoter optimization. This strategy integrates deep learning with domain-specific biological expertise. By fixing core promoter elements, varying the number and position of transcription factor binding sites (TFBSs) to define promoter backbones, and subsequently optimizing the flanking sequences, we enable the de novo design of promoters. We systematically apply this strategy to optimize a panel of biosensors across different transcription factors and regulatory modes, including four metabolite-responsive biosensors and a quorum-sensing-based environmental sensor. The resulting biosensors exhibit diverse dynamic behaviors with markedly improved sensitivity, expanded dynamic range, and increased maximum output. For instance, the optimized naringenin biosensor demonstrates a 32-fold broader dynamic range and a 27-fold higher maximum output compared to its parent. To illustrate its utility in metabolic engineering, we employed a DeepSEED-designed promoter to dynamically regulate a p-coumaric acid biosynthesis pathway, boosting production by 117.0%. Our work extends the previously published DeepSEED framework into a powerful pipeline for biosensor optimization and delivers a portfolio of high-performance regulatory elements, addressing a critical need and facilitating the development of more intelligent and productive metabolic engineering systems.",
-      "authors": "Xiao ML, Zhang P, Li Z, Lin NQ, Wang X, Liu JZ.",
-      "journal": "ACS sensors",
-      "doi": "10.1021/acssensors.6c01075",
-      "pmid": "42881146",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42881146",
-      "url": "https://doi.org/10.1021/acssensors.6c01075",
-      "publishedAt": "2026-10-15",
-      "discoveredAt": "2026-10-28T16:24:51.993Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "深度学习与领域专业知识用于高性能生物传感器的制造",
-        "abstractZh": "基于转录因子的生物传感器对于植物天然产物的规模化生物生产至关重要。然而，由于巨大的序列空间和 poorly understood（难以理解的）序列-功能关系，开发高性能生物传感器的主要瓶颈在于响应型启动子的工程化改造。在此，我们将之前发表的 DeepSEED 框架扩展为一个由人工智能驱动的流程，以实现高效且可扩展的生物传感器响应型启动子优化。该策略将深度学习与特定领域的生物学专业知识相结合。通过固定核心启动子元件，改变转录因子结合位点（TFBSs）的数量和位置以定义启动子骨架，随后优化侧翼序列，我们实现了启动子的从头设计。我们系统地应用此策略来优化一系列针对不同转录因子和调控模式的生物传感器，包括四种代谢物响应型生物传感器和一个基于群体感应的环境传感器。所得到的生物传感器表现出多样的动态行为，具有显著改善的灵敏度、扩大的动态范围和增加的最大限度输出。例如，与亲本相比，优化后的柚皮素生物传感器展示了32倍更宽的动态范围和27倍更高的最大输出。为了说明其在代谢工程中的效用，我们使用由 DeepSEED 设计的启动子动态调节对香豆酸生物合成途径，使产量提高了117.0%。我们的工作将先前发表的 DeepSEED 框架扩展为强大的生物传感器优化流程，并提供了一系列高性能调控元件，解决了关键需求并促进了更智能和更高产率的代谢工程系统的开发。",
-        "question": {
-          "text": "如何解决因序列空间巨大及序列-功能关系不明导致的响应型启动子工程化瓶颈，以开发高性能生物传感器？",
-          "evidence": "However, a major bottleneck in developing high-performance biosensors is the engineering of responsive promoters due to the vast sequence space and poorly understood sequence-function relationships. ",
-          "source": "abstract",
-          "start": 110,
-          "end": 309
-        },
-        "methods": {
-          "text": "将之前发表的 DeepSEED 框架扩展为人工智能驱动流程，整合深度学习与领域知识；通过固定核心启动子元件、变化转录因子结合位点数量与位置以定义启动子骨架，并优化侧翼序列实现启动子从头设计；系统应用于优化多种转录因子和调控模式下的生物传感器面板。",
-          "evidence": "Here, we extend our previously published DeepSEED framework into an artificial intelligence-driven pipeline for efficient and extensible biosensor-responsive promoter optimization. ",
-          "source": "abstract",
-          "start": 309,
-          "end": 490
-        },
-        "findings": {
-          "text": "优化的生物传感器具有显著改善的灵敏度、扩大的动态范围和增加的最大输出；例如优化的柚皮素生物传感器动态范围宽32倍，最大输出高27倍；在代谢工程中，DeepSEED设计的启动子动态调节对香豆酸合成途径使产量提高117.0%。",
-          "evidence": "The resulting biosensors exhibit diverse dynamic behaviors with markedly improved sensitivity, expanded dynamic range, and increased maximum output. ",
-          "source": "abstract",
-          "start": 1039,
-          "end": 1188
-        },
-        "limitations": [],
-        "sourceTitle": "Deep Learning and Domain Expertise for Fabricating High-Performance Biosensors.",
-        "sourceAbstract": "Transcription factor-based biosensors are essential for the scalable bioproduction of plant natural products. However, a major bottleneck in developing high-performance biosensors is the engineering of responsive promoters due to the vast sequence space and poorly understood sequence-function relationships. Here, we extend our previously published DeepSEED framework into an artificial intelligence-driven pipeline for efficient and extensible biosensor-responsive promoter optimization. This strategy integrates deep learning with domain-specific biological expertise. By fixing core promoter elements, varying the number and position of transcription factor binding sites (TFBSs) to define promoter backbones, and subsequently optimizing the flanking sequences, we enable the de novo design of promoters. We systematically apply this strategy to optimize a panel of biosensors across different transcription factors and regulatory modes, including four metabolite-responsive biosensors and a quorum-sensing-based environmental sensor. The resulting biosensors exhibit diverse dynamic behaviors with markedly improved sensitivity, expanded dynamic range, and increased maximum output. For instance, the optimized naringenin biosensor demonstrates a 32-fold broader dynamic range and a 27-fold higher maximum output compared to its parent. To illustrate its utility in metabolic engineering, we employed a DeepSEED-designed promoter to dynamically regulate a p-coumaric acid biosynthesis pathway, boosting production by 117.0%. Our work extends the previously published DeepSEED framework into a powerful pipeline for biosensor optimization and delivers a portfolio of high-performance regulatory elements, addressing a critical need and facilitating the development of more intelligent and productive metabolic engineering systems.",
-        "sourceFingerprint": "9c92a9b-1914",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:53.706Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 775,
-          "outputTokens": 565,
-          "totalTokens": 1340,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 117,
-      "count": 50,
-      "truncated": true
+      "hitCount": 5,
+      "count": 3,
+      "truncated": false
     },
     {
       "topic": "代谢工程",
-      "hitCount": 71,
-      "count": 50,
-      "truncated": true
+      "hitCount": 6,
+      "count": 6,
+      "truncated": false
     },
     {
       "topic": "微生物制造",
-      "hitCount": 86,
-      "count": 50,
-      "truncated": true
+      "hitCount": 5,
+      "count": 5,
+      "truncated": false
     }
   ],
   "modelUsage": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "requests": 0
   },
   "receipts": {
@@ -25487,12 +25205,12 @@
   "automation": {
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
-    "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-10T11:18:41.283Z",
+    "modelStatus": "not_configured",
+    "lastRunAt": "2026-12-11T06:45:17.357Z",
     "failedTopics": 0,
     "collectionSource": {
-      "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48533926434"
+      "trigger": "local",
+      "runUrl": null
     },
     "downloadRefresh": {
       "supported": 1,
@@ -25506,21 +25224,26 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-10T11:18:41.385Z"
+    "completedAt": "2026-12-11T06:45:17.437Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-11",
-    "through": "2026-12-10",
+    "from": "2026-11-12",
+    "through": "2026-12-11",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6829,
+        "hits": 6827,
         "received": 20,
-        "eligible": 6,
-        "fresh": 3,
+        "eligible": 7,
+        "fresh": 4,
         "records": [
+          {
+            "doi": "10.1038/s41565-026-02368-x",
+            "date": "2026-12-10",
+            "title": "Engineering life and matter with synthetic biology"
+          },
           {
             "doi": "10.54097/56fyws94",
             "date": "2026-11-15",
@@ -25541,11 +25264,17 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 29683,
+        "hits": 29887,
         "received": 20,
-        "eligible": 0,
-        "fresh": 0,
-        "records": []
+        "eligible": 1,
+        "fresh": 1,
+        "records": [
+          {
+            "doi": "10.3390/foods15234399",
+            "date": "2026-12-05",
+            "title": "Advances in Metabolic Engineering of Escherichia coli for Methionine Biosynthesis"
+          }
+        ]
       },
       {
         "id": "microbial",

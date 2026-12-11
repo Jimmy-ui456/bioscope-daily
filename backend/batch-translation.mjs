@@ -4,7 +4,7 @@ import { isValidPaper, isRetracted, beijingDay, validPublicationDate } from '../
 import { attachEnrichment, translationOf, translationVersionKey, sourceFingerprint } from '../dist/enrichment.js';
 import { interpretPaper, validateInterpretation, modelFailureDetails, modelInputTokenUpperBound, PROMPT_VERSION, LEGACY_PROMPT_VERSIONS, TERMINOLOGY_VERSION } from './interpret.mjs';
 import { validateModelUsage } from './model-cost.mjs';
-import { validateTranslationTask, translationBudget, approveTranslationRequest, translationReceiptUsage } from './translation-task.mjs';
+import { validateTranslationTask, translationBudget, approveTranslationRequest, translationReceiptUsage, translationSourceHash } from './translation-task.mjs';
 import { acquirePipelineLock } from './lock.mjs';
 import { PROJECT, readJson, saveJson, modelConfig, configuredModel, requestKey } from './pipeline.mjs';
 
@@ -67,19 +67,24 @@ export async function runBatchTranslation({ root = PROJECT, env = process.env, c
     library.papers = library.papers.map(p => attachEnrichment(p, catalog.items));
     const receipts = library.receipts;
     translationBudget(task, receipts, configuration); // Reject malformed task receipts before any writes.
-    const validation = task.validationReceiptKey && receipts[task.validationReceiptKey];
-    const proof = validation?.status === 'completed' && validation.taskId === task.taskId && library.papers.some(p => {
+    const inScope = paper => !task.approvedSources || task.approvedSources.has(translationSourceHash(paper));
+    const scopedProbe = task.validationReceiptKey === null && task.approvedSources !== null;
+    const proof = library.papers.some(p => {
+      const key = requestKey(p, configuration);
+      if (scopedProbe ? !inScope(p) : key !== task.validationReceiptKey) return false;
+      const validation = receipts[key];
+      if (validation?.status !== 'completed' || validation.taskId !== task.taskId) return false;
       const translated = translationOf(p);
-      if (translated?.origin !== 'model' || translated.promptVersion !== PROMPT_VERSION || requestKey(p, configuration) !== task.validationReceiptKey) return false;
+      if (translated?.origin !== 'model' || translated.promptVersion !== PROMPT_VERSION) return false;
       try { validateInterpretation(translated, p); return translated.sourceTitle === p.title && translated.sourceAbstract === p.abstract; } catch { return false; }
     });
-    if (!proof) throw new Error('尚无本任务当前证据协议的真实成功回执与同源模型译文，未启动批量翻译');
+    if (!proof && !scopedProbe) throw new Error('尚无本任务当前证据协议的真实成功回执与同源模型译文，未启动批量翻译');
 
     // A prior crash may have persisted a successful receipt before its catalog.
     // Recover that catalog first without repeating the already-completed request.
     catalog = updateModelCatalog(library, catalog);
     await save(path.join(root, 'dist/translations.json'), catalog);
-    const candidates = library.papers.filter(p => !translationOf(p) && p.abstract.trim() && !isRetracted(p));
+    const candidates = library.papers.filter(p => !translationOf(p) && p.abstract.trim() && !isRetracted(p) && inScope(p));
     let cursor = 0, attempts = 0, passed = 0, failed = 0, translationOnlyPassed = 0, consecutiveFailures = 0, stopReason = null, fatal = null;
     const inputTooLarge = new Set();
     let queue = Promise.resolve();
@@ -116,7 +121,7 @@ export async function runBatchTranslation({ root = PROJECT, env = process.env, c
       }
       return null;
     }
-    async function worker() {
+    async function worker({ probe = false } = {}) {
       while (!fatal) {
         const job = await serial(reserveNext);
         if (!job) return;
@@ -137,16 +142,22 @@ export async function runBatchTranslation({ root = PROJECT, env = process.env, c
           } else {
             receipts[job.key] = { status: 'failed_or_unknown', ...fields, ...failure, ...translationReceiptUsage(configuration, failure.modelUsage) };
             failed++; consecutiveFailures++;
-            if (consecutiveFailures >= 5) stopReason ||= 'consecutive_failure_limit';
+            if (probe) stopReason ||= 'validation_failed';
+            else if (consecutiveFailures >= 5) stopReason ||= 'consecutive_failure_limit';
           }
           library.automation.translationBatch = batchMetadata();
           await save(libraryPath, library); // Receipt first; catalog failure cannot cause a retry.
           catalog = updateModelCatalog(library, catalog);
           await save(path.join(root, 'dist/translations.json'), catalog);
         });
+        if (probe) return;
       }
     }
-    const workers = await Promise.allSettled(Array.from({ length: task.concurrency }, worker));
+    if (scopedProbe && !proof) {
+      if (Object.values(receipts).some(receipt => receipt?.taskId === task.taskId)) stopReason = 'validation_unconfirmed';
+      else await worker({ probe: true });
+    }
+    const workers = await Promise.allSettled(Array.from({ length: task.concurrency }, () => worker()));
     await queue;
     const rejected = workers.find(value => value.status === 'rejected');
     if (fatal || rejected) throw fatal || rejected.reason;
@@ -154,12 +165,13 @@ export async function runBatchTranslation({ root = PROJECT, env = process.env, c
     const remaining = library.papers.filter(p => !translationOf(attachEnrichment(p, catalog.items)));
     const noAbstract = remaining.filter(p => !p.abstract.trim()).length, retracted = remaining.filter(isRetracted).length;
     const blockedByReceipt = remaining.filter(p => p.abstract.trim() && !isRetracted(p) && existingReceipt(p, configuration, receipts)).length;
+    const outsideScope = remaining.filter(p => p.abstract.trim() && !isRetracted(p) && !inScope(p)).length;
     const budget = translationBudget(task, receipts, configuration);
     const status = { schemaVersion: 1, taskId: task.taskId, date: task.date, startedAt: started.toISOString(), reportedAt: reported.toISOString(),
       requestedDeadline: task.requestedDeadline, deadlineMet: task.requestedDeadline ? reported.getTime() <= Date.parse(task.requestedDeadline) : null,
       expiresAt: task.expiresAt, reason: stopReason || (remaining.length ? 'no_more_eligible_papers' : 'all_translated'),
       scope: { total: library.papers.length, bilingual: library.papers.length - remaining.length, missing: remaining.length, noAbstract, retracted,
-        blockedByReceipt, inputTooLarge: inputTooLarge.size },
+        blockedByReceipt, inputTooLarge: inputTooLarge.size, outsideScope },
       attempts, passed, failed, translationOnlyPassed, fullInterpretationPassed: passed - translationOnlyPassed,
       budget: { ...budget, budgetMicroYuan: task.budgetMicroYuan, maxRequests: task.maxRequests },
       actualBill: false, costNote: '官方原价估算与未知用量保守预留，不是实际账单或扣费。', remainingPaperIds: remaining.map(p => p.id) };

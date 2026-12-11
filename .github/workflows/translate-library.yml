@@ -3,10 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       confirm_paid:
-        description: '执行本次已授权的整库翻译，受配置中的5元预算与日期限制'
+        description: '执行本次已授权的文献翻译，受配置中的预算与日期限制'
         type: boolean
         default: false
         required: true
+      refresh_library:
+        description: '翻译前补采一次（关闭时使用已发布的文献库）'
+        type: boolean
+        default: true
 concurrency:
   group: bioscope-collect-publish
   cancel-in-progress: false
@@ -27,6 +31,7 @@ jobs:
       - name: Check code
         run: npm run check && npm test
       - name: Refresh literature without model calls
+        if: toJSON(inputs.refresh_library) == 'true'
         run: node scripts/collect-workflow.mjs
       - name: Translate the refreshed library
         env:

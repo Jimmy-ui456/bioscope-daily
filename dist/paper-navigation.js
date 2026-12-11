@@ -1,5 +1,5 @@
-import { requestedPublicReport } from './report-navigation.js?v=0.2.63';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.63';
+import { requestedPublicReport } from './report-navigation.js?v=0.2.64';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.64';
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;

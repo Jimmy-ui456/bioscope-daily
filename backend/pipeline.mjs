@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { TOPICS, collectTopic, collectionTopicStats, mergePapers, beijingDay, isRetracted, validPublicationDate } from '../dist/core.js';
 import { attachEnrichment, translationOf, sourceFingerprint } from '../dist/enrichment.js';
 import { interpretPaper, PROMPT_VERSION, LEGACY_PROMPT_VERSIONS, modelFailureDetails, modelInputTokenUpperBound } from './interpret.mjs';
-import { validateTranslationTask, approveTranslationRequest, translationReceiptUsage, translationBudget } from './translation-task.mjs';
+import { validateTranslationTask, approveTranslationRequest, translationReceiptUsage, translationBudget, translationSourceHash } from './translation-task.mjs';
 import { applyPublisherMetrics, fetchPublisherMetric, refreshPublisherMetrics, summarizePublisherRefresh } from './downloads.mjs';
 import { acquirePipelineLock } from './lock.mjs';
 import { createPublicReport, updatePublicReportHistory } from './reports.mjs';
@@ -89,6 +89,7 @@ export async function runPipeline({ root = PROJECT, collect = collectTopic, coll
     if (modelEnabled) for (const paper of papers) {
       const translated = translationOf(paper);
       if (!paper.abstract || isRetracted(paper)) continue;
+      if (task?.approvedSources && !task.approvedSources.has(translationSourceHash(paper))) continue;
       if (translated && (translated.origin !== 'assistant_translation' || config.interpretTranslatedPapers !== true)) continue;
       if (attempted >= runLimit || usage.requests >= dailyLimit) break;
       const key = requestKey(paper, configModel);

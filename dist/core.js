@@ -1,5 +1,5 @@
-import { readingAvailability } from './enrichment.js?v=0.2.63';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.63';
+import { readingAvailability } from './enrichment.js?v=0.2.64';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.64';
 
 export const TOPICS = [
   { id: 'synthetic', name: '合成生物学', en: 'Synthetic biology', query: 'TITLE_ABS:"synthetic biology"', words: ['synthetic biology', 'synthetic circuit', 'synthetic gene', 'genome engineering'], color: 'green' },
@@ -7,7 +7,7 @@ export const TOPICS = [
   { id: 'microbial', name: '微生物制造', en: 'Microbial biomanufacturing', query: '(TITLE_ABS:"microbial cell factories" OR TITLE_ABS:"microbial production" OR TITLE_ABS:"biomanufacturing")', words: ['microbial', 'biomanufacturing', 'cell factor', 'bioproduction', 'yeast'], color: 'blue' }
 ];
 export const API_URL = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-export const APP_VERSION = '0.2.63';
+export const APP_VERSION = '0.2.64';
 
 export function plainText(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -22,6 +22,13 @@ export function canonicalPmcid(value) {
 }
 export function paperPmcid(paper) {
   return canonicalPmcid(paper.pmcid) || (paper.collection === 'Europe PMC' && paper.source === 'PMC' ? canonicalPmcid(paper.sourceId) : null);
+}
+export function paperCollectionLabel(paper) {
+  return paper.collection === 'PubMed' ? 'PubMed' : 'Europe PMC';
+}
+export function reportCollectionLabel(report) {
+  if (report.origin === 'sample') return '文献样本或个人导入记录';
+  return [...new Set(report.papers.map(paperCollectionLabel))].join('、') || '公开文献库';
 }
 export function beijingDay(at = new Date()) {
   return new Date(new Date(at).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -105,7 +112,9 @@ export function isValidPaper(paper) {
   if (!Number.isFinite(Date.parse(paper.discoveredAt))) return false;
   if (paper.doi !== null && typeof paper.doi !== 'string') return false;
   if (paper.pmid !== null && typeof paper.pmid !== 'string') return false;
-  return /^https:\/\/(?:doi\.org|europepmc\.org)\//.test(paper.url) && ['仅摘要', '仅题录'].includes(paper.readingScope);
+  const supportedLink = /^https:\/\/(?:doi\.org|europepmc\.org)\//.test(paper.url)
+    || (paper.collection === 'PubMed' && /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/[1-9]\d*\/$/.test(paper.url));
+  return supportedLink && ['仅摘要', '仅题录'].includes(paper.readingScope);
 }
 export function buildQuery(topic, days = 30, at = new Date()) {
   return `(${topic.query}) AND FIRST_PDATE:[${dayBefore(Math.max(0, days - 1), at)} TO ${beijingDay(at)}] sort_date:y`;
@@ -237,7 +246,7 @@ export function knownRetraction(paper, currentPapers = []) {
 }
 export function reportMarkdown(report, catalog = {}, currentPapers = []) {
   const isPublic = report.kind === 'public_daily';
-  const lines = [`# 生研观察 · ${report.date} ${isPublic ? '公共文献简报' : '日报'}`, '', `生成时间：${new Date(report.createdAt).toISOString()}（UTC）`, `数据：${report.origin === 'sample' ? '文献样本或个人导入记录' : 'Europe PMC'}`, `覆盖：${report.windowStart} 至 ${report.date} 发表、${isPublic ? '按主题覆盖与发表日期规则自动整理' : '由使用者手动精选'}的文献（最多 10 条）`, ...(isPublic ? ['从当前文献库按研究方向整理，优先收录近期发表的论文。'] : []), ''];
+  const lines = [`# 生研观察 · ${report.date} ${isPublic ? '公共文献简报' : '日报'}`, '', `生成时间：${new Date(report.createdAt).toISOString()}（UTC）`, `数据：${reportCollectionLabel(report)}`, `覆盖：${report.windowStart} 至 ${report.date} 发表、${isPublic ? '按主题覆盖与发表日期规则自动整理' : '由使用者手动精选'}的文献（最多 10 条）`, ...(isPublic ? ['从当前文献库按研究方向整理，优先收录近期发表的论文。'] : []), ''];
   if (isPublic) appendCollectionMarkdown(lines, report.sourceCollection);
   report.papers.forEach((p, i) => {
     const { hasAbstract, bilingual, cited, translation: t, interpretation } = readingAvailability(p, catalog);

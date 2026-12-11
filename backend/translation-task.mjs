@@ -1,8 +1,13 @@
+import { createHash } from 'node:crypto';
 import { estimateModelCost, modelRequestReservation, validateModelUsage } from './model-cost.mjs';
 import { beijingDay } from '../dist/core.js';
 
 function record(value) { return value && typeof value === 'object' && !Array.isArray(value); }
 function timestamp(value) { return typeof value === 'string' && /(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value)); }
+const sourceHashPattern = /^[a-f0-9]{64}$/;
+export function translationSourceHash(paper) {
+  return createHash('sha256').update(JSON.stringify([paper.id, paper.title, paper.abstract])).digest('hex');
+}
 export function validateTranslationTask(value) {
   if (!record(value) || value.schemaVersion !== 1 || !/^[a-z0-9-]{1,80}$/.test(value.taskId || '')
     || !/^\d{4}-\d\d-\d\d$/.test(value.date || '') || !timestamp(value.authorizedAt) || !timestamp(value.expiresAt)
@@ -11,11 +16,17 @@ export function validateTranslationTask(value) {
     || !Number.isSafeInteger(value.maxRequests) || value.maxRequests <= 0 || value.maxRequests > 500
     || !Number.isSafeInteger(value.concurrency) || value.concurrency < 1 || value.concurrency > 3
     || !(value.validationReceiptKey === null || /^[a-f0-9]{40,64}$/.test(value.validationReceiptKey || ''))
-    || (Object.hasOwn(value, 'translationOnlyFallback') && typeof value.translationOnlyFallback !== 'boolean')) throw new Error('翻译任务配置无效，未调用模型');
+    || (Object.hasOwn(value, 'translationOnlyFallback') && typeof value.translationOnlyFallback !== 'boolean')
+    || (Object.hasOwn(value, 'approvedSourceHashes') && (!Array.isArray(value.approvedSourceHashes)
+      || value.approvedSourceHashes.length > 500
+      || !value.approvedSourceHashes.every(hash => typeof hash === 'string' && sourceHashPattern.test(hash))))) {
+    throw new Error('翻译任务配置无效，未调用模型');
+  }
   return { schemaVersion: 1, taskId: value.taskId, date: value.date, authorizedAt: value.authorizedAt,
     expiresAt: value.expiresAt, requestedDeadline: timestamp(value.requestedDeadline) ? value.requestedDeadline : null,
     budgetMicroYuan: value.budgetMicroYuan, maxRequests: value.maxRequests, concurrency: value.concurrency,
-    validationReceiptKey: value.validationReceiptKey, translationOnlyFallback: value.translationOnlyFallback === true };
+    validationReceiptKey: value.validationReceiptKey, translationOnlyFallback: value.translationOnlyFallback === true,
+    approvedSources: value.approvedSourceHashes ? new Set(value.approvedSourceHashes) : null };
 }
 
 export function translationBudget(task, receipts, configuration) {

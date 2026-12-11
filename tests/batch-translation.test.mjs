@@ -7,6 +7,7 @@ import { sourceFingerprint, translationVersionKey } from '../dist/enrichment.js'
 import { PROMPT_VERSION } from '../backend/interpret.mjs';
 import { requestKey, saveJson, readJson } from '../backend/pipeline.mjs';
 import { runBatchTranslation } from '../backend/batch-translation.mjs';
+import { translationSourceHash } from '../backend/translation-task.mjs';
 
 const now = new Date('2026-11-14T07:00:00.000Z');
 const configuration = { baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen3.7-flash', apiKey: 'offline-not-a-real-key' };
@@ -137,6 +138,43 @@ test('缺配置、无真实成功证书、错协议、损坏预算或日计数�
   const valid = await project(t);
   await assert.rejects(runBatchTranslation({ root: valid.root, ...opts, env: {}, interpret: async () => { calls++; } }));
   assert.equal(calls, 0);
+});
+
+test('本轮审核范围绑定题名与摘要，首篇成功后才允许其余篇并发', async t => {
+  const papers = [paper(1), paper(2), { ...paper(3), abstract: 'Source revised after review.' }];
+  const setup = await project(t, { papers, task: {
+    taskId: 'new-scoped-task', validationReceiptKey: null,
+    approvedSourceHashes: [paper(1), paper(2), paper(3)].map(translationSourceHash),
+  } });
+  const calls = [];
+  const status = await runBatchTranslation({ root: setup.root, ...opts, interpret: async p => {
+    calls.push(p.id);
+    const saved = await readJson(path.join(setup.root, 'dist/library.json'));
+    const first = saved.receipts[requestKey(papers[0], configuration)];
+    assert.equal(first.status, p.id === papers[0].id ? 'pending' : 'completed');
+    return result(p);
+  } });
+  assert.deepEqual(calls, papers.slice(0, 2).map(p => p.id));
+  assert.equal(status.passed, 2);
+  assert.equal(status.scope.outsideScope, 1);
+  assert.deepEqual(status.remainingPaperIds, [papers[2].id]);
+});
+
+test('首篇失败保存回执并停批，重跑保留原付费用量', async t => {
+  const papers = [paper(1), paper(2), paper(3)];
+  const setup = await project(t, { papers, task: {
+    taskId: 'new-scoped-task', validationReceiptKey: null, approvedSourceHashes: papers.map(translationSourceHash),
+  } });
+  let calls = 0;
+  const interpret = async () => { calls++; throw new Error('offline failure'); };
+  const failed = await runBatchTranslation({ root: setup.root, ...opts, interpret });
+  assert.equal(failed.reason, 'validation_failed');
+  assert.equal(failed.attempts, 1);
+  assert.equal(failed.budget.unknownReservedMicroYuan, 11200);
+  const rerun = await runBatchTranslation({ root: setup.root, ...opts, interpret });
+  assert.equal(rerun.reason, 'validation_unconfirmed');
+  assert.equal(rerun.budget.unknownReservedMicroYuan, 11200);
+  assert.equal(calls, 1);
 });
 
 test('pending落盘失败不发送模型，成功回执后catalog失败可跨run补写且不重复收费', async t => {
