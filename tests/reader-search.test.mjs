@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { searchReadingPapers } from '../dist/reader.js';
+import { searchReadingPapers, suggestAndSearch } from '../dist/reader.js';
 import { sourceFingerprint } from '../dist/enrichment.js';
 
 const paper = { id: 'doi:10.1016/j.mcpro.2026.101695', doi: '10.1016/j.mcpro.2026.101695', pmid: 42933642,
@@ -115,4 +115,18 @@ test('畸形或伪装URL不抛错、不误认标识，原来可包含匹配的�
   const text = { ...paper, id: 'literal-reference', title: 'Literal reference ' + literal };
   assert.deepEqual(ids(literal, [text]), [text.id]);
   assert.deepEqual(ids('  \n\t', [paper, other]), [paper.id, other.id]);
+});
+
+test('零结果普通词可建议 AND 检索，保留译文匹配并拒绝标识和语法输入', () => {
+  const catalog = { [paper.id]: translated(paper) };
+  assert.deepEqual(suggestAndSearch([paper, other], 'protein   yeast', catalog), { query: 'protein AND yeast', count: 1 });
+  assert.deepEqual(suggestAndSearch([paper], '酵母 互作', catalog), { query: '酵母 AND 互作', count: 1 });
+  assert.deepEqual(suggestAndSearch([{ ...paper, title: 'B12 in yeast' }], 'Ｂ１２　yeast'), { query: 'B12 AND yeast', count: 1 });
+  for (const query of ['PMID yeast', 'DOI yeast', 'PMC1234 yeast', '1234 yeast', 'yeast OR protein']) {
+    assert.equal(suggestAndSearch([{ ...paper, title: query }], query), null);
+  }
+  assert.deepEqual(suggestAndSearch([paper], 'protein missing'), null);
+  for (const query of ['"protein yeast"', 'protein OR yeast', 'protein AND yeast', '(protein yeast)',
+    '10.1234/a', 'PMID: 42933642', 'PMC12345678', 'https://doi.org/10.1234/a', '12345', 'x',
+    'a b c d e f g', 'protein\nOR']) assert.equal(suggestAndSearch([paper], query, catalog), null, query);
 });

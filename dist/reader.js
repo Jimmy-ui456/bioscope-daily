@@ -1,5 +1,5 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.76';
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.76';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.77';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.77';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -103,6 +103,18 @@ export function searchReadingPapers(papers, query, catalog = {}) {
     searchRows.set(paper, { fields, text: normalized });
     return terms ? terms.every(term => normalized.includes(term)) : normalized.includes(text);
   });
+}
+
+// Suggest AND only for a plain, whitespace-separated list of ordinary words.
+export function suggestAndSearch(papers, query, catalog = {}) {
+  if (typeof query !== 'string' || query.length > 240) return null;
+  const words = query.normalize('NFKC').trim().split(/\s+/u);
+  if (words.length < 2 || words.length > 6 || words.some(word =>
+    /^(?:AND|OR|NOT|DOI|PMID|PMCID|PMC\d+)$/iu.test(word) ||
+    !/^\p{L}[\p{L}\p{M}\p{N}]*(?:-[\p{L}\p{M}\p{N}]+)*$/u.test(word))) return null;
+  const suggestion = words.join(' AND ');
+  const count = searchReadingPapers(papers, suggestion, catalog).length;
+  return count > 0 ? { query: suggestion, count } : null;
 }
 
 // Keep the composing input node in place. Browsers differ on whether the final

@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.76';
-import { collectionHealth } from './health.js?v=0.2.76';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.76';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.76';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.76';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.76';
-import { evidenceContext } from './evidence.js?v=0.2.76';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.76';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.76';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.76';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.76';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.76';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.76';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.76';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.76';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.76';
-import { reportRis } from './report-ris.js?v=0.2.76';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.76';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.76';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.76';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.76';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.76';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.76';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.77';
+import { collectionHealth } from './health.js?v=0.2.77';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.77';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.77';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.77';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.77';
+import { evidenceContext } from './evidence.js?v=0.2.77';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.77';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.77';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.77';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.77';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.77';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.77';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.77';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.77';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.77';
+import { reportRis } from './report-ris.js?v=0.2.77';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.77';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.77';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.77';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.77';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.77';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.77';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.76';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.77';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -261,18 +261,21 @@ function boundPaperIds(field) {
 function readerBasePapers() {
   return readingBasePapers(state.papers, { view: state.view, topics: state.settings.topics, bookmarks: [...boundPaperIds('bookmarks')] });
 }
-function filteredPapers() {
-  let papers = filterByReadProgress(filterReadingPapers(readerBasePapers(), state.readerFilters), state.readerFilters.progress, readMarksIndex);
+function readerResults() {
+  const base = readerBasePapers();
+  let papers = filterByReadProgress(filterReadingPapers(base, state.readerFilters), state.readerFilters.progress, readMarksIndex);
   if (state.topic !== 'all') papers = papers.filter(p => p.topics.includes(state.topic));
   if (state.filter === 'translated') papers = papers.filter(p => readingAvailability(p, translations).bilingual);
   if (state.filter === 'cited') papers = papers.filter(p => readingAvailability(p, translations).cited);
   if (state.filter === 'selected') papers = papers.filter(p => boundPaperIds('selected').has(p.id));
   if (state.filter === 'preprint') papers = papers.filter(p => p.isPreprint);
   if (state.filter === 'research') papers = papers.filter(p => p.type === '期刊论文');
-  return searchReadingPapers(papers, state.search, translations);
+  const found = searchReadingPapers(papers, state.search, translations);
+  const suggestion = found.length ? null : suggestAndSearch(papers, state.search, translations);
+  return { base, papers: found, suggestion };
 }
 function empty(title, copy, button = '') { return `<div class="empty"><div class="empty-icon">${icon('inbox', 30)}</div><h3>${title}</h3><p>${copy}</p>${button}</div>`; }
-function tabs() { return `<div class="tabs-row"><div class="tabs" role="group" aria-label="文献筛选">${[['all', '全部研究'], ['translated', '中英对照'], ['cited', '附原文引文'], ['selected', '人工精选'], ['research', '期刊论文'], ['preprint', '预印本']].map(([id, label]) => `<button class="tab ${state.filter === id ? 'active' : ''}" data-filter="${id}" aria-pressed="${state.filter === id}">${label}${id === 'translated' ? `<span class="reader-tab-count">${readerBasePapers().filter(p => readingAvailability(p, translations).bilingual).length}</span>` : ''}</button>`).join('')}</div><label class="topic-selector" for="topic-filter"><span>方向</span><select id="topic-filter"><option value="all">全部方向</option>${TOPICS.map(t => `<option value="${t.id}" ${state.topic === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}</select></label></div>`; }
+function tabs(base) { return `<div class="tabs-row"><div class="tabs" role="group" aria-label="文献筛选">${[['all', '全部研究'], ['translated', '中英对照'], ['cited', '附原文引文'], ['selected', '人工精选'], ['research', '期刊论文'], ['preprint', '预印本']].map(([id, label]) => `<button class="tab ${state.filter === id ? 'active' : ''}" data-filter="${id}" aria-pressed="${state.filter === id}">${label}${id === 'translated' ? `<span class="reader-tab-count">${base.filter(p => readingAvailability(p, translations).bilingual).length}</span>` : ''}</button>`).join('')}</div><label class="topic-selector" for="topic-filter"><span>方向</span><select id="topic-filter"><option value="all">全部方向</option>${TOPICS.map(t => `<option value="${t.id}" ${state.topic === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}</select></label></div>`; }
 function activeReaderLabels() {
   const filters = state.readerFilters;
   const labels = [];
@@ -285,9 +288,9 @@ function activeReaderLabels() {
   return labels;
 }
 function hasReaderConditions() { return activeReaderLabels().length || state.topic !== 'all' || state.filter !== 'all' || state.search.trim(); }
-function readerSummaryContent() {
+function readerSummaryContent(results) {
   const conditions = [state.topic !== 'all' ? topicOf(state.topic).name : '', ({ translated: '中英对照', cited: '附原文引文', selected: '人工精选', research: '期刊论文', preprint: '预印本' })[state.filter] || '', ...activeReaderLabels(), state.search.trim() ? `搜索：${state.search.trim()}` : ''].filter(Boolean);
-  return `<div><span class="reader-result-count" role="status" aria-live="polite">找到 <strong>${filteredPapers().length}</strong> 篇 / 当前${state.view === 'bookmarks' ? '站内收藏' : '关注方向'} ${readerBasePapers().length} 篇</span>${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">试试「酵母 AND 代谢」，查找同时包含两个词的文献。</p>'}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
+  return `<div><span class="reader-result-count" role="status" aria-live="polite">找到 <strong>${results.papers.length}</strong> 篇 / 当前${state.view === 'bookmarks' ? '站内收藏' : '关注方向'} ${results.base.length} 篇</span>${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">试试「酵母 AND 代谢」，查找同时包含两个词的文献。</p>'}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
 }
 function readerSortLabel() { return state.readerFilters.dateBasis === 'discovered' ? '按收录日期排序' : '按发表日期排序'; }
 function readerPresetTools() {
@@ -305,14 +308,14 @@ function readerPresetTools() {
     <p>预设仅保存在此浏览器。</p>
   </section>`;
 }
-function readerTools() {
+function readerTools(results) {
   const filters = state.readerFilters;
   const counts = new Map();
-  for (const paper of readerBasePapers()) { const journal = journalName(paper); counts.set(journal, (counts.get(journal) || 0) + 1); }
+  for (const paper of results.base) { const journal = journalName(paper); counts.set(journal, (counts.get(journal) || 0) + 1); }
   if (filters.journal !== 'all' && !counts.has(filters.journal)) counts.set(filters.journal, 0);
   const journals = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b, 'en'));
   const activeCount = activeReaderLabels().length;
-  return `<label class="reader-date-basis" for="reader-date-basis"><span>日期与排序</span><select id="reader-date-basis" aria-describedby="reader-date-help"><option value="published">发表日期</option><option value="discovered" ${filters.dateBasis === 'discovered' ? 'selected' : ''}>收录日期</option></select></label><p class="reader-date-help" id="reader-date-help">${filters.dateBasis === 'discovered' ? '按记录首次进入文献库的时间查找，也能看到较早发表的论文。' : '按文献来源提供的发表日期查找。'}</p><details id="reading-filters" class="reading-filters" ${state.filtersOpen ? 'open' : ''}><summary id="reading-filters-summary">${icon('filter', 13)}精细筛选 <span>${activeCount ? `已应用 ${activeCount} 项` : '期刊 · 日期 · 类型 · 摘要 · 阅读进度'}</span></summary><div class="reader-filter-grid"><label for="reader-journal"><span>期刊 / 来源</span><select id="reader-journal"><option value="all">全部期刊与来源（${journals.length}）</option>${journals.map(([journal, count]) => `<option value="${esc(journal)}" ${filters.journal === journal ? 'selected' : ''}>${esc(journal)} · ${count} 篇</option>`).join('')}</select></label><label for="reader-days"><span>日期范围（北京时间）</span><select id="reader-days">${[[0, '全部已载入文献'], [1, '今天'], [7, '最近 7 个日历日'], [30, '最近 30 个日历日'], [90, '最近 90 个日历日']].map(([value, label]) => `<option value="${value}" ${filters.days === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-kind"><span>内容类型</span><select id="reader-kind">${[['all', '全部类型'], ['article', '期刊研究论文'], ['review', '综述'], ['preprint', '预印本'], ['other', '其他文献记录']].map(([value, label]) => `<option value="${value}" ${filters.kind === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-abstract"><span>可阅读内容</span><select id="reader-abstract">${[['all', '摘要与题录均显示'], ['available', '只看有摘要的文献'], ['missing', '只看没有摘要的题录']].map(([value, label]) => `<option value="${value}" ${filters.abstract === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-progress"><span>阅读进度</span><select id="reader-progress">${[['all', '全部'], ['unread', '待读'], ['read', '已读']].map(([value, label]) => `<option value="${value}" ${filters.progress === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><p class="reader-filter-help">筛选适用于当前载入的文献。日期范围按上方所选日期计算。</p></div></details><div id="reader-summary" class="reader-summary" tabindex="-1">${readerSummaryContent()}</div>`;
+  return `<label class="reader-date-basis" for="reader-date-basis"><span>日期与排序</span><select id="reader-date-basis" aria-describedby="reader-date-help"><option value="published">发表日期</option><option value="discovered" ${filters.dateBasis === 'discovered' ? 'selected' : ''}>收录日期</option></select></label><p class="reader-date-help" id="reader-date-help">${filters.dateBasis === 'discovered' ? '按记录首次进入文献库的时间查找，也能看到较早发表的论文。' : '按文献来源提供的发表日期查找。'}</p><details id="reading-filters" class="reading-filters" ${state.filtersOpen ? 'open' : ''}><summary id="reading-filters-summary">${icon('filter', 13)}精细筛选 <span>${activeCount ? `已应用 ${activeCount} 项` : '期刊 · 日期 · 类型 · 摘要 · 阅读进度'}</span></summary><div class="reader-filter-grid"><label for="reader-journal"><span>期刊 / 来源</span><select id="reader-journal"><option value="all">全部期刊与来源（${journals.length}）</option>${journals.map(([journal, count]) => `<option value="${esc(journal)}" ${filters.journal === journal ? 'selected' : ''}>${esc(journal)} · ${count} 篇</option>`).join('')}</select></label><label for="reader-days"><span>日期范围（北京时间）</span><select id="reader-days">${[[0, '全部已载入文献'], [1, '今天'], [7, '最近 7 个日历日'], [30, '最近 30 个日历日'], [90, '最近 90 个日历日']].map(([value, label]) => `<option value="${value}" ${filters.days === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-kind"><span>内容类型</span><select id="reader-kind">${[['all', '全部类型'], ['article', '期刊研究论文'], ['review', '综述'], ['preprint', '预印本'], ['other', '其他文献记录']].map(([value, label]) => `<option value="${value}" ${filters.kind === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-abstract"><span>可阅读内容</span><select id="reader-abstract">${[['all', '摘要与题录均显示'], ['available', '只看有摘要的文献'], ['missing', '只看没有摘要的题录']].map(([value, label]) => `<option value="${value}" ${filters.abstract === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label for="reader-progress"><span>阅读进度</span><select id="reader-progress">${[['all', '全部'], ['unread', '待读'], ['read', '已读']].map(([value, label]) => `<option value="${value}" ${filters.progress === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label><p class="reader-filter-help">筛选适用于当前载入的文献。日期范围按上方所选日期计算。</p></div></details><div id="reader-summary" class="reader-summary" tabindex="-1">${readerSummaryContent(results)}</div>`;
 }
 function formatReaderTime(value) {
   if (!value || !Number.isFinite(Date.parse(value))) return '暂无记录';
@@ -404,19 +407,20 @@ function readingStatus() {
   const automation = libraryMeta?.automation;
   return `<section class="reading-status" aria-label="当前文献库与译文状态"><div class="reading-status-title"><strong>${translatedCount} / ${papers.length} 篇可中英对照阅读</strong><button class="button small" data-filter="translated" ${translatedCount ? '' : 'disabled'}>只看中英对照 ${icon('arrow', 11)}</button></div><dl class="reader-update-times"><div><dt>${state.containsImported ? '个人合并库更新时间' : state.origin === 'sample' ? '样本采集时间' : '当前库更新时间'}</dt><dd>${formatReaderTime(state.updatedAt)}（北京）</dd></div><div><dt>最近后台完成</dt><dd>${automation?.completedAt ? `${formatReaderTime(automation.completedAt)}（北京）` : '尚无完成记录'}</dd></div></dl></section>`;
 }
-function feedList() {
-  const papers = filteredPapers();
+function feedList({ base, papers, suggestion }) {
   if (!papers.length) {
-    const noBookmarks = state.view === 'bookmarks' && !readerBasePapers().length;
+    const noBookmarks = state.view === 'bookmarks' && !base.length;
     if (noBookmarks) {
       const title = state.bookmarks.length ? '暂无可显示的站内收藏'
         : onlineCitations.length ? '暂无站内收藏' : '书架，等着你的第一篇研究';
       return empty(title, '点击论文旁的书签，即可留待稍后阅读。', '<button class="button small" data-view="overview">浏览全部研究</button>');
     }
     const canSearchOnline = state.view === 'overview' && Boolean(state.search.trim());
-    return empty('没有符合这些条件的文献',
-      canSearchOnline ? '当前文献库没有匹配结果。可清除筛选条件，或检索更多来源。' : '当前载入的文献中没有匹配结果。试试放宽日期或类型，或清除筛选条件。',
-      `<div class="empty-actions"><button class="button small" data-action="reset-filters">清除筛选</button>
+    const alternative = suggestion ? `<button class="button dark" data-action="search-all-terms" data-query="${esc(suggestion.query)}">同时包含这些词 · ${suggestion.count} 篇</button>` : '';
+    return empty(suggestion ? '未找到完整短语' : '没有符合这些条件的文献',
+      suggestion ? '保留当前筛选，试试分别匹配每个词。'
+        : canSearchOnline ? '当前文献库没有匹配结果。可清除筛选条件，或检索更多来源。' : '当前载入的文献中没有匹配结果。试试放宽日期或类型，或清除筛选条件。',
+      `<div class="empty-actions">${alternative}<button class="button small" data-action="reset-filters">清除筛选</button>
       ${canSearchOnline ? '<button class="button small" data-action="online-from-reader">在线检索</button>' : ''}</div>`);
   }
   return `${papers.slice(0, state.page * 8).map(paperCard).join('')}${papers.length > state.page * 8 ? `<button class="load-more" data-action="more">再看 8 篇研究 ${icon('arrow', 12)} <span>(${Math.min(state.page * 8, papers.length)} / ${papers.length})</span></button>` : `<div class="help" style="text-align:center;padding:20px">已展示 ${papers.length} 篇 · 每个发现，都有出处</div>`}`;
@@ -427,8 +431,12 @@ function topicPanel() {
   return `<section class="side-panel"><div class="panel-kicker">RESEARCH LANDSCAPE</div><h2 class="panel-title">研究视野</h2><p class="panel-copy">当前文献库的主题覆盖</p>${TOPICS.map(t => { const n = papers.filter(p => p.topics.includes(t.id)).length; return `<div class="topic-row"><span><i class="dot ${t.color}"></i>${t.name}</span><em>${n} 篇</em></div><div class="track"><i class="${t.color}" style="width:${papers.length ? Math.round(n / papers.length * 100) : 0}%"></i></div>`; }).join('')}<div class="panel-foot">一篇研究可属于多个方向。</div></section>`;
 }
 function aside() { const n = activePapers().filter(p => boundPaperIds('selected').has(p.id)).length; return `<aside class="aside" aria-label="研究概览">${topicPanel()}<section class="side-panel daily-panel"><div class="edition">THE DAILY EDITION / 每日一读</div><h2 class="panel-title">将发现，<br>整理成今天的简报。</h2><p class="panel-copy">${n ? `已有 ${n} 篇人工精选。` : '挑选值得读的论文，'}<br>保留原文摘要与出处，随时导出。</p><button class="button small" data-action="generate-report">生成简报 ${icon('arrow', 12)}</button></section><section class="side-panel"><div class="panel-kicker">CONNECTED TO THE SOURCE</div><h2 class="panel-title">信源状态</h2><div class="source-line"><span><i class="status-dot"></i>Europe PMC</span><small>已接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>bioRxiv 直接接口</span><small>待接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>原平台下载量</span><small>按来源可用性</small></div><div class="panel-foot">更新文献后会显示采集结果。<br>已部署云端任务后，关闭网页仍可采集。</div></section></aside>`; }
-function overview() { return `${hero()}${metrics()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><span class="minor">${readerSortLabel()} · ${filteredPapers().length} 篇</span></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs()}${sampleNotice()}${readerTools()}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList()}</div></section>${aside()}</div>`; }
-function bookmarksPage() { return `<div class="content-grid"><section><div class="section-head"><div class="section-title">留给稍后的阅读 <span class="en">SAVED PAPERS</span></div><span class="minor">保存在当前浏览器</span></div>${tabs()}${readerTools()}<div id="feed-list">${feedList()}</div><div id="online-saved">${onlineSavedContent()}</div></section>${aside()}</div>`; }
+function overview() {
+  const results = readerResults();
+  return `${hero()}${metrics()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><span class="minor">${readerSortLabel()} · ${results.papers.length} 篇</span></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+function bookmarksPage() {
+  const results = readerResults();
+  return `<div class="content-grid"><section><div class="section-head"><div class="section-title">留给稍后的阅读 <span class="en">SAVED PAPERS</span></div><span class="minor">保存在当前浏览器</span></div>${tabs(results.base)}${readerTools(results)}<div id="feed-list">${feedList(results)}</div><div id="online-saved">${onlineSavedContent()}</div></section>${aside()}</div>`; }
 
 function onlineCitationCards(items) {
   const savedIds = new Set(onlineCitations.map(item => item.id));
@@ -1004,9 +1012,10 @@ function updateFeed() {
     navigate('overview', { reset: false });
     const search = $('#search'); search?.focus(); search?.setSelectionRange(search.value.length, search.value.length);
   } else {
-    $('#feed-list').innerHTML = feedList();
-    const summary = $('#reader-summary'); if (summary) summary.innerHTML = readerSummaryContent();
-    const minor = $('.section-head .minor'); if (minor && state.view === 'overview') minor.textContent = `${readerSortLabel()} · ${filteredPapers().length} 篇`;
+    const results = readerResults();
+    $('#feed-list').innerHTML = feedList(results);
+    const summary = $('#reader-summary'); if (summary) summary.innerHTML = readerSummaryContent(results);
+    const minor = $('.section-head .minor'); if (minor && state.view === 'overview') minor.textContent = `${readerSortLabel()} · ${results.papers.length} 篇`;
   }
 }
 function resetReadingFilters() {
@@ -1340,6 +1349,14 @@ document.addEventListener('click', async event => {
     }
     case 'more': { const previousCount = $('#feed-list').querySelectorAll('.paper-card').length; state.page++; updateFeed(); focusNewResults($('#feed-list'), previousCount); break; }
     case 'toggle-read': toggleRead(JSON.parse(target.dataset.readMark)); break;
+    case 'search-all-terms': {
+      state.search = target.dataset.query;
+      state.page = 1;
+      $('#search').value = state.search;
+      updateFeed();
+      if (!focusNewResults($('#feed-list'), 0)) $('#search').focus();
+      break;
+    }
     case 'reset-filters': {
       const resetFromResults = target.closest('#feed-list');
       resetReadingFilters();

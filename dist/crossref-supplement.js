@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.76';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.77';
 
 export const CROSSREF_DIRECTIONS = [['synthetic', 'synthetic biology'], ['metabolic', 'metabolic engineering'], ['microbial', 'biomanufacturing']];
 export const CROSSREF_ROWS = 20;

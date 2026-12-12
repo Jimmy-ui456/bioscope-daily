@@ -1,6 +1,6 @@
-import { isValidPaper } from './core.js?v=0.2.76';
-import { sharedLibraryPapers } from './backup.js?v=0.2.76';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.76';
+import { isValidPaper } from './core.js?v=0.2.77';
+import { sharedLibraryPapers } from './backup.js?v=0.2.77';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.77';
 
 function readableSharedLibrary(data) {
   return Array.isArray(data?.papers) && data.papers.length <= 500 && data.papers.every(isValidPaper);
