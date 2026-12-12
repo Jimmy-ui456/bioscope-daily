@@ -2,6 +2,340 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-12",
+      "kind": "public_daily",
+      "date": "2026-12-12",
+      "windowStart": "2026-12-06",
+      "createdAt": "2026-12-12T12:19:54.172Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1007/s00253-026-13998-5",
+          "title": "Mining rare actinomycetes for future medicines using omics and synthetic biology.",
+          "abstract": "Antimicrobial resistance coupled with the stagnation of the existing drug discovery paradigm highlights the critical need for the discovery of new bioactive molecules. While most of the past discoveries of natural products have been derived from species of the genus Streptomyces, the increasing frequency of re-isolation of previously known molecules has necessitated shifting the focus towards \"rare\" actinomycetes. These relatively underexplored taxa, often isolated from extreme and highly specialized ecological niches, constitute a largely unexplored source of unexploited biosynthetic potential. Accessing this biosynthetic potential, however, has been consistently difficult due to deep-seated cultivation bottlenecks and the broad invisibility of cryptic biosynthetic gene clusters (BGCs) under standard laboratory conditions. This review gives a complete survey of the technology paradigm shift that would be needed for the discovery of \"biosynthetic dark matter\" from rare actinomycetes. We focus on bioprospecting methods applied in previously unexplored environments and novel cultivation techniques that include approaches to bypass limitations imposed by culturing procedures (e.g., microfluidics/co-cultivation). As needs arise, we further describe how multi-omics approaches that encompass genomics, transcriptomics, and advanced bioinformatics can effectively identify and characterize new BGCs in a swift process. Importantly, we outline cutting-edge interventions in synthetic biology such as genome editing using CRISPR-Cas, and engineering of promoters, and an efficient heterologous expression chassis, which is crucial for reservicing dormant metabolic routes. This review serves as guide, closing the gap between fundamental ecological discoveries and molecular innovations to allow for the effective translation of the untapped genetic diversity from these rare actinomycetes into therapeutics and bioproducts. KEY POINTS: • Rare actinomycetes offer an untapped source of novel bioactive molecules. • Multi-omics and novel cultivation bypass classic biosynthetic bottlenecks. • Synthetic biology translates cryptic genetic diversity into new therapeutics.",
+          "authors": "El-Enain IMA, Hegazy GE.",
+          "journal": "Applied microbiology and biotechnology",
+          "doi": "10.1007/s00253-026-13998-5",
+          "pmid": "43164914",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43164914",
+          "url": "https://doi.org/10.1007/s00253-026-13998-5",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-11T06:45:02.920Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jnatprod.6c01162",
+          "title": "Sponge Holobionts as Producers of Bioactive Natural Products and Strategies for Overcoming Supply Issue.",
+          "abstract": "Marine sponges are among the richest sources of structurally diverse natural products with a wide range of biological activities. Increasing evidence suggests that marine sponge hosts and their associated microbial symbionts together contribute to their remarkable biosynthetic diversity. Identifying their biosynthetic origins have long been hampered by the large size of marine sponge genomes and also the inability to cultivate most sponge symbionts under laboratory culture conditions. Recent advances in sequencing technologies such as single-cell genomics and metagenome-assembled genome (MAG)-based approaches have enabled the identification of biosynthetic gene clusters (BGCs) and their origins, revealing an extraordinary reservoir of cryptic BGCs within sponge holobionts. In this review, we summarize the current approaches used to link sponge-derived natural products to their biosynthetic origins. We also outline the major supply challenges that have limited the pharmaceutical development of sponge-derived natural products and highlight the examples of how these challenges have been addressed for their sustainable production. Finally, we discuss future perspectives on integrating next-generation sequencing (NGS) and synthetic biology to unlock the biosynthetic potential of sponge microbiomes for the discovery and sustainable production of sponge-derived natural products with pharmaceutical potential.",
+          "authors": "Kim H, Kang HS.",
+          "journal": "Journal of natural products",
+          "doi": "10.1021/acs.jnatprod.6c01162",
+          "pmid": "43165751",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43165751",
+          "url": "https://doi.org/10.1021/acs.jnatprod.6c01162",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-11T06:45:02.920Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1038/s41565-026-02368-x",
+          "title": "Engineering life and matter with synthetic biology.",
+          "abstract": "",
+          "authors": "作者信息未提供",
+          "journal": "Nature nanotechnology",
+          "doi": "10.1038/s41565-026-02368-x",
+          "pmid": "43167379",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43167379",
+          "url": "https://doi.org/10.1038/s41565-026-02368-x",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-12T12:19:55.285Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "文献记录",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅题录",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1111/jipb.70473",
+          "title": "Rapid genome evolution and candidate genes associated with ephedrine biosynthesis in Ephedra monosperma.",
+          "abstract": "Gnetales, a unique clade of gymnosperms with a pivotal position in seed plant phylogeny, have nucleotide substitution dynamics similar to those of angiosperms, which deviates from the slow-evolving mode of the other gymnosperms. However, the genomic basis underlying this distinctive evolutionary trajectory remains poorly understood, largely due to the unavailability of a genome assembly of Ephedra, the earliest-diverging lineage within Gnetales. Here, we present a chromosome-level genome assembly of Ephedra monosperma. Phylogenomic analyses of both nuclear and plastid datasets consistently support the Gnepine hypothesis, placing Gnetales as sister to Pinaceae. Comparative genomic analyses reveal that Gnetales exhibit accelerated genome evolution characterized by extensive genome restructuring, reduced synteny retention, and lineage-specific changes in gene architecture compared with other gymnosperms. Across gymnosperms, reduced synteny retention is significantly associated with elevated substitution rates, suggesting a possible relationship between genome structural dynamics and molecular substitution rate variation. In parallel, Gnetales show lineage-specific remodeling of DNA replication, repair, and damage-response pathways, which may be associated with their distinctive genome evolutionary patterns. Furthermore, integrating transcriptomics, metabolomics, functions of homologous genes, and evolutionary analyses of gene families, we identified candidate genes potentially involved in ephedrine biosynthesis, including putative COR-like reductases that may participate in the key reduction step. Our study provides a comprehensive genomic resource for Gnetales and establishes a framework for investigating the evolution of gymnosperms, with significant implications for future biochemical studies and synthetic biology of ephedrine.",
+          "authors": "Li CR, Ran JH, Du HL, Yu Q, Wang XY, Tang YF, Zhao H, Jiao YN, Liang CZ, Wang XQ.",
+          "journal": "Journal of integrative plant biology",
+          "doi": "10.1111/jipb.70473",
+          "pmid": "43164435",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43164435",
+          "url": "https://doi.org/10.1111/jipb.70473",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-11T06:45:02.920Z",
+          "topics": [
+            "metabolic",
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/bab.70228",
+          "title": "Engineered Microbial Co-Cultures for Flavonoid Biosynthesis: Pathway Partitioning, Population Control, and Potential Application.",
+          "abstract": "Flavonoids are high-value plant polyphenols used in foods, pharmaceuticals, cosmetics, and functional materials, but plant extraction is constrained by low abundance, seasonal variability, and difficult purification. Engineered microbial production offers renewable carbon use and intracellular cofactor regeneration, although monocultures become increasingly burdened as pathways are extended to cytochrome P450-dependent hydroxylation, glycosylation, methylation, and anthocyanin formation. Microbial co-cultures distribute these functions among specialized strains and permit metabolic flux to be tuned through population composition. This critical scoping review evaluates direct flavonoid co-culture studies published through 2026 and distinguishes them from adjacent monoculture, cell-free, and prospective evidence. Quantitative advances include two-strain systems for flavanone and methylated-flavonoid production, a four-strain anthocyanin polyculture, a mutualistic consortium for genistein biosynthesis, dynamic quorum-sensing-based population control, and a modular platform capable of producing 12 flavonoids and 36 glycosides. The analysis identifies four conditions required for a defensible pathway partition: measurable intermediate transport, reduced intracellular burden, compatible module kinetics, and stable population control. Persistent limitations include incomplete transport data, plasmid and population instability, discontinuous strain-specific monitoring, scarce pilot-scale validation, and uncertain downstream and economic advantages. Mechanistic models, Bayesian optimization, soft sensors, and digital-twin concepts are evaluated according to the strength of available evidence. Co-culture should, therefore, be selected for complex products only when gains in yield, productivity, product selectivity, robustness, or recovery outweigh additional monitoring and scale-up costs.",
+          "authors": "Quyen PT, Thuan NH.",
+          "journal": "Biotechnology and applied biochemistry",
+          "doi": "10.1002/bab.70228",
+          "pmid": "43168120",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43168120",
+          "url": "https://doi.org/10.1002/bab.70228",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-12T12:20:10.359Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biortech.2026.136470",
+          "title": "Thermal proteome profiling guided enhanced menaquinone-7 production in Yarrowia lipolytica.",
+          "abstract": "Menaquinone-7 (MK-7), the most biologically active subtype of vitamin K2, possesses significant medical and healthcare value and has broad market potential. Cytotoxicity associated with metabolite biosynthesis represents a major bottleneck limiting the efficiency of microbial cell factories. Similar to other high-value metabolites, microbial MK-7 production is constrained by the toxicity of the substrate 1,4-dihydroxy-2-naphthoic acid (DHNA) and by pathway bottlenecks that are difficult to overcome via conventional metabolic engineering alone. To address these issues, this study systematically optimized the MK-7 biosynthetic pathway in Yarrowia lipolytica. Through screening and combinatorial optimization of heterologous pathway enzymes, enhancement of precursor supply, and integration of key toxicity-related targets identified by thermal proteome profiling (TPP), MK-7 was successfully synthesized via exogenous DHNA supplementation, and a maximum titer of 846.4 mg/L was achieved in fed-batch fermentation. Meanwhile, putative tyrosine-protein phosphatase (OCA1) was identified as a key target for enhancing DHNA tolerance, alleviating DHNA-induced cytotoxicity by mediating oxidative stress responses and cell cycle regulation, thereby providing an important molecular target for efficient MK-7 synthesis. This study provides a theoretical basis and technical support for efficient and cost-effective biosynthesis of MK-7.",
+          "authors": "Wang W, Liu S, Yang Y, Wu M, Liao W, Zhang L, Zhou J.",
+          "journal": "Bioresource technology",
+          "doi": "10.1016/j.biortech.2026.136470",
+          "pmid": "43166758",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43166758",
+          "url": "https://doi.org/10.1016/j.biortech.2026.136470",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-11T06:45:02.920Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109132",
+          "title": "From metabolic versatility to microbial chassis development: Engineering Rhodopseudomonas palustris for biotechnology.",
+          "abstract": "Rhodopseudomonas palustris is a metabolically versatile bacterium capable of switching between phototrophic and chemotrophic growth modes in response to environmental conditions. It can utilize diverse substrates, including carbohydrates, organic acids, alcohols, and lignin-derived aromatic compounds, providing opportunities for renewable-resource utilization and biomanufacturing. However, exploiting this metabolic flexibility for predictable production requires more than expanding its substrate range; it also requires coordinated control of gene expression, metabolic pathways, and cellular resource allocation. This review examines the metabolic basis of substrate utilization in R. palustris and evaluates how its physiological capabilities have been exploited for the biosynthesis of value-added products and environmental applications, including wastewater treatment, bioremediation, agriculture, and aquaculture. Particular attention is given to the engineering strategies underlying product biosynthesis, the genetic and genome-engineering tools available for strain construction, and emerging approaches for regulating gene expression and metabolic activity. The current limitations in genetic manipulation, metabolic control, and cultivation optimization are critically discussed. Finally, we highlight the need to integrate genetic engineering, quantitative metabolic analysis, and cultivation control to translate the native metabolic versatility of R. palustris into a more programmable and predictable microbial chassis for biomanufacturing.",
+          "authors": "Yang G, Ding S, Yi W, Leng A, Jiang Y, Xin F, Jiang W, Jiang M.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109132",
+          "pmid": "43166845",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43166845",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109132",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-11T06:45:02.920Z",
+          "topics": [
+            "microbial",
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.64898/2026.12.09.772503",
+          "title": "DuoSparse: Dual-agent-guided Sparse Multi-objective Optimization for Microbial Cell Factory Design",
+          "abstract": "Microbial cell factories produce specialty chemicals and can supply organic acids for metal recovery from industrial residues. Selecting sparse edit combinations that balance product secretion, growth and substrate use is challenging because of the large combinatorial search space and context-dependent intervention effects. Here, we present DuoSparse, a large-scale sparse multi-objective evolutionary algorithm guided by biological priors for strain design. We configured two agents based on a large language model: the Analyst combines tool-assisted retrieval from literature, databases and the host model with task-specific reasoning, while the Reviewer checks source-linked claims and assigns gene importance and confidence ratings. Frozen before optimization, these priors direct search effort towards higher-priority genes while keeping all model-supported editable genes eligible. An adapted evaluation module maps complete edit combinations to enzyme-use constraints and predicts phenotypes using enzyme-constrained genome-scale metabolic models. For 2-phenylethanol production from glucose in Saccharomyces cerevisiae, DuoSparse improved convergence and coverage of predicted metabolic trade-offs relative to the nondominated sorting genetic algorithm II (NSGA-II) and numerically prescored sparse methods, with 69.4% fewer edited genes on average than NSGA-II. Shuffling gene priorities reduced trade-off coverage and increased mean edit count. For citrate production from glycerol in Yarrowia lipolytica, DuoSparse more consistently identified designs combining high predicted secretion with few edits than numerically prescored sparse methods. Overall, DuoSparse advances evidence-guided sparse strain design across production tasks and provides a computational foundation for developing glycerol-derived bioleachants for rare-earth recovery and circular resource use.",
+          "authors": "Liao W, Wang L, Yan X.",
+          "journal": "预印本平台",
+          "doi": "10.64898/2026.12.09.772503",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1391013",
+          "url": "https://doi.org/10.64898/2026.12.09.772503",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-12T12:20:10.358Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.64898/2026.12.10.772892",
+          "title": "Valorizing biodiesel-derived crude glycerol through a thermoacidophilic archaeal cell factory",
+          "abstract": "Industrial side streams generated under harsh conditions may provide particularly suitable feedstocks for extremophilic cell factories. Here, we show that an acidic glycerol-rich stream from biodiesel processing supports high biomass formation and recombinant protein production in the thermoacidophilic archaeon Sulfolobus acidocaldarius after limited conditioning. Controlled repetitive-batch cultivation identified micronutrient availability as an important process parameter, with zinc availability contributing to growth limitation at high biomass concentrations. We further established a glycerol-responsive promoter that couples recombinant protein production directly to substrate utilization and demonstrated production of active archaeal enzymes β-galactosidase and trehalose glycosyltransferring synthase. Beyond recombinant proteins, the high biomass formation on glycerol provides a basis for valorizing distinctive archaeal products, including membrane-spanning tetraether lipids and valuable metabolites such as compatible solutes. Our findings link biodiesel side-stream valorization and thermoacidophilic archaeal biotechnology and illustrate how matching feedstock properties, extremophile physiology, process conditions, and distinctive products can open biotechnological opportunities complementary to established microbial cell factories.",
+          "authors": "Gliszczynska-Schroeder C, Rausch C, Kuschmierz L, Zhou X, Quehenberger J, Dueker M, Braesen C, Spadiut O, Siebers B.",
+          "journal": "预印本平台",
+          "doi": "10.64898/2026.12.10.772892",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1390888",
+          "url": "https://doi.org/10.64898/2026.12.10.772892",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-12T12:20:10.359Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/btpr.88579",
+          "title": "Linking process conditions to product quality: A predictive perfusion workflow for early CHO development.",
+          "abstract": "The increasing adoption of perfusion-based biomanufacturing process has created a need for scalable, predictive models that support both process intensification and cell line development. Scale-down models are traditionally established to facilitate process scale-up to manufacturing scale. In contrast, the objective of this work was to develop a low-volume scale-down perfusion model that reproduces process-development conditions and enables the early identification of clones best suited for perfusion manufacturing processes. To achieve this, a robust mock-perfusion scale-down model was developed using TubeSpin® operated in a mock-continuous mode without instrumental monitoring. Cell bleeding strategies were implemented to maintain controlled viable cell concentrations throughout culture, while multiple medium exchange strategies were evaluated to determine optimal cell-specific perfusion rates (CSPR). To assess the model's predictive capability, the optimized process was scaled up to a 10 L WAVE bioreactor where comparable cell growth and productivity profiles were observed between scales. Collectively, the results demonstrate that this low-volume perfusion model is an efficient strategy for accelerating perfusion process development while enabling early-stage clone selection under process-relevant culture conditions representative of those established for subsequent manufacturing-scale implementation.",
+          "authors": "Aurand LL, Aspinion P, Bernard P, Mahé A, Fagète S.",
+          "journal": "Biotechnology progress",
+          "doi": "10.1002/btpr.88579",
+          "pmid": "43168117",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43168117",
+          "url": "https://doi.org/10.1002/btpr.88579",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-12T12:20:10.359Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1007/s00253-026-13998-5",
+            "doi:10.1021/acs.jnatprod.6c01162",
+            "doi:10.1038/s41565-026-02368-x",
+            "doi:10.1111/jipb.70473"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1002/bab.70228",
+            "doi:10.1016/j.biortech.2026.136470",
+            "doi:10.1016/j.biotechadv.2026.109132"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.64898/2026.12.09.772503",
+            "doi:10.64898/2026.12.10.772892",
+            "doi:10.1002/btpr.88579"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-12T12:20:34.259Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48973423211"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 47,
+        "selectedCount": 10,
+        "sectionCount": 3
+      }
+    },
+    {
       "id": "public-daily-2026-12-11",
       "kind": "public_daily",
       "date": "2026-12-11",
@@ -4068,371 +4402,6 @@
         "inputCount": 427,
         "uniqueCount": 427,
         "candidateCount": 45,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-11-28",
-      "kind": "public_daily",
-      "date": "2026-11-28",
-      "windowStart": "2026-11-22",
-      "createdAt": "2026-11-28T04:44:47.884Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1016/j.cbpa.2026.102828",
-          "title": "Glycyl radical enzymes: Biocatalytic magicians of the anaerobic biosphere.",
-          "abstract": "Glycyl radical enzymes (GREs) use an O 2 -sensitive peptide-based glycyl radical to catalyse chemically challenging reactions in microorganisms. Since its discovery in pyruvate formate-lyase, characterization of an expanding repertoire of GREs has broadened our understanding of their catalytic mechanisms and functions in anaerobic metabolism. Characterized GREs generally act on abundant substrates including carbohydrates, nucleotides, amino acids, and lipid headgroups, as well as the organosulfonates and aromatic fermentation products derived from them, often connecting their products to central metabolism or energy conservation. In this Review, we highlight a selection of recently characterized GREs, with emphasis on their cellular and metabolic context, how their physiological roles track taxonomic distribution, the environmental and biological sources of their substrates, and their divergent catalytic mechanisms. Continued biochemical and computational studies are needed to discover additional GRE functions, elucidate GRE mechanisms, particularly how stereoelectronic effects fine-tune radical reactions, and develop synthetic biology applications that complement aerobic biocatalysis.",
-          "authors": "Zhang Y, Wei Y, Wang PH, Hu Y.",
-          "journal": "Current opinion in chemical biology",
-          "doi": "10.1016/j.cbpa.2026.102828",
-          "pmid": "43098081",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43098081",
-          "url": "https://doi.org/10.1016/j.cbpa.2026.102828",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.864Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.molp.2026.11.011",
-          "title": "Development of Rubus hirsutus as a woody-plant model system.",
-          "abstract": "Model systems for long-lived woody plants are urgently needed to accelerate research in plant, evolutionary, and synthetic biology. Ideal model systems should combine well-annotated genomes with robust, user-friendly transformation and genome-editing platforms, as well as efficient strategies for multigene pyramiding. Here, we established a model system based on the woody shrub hirsute raspberry (Rubus hirsutus). First, we de novo assembled two telomere-to-telomere (T2T) Rosoideae genomes. Transcriptomic and pan-genomic analyses revealed extensive gene-level and genome-level diversification within these Rosoideae genomes, underpinning remarkable phenotypic variation across hundreds of wild species and thousands of cultivars. We then developed a leaf-based, tissue-culture-free, antibiotic-free transformation method and an Agrobacterium rhizogenes-mediated gene editing approach for R. hirsutus. We used these methods to establish an efficient sequential transformation strategy for multigene pyramiding and also generated early-flowering transgenic lines of R. hirsutus. Using our newly designed system, we rapidly and stably transformed R. hirsutus with approximately 500 genes and functionally characterized a series of genes and regulatory networks. This de novo-designed, long-lived woody-plant model system, which was derived from phylogenetically close but taxonomically diverse lineages, should greatly accelerate the advancement of our fundamental knowledge and advance translational research in plants.",
-          "authors": "Liu H, Chen R, Zeng Z, Xu D, Wang L, Liu J, Zhang Y, Chen H, Liu Z, He Y, Liang M, Zhang T, Shang J, Zhao Q, Yuan YW, Ning G.",
-          "journal": "Molecular plant",
-          "doi": "10.1016/j.molp.2026.11.011",
-          "pmid": "43099931",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43099931",
-          "url": "https://doi.org/10.1016/j.molp.2026.11.011",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.864Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by-nc-nd",
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1080/07388551.2026.2756945",
-          "title": "Engineering live biotherapeutic products (eLBPs): modularization and systematic building strategies.",
-          "abstract": "The continued advancement of synthetic biology and related technologies has reinvigorated traditional probiotic therapies. Researchers can customize the bacterial chassis to construct eLBPs on demand. These can perform a variety of functions, including sensing and processing of disease signals, in situ production or targeted delivery of drugs, and long-term treatment of chronic diseases. The performance of these functions depends on the precise cooperation between the modules and the rational design of the genetic circuit. However, the mechanisms of some microbial-host interactions remain unclear, and modular design approaches are lacking. These problems have largely hindered the further development of eLBPs. Here, we review the current state of development of eLBPs and the problems encountered, followed by possible solutions and potential future research directions. The engineering components in eLBPs are categorized as: sensor module, signal processing module, delivery module, containment module, and colonization module. The modular construction strategy can facilitate the design of eLBPs and expedite their deployment in the diagnosis and treatment of diseases. Finally, we describe the design process of eLBPs based on modularization strategies, discuss the differences between this approach and the traditional drug development process, and provide an outlook on the future development and potential problems associated with this technology.",
-          "authors": "Yang X, Ye M, Wang F, Yang X, Gao X, Yu J, Liu W.",
-          "journal": "Critical reviews in biotechnology",
-          "doi": "10.1080/07388551.2026.2756945",
-          "pmid": "43098558",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43098558",
-          "url": "https://doi.org/10.1080/07388551.2026.2756945",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.864Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.64898/2026.11.24.768839",
-          "title": "Uncovering mechanisms of cell-free protein synthesis using tailored coarse-grained models",
-          "abstract": "Cell-free protein synthesis has revolutionised molecular biology research, and it continues to be a fundamental methodology in synthetic biology today. Yet, many of its mechanistic principles remain poorly understood, limiting our ability to predict reaction behaviour. In this work, we introduce a pipeline for uncovering these principles that combines computational models with experimental validation in a design-build-test-learn cycle. First, we develop a coarse-grained ordinary differential equation model describing key processes in the reaction. Next, we adapt the model to predict system behaviour under competing mechanistic hypotheses and compare model predictions to our experimental data from batch reactions using Escherichia coli extract. Our data and analysis indicate that gene length determines the rate-limiting step in transcription; it identifies transcription/translation-independent depletion of chemical energy as the primary cause for reaction termination; and finally it highlights translation as the most variable process between batches of cellular extract. Together, these results point to strategies for improving the yield and reproducibility of cell-free protein synthesis, and provide a framework for rational, model-guided design of cell-free systems.",
-          "authors": "Wagner CS, Laohakunakorn N, Weisse AY.",
-          "journal": "预印本平台",
-          "doi": "10.64898/2026.11.24.768839",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1379169",
-          "url": "https://doi.org/10.64898/2026.11.24.768839",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-27T05:04:30.199Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s11274-026-05430-x",
-          "title": "Adaptive laboratory evolution expands microbial substrate utilization for sustainable bioconversion: from conventional sugars to C1 feedstocks.",
-          "abstract": "Adaptive laboratory evolution (ALE) leverages natural selection to enhance microbial substrate utilization. The review summarizes ALE advances across conventional sugars (glucose, xylose, fructose), challenging feedstocks (glycerol, galactose, lignocellulosic biomass), and C1 and other non-traditional substrates (CO₂, methanol, acetic acid, formic acid). Comparative studies show that ALE primarily targets substrate uptake, cofactor balance, and toxicity tolerance, while its efficacy is substantially enhanced by combining metabolic engineering with biosensor-based selection. However, ALE faces several limitations, including lengthy timelines, unintended mutations, scale-up challenges regarding genetic stability, and unpredictable adaptive pathways. Future progress will be driven by advances in prediction through multi-omics data and machine learning, in automation via biosensors and microfluidic platforms, and in integration through synthetic consortia, all aiming to overcome these bottlenecks. Overall, ALE shows significant promise for constructing efficient and sustainable microbial cell factories.",
-          "authors": "Ding LM, Xie ZY, Zhu MY, Duan XY, Yang XN, Tian Y, Lu XY, Sun XM, Liu HH.",
-          "journal": "World journal of microbiology & biotechnology",
-          "doi": "10.1007/s11274-026-05430-x",
-          "pmid": "43097292",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43097292",
-          "url": "https://doi.org/10.1007/s11274-026-05430-x",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.799Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1080/07388551.2026.2758737",
-          "title": "RNA manipulation for synthetic biology: from molecular tools to programmable cellular systems.",
-          "abstract": "Beyond traditional transcriptional regulation, synthetic biology is increasingly turning its focus to the direct manipulation of RNA molecules, leveraging RNA stability, localization, translation, and processing to impose dynamic, reversible, and resource-efficient control over gene expression. This review presents a comprehensive overview of the evolving RNA manipulation toolkit, ranging from fundamental molecular tools to sophisticated and programmable cellular systems. We categorize existing strategies into two primary paradigms: RNA-centric approaches (e.g., synthetic riboregulators) and protein-coupled systems (e.g., RNA-binding proteins and CRISPR-Cas effectors). A central theme of this review is the integration of these tools with functional modules, such as translation control mechanisms, RNA modification enzymes, and synthetic biomolecular condensates, to construct higher-order cellular systems capable of precise spatiotemporal regulation. We discuss the significant potential of these programmable RNA systems in circuit design, metabolic engineering, and RNA modification. Additionally, we critically evaluate challenges related to specificity, orthogonality, and host compatibility, and propose future directions focused on multiplexed RNA circuit design, modular standardization, and the development of closed-loop control architectures. This review aims to highlight the emerging utility of RNA manipulation tools and their integration into synthetic biology frameworks.",
-          "authors": "Ke J, Chen M, Gao Y, Cao Y, Wan L, Zhang W, Mu W.",
-          "journal": "Critical reviews in biotechnology",
-          "doi": "10.1080/07388551.2026.2758737",
-          "pmid": "43098556",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43098556",
-          "url": "https://doi.org/10.1080/07388551.2026.2758737",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.798Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.21203/rs.3.rs-11725472/v1",
-          "title": "Spatial-temporally decoupled multi-strain cascade coupled with auxiliary cofactor regeneration for benzylamine bioproduction in Escherichia coli",
-          "abstract": "Abstract Benzylamine is an important intermediate in the pharmaceutical and chemical industries. To address the environmental and efficiency limitations of traditional chemical synthesis, this study developed an cell factory for the de novo biosynthesis of benzylamine. A four-step heterologous enzyme cascade pathway was designed in the host, featuring phenylpyruvate (PPA) as the pivotal node. To reinforce the precursor supply, carbon flux was redirected by reshaping the central carbon metabolism and the shikimate pathway, while a precursor recovery loop was established via the introduction of an L-amino acid deaminase (LAAD) to minimize intermediate diversion. An alanine and NADH co-regeneration module coupling alanine dehydrogenase and formate dehydrogenase was introduced to shift the unfavorable equilibrium of the PLP-dependent transamination step by removing inhibitory pyruvate and regenerating the amino donor L-alanine. Furthermore, to resolve the physiological oxygen conflict between the aerobic upstream pathway and the downstream transamination operated under sealed conditions, as well as the high volatility of the intermediate benzaldehyde, a multi-strain cascade (MSC) strategy was employed to separate the upstream oxidation and downstream transamination stages. Coupled with high-cell-density resuspension and process optimization, a benzylamine titer of 3.63 mM was achieved from glucose as the primary carbon source without exogenous feeding of aromatic precursors. This study reports the de novo biosynthesis of benzylamine via a multi-strain cascade, and the developed modular assembly, auxiliary substrate regeneration, and process decoupling strategies provide valuable metabolic engineering references for the sustainable biomanufacturing of aromatic amines.",
-          "authors": "Yin J, Xu Q, Wang C, Wang J, An Y, Gao H.",
-          "journal": "预印本平台",
-          "doi": "10.21203/rs.3.rs-11725472/v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1379040",
-          "url": "https://doi.org/10.21203/rs.3.rs-11725472/v1",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-27T05:04:10.535Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s12010-026-05990-6",
-          "title": "Bacterial Valorization of Poultry Feather Waste: Keratinolytic Mechanisms, Bioprocesses, and Biotechnological Products.",
-          "abstract": "Poultry feather waste is a major keratin-rich residue whose recalcitrant β-keratin structure limits its efficient biological utilization. Bacterial biodegradation offers an alternative to conventional feather disposal by converting keratin into soluble peptides, amino acids, and other potentially useful bioproducts. This critical review synthesizes current evidence on bacterial feather valorization and identifies the microbial and process factors that determine degradation efficiency. Comparative analysis indicates that keratin degradation is not governed by keratinase activity alone but by the coordinated action of extracellular keratinases and accessory proteases, disulfide-bond reduction, sulfur metabolism, nutrient transport, and cellular responses to keratin-derived substrates. Bacillus and related keratinolytic bacteria remain the most extensively investigated groups, whereas performance across reported strains varies substantially with substrate characteristics, inoculum, pH, temperature, cultivation mode, and process duration, limiting direct comparison among studies. The review further identifies a recurrent gap between high laboratory scale feather degradation and reproducible bioprocess performance, particularly regarding process standardization, enzyme stability, product composition, and scale-up. Available evidence suggests that controlled microbial consortia, genome- and transcriptome-guided strain selection, metabolic engineering, and integrated bioprocess optimization could improve conversion efficiency and product consistency. The resulting feather hydrolysates have demonstrated potential as sources of bioactive peptides, nitrogen-rich agricultural inputs, feed-related products, and other biomaterials, although application-specific validation and product standardization remain insufficient. Overall, the review proposes a mechanistic view of bacterial feather valorization in which microbial physiology, keratinolytic pathways, and process engineering must be integrated to achieve reliable conversion of feather waste into defined biotechnological products.",
-          "authors": "Dubey N, Singhvi K, Sharma A, Chandra S.",
-          "journal": "Applied biochemistry and biotechnology",
-          "doi": "10.1007/s12010-026-05990-6",
-          "pmid": "43097307",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43097307",
-          "url": "https://doi.org/10.1007/s12010-026-05990-6",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.799Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1039/d6cc01792d",
-          "title": "Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.",
-          "abstract": "Over the next few decades, there is a compelling need to build a new sustainable energy infrastructure to replace the fossil fuel system that we have relied on since the 1700s. This infrastructure must not only replace what exists but also far exceed its capabilities, delivering more power to more people to meet the growing demands from both developing and advanced economies. But how do we increase energy use without harming the Earth? Biology drives the Earth's geochemical cycles, operating with far greater elemental and energy fluxes than all of human civilization. This suggests that synthetic biology could solve at least some of our environmental problems while providing access to much greater energy. However, leveraging biology remains a formidable challenge, in part because we do not yet understand nearly enough about the basic science underlying the biological systems that bring the most unusual and useful capabilities to sustainability and energy. This challenge is not unique to biology and sustainability - groundbreaking technologies of the past have required not only curiosity-driven basic research but also use-inspired basic research. Over the past decade, our lab has discovered new basic science needed to build synthetic biology technologies and established itself as a leader in sustainability and synthetic biology. This review summarizes breakthroughs from our lab over the past decade in three key areas: biomining, electrically driven metabolism, and hyper-engineerable microbes.",
-          "authors": "Vengerova G, Barstow B.",
-          "journal": "Chemical communications (Cambridge, England)",
-          "doi": "10.1039/d6cc01792d",
-          "pmid": "43006193",
-          "pmcid": "PMC13752747",
-          "source": "MED",
-          "sourceId": "43006193",
-          "url": "https://doi.org/10.1039/d6cc01792d",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-13T03:25:54.797Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by",
-          "version": null,
-          "collection": "Europe PMC",
-          "enrichment": {
-            "titleZh": "合成生物学以实现可持续的丰裕：生物采矿、电微生物生产和超可工程化微生物。",
-            "abstractZh": "在接下来的几十年里，迫切需要建立一种新的可持续能源基础设施，以取代自17世纪以来我们依赖的化石燃料系统。这种基础设施不仅要取代现有的系统，还要远远超越其能力，为更多人提供更大的电力，以满足发达国家和发展中国家不断增长的需求。但是，我们如何在不对地球造成伤害的情况下增加能源使用呢？生物学驱动着地球的地球化学循环，其元素和能量通量远超整个人类文明。这表明合成生物学可以解决我们的一些环境问题，同时提供获取更大能量的途径。然而，利用生物学仍然是一个巨大的挑战，部分原因是我们对于带来最独特和有用可持续性/能源能力的生物系统背后的基础科学了解得还不够。这一挑战并非生物学和可持续发展所独有——过去的突破性技术不仅需要好奇心驱动的基础研究，还需要应用启发的基础研究。在过去十年中，我们的实验室发现了构建合成生物学技术所需的新基础科学，并确立了自己在可持续发展和合成生物学领域的领先地位。本综述总结了我们在过去十年中在三个关键领域取得的突破：生物采矿、电驱动代谢和超可工程化微生物。",
-            "question": null,
-            "methods": null,
-            "findings": null,
-            "limitations": [],
-            "sourceTitle": "Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.",
-            "sourceAbstract": "Over the next few decades, there is a compelling need to build a new sustainable energy infrastructure to replace the fossil fuel system that we have relied on since the 1700s. This infrastructure must not only replace what exists but also far exceed its capabilities, delivering more power to more people to meet the growing demands from both developing and advanced economies. But how do we increase energy use without harming the Earth? Biology drives the Earth's geochemical cycles, operating with far greater elemental and energy fluxes than all of human civilization. This suggests that synthetic biology could solve at least some of our environmental problems while providing access to much greater energy. However, leveraging biology remains a formidable challenge, in part because we do not yet understand nearly enough about the basic science underlying the biological systems that bring the most unusual and useful capabilities to sustainability and energy. This challenge is not unique to biology and sustainability - groundbreaking technologies of the past have required not only curiosity-driven basic research but also use-inspired basic research. Over the past decade, our lab has discovered new basic science needed to build synthetic biology technologies and established itself as a leader in sustainability and synthetic biology. This review summarizes breakthroughs from our lab over the past decade in three key areas: biomining, electrically driven metabolism, and hyper-engineerable microbes.",
-            "sourceFingerprint": "7afaaa4d-1633",
-            "origin": "model",
-            "model": "qwen3.7-flash",
-            "promptVersion": "bioscope-zh-interpret-v2",
-            "createdAt": "2026-11-14T07:49:26.240Z",
-            "reviewed": false,
-            "scope": "abstract_only",
-            "modelUsage": {
-              "inputTokens": 722,
-              "outputTokens": 476,
-              "totalTokens": 1198,
-              "cachedInputTokens": 0
-            },
-            "terminologyVersion": "bioscope-bio-glossary-v1",
-            "analysisStatus": "translation_only",
-            "analysisFailureCode": "invalid_evidence"
-          }
-        },
-        {
-          "id": "doi:10.1186/s40694-026-00230-2",
-          "title": "A synthetic biology tool that utilizes β-estradiol to enable tight and tunable gene expression in aspergilli with a wide dynamic range.",
-          "abstract": "Background Owing to their high protein secretion capacity and low cultivation costs, filamentous fungi, including Aspergillus oryzae, are widely used for the bioproduction of valuable compounds. To date, molecular biology tools for basic biology and biotechnology have been developed for filamentous fungi; however, many of these methods have relied on regulatory systems dependent on the host cell's metabolism. For a more accurate understanding of biological processes and the precise design of bioproduction, there is a need for tunable, metabolism-independent gene expression control systems. Results A versatile drug-inducible gene expression system was established for filamentous fungi. The artificial transcription factor XEV consists of the LexA DNA-binding domain from Escherichia coli, the ligand-binding domain of the human estrogen receptor, and the VP16 activation domain. XEV was introduced into A. oryzae to express genes downstream of the synthetic promoter containing four lexO repeat sequences and the CYC1 core promoter. Under the control of the synthetic promoter, the β-glucuronidase reporter gene uidA showed strict β-estradiol-dependent induction with no detectable expression under basal conditions. Notably, induction levels were similar to those from the strong endogenous α-amylase gene promoter, whereas expression remained unaffected by the major carbon sources. The transcription factor AmyR is a master regulator of amylolytic genes and was expressed in this system. Consequently, β-estradiol-dependent regulation of AmyR led to a dose-dependent increase in the production of multiple amylolytic enzymes, suggesting that the XEV system can precisely regulate the targeted gene network. Furthermore, by expressing XEV under an enhanced promoter, the overall induction level increased along with gene expression at low inducer concentrations. In addition, replacing the CYC1 core promoter downstream of lexO with a potent core promoter derived from A. oryzae further enhanced the induction level. This system also functioned in Aspergillus nidulans, suggesting that it could be applied to other species as well. Conclusions This study established an inducible expression platform that offers low leakage, tunable induction, and a wide dynamic range. This provides a highly useful tool for synthetic biology and industrial applications in filamentous fungi.",
-          "authors": "Yokoyama M, Sagara S, Shintani T, Takebayashi H, Gomi K, Shintani T.",
-          "journal": "Fungal biology and biotechnology",
-          "doi": "10.1186/s40694-026-00230-2",
-          "pmid": "43099678",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43099678",
-          "url": "https://doi.org/10.1186/s40694-026-00230-2",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.864Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by-nc-nd",
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1016/j.cbpa.2026.102828",
-            "doi:10.1016/j.molp.2026.11.011",
-            "doi:10.1080/07388551.2026.2756945",
-            "doi:10.64898/2026.11.24.768839"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1007/s11274-026-05430-x",
-            "doi:10.1080/07388551.2026.2758737",
-            "doi:10.21203/rs.3.rs-11725472/v1"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1007/s12010-026-05990-6",
-            "doi:10.1039/d6cc01792d",
-            "doi:10.1186/s40694-026-00230-2"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-11-28T04:46:06.181Z",
-      "sourceCollection": {
-        "status": "partial",
-        "failedTopics": [
-          "代谢工程",
-          "微生物制造"
-        ],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46108939288"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 423,
-        "uniqueCount": 423,
-        "candidateCount": 43,
         "selectedCount": 10,
         "sectionCount": 3
       }

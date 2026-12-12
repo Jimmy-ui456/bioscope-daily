@@ -1,8 +1,60 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-11T12:02:44.898Z",
+  "fetchedAt": "2026-12-12T12:20:34.259Z",
   "papers": [
+    {
+      "id": "doi:10.64898/2026.12.09.772503",
+      "title": "DuoSparse: Dual-agent-guided Sparse Multi-objective Optimization for Microbial Cell Factory Design",
+      "abstract": "Microbial cell factories produce specialty chemicals and can supply organic acids for metal recovery from industrial residues. Selecting sparse edit combinations that balance product secretion, growth and substrate use is challenging because of the large combinatorial search space and context-dependent intervention effects. Here, we present DuoSparse, a large-scale sparse multi-objective evolutionary algorithm guided by biological priors for strain design. We configured two agents based on a large language model: the Analyst combines tool-assisted retrieval from literature, databases and the host model with task-specific reasoning, while the Reviewer checks source-linked claims and assigns gene importance and confidence ratings. Frozen before optimization, these priors direct search effort towards higher-priority genes while keeping all model-supported editable genes eligible. An adapted evaluation module maps complete edit combinations to enzyme-use constraints and predicts phenotypes using enzyme-constrained genome-scale metabolic models. For 2-phenylethanol production from glucose in Saccharomyces cerevisiae, DuoSparse improved convergence and coverage of predicted metabolic trade-offs relative to the nondominated sorting genetic algorithm II (NSGA-II) and numerically prescored sparse methods, with 69.4% fewer edited genes on average than NSGA-II. Shuffling gene priorities reduced trade-off coverage and increased mean edit count. For citrate production from glycerol in Yarrowia lipolytica, DuoSparse more consistently identified designs combining high predicted secretion with few edits than numerically prescored sparse methods. Overall, DuoSparse advances evidence-guided sparse strain design across production tasks and provides a computational foundation for developing glycerol-derived bioleachants for rare-earth recovery and circular resource use.",
+      "authors": "Liao W, Wang L, Yan X.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.09.772503",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1391013",
+      "url": "https://doi.org/10.64898/2026.12.09.772503",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-12T12:20:10.358Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.12.10.772892",
+      "title": "Valorizing biodiesel-derived crude glycerol through a thermoacidophilic archaeal cell factory",
+      "abstract": "Industrial side streams generated under harsh conditions may provide particularly suitable feedstocks for extremophilic cell factories. Here, we show that an acidic glycerol-rich stream from biodiesel processing supports high biomass formation and recombinant protein production in the thermoacidophilic archaeon Sulfolobus acidocaldarius after limited conditioning. Controlled repetitive-batch cultivation identified micronutrient availability as an important process parameter, with zinc availability contributing to growth limitation at high biomass concentrations. We further established a glycerol-responsive promoter that couples recombinant protein production directly to substrate utilization and demonstrated production of active archaeal enzymes β-galactosidase and trehalose glycosyltransferring synthase. Beyond recombinant proteins, the high biomass formation on glycerol provides a basis for valorizing distinctive archaeal products, including membrane-spanning tetraether lipids and valuable metabolites such as compatible solutes. Our findings link biodiesel side-stream valorization and thermoacidophilic archaeal biotechnology and illustrate how matching feedstock properties, extremophile physiology, process conditions, and distinctive products can open biotechnological opportunities complementary to established microbial cell factories.",
+      "authors": "Gliszczynska-Schroeder C, Rausch C, Kuschmierz L, Zhou X, Quehenberger J, Dueker M, Braesen C, Spadiut O, Siebers B.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.10.772892",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1390888",
+      "url": "https://doi.org/10.64898/2026.12.10.772892",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-12T12:20:10.359Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.64898/2026.12.08.772173",
       "title": "Boil-sterilizable robust miniprotein condensates programmed by orthogonal interactions for intracellular delivery",
@@ -83,10 +135,63 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1002/bab.70228",
+      "title": "Engineered Microbial Co-Cultures for Flavonoid Biosynthesis: Pathway Partitioning, Population Control, and Potential Application.",
+      "abstract": "Flavonoids are high-value plant polyphenols used in foods, pharmaceuticals, cosmetics, and functional materials, but plant extraction is constrained by low abundance, seasonal variability, and difficult purification. Engineered microbial production offers renewable carbon use and intracellular cofactor regeneration, although monocultures become increasingly burdened as pathways are extended to cytochrome P450-dependent hydroxylation, glycosylation, methylation, and anthocyanin formation. Microbial co-cultures distribute these functions among specialized strains and permit metabolic flux to be tuned through population composition. This critical scoping review evaluates direct flavonoid co-culture studies published through 2026 and distinguishes them from adjacent monoculture, cell-free, and prospective evidence. Quantitative advances include two-strain systems for flavanone and methylated-flavonoid production, a four-strain anthocyanin polyculture, a mutualistic consortium for genistein biosynthesis, dynamic quorum-sensing-based population control, and a modular platform capable of producing 12 flavonoids and 36 glycosides. The analysis identifies four conditions required for a defensible pathway partition: measurable intermediate transport, reduced intracellular burden, compatible module kinetics, and stable population control. Persistent limitations include incomplete transport data, plasmid and population instability, discontinuous strain-specific monitoring, scarce pilot-scale validation, and uncertain downstream and economic advantages. Mechanistic models, Bayesian optimization, soft sensors, and digital-twin concepts are evaluated according to the strength of available evidence. Co-culture should, therefore, be selected for complex products only when gains in yield, productivity, product selectivity, robustness, or recovery outweigh additional monitoring and scale-up costs.",
+      "authors": "Quyen PT, Thuan NH.",
+      "journal": "Biotechnology and applied biochemistry",
+      "doi": "10.1002/bab.70228",
+      "pmid": "43168120",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43168120",
+      "url": "https://doi.org/10.1002/bab.70228",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-12T12:20:10.359Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1038/s41565-026-02368-x",
+      "title": "Engineering life and matter with synthetic biology.",
+      "abstract": "",
+      "authors": "作者信息未提供",
+      "journal": "Nature nanotechnology",
+      "doi": "10.1038/s41565-026-02368-x",
+      "pmid": "43167379",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43167379",
+      "url": "https://doi.org/10.1038/s41565-026-02368-x",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-12T12:19:55.285Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "文献记录",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.biotechadv.2026.109132",
       "title": "From metabolic versatility to microbial chassis development: Engineering Rhodopseudomonas palustris for biotechnology.",
-      "abstract": "",
-      "authors": "Yang G, Ding S, Yi W, Leng A, Jiang Y, Xin F, Jiang W, Jiang M",
+      "abstract": "Rhodopseudomonas palustris is a metabolically versatile bacterium capable of switching between phototrophic and chemotrophic growth modes in response to environmental conditions. It can utilize diverse substrates, including carbohydrates, organic acids, alcohols, and lignin-derived aromatic compounds, providing opportunities for renewable-resource utilization and biomanufacturing. However, exploiting this metabolic flexibility for predictable production requires more than expanding its substrate range; it also requires coordinated control of gene expression, metabolic pathways, and cellular resource allocation. This review examines the metabolic basis of substrate utilization in R. palustris and evaluates how its physiological capabilities have been exploited for the biosynthesis of value-added products and environmental applications, including wastewater treatment, bioremediation, agriculture, and aquaculture. Particular attention is given to the engineering strategies underlying product biosynthesis, the genetic and genome-engineering tools available for strain construction, and emerging approaches for regulating gene expression and metabolic activity. The current limitations in genetic manipulation, metabolic control, and cultivation optimization are critically discussed. Finally, we highlight the need to integrate genetic engineering, quantitative metabolic analysis, and cultivation control to translate the native metabolic versatility of R. palustris into a more programmable and predictable microbial chassis for biomanufacturing.",
+      "authors": "Yang G, Ding S, Yi W, Leng A, Jiang Y, Xin F, Jiang W, Jiang M.",
       "journal": "Biotechnology advances",
       "doi": "10.1016/j.biotechadv.2026.109132",
       "pmid": "43166845",
@@ -104,10 +209,10 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1128/aem.01833-26",
@@ -125,6 +230,32 @@
       "discoveredAt": "2026-12-11T06:45:02.920Z",
       "topics": [
         "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/btpr.88579",
+      "title": "Linking process conditions to product quality: A predictive perfusion workflow for early CHO development.",
+      "abstract": "The increasing adoption of perfusion-based biomanufacturing process has created a need for scalable, predictive models that support both process intensification and cell line development. Scale-down models are traditionally established to facilitate process scale-up to manufacturing scale. In contrast, the objective of this work was to develop a low-volume scale-down perfusion model that reproduces process-development conditions and enables the early identification of clones best suited for perfusion manufacturing processes. To achieve this, a robust mock-perfusion scale-down model was developed using TubeSpin® operated in a mock-continuous mode without instrumental monitoring. Cell bleeding strategies were implemented to maintain controlled viable cell concentrations throughout culture, while multiple medium exchange strategies were evaluated to determine optimal cell-specific perfusion rates (CSPR). To assess the model's predictive capability, the optimized process was scaled up to a 10 L WAVE bioreactor where comparable cell growth and productivity profiles were observed between scales. Collectively, the results demonstrate that this low-volume perfusion model is an efficient strategy for accelerating perfusion process development while enabling early-stage clone selection under process-relevant culture conditions representative of those established for subsequent manufacturing-scale implementation.",
+      "authors": "Aurand LL, Aspinion P, Bernard P, Mahé A, Fagète S.",
+      "journal": "Biotechnology progress",
+      "doi": "10.1002/btpr.88579",
+      "pmid": "43168117",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43168117",
+      "url": "https://doi.org/10.1002/btpr.88579",
+      "publishedAt": "2026-12-10",
+      "discoveredAt": "2026-12-12T12:20:10.359Z",
+      "topics": [
         "microbial"
       ],
       "type": "期刊论文",
@@ -165,8 +296,8 @@
     {
       "id": "doi:10.1016/j.jbiosc.2026.11.008",
       "title": "Metabolic engineering of Photobacterium sp. LN01 for high-titer poly(3-hydroxybutyrate-co-4-hydroxybutyrate) production from sucrose and glycerol.",
-      "abstract": "",
-      "authors": "Huo K, Li ZJ",
+      "abstract": "Poly(3-hydroxybutyrate-co-4-hydroxybutyrate) (P3HB4HB) is a valuable bioplastic, yet its industrial production is limited by reliance on costly 4-hydroxybutyrate (4HB) precursors. Here, we engineered the halophilic Photobacterium sp. LN01 for de novo P3HB4HB synthesis from sucrose or glycerol without exogenous 4HB analogs. We constructed a convergent pathway by introducing a sucD-4hbD module, deleting three native succinate-semialdehyde dehydrogenase genes (gabD1-3) to reduce competing precursor consumption, and integrating 2-oxoglutarate decarboxylase (ogdA) as an alternative route for succinate semialdehyde formation. Among the chromosomal configurations evaluated, strain A3hO showed the greatest 4HB incorporation while retaining high polymer accumulation. During 48 h of sucrose fed-batch fermentation in a 15-L bioreactor, A3hO accumulated 111.01 g/L P3HB4HB containing 9.50 mol% 4HB. This combination of pathway and process engineering establishes Photobacterium sp. LN01 as an efficient chassis for high-titer, 4HB-analog-free P3HB4HB biomanufacturing.",
+      "authors": "Huo K, Li ZJ.",
       "journal": "Journal of bioscience and bioengineering",
       "doi": "10.1016/j.jbiosc.2026.11.008",
       "pmid": "43167156",
@@ -184,16 +315,16 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1007/s00253-026-13998-5",
       "title": "Mining rare actinomycetes for future medicines using omics and synthetic biology.",
-      "abstract": "",
-      "authors": "El-Enain IMA, Hegazy GE",
+      "abstract": "Antimicrobial resistance coupled with the stagnation of the existing drug discovery paradigm highlights the critical need for the discovery of new bioactive molecules. While most of the past discoveries of natural products have been derived from species of the genus Streptomyces, the increasing frequency of re-isolation of previously known molecules has necessitated shifting the focus towards \"rare\" actinomycetes. These relatively underexplored taxa, often isolated from extreme and highly specialized ecological niches, constitute a largely unexplored source of unexploited biosynthetic potential. Accessing this biosynthetic potential, however, has been consistently difficult due to deep-seated cultivation bottlenecks and the broad invisibility of cryptic biosynthetic gene clusters (BGCs) under standard laboratory conditions. This review gives a complete survey of the technology paradigm shift that would be needed for the discovery of \"biosynthetic dark matter\" from rare actinomycetes. We focus on bioprospecting methods applied in previously unexplored environments and novel cultivation techniques that include approaches to bypass limitations imposed by culturing procedures (e.g., microfluidics/co-cultivation). As needs arise, we further describe how multi-omics approaches that encompass genomics, transcriptomics, and advanced bioinformatics can effectively identify and characterize new BGCs in a swift process. Importantly, we outline cutting-edge interventions in synthetic biology such as genome editing using CRISPR-Cas, and engineering of promoters, and an efficient heterologous expression chassis, which is crucial for reservicing dormant metabolic routes. This review serves as guide, closing the gap between fundamental ecological discoveries and molecular innovations to allow for the effective translation of the untapped genetic diversity from these rare actinomycetes into therapeutics and bioproducts. KEY POINTS: • Rare actinomycetes offer an untapped source of novel bioactive molecules. • Multi-omics and novel cultivation bypass classic biosynthetic bottlenecks. • Synthetic biology translates cryptic genetic diversity into new therapeutics.",
+      "authors": "El-Enain IMA, Hegazy GE.",
       "journal": "Applied microbiology and biotechnology",
       "doi": "10.1007/s00253-026-13998-5",
       "pmid": "43164914",
@@ -204,22 +335,23 @@
       "publishedAt": "2026-12-10",
       "discoveredAt": "2026-12-11T06:45:02.920Z",
       "topics": [
-        "synthetic"
+        "synthetic",
+        "microbial"
       ],
       "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1016/j.yexmp.2026.105117",
       "title": "Natural bioactive components, antitumor activity and molecular mechanisms of Asparagus (Asparagus officinalis L.): An update.",
-      "abstract": "",
-      "authors": "Zhou J, Ma Y, Jing B, Zhao Q, Qin Q, Zhang M, Yang N, Sun D, Ren Z, Dong Q, Wang Y, Ouyang Q",
+      "abstract": "Asparagus is an edible and medicinal plant widely cultivated and consumed worldwide. Its tender spears and processing by-products are rich in various bioactive components including polysaccharides, steroidal saponins, flavonoids, sulfur-containing amino acids and trace elements. In recent years, numerous in vitro and in vivo experimental studies have demonstrated that active components of asparagus exert prominent anti-proliferative, pro-apoptotic and anti-metastatic effects against multiple malignant tumors. The involved molecular mechanisms cover activation of the mitochondrial apoptotic pathway, enhancement of death receptor signaling, cell cycle arrest, inhibition of pro-survival pathways including PI3K/Akt/mTOR and NF-κB, bidirectional regulation of MAPK signaling, and reversal of immunosuppressive states in the tumor microenvironment. ‌Using a unified four-dimensional analytical framework of \"component-target-pathway-efficacy\", this review systematically summarizes the chemical characteristics and structure-activity relationships of major active components such as ASP, steroidal saponins and flavonoids based on landmark mechanistic studies, compares their differentiated anti-proliferative spectra against tumor cells derived from different tissues, and deeply dissects the progressive molecular mechanism network at three levels: \"apoptosis induction - cell cycle arrest - signaling pathway intervention\". It also focuses on the \"immuno-chemotherapy\" synergistic mode between immune activation mediated by ASP and direct cytotoxicity of steroidal saponins, as well as its application potential in chemotherapy sensitization and multidrug resistance reversal. Meanwhile, this paper critically examines key bottlenecks in current research, including abundant in vitro evidence but insufficient in vivo validation, poor oral bioavailability and lack of standardized active components. Special emphasis is placed on inherent limitations of network-pharmacology and molecular-docking predictions. It also discusses the promise of nano-delivery systems, gut microbiota metabolic engineering and multi-omics-driven precision medication strategies in advancing the clinical translation of asparagus active components from laboratory to clinical practice.",
+      "authors": "Zhou J, Ma Y, Jing B, Zhao Q, Qin Q, Zhang M, Yang N, Sun D, Ren Z, Dong Q, Wang Y, Ouyang Q.",
       "journal": "Experimental and molecular pathology",
       "doi": "10.1016/j.yexmp.2026.105117",
       "pmid": "43166458",
@@ -236,10 +368,10 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
-      "license": null,
+      "readingScope": "仅摘要",
+      "license": "cc by",
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.64898/2026.12.07.771820",
@@ -297,8 +429,8 @@
     {
       "id": "doi:10.1021/acs.jnatprod.6c01162",
       "title": "Sponge Holobionts as Producers of Bioactive Natural Products and Strategies for Overcoming Supply Issue.",
-      "abstract": "",
-      "authors": "Kim H, Kang HS",
+      "abstract": "Marine sponges are among the richest sources of structurally diverse natural products with a wide range of biological activities. Increasing evidence suggests that marine sponge hosts and their associated microbial symbionts together contribute to their remarkable biosynthetic diversity. Identifying their biosynthetic origins have long been hampered by the large size of marine sponge genomes and also the inability to cultivate most sponge symbionts under laboratory culture conditions. Recent advances in sequencing technologies such as single-cell genomics and metagenome-assembled genome (MAG)-based approaches have enabled the identification of biosynthetic gene clusters (BGCs) and their origins, revealing an extraordinary reservoir of cryptic BGCs within sponge holobionts. In this review, we summarize the current approaches used to link sponge-derived natural products to their biosynthetic origins. We also outline the major supply challenges that have limited the pharmaceutical development of sponge-derived natural products and highlight the examples of how these challenges have been addressed for their sustainable production. Finally, we discuss future perspectives on integrating next-generation sequencing (NGS) and synthetic biology to unlock the biosynthetic potential of sponge microbiomes for the discovery and sustainable production of sponge-derived natural products with pharmaceutical potential.",
+      "authors": "Kim H, Kang HS.",
       "journal": "Journal of natural products",
       "doi": "10.1021/acs.jnatprod.6c01162",
       "pmid": "43165751",
@@ -309,22 +441,23 @@
       "publishedAt": "2026-12-10",
       "discoveredAt": "2026-12-11T06:45:02.920Z",
       "topics": [
-        "synthetic"
+        "synthetic",
+        "microbial"
       ],
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1007/s11274-026-05454-3",
       "title": "Stress-driven metabolic reprogramming in lactic acid bacteria: survival-function trade-offs and biotechnological performance.",
-      "abstract": "",
-      "authors": "Nguyen TT, Nguyen HT, Nguyen PT",
+      "abstract": "Lactic acid bacteria (LAB) are widely used as starter cultures, probiotics and microbial cell factories. Their performance after stress depends on both survival and the capacity to maintain or recover the intended function. This review examines how stress-induced changes in carbon and energy metabolism, redox balance, amino-acid metabolism and membrane composition may alter the allocation of resources among growth, maintenance, defence and product formation. We compare strain-specific responses across defined stress and recovery conditions and distinguish three outcomes: trade-offs, preservation and co-improvement. Examples involving acidification, γ-aminobutyric acid production, exopolysaccharides and aroma formation illustrate how stress history can influence technological performance. We distinguish measured responses from proposed resource-allocation mechanisms and discuss how metabolomics, isotope tracing and metabolic modelling can help test those mechanisms. The framework guides strain and process selection by pairing survival and recovery measurements with a predefined application-specific endpoint.",
+      "authors": "Nguyen TT, Nguyen HT, Nguyen PT.",
       "journal": "World journal of microbiology & biotechnology",
       "doi": "10.1007/s11274-026-05454-3",
       "pmid": "43165118",
@@ -341,10 +474,10 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1128/mra.00885-26",
@@ -375,8 +508,8 @@
     {
       "id": "doi:10.1016/j.biortech.2026.136470",
       "title": "Thermal proteome profiling guided enhanced menaquinone-7 production in Yarrowia lipolytica.",
-      "abstract": "",
-      "authors": "Wang W, Liu S, Yang Y, Wu M, Liao W, Zhang L, Zhou J",
+      "abstract": "Menaquinone-7 (MK-7), the most biologically active subtype of vitamin K2, possesses significant medical and healthcare value and has broad market potential. Cytotoxicity associated with metabolite biosynthesis represents a major bottleneck limiting the efficiency of microbial cell factories. Similar to other high-value metabolites, microbial MK-7 production is constrained by the toxicity of the substrate 1,4-dihydroxy-2-naphthoic acid (DHNA) and by pathway bottlenecks that are difficult to overcome via conventional metabolic engineering alone. To address these issues, this study systematically optimized the MK-7 biosynthetic pathway in Yarrowia lipolytica. Through screening and combinatorial optimization of heterologous pathway enzymes, enhancement of precursor supply, and integration of key toxicity-related targets identified by thermal proteome profiling (TPP), MK-7 was successfully synthesized via exogenous DHNA supplementation, and a maximum titer of 846.4 mg/L was achieved in fed-batch fermentation. Meanwhile, putative tyrosine-protein phosphatase (OCA1) was identified as a key target for enhancing DHNA tolerance, alleviating DHNA-induced cytotoxicity by mediating oxidative stress responses and cell cycle regulation, thereby providing an important molecular target for efficient MK-7 synthesis. This study provides a theoretical basis and technical support for efficient and cost-effective biosynthesis of MK-7.",
+      "authors": "Wang W, Liu S, Yang Y, Wu M, Liao W, Zhang L, Zhou J.",
       "journal": "Bioresource technology",
       "doi": "10.1016/j.biortech.2026.136470",
       "pmid": "43166758",
@@ -394,10 +527,10 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1007/s12602-026-11324-z",
@@ -826,7 +959,7 @@
     {
       "id": "doi:10.64898/2026.12.03.771177",
       "title": "Engineering conditional interference of gibberellin signalling to enhance warm-submergence tolerance in plants",
-      "abstract": "Flooding threatens plant survival, yet how temperature influences submergence tolerance remains poorly understood. Here, we identify temperature-dependent growth regulation as a potential determinant of flooding tolerance. In Arabidopsis thaliana, low temperature markedly improved survival, whereas elevated temperature intensified injury despite broadly conserved hypoxia-responsive transcription. Warm submergence enhanced growth-promoting hormone responses and stimulated growth, whereas constitutive repression of GA signalling improved survival, suggesting a trade-off between growth and flooding tolerance. To overcome this trade-off, we engineered SynGAI (Synthetic GAI system), a multilayer synthetic genetic circuit integrating temperature and oxygen signals to preferentially restrict growth during warm submergence. SynGAI restricted petiole elongation and promoted starch retention during warm submergence, improving flooding tolerance in Arabidopsis while maintaining normal growth under favourable conditions. Its application in the oilseed crop Camelina sativa further demonstrated the potential to extend this synthetic biology approach beyond model plants. Together, our findings highlight the potential of synthetic biology to integrate multiple environmental signals into adaptive plant responses, providing a versatile strategy for engineering crop resilience.",
+      "abstract": "Flooding threatens plant survival, yet how temperature influences submergence tolerance remains poorly understood. Here, we identify temperature-dependent growth regulation as a potential determinant of flooding tolerance. In Arabidopsis thaliana , low temperature markedly improved survival, whereas elevated temperature intensified injury despite broadly conserved hypoxia-responsive transcription. Warm submergence enhanced growth-promoting hormone responses and stimulated growth, whereas constitutive repression of GA signalling improved survival, suggesting a trade-off between growth and flooding tolerance. To overcome this trade-off, we engineered SynGAI (Synthetic GAI system), a multilayer synthetic genetic circuit integrating temperature and oxygen signals to preferentially restrict growth during warm submergence. SynGAI restricted petiole elongation and promoted starch retention during warm submergence, improving flooding tolerance in Arabidopsis while maintaining normal growth under favourable conditions. Its application in the oilseed crop Camelina sativa further demonstrated the potential to extend this synthetic biology approach beyond model plants. Together, our findings highlight the potential of synthetic biology to integrate multiple environmental signals into adaptive plant responses, providing a versatile strategy for engineering crop resilience.",
       "authors": "He Y, Sun Y, Chirinos X, Ferreira Silva M, Shukla V, Licausi F.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.12.03.771177",
@@ -845,51 +978,9 @@
       "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "工程化赤霉素信号的条件性干扰以增强植物耐暖水淹能力",
-        "abstractZh": "洪水威胁植物生存，但温度如何影响水淹耐受性仍知之甚少。在此，我们确定温度依赖性生长调节是决定洪水耐受性的潜在因素。在拟南芥（Arabidopsis thaliana）中，低温显著提高了存活率，而尽管缺氧响应转录广泛保守，高温却加剧了损伤。暖水淹增强了促进生长的激素反应并刺激生长，而组成型抑制赤霉素（GA）信号则提高了存活率，表明生长与洪水耐受性之间存在权衡。为了克服这种权衡，我们构建了SynGAI（合成GAI系统），这是一个多层合成遗传电路，整合温度和氧气信号，优先在暖水淹期间限制生长。SynGAI在暖水淹期间限制叶柄伸长并促进淀粉保留，从而在保持适宜条件下正常生长的同时，提高了拟南芥的洪水耐受性。其在油料作物Camelina sativa中的应用进一步证明了将该合成生物学方法扩展到模式植物之外的潜力。总之，我们的研究结果突出了合成生物学将多种环境信号整合到适应性植物反应中的潜力，为工程化作物韧性提供了一种通用策略。",
-        "question": {
-          "text": "温度如何影响植物的水淹耐受性，以及如何克服生长与水淹耐受性之间的权衡？",
-          "evidence": "Flooding threatens plant survival, yet how temperature influences submergence tolerance remains poorly understood. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 115
-        },
-        "methods": {
-          "text": "在拟南芥中分析不同温度下的水淹反应；构建名为SynGAI的多层合成遗传电路，该电路整合温度和氧气信号以调控赤霉素信号；将该系统应用于拟南芥和油料作物Camelina sativa。",
-          "evidence": "To overcome this trade-off, we engineered SynGAI (Synthetic GAI system), a multilayer synthetic genetic circuit integrating temperature and oxygen signals to preferentially restrict growth during warm submergence. ",
-          "source": "abstract",
-          "start": 614,
-          "end": 828
-        },
-        "findings": {
-          "text": "低温提高拟南芥存活率，高温加剧损伤；暖水淹促进生长，而抑制赤霉素信号提高存活率；SynGAI在暖水淹期间限制叶柄伸长并促进淀粉保留，提高拟南芥耐受性且不影响正常条件下的生长；该方法在Camelina sativa中显示出应用潜力。",
-          "evidence": "SynGAI restricted petiole elongation and promoted starch retention during warm submergence, improving flooding tolerance in Arabidopsis while maintaining normal growth under favourable conditions. ",
-          "source": "abstract",
-          "start": 828,
-          "end": 1025
-        },
-        "limitations": [],
-        "sourceTitle": "Engineering conditional interference of gibberellin signalling to enhance warm-submergence tolerance in plants",
-        "sourceAbstract": "Flooding threatens plant survival, yet how temperature influences submergence tolerance remains poorly understood. Here, we identify temperature-dependent growth regulation as a potential determinant of flooding tolerance. In Arabidopsis thaliana, low temperature markedly improved survival, whereas elevated temperature intensified injury despite broadly conserved hypoxia-responsive transcription. Warm submergence enhanced growth-promoting hormone responses and stimulated growth, whereas constitutive repression of GA signalling improved survival, suggesting a trade-off between growth and flooding tolerance. To overcome this trade-off, we engineered SynGAI (Synthetic GAI system), a multilayer synthetic genetic circuit integrating temperature and oxygen signals to preferentially restrict growth during warm submergence. SynGAI restricted petiole elongation and promoted starch retention during warm submergence, improving flooding tolerance in Arabidopsis while maintaining normal growth under favourable conditions. Its application in the oilseed crop Camelina sativa further demonstrated the potential to extend this synthetic biology approach beyond model plants. Together, our findings highlight the potential of synthetic biology to integrate multiple environmental signals into adaptive plant responses, providing a versatile strategy for engineering crop resilience.",
-        "sourceFingerprint": "b7f4f18-1492",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-12-11T06:53:04.999Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 677,
-          "outputTokens": 487,
-          "totalTokens": 1164,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1007/s10142-026-02156-9",
@@ -1552,6 +1643,32 @@
       }
     },
     {
+      "id": "doi:10.21769/bioprotoc.5881",
+      "title": "Streamlined and Selective CRISPR/Cas9 Editing of Mammalian Cells Using Intelligent Guide RNAs.",
+      "abstract": "The CRISPR/Cas9 system has revolutionized molecular biology over the past decade, yet its persistent activity can lead to unintended consequences. To address this, nanodevice-mediated programmable control enhances specificity and minimizes off-target effects. By integrating RNA-sensing platforms with logic-based computing, CRISPR/Cas9 has evolved into a dynamic tool for intracellular signal processing and gene regulation in response to endogenous stimuli. This protocol describes a streamlined strategy for precise targeting of a luciferase reporter in mammalian cells using intelligent guide RNAs (IngRNAs)-a cis-repressed gRNA synthetic circuit based on RNA nanotechnology. This design enables the selective activation of CRISPR/Cas9 by detecting specific stimulatory RNAs. Upon recognition of the cognate trigger RNA, sequential toehold-mediated interactions expose key regulatory sites, leading to controlled activation of the guide RNA and trigger-dependent modulation of reporter expression. RNA-based toehold switches are designed to conditionally regulate guide RNA availability, thereby providing a mechanism for trigger-dependent control of Cas9-associated reporter activity. Designed for HEK293T cells, this protocol focuses on detecting miR-16 as the trigger RNA and subsequently targeting the luciferase gene as a reporter. The modular design provides a framework that may be adapted to other mammalian cell types and trigger/target combinations, although such applications require independent experimental validation. Key features • Selective activation of Cas9 using RNA toehold switches. • Optimization guidelines for reducing crosstalk and improving orthogonality between different trigger RNAs. • Reproducible workflow that facilitates implementation of conditional CRISPR systems in synthetic biology and RNA-responsive gene regulation. • Includes luciferase-based assays for evaluating trigger-dependent reporter modulation.",
+      "authors": "Hashemabadi M, Sadeghizadeh M, Rezazadeh H, Hajizade A, Nikkhah A, Esmaeilzadeh-Salestani K, Sasan HA, Hosseinkhani S.",
+      "journal": "Bio-protocol",
+      "doi": "10.21769/bioprotoc.5881",
+      "pmid": "43169090",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43169090",
+      "url": "https://doi.org/10.21769/bioprotoc.5881",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-12T12:19:55.289Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.watres.2026.127433",
       "title": "Volumetric flow imaging microscopy to enhance particle characterization.",
       "abstract": "Flow imaging microscopy (FIM) is an important technology for high-throughput characterization of microscopic particles and microorganisms. However, conventional FIM relies on single-plane imaging (SPI), resulting in out-of-focus particles, reduced measurement precision, and incomplete characterization of irregularly shaped objects extending along the z-axis. To address these limitations, a volumetric flow imaging (VFI) framework was developed and implemented on the portable Autonomous Real-Time Microbial 'Scope (ARTiMiS) platform. This approach captures multiple frames along the z-axis and extracts the highest fidelity image for each particle, which can also be used for single image generation with all particles in focus (i.e., all in focus image) and for three-dimensional reconstruction of irregularly shaped objects. Benchmarking VFI with microspheres, live cells (Chlorella vulgaris), and filamentous cyanobacteria demonstrated increased fraction of particles in focus, reduced variability in particle size measurement, and increased resolvability of elongated particles in comparison to conventional SPI on commercially available FIM technologies. For C. vulgaris, VFI-derived size distributions closely matched curated FlowCam measurements without requiring post-processing to exclude out-of-focus particles. All-in-focus image reconstruction enabled simultaneous visualization of particles distributed across multiple depths and consistently resolved a greater proportion of filamentous structures as compared to SPI. For Aphanizomenon sp., Dolichospermum sp., and Planktothrix agardhii, the SPI approach captured only 84%, 61%, and 58%, respectively, of the total filament length resolved by AIF reconstruction. Beyond image-based characterization, VFI enabled estimation of dynamic particle properties such as sinking velocity and mass density. Application of this framework to C. vulgaris cultures revealed distinct mass-density trajectories under nitrogen-replete and nitrogen-deplete conditions, with cell mass density increasing over time under nitrogen-replete conditions and decreasing under nitrogen deprivation. Collectively, these results establish VFI as a next-generation framework for FIM that expands its analytical capabilities beyond conventional morphometric characterization and provides new opportunities for single-cell-enabled environmental monitoring and biomanufacturing.",
@@ -1704,6 +1821,33 @@
       "discoveredAt": "2026-12-06T03:57:33.783Z",
       "topics": [
         "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.synbio.2026.11.006",
+      "title": "De novo biosynthesis of parkeol and dihydroparkeol in Saccharomyces cerevisiae through enzyme and systems metabolic engineering.",
+      "abstract": "Parkeol is a key precursor of marine saponins and an attractive corticosteroid precursor. However, the application of parkeol and its derivatives in the pharmaceutical industry is hampered by their limited accessibility from natural sources. Here, we developed a microbial platform for efficient biosynthesis of parkeol and its derivative dihydroparkeol in Saccharomyces cerevisiae . Comparative screening of three parkeol-forming enzymes, AjPS from Apostichopus japonicus , OsPS from Oryza sativa , and an engineered Saccharomyces cerevisiae Erg7 variant, identified codon-optimized AjPS as the best-performing candidate for parkeol production. Active-site mutagenesis identified the AjPS T448N variant, which increased the whole-cell parkeol titer by approximately 30% relative to wild-type AjPS. Subsequent metabolic pathway optimization, including overexpression of genes involved in the MVA pathway and 2,3-oxidosqualene supply, multicopy integration of SynAjPS T448N , attenuation of the competing lanosterol branch by replacing the native ERG7 promoter with P HXT1 , and rewiring of the GAL regulatory system, improved parkeol production to an estimated titer of 432 mg L -1 (expressed as dihydroparkeol equivalents) in glucose-based fed-batch fermentation. Finally, to enable dihydroparkeol production, a sterol C24 reductase encoded by DrDHCR24 from Danio rerio was introduced, resulting in a dihydroparkeol titer of 506 mg L -1 in glucose-based fed-batch fermentation. This study establishes an efficient microbial platform for parkeol production and demonstrates its potential for the biosynthesis of parkeol derivatives.",
+      "authors": "Ji Z, Huang R, Chen J, Zhang X, Li T, Guo J, Li B, Zhang F, Duan L, Liang J.",
+      "journal": "Synthetic and systems biotechnology",
+      "doi": "10.1016/j.synbio.2026.11.006",
+      "pmid": "43170000",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43170000",
+      "url": "https://doi.org/10.1016/j.synbio.2026.11.006",
+      "publishedAt": "2026-12-04",
+      "discoveredAt": "2026-12-12T12:20:10.403Z",
+      "topics": [
+        "metabolic",
+        "microbial"
       ],
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
@@ -5137,6 +5281,32 @@
         "analysisStatus": "translation_only",
         "analysisFailureCode": "invalid_evidence"
       }
+    },
+    {
+      "id": "doi:10.3389/fpls.2026.2044500",
+      "title": "Correction: A transient expression platform for rapid metabolic engineering of artemisinin biosynthesis in Artemisia annua .",
+      "abstract": "[This corrects the article DOI: 10.3389/fpls.2026.1876067.].",
+      "authors": "Pietrolucci F, Valesi V, Sgaravatti E, Guzzo F, Greco R, Raneri A, Negri S, Avesani L.",
+      "journal": "Frontiers in plant science",
+      "doi": "10.3389/fpls.2026.2044500",
+      "pmid": "43170028",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43170028",
+      "url": "https://doi.org/10.3389/fpls.2026.2044500",
+      "publishedAt": "2026-11-26",
+      "discoveredAt": "2026-12-12T12:20:29.684Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "文献记录",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1016/j.molp.2026.11.011",
@@ -14343,13 +14513,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 455,
+        "count": 460,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-11T12:02:44.837Z",
+        "fetchedAt": "2026-12-12T12:20:34.204Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -14363,7 +14533,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-11T12:02:44.704Z"
+        "checkedAt": "2026-12-12T12:20:34.132Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -14376,7 +14546,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-11T12:02:44.704Z"
+      "downloadRefreshLastAttemptAt": "2026-12-12T12:20:34.132Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -24544,484 +24714,31 @@
         },
         "terminologyVersion": "bioscope-bio-glossary-v1"
       }
-    },
-    {
-      "id": "doi:10.1016/j.biortech.2026.136089",
-      "title": "Efficient whole-cell bioconversion of indole-3-lactate by metabolic engineering of high-glucose-adaptive Lactiplantibacillus plantarum.",
-      "abstract": "Bio-production of the high-value health-promoting metabiotic indole-3-lactate (3-ILA) by lactic acid bacteria (LAB) and bifidobacteria remains constrained to micromolar levels. This limitation is largely due to pyruvate outcompeting indole-3-pyruvate (3-IPYA) for LDH and NADH, leading to lactate accumulation and suppressed 3-ILA synthesis. In this study, previously developed high-glucose-adaptive Lactiplantibacillus plantarum strains LP-D-4G and LP-D-10E were evaluated as chassis for enhanced 3-ILA production. Compared with the parental strain, the adaptive strains exhibited increased l-tryptophan (l-Trp) utilization and 3-ILA production during resting-cell bioconversion, together with altered pyruvate-derived product distributions and intracellular NAD(H) profiles. Systematic genome mining and heterologous expression in Escherichia coli identified five active lactate dehydrogenases (LDH2/3/5/6/7) and one aromatic-amino-acid aminotransferase (ArAT2). Co-expression of LDH7 and ArAT2 in strain LP-D-4G achieved 6.06 mM 3-ILA, 0.95 mol/mol l-Trp conversion, and a 3-ILA/(3-ILA + lactate) ratio of 0.31 mol/mol in whole-cell bioconversion. Furthermore, optimization of l-Trp and glucose feeding strategies improved 3-ILA production. In a scaled-up 150-mL fed-batch system, strain LP-D-4G overexpressing LDH7 and ArAT2 produced 20.09 mM 3-ILA at 96 h, representing the highest titer reported to date for LAB-based 3-ILA production. At peak, 3-ILA yield, productivity, and the 3-ILA/(3-ILA + lactate) ratio reached 0.84 mol/mol l-Trp, 69.45 mg/L/h, and 0.25 mol/mol, respectively. This study establishes a food-grade platform for bioactive 3-ILA production and demonstrates an effective strategy to reduce lactate and enhance 3-ILA by combining a high-glucose-adaptive chassis with pathway reinforcement.",
-      "authors": "Shi CR, Zhang XJ, Lu ZM, Geng Y, Chai LJ, Xu HY, Shi JS, Xu ZH.",
-      "journal": "Bioresource technology",
-      "doi": "10.1016/j.biortech.2026.136089",
-      "pmid": "42893722",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42893722",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136089",
-      "publishedAt": "2026-10-18",
-      "discoveredAt": "2026-10-28T16:24:50.551Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "通过代谢工程改造高葡萄糖适应性植物乳杆菌实现高效的色氨酸-3-乳酸全细胞生物转化",
-        "abstractZh": "由乳酸菌（LAB）和双歧杆菌生产高价值健康促进代谢益生菌色氨酸-3-乳酸（3-ILA）的生物制造仍局限于微摩尔水平。这一限制主要归因于丙酮酸与吲哚-3-丙酮酸（3-IPYA）竞争乳酸脱氢酶（LDH）和NADH，导致乳酸积累并抑制3-ILA的合成。在本研究中，评估了先前开发的高葡萄糖适应性植物乳杆菌菌株LP-D-4G和LP-D-10E作为增强3-ILa生产的底盘细胞。与亲本菌株相比，这些适应性菌株在静息细胞生物转化过程中表现出更高的L-色氨酸（L-Trp）利用率和3-ILA产量，同时丙酮酸衍生的产物分布和细胞内NAD(H)谱发生改变。通过系统基因组挖掘和在埃希氏菌中的异源表达，鉴定出五种活性乳酸脱氢酶（LDH2/3/5/6/7）和一种芳香族氨基酸转氨酶（ArAT2）。在菌株LP-D-4G中共表达LDH7和ArAT2，在全细胞生物转化中实现了6.06 mM的3-ILA产量、0.95 mol/mol的L-Trp转化率以及0.31 mol/mol的3-ILA/(3-ILA + 乳酸)比率。此外，优化L-Trp和葡萄糖的补料策略提高了3-ILA的生产。在放大的150-mL分批补料系统中，过表达LDH7和ArAT2的菌株LP-D-4G在96小时产生了20.09 mM的3-ILA，代表了迄今为止报道的基于LAB的3-ILA生产的最高滴度。峰值时，3-ILA得率、生产速率和3-ILA/(3-ILA + 乳酸)比率分别达到0.84 mol/mol L-Trp、69.45 mg/L/h和0.25 mol/mol。本研究建立了一个食品级平台用于生物活性3-ILA的生产，并证明了一种结合高葡萄糖适应性底盘与通路强化以减少乳酸并增强3-ILA的有效策略。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Efficient whole-cell bioconversion of indole-3-lactate by metabolic engineering of high-glucose-adaptive Lactiplantibacillus plantarum.",
-        "sourceAbstract": "Bio-production of the high-value health-promoting metabiotic indole-3-lactate (3-ILA) by lactic acid bacteria (LAB) and bifidobacteria remains constrained to micromolar levels. This limitation is largely due to pyruvate outcompeting indole-3-pyruvate (3-IPYA) for LDH and NADH, leading to lactate accumulation and suppressed 3-ILA synthesis. In this study, previously developed high-glucose-adaptive Lactiplantibacillus plantarum strains LP-D-4G and LP-D-10E were evaluated as chassis for enhanced 3-ILA production. Compared with the parental strain, the adaptive strains exhibited increased l-tryptophan (l-Trp) utilization and 3-ILA production during resting-cell bioconversion, together with altered pyruvate-derived product distributions and intracellular NAD(H) profiles. Systematic genome mining and heterologous expression in Escherichia coli identified five active lactate dehydrogenases (LDH2/3/5/6/7) and one aromatic-amino-acid aminotransferase (ArAT2). Co-expression of LDH7 and ArAT2 in strain LP-D-4G achieved 6.06 mM 3-ILA, 0.95 mol/mol l-Trp conversion, and a 3-ILA/(3-ILA + lactate) ratio of 0.31 mol/mol in whole-cell bioconversion. Furthermore, optimization of l-Trp and glucose feeding strategies improved 3-ILA production. In a scaled-up 150-mL fed-batch system, strain LP-D-4G overexpressing LDH7 and ArAT2 produced 20.09 mM 3-ILA at 96 h, representing the highest titer reported to date for LAB-based 3-ILA production. At peak, 3-ILA yield, productivity, and the 3-ILA/(3-ILA + lactate) ratio reached 0.84 mol/mol l-Trp, 69.45 mg/L/h, and 0.25 mol/mol, respectively. This study establishes a food-grade platform for bioactive 3-ILA production and demonstrates an effective strategy to reduce lactate and enhance 3-ILA by combining a high-glucose-adaptive chassis with pathway reinforcement.",
-        "sourceFingerprint": "baff670c-1949",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:51.586Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 989,
-          "outputTokens": 1235,
-          "totalTokens": 2224,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.biortech.2026.136081",
-      "title": "Production of recombinant human proteins in Komagataella phaffii using a sucrose-utilization-based selection marker without antibiotic resistance.",
-      "abstract": "Komagataella phaffii (K. phaffii) is one of the most widely used eukaryotic expression systems for recombinant protein production. However, its industrial application is constrained by reliance on traditional antibiotic-based selection and the inability to utilize sucrose. Based on the heterologous expression of the sucrose hydrolase SucF from Aspergillus flavus in K. phaffii, the strain acquired the ability to utilize sucrose. It was verified that this trait can serve as a dominant selection marker under sucrose-selective conditions, making SucF a selection marker for antibiotic-free strain construction. Under a selection pressure of 40 g/L sucrose, the gene integration efficiency reached 100 %, comparable to that of traditional antibiotic selection. Notably, this system enables the substitution of the original glycerol carbon source with sucrose for fermentation. To improve the selection efficiency of SucF, a triple mutant (T65A/R322Q/S323G) was identified through computer-aided protein engineering, exhibiting a 57 % increase in sucrose hydrolysis rate compared to the wild type. Structural analysis revealed that this mutation remodels the sucrose-binding pocket. Ultimately, the SucF mutant was used as a selection marker in combination with the histidine auxotrophic marker (HIS4) to achieve secretory expression of human lactoferrin (hLF) and human osteopontin (hOPN) in the GS115, and the resulting recombinant strain was free of antibiotic gene residues. This sucrose-based antibiotic-free platform in K. phaffii provides a promising strategy for green biomanufacturing and industrial production of recombinant proteins devoid of antibiotic resistance genes.",
-      "authors": "Han M, Li M, Jia R, Miao M, Zhang T.",
-      "journal": "Bioresource technology",
-      "doi": "10.1016/j.biortech.2026.136081",
-      "pmid": "42893728",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42893728",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136081",
-      "publishedAt": "2026-10-18",
-      "discoveredAt": "2026-10-28T16:24:50.308Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "基于蔗糖利用筛选标记在毕赤酵母中生产重组人蛋白且无抗生素抗性",
-        "abstractZh": "毕赤酵母（K. phaffii）是用于重组蛋白生产的最广泛使用的真核表达系统之一。然而，其工业应用受到对传统基于抗生素的筛选的依赖以及无法利用蔗糖的限制。基于在黑曲霉 SucF 蔗糖水解酶在 K. phaffii 中的异源表达，该菌株获得了利用蔗糖的能力。验证表明，该性状可作为蔗糖选择性条件下的显性筛选标记，使 SucF 成为无抗生素菌株构建的筛选标记。在 40 g/L 蔗糖的选择压力下，基因整合效率达到 100%，与传统抗生素筛选相当。值得注意的是，该系统允许用蔗糖替代原始甘油碳源进行发酵。为了提高 SucF 的筛选效率，通过计算机辅助蛋白质工程鉴定出三重突变体（T65A/R322Q/S323G），与野生型相比，其蔗糖水解速率提高了 57%。结构分析显示，这种突变重塑了蔗糖结合口袋。最终，SucF 突变体与组氨酸营养缺陷型标记（HIS4）结合用作筛选标记，在 GS115 中实现了人乳铁蛋白（hLF）和人骨桥蛋白（hOPN）的分泌表达，所得重组菌株不含抗生素基因残留。这种基于蔗糖的无抗生素平台为绿色生物制造和 devoid of antibiotic resistance genes 的重组蛋白工业生产提供了有前景的策略。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Production of recombinant human proteins in Komagataella phaffii using a sucrose-utilization-based selection marker without antibiotic resistance.",
-        "sourceAbstract": "Komagataella phaffii (K. phaffii) is one of the most widely used eukaryotic expression systems for recombinant protein production. However, its industrial application is constrained by reliance on traditional antibiotic-based selection and the inability to utilize sucrose. Based on the heterologous expression of the sucrose hydrolase SucF from Aspergillus flavus in K. phaffii, the strain acquired the ability to utilize sucrose. It was verified that this trait can serve as a dominant selection marker under sucrose-selective conditions, making SucF a selection marker for antibiotic-free strain construction. Under a selection pressure of 40 g/L sucrose, the gene integration efficiency reached 100 %, comparable to that of traditional antibiotic selection. Notably, this system enables the substitution of the original glycerol carbon source with sucrose for fermentation. To improve the selection efficiency of SucF, a triple mutant (T65A/R322Q/S323G) was identified through computer-aided protein engineering, exhibiting a 57 % increase in sucrose hydrolysis rate compared to the wild type. Structural analysis revealed that this mutation remodels the sucrose-binding pocket. Ultimately, the SucF mutant was used as a selection marker in combination with the histidine auxotrophic marker (HIS4) to achieve secretory expression of human lactoferrin (hLF) and human osteopontin (hOPN) in the GS115, and the resulting recombinant strain was free of antibiotic gene residues. This sucrose-based antibiotic-free platform in K. phaffii provides a promising strategy for green biomanufacturing and industrial production of recombinant proteins devoid of antibiotic resistance genes.",
-        "sourceFingerprint": "fb167424-1829",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:53.712Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 843,
-          "outputTokens": 844,
-          "totalTokens": 1687,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109078",
-      "title": "Programmable bacterial vaccine vectors: A Design-Build-Control framework for precision immune engineering.",
-      "abstract": "Live bacterial vectors combine intrinsic adjuvanticity, mucosal targeting, and programmable antigen delivery within a single engineerable chassis, yet their development has historically relied on empirical attenuation rather than systematic design. We present a Design-Build-Control framework, adapted from synthetic biology paradigms, that reframes bacterial vector engineering as a unified biotechnological problem. Design principles govern trade-offs among safety, immunogenicity, tissue tropism, and route of administration. Build-stage strategies translate these principles into genetically stable vector platforms through attenuation, balanced-lethal systems, and antibiotic-free plasmid maintenance. Control-stage tools, including inducible promoters, quorum-sensing circuits, and kill switches, enable dynamic regulation of vector behavior within the host. We apply this framework across major platform classes, including live attenuated Gram-negative and Gram-positive bacteria, probiotic chassis, and non-replicating systems such as outer membrane vesicles, bacterial ghosts, and spores, and examine how biomaterial-based formulation, including encapsulation and mucoadhesive coatings, extends engineering control into manufacturing and delivery. We evaluate translational determinants, including genetic stability, environmental containment, and regulatory compliance, alongside applications spanning infectious disease, oncology, and veterinary medicine. We further assess the emerging role of artificial intelligence in bacterial-vector design, distinguishing established computational applications, experimentally validated approaches, and prospective uses that still require experimental validation. By integrating advances in synthetic biology, biomaterials, and computational design, this review presents programmable bacterial vectors as an emerging biotechnology platform and proposes a Design-Build-Control (DBC) framework for systematically evaluating biosafety, manufacturability, and clinical translation.",
-      "authors": "Bakhsh M, Kwon J, Haq IU, Riaz J, Kim CM, Lee JH.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109078",
-      "pmid": "42893711",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42893711",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109078",
-      "publishedAt": "2026-10-18",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "可编程细菌疫苗载体：精准免疫工程的构建-设计-控制框架",
-        "abstractZh": "活体细菌载体将内在的佐剂效应、黏膜靶向性和可编程抗原递送结合在一个可工程化的底盘中，然而其开发历史上依赖于经验性减毒而非系统设计。我们提出了一种源自合成生物学范式的“构建-设计-控制”（Design-Build-Control）框架，将细菌载体工程重构为一个统一的生物技术问题。设计原则规范了安全性、免疫原性、组织嗜性和给药途径之间的权衡。构建阶段策略通过减毒、平衡致死系统和无抗生素质粒维持，将这些原则转化为遗传稳定的载体平台。控制阶段工具，包括诱导型启动子、群体感应回路和自杀开关，能够动态调节宿主内载体的行为。我们将此框架应用于主要平台类别，包括减毒革兰氏阴性和阳性菌、益生菌底盘以及非复制系统如外膜囊泡、细菌幽灵和孢子，并考察基于生物材料的制剂（包括包封和粘附涂层）如何将工程控制扩展到制造和递送环节。我们评估了转化决定因素，包括遗传稳定性、环境 containment 和监管合规性，以及涵盖传染病、肿瘤学和兽医学的应用。我们进一步评估了人工智能在细菌载体设计中的新兴作用，区分了既定的计算应用、经实验验证的方法以及仍需实验验证的前瞻性用途。通过整合合成生物学、生物材料和计算设计的进展，本综述将可编程细菌载体呈现为一项新兴的生物技术创新平台，并提出了一个用于系统评估生物安全性、可制造性和临床转化的“构建-设计-控制”（DBC）框架。",
-        "question": {
-          "text": "如何克服活体细菌载体开发中依赖经验性减毒的历史局限，实现系统性设计？",
-          "evidence": "Live bacterial vectors combine intrinsic adjuvanticity, mucosal targeting, and programmable antigen delivery within a single engineerable chassis, yet their development has historically relied on empirical attenuation rather than systematic design. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 249
-        },
-        "methods": {
-          "text": "提出“构建-设计-控制”（DBC）框架，涵盖设计原则、构建策略（减毒、平衡致死、无抗生素质粒维持）、控制工具（诱导启动子、群体感应、自杀开关），并分析不同载体平台及生物材料制剂的应用；评估AI在载体设计中的应用现状与前景。",
-          "evidence": "We present a Design-Build-Control framework, adapted from synthetic biology paradigms, that reframes bacterial vector engineering as a unified biotechnological problem. ",
-          "source": "abstract",
-          "start": 249,
-          "end": 418
-        },
-        "findings": {
-          "text": "DBC框架通过将细菌载体工程重构为统一问题，整合了安全性、免疫原性等权衡的设计原则，利用多种遗传稳定化策略和控制回路实现动态调节，并适用于多种细菌平台及生物材料制剂，同时明确了AI应用的分类及转化所需的评估维度。",
-          "evidence": "By integrating advances in synthetic biology, biomaterials, and computational design, this review presents programmable bacterial vectors as an emerging biotechnology platform and proposes a Design-Build-Control (DBC) framework for systematically evaluating biosafety, manufacturability, and clinical translation.",
-          "source": "abstract",
-          "start": 1715,
-          "end": 2028
-        },
-        "limitations": [],
-        "sourceTitle": "Programmable bacterial vaccine vectors: A Design-Build-Control framework for precision immune engineering.",
-        "sourceAbstract": "Live bacterial vectors combine intrinsic adjuvanticity, mucosal targeting, and programmable antigen delivery within a single engineerable chassis, yet their development has historically relied on empirical attenuation rather than systematic design. We present a Design-Build-Control framework, adapted from synthetic biology paradigms, that reframes bacterial vector engineering as a unified biotechnological problem. Design principles govern trade-offs among safety, immunogenicity, tissue tropism, and route of administration. Build-stage strategies translate these principles into genetically stable vector platforms through attenuation, balanced-lethal systems, and antibiotic-free plasmid maintenance. Control-stage tools, including inducible promoters, quorum-sensing circuits, and kill switches, enable dynamic regulation of vector behavior within the host. We apply this framework across major platform classes, including live attenuated Gram-negative and Gram-positive bacteria, probiotic chassis, and non-replicating systems such as outer membrane vesicles, bacterial ghosts, and spores, and examine how biomaterial-based formulation, including encapsulation and mucoadhesive coatings, extends engineering control into manufacturing and delivery. We evaluate translational determinants, including genetic stability, environmental containment, and regulatory compliance, alongside applications spanning infectious disease, oncology, and veterinary medicine. We further assess the emerging role of artificial intelligence in bacterial-vector design, distinguishing established computational applications, experimentally validated approaches, and prospective uses that still require experimental validation. By integrating advances in synthetic biology, biomaterials, and computational design, this review presents programmable bacterial vectors as an emerging biotechnology platform and proposes a Design-Build-Control (DBC) framework for systematically evaluating biosafety, manufacturability, and clinical translation.",
-        "sourceFingerprint": "9f983563-2135",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:53.574Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 795,
-          "outputTokens": 577,
-          "totalTokens": 1372,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1080/14786419.2026.2747764",
-      "title": "Taxus wallichiana zucc. (Himalayan yew): phytochemistry, therapeutic potential, biotechnology, and conservation perspectives.",
-      "abstract": "Taxus wallichiana Zucc. (Himalayan yew) is an endangered conifer of the Indian Himalayan Region and adjoining countries, recognised as a natural source of paclitaxel (Taxol ® ) and its precursor 10-deacetylbaccatin III (10-DAB). This review comprehensively synthesises current knowledge of its phytochemistry, pharmacological potential, biotechnology, and conservation, highlighting recent advances, research gaps, and future directions. Phytochemical investigations have identified diverse bioactive compounds, including taxoids (paclitaxel, cephalomannine, and wallitaxanes), flavonoids, lignans, and phenolic acids, contributing to its antioxidant, anti-inflammatory, antimicrobial, and anticancer properties. Advances in tissue culture, metabolic engineering, and endophytic fungal research offer promising alternatives for taxoid production, potentially reducing destructive bark harvesting. Despite its medicinal and pharmaceutical significance, Taxus wallichiana faces serious threats from overexploitation, poor regeneration, habitat degradation, and grazing pressure. Conservation approaches include ex situ propagation, genetic diversity assessment, habitat restoration, and sustainable utilisation of renewable foliage and endophyte-derived metabolites. By integrating ethnomedicinal knowledge, phytochemical diversity, pharmacological applications, biotechnological innovations, and conservation priorities, this review provides a multidisciplinary perspective on the species' scientific and ecological importance. Future research should strengthen sustainable production systems, clarify therapeutic potential of its bioactive compounds, and integrate traditional ecological knowledge with modern biotechnology and conservation biology to support the long-term survival and sustainable utilisation of this valuable Himalayan medicinal conifer.",
-      "authors": "Reddy MC, Kumar S, Rajendra MP, Venkateshwar Reddy B, Ravula R, Anish K, Naveen Y.",
-      "journal": "Natural product research",
-      "doi": "10.1080/14786419.2026.2747764",
-      "pmid": "42893690",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42893690",
-      "url": "https://doi.org/10.1080/14786419.2026.2747764",
-      "publishedAt": "2026-10-18",
-      "discoveredAt": "2026-10-28T16:24:50.551Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "喜树（Taxus wallichiana Zucc.）（喜马拉雅红豆杉）：植物化学、治疗潜力、生物技术和保护视角",
-        "abstractZh": "喜马拉雅红豆杉是印度喜马拉雅地区及邻国的一种濒危针叶树，被公认为紫杉醇（Taxol®）及其前体10-去乙酰巴卡丁III（10-DAB）的天然来源。本综述综合整理了关于其植物化学、药理潜力、生物技术和保护的当前知识，强调了最近的进展、研究空白和未来方向。植物化学研究鉴定了多种生物活性化合物，包括紫杉烷类（紫杉醇、海索康宁和walitaxanes）、黄酮类、木质素和酚酸，这些成分赋予了其抗氧化、抗炎、抗菌和抗癌特性。组织培养、代谢工程和内生真菌研究的进展为紫杉烷的生产提供了有希望的替代方案，有望减少破坏性的树皮采集。尽管具有医药和制药意义，喜马拉雅红豆杉仍面临过度开发、再生不良、栖息地退化和放牧压力的严重威胁。保护措施包括迁地繁殖、遗传多样性评估、栖息地恢复以及可再生枝叶和内源性衍生物代谢产物的可持续利用。通过整合民族医学知识、植物化学多样性、药理应用、生物技术革新和保护优先事项，本综述为该物种的科学和生态重要性提供了多学科视角。未来的研究应加强可持续生产系统，阐明其生物活性化合物的治疗潜力，并将传统生态知识与现代生物技术和保护生物学相结合，以支持这种珍贵的喜马拉雅药用针叶树的长期生存和可持续利用。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Taxus wallichiana zucc. (Himalayan yew): phytochemistry, therapeutic potential, biotechnology, and conservation perspectives.",
-        "sourceAbstract": "Taxus wallichiana Zucc. (Himalayan yew) is an endangered conifer of the Indian Himalayan Region and adjoining countries, recognised as a natural source of paclitaxel (Taxol ® ) and its precursor 10-deacetylbaccatin III (10-DAB). This review comprehensively synthesises current knowledge of its phytochemistry, pharmacological potential, biotechnology, and conservation, highlighting recent advances, research gaps, and future directions. Phytochemical investigations have identified diverse bioactive compounds, including taxoids (paclitaxel, cephalomannine, and wallitaxanes), flavonoids, lignans, and phenolic acids, contributing to its antioxidant, anti-inflammatory, antimicrobial, and anticancer properties. Advances in tissue culture, metabolic engineering, and endophytic fungal research offer promising alternatives for taxoid production, potentially reducing destructive bark harvesting. Despite its medicinal and pharmaceutical significance, Taxus wallichiana faces serious threats from overexploitation, poor regeneration, habitat degradation, and grazing pressure. Conservation approaches include ex situ propagation, genetic diversity assessment, habitat restoration, and sustainable utilisation of renewable foliage and endophyte-derived metabolites. By integrating ethnomedicinal knowledge, phytochemical diversity, pharmacological applications, biotechnological innovations, and conservation priorities, this review provides a multidisciplinary perspective on the species' scientific and ecological importance. Future research should strengthen sustainable production systems, clarify therapeutic potential of its bioactive compounds, and integrate traditional ecological knowledge with modern biotechnology and conservation biology to support the long-term survival and sustainable utilisation of this valuable Himalayan medicinal conifer.",
-        "sourceFingerprint": "b824a6c9-1982",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:58.653Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 808,
-          "outputTokens": 660,
-          "totalTokens": 1468,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1007/10_2026_343",
-      "title": "Biomanufacturing of Succinic Acid.",
-      "abstract": "Succinic acid (SA) is a key platform chemical with broad applications in biodegradable materials, pharmaceuticals, and food additives, and its market demand continues to expand rapidly. Conventional production processes for SA rely heavily on fossil resources, are associated with substantial carbon emissions, and impose significant environmental burdens, rendering them incompatible with global carbon neutrality goals and the ongoing transition toward sustainable, low-carbon development. Microbial biosynthesis, by contrast, utilizes renewable carbon feedstocks under mild operating conditions and exhibits high atom economy, offering a promising alternative to petrochemical routes. In this review, we systematically trace the historical development of bio-based SA, focusing on technological innovations aimed at cost reduction. We summarize the principal metabolic pathways involved in SA biosynthesis, and critically examine advances in native SA-producing rumen bacteria, metabolically engineered bacteria, and yeast chassis systems. Furthermore, we objectively analyze the application of non-food feedstocks in bio-based SA production and highlight that, despite the current lack of economic competitiveness, such feedstocks represent a crucial direction for the future green and sustainable development of bio-based SA. Finally, we analyze the commercialization trajectory and strategic landscape of bio-based SA both globally and in China. This review aims to provide a conceptual framework and theoretical insights to facilitate the transition of green SA biomanufacturing from laboratory research to large-scale industrial implementation.",
-      "authors": "Xi Y, Zhu X, Xu H, Tang J, Zhan T, Fan F, Zhang X.",
-      "journal": "Advances in biochemical engineering/biotechnology",
-      "doi": "10.1007/10_2026_343",
-      "pmid": "42888300",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42888300",
-      "url": "https://doi.org/10.1007/10_2026_343",
-      "publishedAt": "2026-10-17",
-      "discoveredAt": "2026-10-28T16:24:50.308Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "琥珀酸的生物制造",
-        "abstractZh": "琥珀酸（SA）是一种具有广泛生物降解材料、制药和食品添加剂应用的关键平台化学品，其市场需求持续快速扩张。传统SA生产工艺严重依赖化石资源，伴随大量碳排放，并造成显著的环境负担，使其与全球碳中和目标及向可持续低碳发展的过渡不相容。相比之下，微生物生物利用可再生碳原料在温和操作条件下进行生产，表现出高原子经济性，为石化路线提供了有前景的替代方案。在本综述中，我们系统地追溯了基于生物的SA的历史发展，重点聚焦于旨在降低成本的工艺创新。我们总结了参与SA生物合成的主要代谢途径，并批判性地考察了天然产琥珀酸反刍动物瘤胃细菌、代谢工程化细菌以及酵母底盘系统的进展。此外，我们客观分析了非粮原料在基于生物的SA生产中的应用，并强调尽管目前缺乏经济竞争力，但此类原料代表了未来基于生物的绿色和可持续发展的重要方向。最后，我们分析了全球及中国基于生物的SA的商业化轨迹和战略格局。本综述旨在提供概念框架和理论见解，以促进绿色SA生物制造从实验室研究向大规模工业实施的转变。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Biomanufacturing of Succinic Acid.",
-        "sourceAbstract": "Succinic acid (SA) is a key platform chemical with broad applications in biodegradable materials, pharmaceuticals, and food additives, and its market demand continues to expand rapidly. Conventional production processes for SA rely heavily on fossil resources, are associated with substantial carbon emissions, and impose significant environmental burdens, rendering them incompatible with global carbon neutrality goals and the ongoing transition toward sustainable, low-carbon development. Microbial biosynthesis, by contrast, utilizes renewable carbon feedstocks under mild operating conditions and exhibits high atom economy, offering a promising alternative to petrochemical routes. In this review, we systematically trace the historical development of bio-based SA, focusing on technological innovations aimed at cost reduction. We summarize the principal metabolic pathways involved in SA biosynthesis, and critically examine advances in native SA-producing rumen bacteria, metabolically engineered bacteria, and yeast chassis systems. Furthermore, we objectively analyze the application of non-food feedstocks in bio-based SA production and highlight that, despite the current lack of economic competitiveness, such feedstocks represent a crucial direction for the future green and sustainable development of bio-based SA. Finally, we analyze the commercialization trajectory and strategic landscape of bio-based SA both globally and in China. This review aims to provide a conceptual framework and theoretical insights to facilitate the transition of green SA biomanufacturing from laboratory research to large-scale industrial implementation.",
-        "sourceFingerprint": "f69368c-1687",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:58.837Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 712,
-          "outputTokens": 478,
-          "totalTokens": 1190,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.biortech.2026.136083",
-      "title": "Carbon-loss-guided metabolic engineering improved carbon atom economy and industrial feedstock utilization for l-threonine fermentation.",
-      "abstract": "l-Threonine is a high-value amino acid widely used in the feed, food, and pharmaceutical industries, but its industrial production is limited by low yield. In this study, whole-genome sequencing of industrial strain Thr1 was performed, and the genome-scale metabolic model GSMM-iJHL1061 was reconstructed. The model identified 54 CO 2 -related reactions and predicted 0.89 mol CO 2 release per mol l-threonine synthesized, mainly from the PPP and TCA cycle. Attenuation of decarboxylation reactions involving ilvBN, lysA, gnd, and icd, combined with RuBisCO-Prk and cynT-pyc-based CO 2 fixation, increased the yield to 0.66 g/g. Deletion of 166 non-essential genes generated Thr9, increasing the yield to 0.67 g/g. Further introduction of maltose hydrolysis and sucrose utilization systems generated Thr10, which produced 132.5 g/L l-threonine in a 1000-L fermenter, with a yield of 0.68 g/g. Overall, l-threonine yield was substantially improved through systems metabolic engineering, providing a useful reference for constructing high-yield microbial cell factories.",
-      "authors": "Liu J, Sheng Q, Ye C, Dong X, Meng G, Zhao C, Wei A, Yang F, Liu J, Liu L.",
-      "journal": "Bioresource technology",
-      "doi": "10.1016/j.biortech.2026.136083",
-      "pmid": "42892372",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42892372",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136083",
-      "publishedAt": "2026-10-17",
-      "discoveredAt": "2026-10-28T16:24:50.308Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "碳损失指导的代谢工程提高了l-苏氨酸发酵中的碳原子经济性和工业底物利用率",
-        "abstractZh": "l-苏氨酸是一种高价值氨基酸，广泛用于饲料、食品和制药行业，但其工业生产受限于低产量。在本研究中，对工业菌株Thr1进行了全基因组测序，并重建了基因组尺度代谢模型GSMM-iJHL1061。该模型鉴定了54个与CO2相关的反应，并预测每合成1摩尔l-苏氨酸释放0.89摩尔CO2，主要来自PPP和TCA循环。减弱涉及ilvBN、lysA、gnd和icd的脱羧反应，并结合基于RuBisCO-Prk和cynT-pyc的CO2固定，使产量提高至0.66 g/g。删除166个非必需基因产生了Thr9，将产量提高至0.67 g/g。进一步引入麦芽糖水解和蔗糖利用系统产生了Thr10，在1000-L发酵罐中生产了132.5 g/L l-苏氨酸，产量为0.68 g/g。总体而言，通过系统代谢工程显著提高了l-苏氨酸产量，为构建高产微生物细胞工厂提供了有益参考。",
-        "question": {
-          "text": "如何通过代谢工程提高l-苏氨酸的产量及碳原子经济性？",
-          "evidence": "l-Threonine is a high-value amino acid widely used in the feed, food, and pharmaceutical industries, but its industrial production is limited by low yield. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 156
-        },
-        "methods": {
-          "text": "对工业菌株Thr1进行全基因组测序并重建基因组尺度代谢模型；减弱特定脱羧反应并引入CO2固定途径；删除非必需基因；引入麦芽糖水解和蔗糖利用系统；在1000-L发酵罐中进行发酵测试。",
-          "evidence": "In this study, whole-genome sequencing of industrial strain Thr1 was performed, and the genome-scale metabolic model GSMM-iJHL1061 was reconstructed. ",
-          "source": "abstract",
-          "start": 156,
-          "end": 306
-        },
-        "findings": {
-          "text": "模型预测每合成1摩尔l-苏氨酸释放0.89摩尔CO2；减弱脱羧反应结合CO2固定使产量达0.66 g/g；删除166个非必需基因产生Thr9，产量达0.67 g/g；引入碳水化合物利用系统产生Thr10，在1000-L发酵罐中产量达0.68 g/g且浓度为132.5 g/L。",
-          "evidence": "Attenuation of decarboxylation reactions involving ilvBN, lysA, gnd, and icd, combined with RuBisCO-Prk and cynT-pyc-based CO 2 fixation, increased the yield to 0.66 g/g. ",
-          "source": "abstract",
-          "start": 458,
-          "end": 629
-        },
-        "limitations": [],
-        "sourceTitle": "Carbon-loss-guided metabolic engineering improved carbon atom economy and industrial feedstock utilization for l-threonine fermentation.",
-        "sourceAbstract": "l-Threonine is a high-value amino acid widely used in the feed, food, and pharmaceutical industries, but its industrial production is limited by low yield. In this study, whole-genome sequencing of industrial strain Thr1 was performed, and the genome-scale metabolic model GSMM-iJHL1061 was reconstructed. The model identified 54 CO 2 -related reactions and predicted 0.89 mol CO 2 release per mol l-threonine synthesized, mainly from the PPP and TCA cycle. Attenuation of decarboxylation reactions involving ilvBN, lysA, gnd, and icd, combined with RuBisCO-Prk and cynT-pyc-based CO 2 fixation, increased the yield to 0.66 g/g. Deletion of 166 non-essential genes generated Thr9, increasing the yield to 0.67 g/g. Further introduction of maltose hydrolysis and sucrose utilization systems generated Thr10, which produced 132.5 g/L l-threonine in a 1000-L fermenter, with a yield of 0.68 g/g. Overall, l-threonine yield was substantially improved through systems metabolic engineering, providing a useful reference for constructing high-yield microbial cell factories.",
-        "sourceFingerprint": "9e9cf191-1205",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:58.749Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 718,
-          "outputTokens": 510,
-          "totalTokens": 1228,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.tips.2026.09.009",
-      "title": "Engineering monocytes and macrophages for therapeutic control.",
-      "abstract": "Engineered monocytes and macrophages are emerging as therapeutic platforms for eliminating pathological targets, remodeling diseased tissues, and coordinating local immune responses. Early clinical studies support their feasibility, but target recognition alone does not ensure sustained function after tissue entry. Recent advances in myeloid-adapted receptors, context-responsive circuits, checkpoint and metabolic engineering, in vivo mRNA delivery, and stem-cell-derived platforms have expanded the strategies available to improve tissue tracking, control cellular plasticity, and sustain effector capacity. Previous reviews have commonly organized the field by disease, target, or platform. Here, we examine engineered monocyte and macrophage therapies as integrated pharmacological systems structured across four coupled layers-sensing, signal integration, actuation, and delivery-and discuss how their coordination determines tissue exposure, functional durability, and pharmacodynamic readouts across therapeutic settings.",
-      "authors": "Chen Y, Brown CE, Shi Y, Feng M.",
-      "journal": "Trends in pharmacological sciences",
-      "doi": "10.1016/j.tips.2026.09.009",
-      "pmid": "42888047",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42888047",
-      "url": "https://doi.org/10.1016/j.tips.2026.09.009",
-      "publishedAt": "2026-10-17",
-      "discoveredAt": "2026-10-28T16:24:51.993Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "工程化单核细胞和巨噬细胞用于治疗性控制",
-        "abstractZh": "工程化单核细胞和巨噬细胞正成为消除病理靶点、重塑患病组织以及协调局部免疫反应的治疗平台。早期临床研究支持其可行性，但仅靠靶点识别并不能确保进入组织后的持续功能。髓系适配受体、环境响应回路、检查点和代谢工程、体内mRNA递送以及干细胞衍生平台等方面的最新进展，扩大了可用于改善组织追踪、控制细胞可塑性并维持效应能力的策略范围。以往的综述通常按疾病、靶点或平台来组织该领域。在此，我们将工程化单核细胞和巨噬细胞疗法作为整合的药理学系统进行检查，该系统由四个耦合层构成——传感、信号整合、执行和递送——并讨论它们的协调如何决定在不同治疗设置中的组织暴露、功能持久性和药效学读数。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Engineering monocytes and macrophages for therapeutic control.",
-        "sourceAbstract": "Engineered monocytes and macrophages are emerging as therapeutic platforms for eliminating pathological targets, remodeling diseased tissues, and coordinating local immune responses. Early clinical studies support their feasibility, but target recognition alone does not ensure sustained function after tissue entry. Recent advances in myeloid-adapted receptors, context-responsive circuits, checkpoint and metabolic engineering, in vivo mRNA delivery, and stem-cell-derived platforms have expanded the strategies available to improve tissue tracking, control cellular plasticity, and sustain effector capacity. Previous reviews have commonly organized the field by disease, target, or platform. Here, we examine engineered monocyte and macrophage therapies as integrated pharmacological systems structured across four coupled layers-sensing, signal integration, actuation, and delivery-and discuss how their coordination determines tissue exposure, functional durability, and pharmacodynamic readouts across therapeutic settings.",
-        "sourceFingerprint": "508dd607-1093",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:03.533Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 585,
-          "outputTokens": 445,
-          "totalTokens": 1030,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109079",
-      "title": "From oleaginous microalga to marine chassis: synthetic biology and process-aware biomanufacturing in Nannochloropsis.",
-      "abstract": "Nannochloropsis has developed from an oleaginous marine microalga valued mainly for eicosapentaenoic acid (EPA)-rich lipids into a credible candidate for marine photosynthetic biomanufacturing. Its toolkit now spans genome resources, efficient nuclear transformation, homologous recombination, CRISPR/Cas editing, marker recycling, defined integration sites, and modular multigene assembly. Researchers have used these capabilities to alter carbon allocation, triacylglycerol accumulation, EPA synthesis and lipid-class partitioning, carotenoid metabolism, recombinant-protein production, specialty-metabolite formation, and cultivation robustness. This review assesses whether these advances are sufficient to support Nannochloropsis as a predictable, reusable, and process-aware chassis. The evidence shows that the genus has moved beyond basic transformability. Targeted genome modification and pathway construction are feasible, and native and non-native products have reached biologically relevant and, in some cases, process-relevant levels. However, outcomes remain strongly influenced by genomic locus, strain background, intracellular compartment, physiological state, and cultivation regime. Platform maturation will therefore depend on reusable genomic architectures, reliable organelle-targeting rules, dynamic regulation, and phenotyping suited to iterative design-build-test-learn workflows. Strain design must also be coupled more closely to cultivation, harvesting, product recovery, and deployment. Product-specific chassis configurations are likely to be more practical than a universal strain for EPA-rich oils, pigments, recombinant products, and specialty metabolites. Nannochloropsis thus provides a useful test of how an industrially relevant, non-model photosynthetic eukaryote can become a more designable marine production host.",
-      "authors": "Wang H, Liu J.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109079",
-      "pmid": "42892548",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42892548",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109079",
-      "publishedAt": "2026-10-17",
-      "discoveredAt": "2026-10-28T16:24:50.308Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "从富油微藻到海洋底盘：在Nannochloropsis中合成生物学与工艺导向的生物制造",
-        "abstractZh": "Nannochloropsis已从一种主要因富含二十碳五烯酸（EPA）脂质而备受推崇的富油海洋微藻，发展成为海洋光合生物制造的可靠候选者。其工具包现已涵盖基因组资源、高效的核转化、同源重组、CRISPR/Cas编辑、标记回收、定义整合位点以及模块化多基因组装。研究人员利用这些能力改变了碳分配、三酰甘油积累、EPA合成和脂质类群分布、类胡萝卜素代谢、重组蛋白生产、特色代谢物形成以及培养稳健性。本综述评估了这些进展是否足以支持将Nannochloropsis作为可预测、可重用且感知工艺的底盘。证据表明，该属已超越了基本的可转化性。靶向基因组修饰和途径构建是可行的，并且内源性和非内源性产物已达到具有生物学意义水平，在某些情况下甚至达到工艺相关水平。然而，结果仍强烈受到基因组位点、菌株背景、细胞内区室、生理状态和培养制度的影响。因此，平台成熟将依赖于可重用的基因组架构、可靠的细胞器靶向规则、动态调节以及适用于迭代设计-构建-测试-学习工作流的表型分析。菌株设计还必须更紧密地与培养、收获、产品回收和部署相结合。针对特定产品的底盘配置可能比用于富含EPA的油类、色素、重组产品和特色代谢物的通用菌株更具实用性。因此，Nannochloropsis为工业相关的非模式光合真核生物如何成为更具设计性的海洋生产宿主提供了有用的测试案例。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "From oleaginous microalga to marine chassis: synthetic biology and process-aware biomanufacturing in Nannochloropsis.",
-        "sourceAbstract": "Nannochloropsis has developed from an oleaginous marine microalga valued mainly for eicosapentaenoic acid (EPA)-rich lipids into a credible candidate for marine photosynthetic biomanufacturing. Its toolkit now spans genome resources, efficient nuclear transformation, homologous recombination, CRISPR/Cas editing, marker recycling, defined integration sites, and modular multigene assembly. Researchers have used these capabilities to alter carbon allocation, triacylglycerol accumulation, EPA synthesis and lipid-class partitioning, carotenoid metabolism, recombinant-protein production, specialty-metabolite formation, and cultivation robustness. This review assesses whether these advances are sufficient to support Nannochloropsis as a predictable, reusable, and process-aware chassis. The evidence shows that the genus has moved beyond basic transformability. Targeted genome modification and pathway construction are feasible, and native and non-native products have reached biologically relevant and, in some cases, process-relevant levels. However, outcomes remain strongly influenced by genomic locus, strain background, intracellular compartment, physiological state, and cultivation regime. Platform maturation will therefore depend on reusable genomic architectures, reliable organelle-targeting rules, dynamic regulation, and phenotyping suited to iterative design-build-test-learn workflows. Strain design must also be coupled more closely to cultivation, harvesting, product recovery, and deployment. Product-specific chassis configurations are likely to be more practical than a universal strain for EPA-rich oils, pigments, recombinant products, and specialty metabolites. Nannochloropsis thus provides a useful test of how an industrially relevant, non-model photosynthetic eukaryote can become a more designable marine production host.",
-        "sourceFingerprint": "3a263b2d-1972",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:55:05.794Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 838,
-          "outputTokens": 636,
-          "totalTokens": 1474,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 123,
+      "hitCount": 124,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 75,
+      "hitCount": 76,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 88,
+      "hitCount": 93,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-11",
-    "requests": 163
+    "date": "2026-12-12",
+    "requests": 0
   },
   "receipts": {
     "562da9efb9af614c7b31ce23f0387a1a1e75221e209ec5f7354238a7fa99f4fd": {
@@ -34032,11 +33749,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-11T12:02:44.898Z",
+    "lastRunAt": "2026-12-12T12:20:34.259Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48778581913"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48973423211"
     },
     "downloadRefresh": {
       "supported": 1,
@@ -34050,19 +33767,19 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-11T12:02:44.998Z"
+    "completedAt": "2026-12-12T12:20:34.354Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-12",
-    "through": "2026-12-11",
+    "from": "2026-11-13",
+    "through": "2026-12-12",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6902,
+        "hits": 6831,
         "received": 20,
-        "eligible": 6,
+        "eligible": 5,
         "fresh": 3,
         "records": [
           {
@@ -34085,17 +33802,11 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 30134,
+        "hits": 30398,
         "received": 20,
-        "eligible": 1,
-        "fresh": 1,
-        "records": [
-          {
-            "doi": "10.3390/foods15234399",
-            "date": "2026-12-05",
-            "title": "Advances in Metabolic Engineering of Escherichia coli for Methionine Biosynthesis"
-          }
-        ]
+        "eligible": 0,
+        "fresh": 0,
+        "records": []
       },
       {
         "id": "microbial",
