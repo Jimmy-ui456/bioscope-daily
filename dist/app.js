@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.75';
-import { collectionHealth } from './health.js?v=0.2.75';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.75';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.75';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.75';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.75';
-import { evidenceContext } from './evidence.js?v=0.2.75';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.75';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.75';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.75';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.75';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.75';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.75';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.75';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.75';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.75';
-import { reportRis } from './report-ris.js?v=0.2.75';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.75';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.75';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.75';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.75';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.75';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.75';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.76';
+import { collectionHealth } from './health.js?v=0.2.76';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.76';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.76';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.76';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.76';
+import { evidenceContext } from './evidence.js?v=0.2.76';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.76';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.76';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.76';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.76';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.76';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.76';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.76';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.76';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.76';
+import { reportRis } from './report-ris.js?v=0.2.76';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.76';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.76';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.76';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.76';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.76';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.76';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.75';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.76';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -582,7 +582,7 @@ function voteButtons(paper, onlineCitation = false) {
 }
 function recommendationsPage() {
   const builtIn = new Set(activePapers().map(paper => paper.id));
-  const matches = localTopicMatches(state.papers, localTopics.filter(topic => topic.enabled));
+  const matches = localTopicMatches(state.papers, localTopics.filter(topic => topic.enabled), translations);
   const savedIds = boundPaperIds('bookmarks');
   const bookmarks = [...state.papers.filter(paper => savedIds.has(paper.id)), ...onlineCitations];
   const ranked = rankRecommendations(state.papers.filter(paper => builtIn.has(paper.id) || matches.has(paper.id)), recommendationVotes, matches,
@@ -641,12 +641,12 @@ function updateRecommendationVote(id, choice, paper = null) {
 }
 
 function localTopicsContent() {
-  const matches = localTopicMatches(state.papers, localTopics);
+  const matches = localTopicMatches(state.papers, localTopics, translations);
   const selected = localTopics.find(topic => topic.id === viewedLocalTopic);
   const papers = selected ? state.papers.filter(paper => matches.get(paper.id)?.includes(selected.name)) : [];
   const shown = papers.slice(0, localTopicPage * 8);
   return `<section class="settings-panel" aria-labelledby="local-topics-title"><h2 id="local-topics-title">本机关注主题</h2>
-    <p>每行填一个关键词或词组。题名或摘要中任一词组匹配即可。启用的主题会加入推荐，每个主题最多填 12 行。</p>
+    <p>每行一个词组，最多 12 行。原文或对应译文的题名、摘要命中任一词组即可。启用后参与推荐，关键词仅保存在本机。</p>
     <form id="local-topic-form" class="online-search-fields">
       <label for="local-topic-name"><span>主题名称</span><input id="local-topic-name" name="name" maxlength="60" value="${esc(topicDraft.name)}" required></label>
       <label for="local-topic-phrases"><span>关键词或词组（每行一个）</span><textarea id="local-topic-phrases" name="phrases" maxlength="1212" rows="4" required>${esc(topicDraft.phrases)}</textarea></label>

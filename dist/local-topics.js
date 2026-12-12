@@ -1,3 +1,5 @@
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.76';
+
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
 
@@ -27,13 +29,17 @@ export function restoreLocalTopics(value) {
   return { items, skipped: value.length - items.length };
 }
 
-export function localTopicMatches(papers, topics) {
+export function localTopicMatches(papers, topics, catalog = {}) {
   const compiled = topics.map(topic => ({ name: topic.name, phrases: topic.phrases.map(normal) }));
   const matches = new Map();
   if (!compiled.length) return matches;
   for (const paper of papers) {
     const title = normal(paper.title || ''), abstract = normal(paper.abstract || '');
-    const names = compiled.filter(topic => topic.phrases.some(phrase => title.includes(phrase) || abstract.includes(phrase))).map(topic => topic.name);
+    const translated = translationOf(attachEnrichment(paper, catalog));
+    const titleZh = normal(translated?.titleZh || ''), abstractZh = normal(translated?.abstractZh || '');
+    const names = compiled.filter(topic => topic.phrases.some(phrase =>
+      title.includes(phrase) || abstract.includes(phrase) || titleZh.includes(phrase) || abstractZh.includes(phrase)
+    )).map(topic => topic.name);
     if (names.length) matches.set(paper.id, names);
   }
   return matches;

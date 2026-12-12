@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { localTopicSnapshot, restoreLocalTopics, localTopicMatches } from '../dist/local-topics.js';
 import { rankRecommendations } from '../dist/recommendations.js';
 import { persistLocalTopics, readLocalReaderState } from '../dist/local-state.js';
+import { sourceFingerprint } from '../dist/enrichment.js';
 
 const topic = { id: 't1', name: '兴趣', phrases: ['ＡＢＣ   system', '共聚'], enabled: true };
 const papers = [
@@ -38,4 +39,19 @@ test('本机主题正常保存、读取，过期标签页无法覆盖新值', ()
   assert.deepEqual(readLocalReaderState(storage).localTopics, [topic]);
   assert.equal(persistLocalTopics(storage, [], null).status, 'changed');
   assert.equal(persistLocalTopics(storage, [], saved.raw).status, 'saved');
+});
+test('有效中译题名摘要可匹配；过期译文和跨字段拼接不匹配', () => {
+  const p = { id: 'zh', title: 'Original', abstract: 'No phrase', publishedAt: null };
+  const valid = { sourceFingerprint: sourceFingerprint(p), sourceTitle: p.title, sourceAbstract: p.abstract, titleZh: '酵母细胞', abstractZh: '研究结果' };
+  const zhTopic = { id: 'zh1', name: '中文', phrases: ['酵母'], enabled: true };
+  assert.deepEqual([...localTopicMatches([{ ...p, enrichment: valid }], [zhTopic])], [['zh', ['中文']]]);
+  const stale = { ...valid, sourceFingerprint: 'old', titleZh: '酵母' };
+  assert.equal(localTopicMatches([{ ...p, enrichment: stale }], [zhTopic]).size, 0);
+  const matches = localTopicMatches([{ ...p, enrichment: stale }], [{ ...zhTopic, phrases: ['酵母', '研究结果'] }], { zh: valid });
+  assert.deepEqual(matches.get('zh'), ['中文']);
+  assert.deepEqual(rankRecommendations([p], [], matches)[0].topicNames, ['中文']);
+  assert.equal(localTopicMatches([p], [zhTopic], { zh: { ...valid, sourceAbstract: 'old' } }).size, 0);
+  assert.equal(localTopicMatches([{ ...p, authors: '酵母', journal: '酵母' }], [zhTopic]).size, 0);
+  const splitTopic = { ...zhTopic, phrases: ['甲乙'] };
+  assert.equal(localTopicMatches([{ ...p, enrichment: { ...valid, titleZh: '甲', abstractZh: '乙' } }], [splitTopic]).size, 0);
 });
