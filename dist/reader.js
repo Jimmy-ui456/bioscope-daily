@@ -53,6 +53,7 @@ function searchIdentifier(query) {
   const doi = canonicalSearchDoi(candidate);
   return doi ? { kind: 'doi', value: doi } : null;
 }
+const searchRows = new WeakMap();
 function searchableText(value) {
   return (typeof value === 'string' || typeof value === 'number' ? String(value) : '')
     .normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -81,7 +82,13 @@ export function searchReadingPapers(papers, query, catalog = {}) {
     }) : [];
     const fields = [paper.title, paper.abstract, translation?.titleZh, translation?.abstractZh,
       paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
-    return fields.map(searchableText).join(' ').includes(text);
+    const row = searchRows.get(paper);
+    if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) {
+      return row.text.includes(text);
+    }
+    const normalized = fields.map(searchableText).join(' ');
+    searchRows.set(paper, { fields, text: normalized });
+    return normalized.includes(text);
   });
 }
 

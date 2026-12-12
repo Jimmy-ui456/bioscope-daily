@@ -1,11 +1,19 @@
 import { checkEvidenceClaim } from './evidence.js?v=0.2.72';
 
 // Shared by the static reader and the unattended collection job. No credentials here.
+const fingerprints = new WeakMap();
 export function sourceFingerprint(paper) {
+  const cached = fingerprints.get(paper);
+  if (cached && cached.title === paper.title && cached.abstract === paper.abstract) return cached.value;
   const text = `${paper.title}\n${paper.abstract || ''}`;
   let hash = 2166136261;
   for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
-  return `${(hash >>> 0).toString(16)}-${text.length}`;
+  const value = `${(hash >>> 0).toString(16)}-${text.length}`;
+  if (typeof paper === 'object' && typeof paper.title === 'string' &&
+      (typeof paper.abstract === 'string' || paper.abstract == null)) {
+    fingerprints.set(paper, { title: paper.title, abstract: paper.abstract, value });
+  }
+  return value;
 }
 export function translationVersionKey(paper, id = paper.id) {
   return `version:${id}:${sourceFingerprint(paper)}`;
