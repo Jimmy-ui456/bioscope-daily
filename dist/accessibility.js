@@ -71,3 +71,10 @@ export function focusNewResults(container, previousCount) {
   target.focus();
   return true;
 }
+
+export function shouldFocusSearchShortcut(event, activeElement) {
+  return event?.key === '/'
+    && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
+    && !['INPUT', 'TEXTAREA', 'SELECT'].includes(activeElement?.tagName)
+    && !activeElement?.isContentEditable;
+}

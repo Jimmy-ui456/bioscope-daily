@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults } from '../dist/accessibility.js';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from '../dist/accessibility.js';
 
 function element({ id = '', tagName = 'BUTTON', data = {}, classes = [], href = null, visible = true, disabled = false, inert = false } = {}) {
   const tokens = new Set(classes), attributes = new Map();
@@ -108,4 +108,17 @@ test('加载更多后把焦点交给首条新增论文，末尾移除结果后�
   assert.equal(focusNewResults(root, 24), true);
   assert.equal(root.ownerDocument.activeElement, titles[23]);
   assert.equal(focusNewResults(surface([]), 0), false);
+});
+
+test('斜杠搜索快捷键只响应未修饰按键且不打断输入内容', () => {
+  const slash = { key: '/' };
+  for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey']) {
+    assert.equal(shouldFocusSearchShortcut({ ...slash, [modifier]: true }, element()), false, `${modifier} 不应被截获`);
+  }
+  assert.equal(shouldFocusSearchShortcut({ key: 'x' }, element()), false);
+  for (const tagName of ['INPUT', 'TEXTAREA', 'SELECT']) {
+    assert.equal(shouldFocusSearchShortcut(slash, element({ tagName })), false, `${tagName} 中应保留输入`);
+  }
+  assert.equal(shouldFocusSearchShortcut(slash, { tagName: 'DIV', isContentEditable: true }), false);
+  assert.equal(shouldFocusSearchShortcut(slash, element()), true);
 });

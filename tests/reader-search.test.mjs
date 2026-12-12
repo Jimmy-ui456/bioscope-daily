@@ -65,6 +65,15 @@ test('普通中英短语合并空白并兼容全角输入，仍按字段包含�
   assert.deepEqual({ records, catalog }, before);
 });
 
+test('大写 AND 显式要求多词共现，默认短语及引号内 AND 保持普通包含语义', () => {
+  assert.deepEqual(ids('protein AND yeast'), [paper.id]);
+  assert.deepEqual(ids('protein yeast'), []);
+  assert.deepEqual(ids('protein AND missing'), []);
+  const quoted = { ...paper, title: 'Protein AND yeast interaction' };
+  assert.deepEqual(ids('"protein AND yeast"', [quoted]), [quoted.id]);
+  assert.deepEqual(ids('"protein AND yeast" AND interaction', [quoted]), [quoted.id]);
+});
+
 test('真实 PMC 源标识可按完整 PMCID 或两个站点的文章路径精确查找', () => {
   const fixture = { ...paper, id: 'epmc:PMC:PMC13751451', doi: null, pmid: null, pmcid: null,
     collection: 'Europe PMC', source: 'PMC', sourceId: 'PMC13751451' };

@@ -1,5 +1,5 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.72';
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.72';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.73';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.73';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -58,6 +58,18 @@ function searchableText(value) {
   return (typeof value === 'string' || typeof value === 'number' ? String(value) : '')
     .normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
 }
+function explicitAndTerms(raw) {
+  const terms = []; let start = 0, quote = null;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (ch === '"' && raw[i - 1] !== '\\') quote = !quote;
+    if (!quote && raw.startsWith(' AND ', i)) { terms.push(raw.slice(start, i)); i += 4; start = i + 1; }
+  }
+  if (quote || (!terms.length && !raw.startsWith('"'))) return null;
+  terms.push(raw.slice(start));
+  const cleaned = terms.map(term => searchableText(term.trim().replace(/^"([^"]*)"$/, '$1')));
+  return cleaned.every(Boolean) ? cleaned : null;
+}
 export function searchReadingPapers(papers, query, catalog = {}) {
   const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
   if (!raw) return papers.slice();
@@ -72,6 +84,7 @@ export function searchReadingPapers(papers, query, catalog = {}) {
     return value === identifier.value;
   });
   if (identifier?.kind === 'pmcid') return papers.filter(paper => paperPmcid(paper) === identifier.value);
+  const terms = explicitAndTerms(raw);
   const text = searchableText(raw);
   if (!text) return papers.slice();
   return papers.filter(paper => {
@@ -84,11 +97,11 @@ export function searchReadingPapers(papers, query, catalog = {}) {
       paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
     const row = searchRows.get(paper);
     if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) {
-      return row.text.includes(text);
+      return terms ? terms.every(term => row.text.includes(term)) : row.text.includes(text);
     }
     const normalized = fields.map(searchableText).join(' ');
     searchRows.set(paper, { fields, text: normalized });
-    return normalized.includes(text);
+    return terms ? terms.every(term => normalized.includes(term)) : normalized.includes(text);
   });
 }
 
