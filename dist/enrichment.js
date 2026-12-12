@@ -1,4 +1,4 @@
-import { checkEvidenceClaim } from './evidence.js?v=0.2.73';
+import { checkEvidenceClaim } from './evidence.js?v=0.2.74';
 
 // Shared by the static reader and the unattended collection job. No credentials here.
 const fingerprints = new WeakMap();

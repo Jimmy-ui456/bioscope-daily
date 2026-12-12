@@ -12,6 +12,44 @@ const candidate = [voted, similar, unrelated, deprecated];
 const signal = { id: recommendationId(voted), title: voted.title, choice: 1 };
 const fields = (papers, votes) => rankRecommendations(papers, votes).map(row => [row.paper.id, row.score]);
 
+test('收藏轻推其他题名相似论文，取消后还原，站内和在线同 DOI 只计一次', () => {
+  const recent = [unrelated, { ...similar, publishedAt: unrelated.publishedAt }, voted];
+  const crossref = onlineCitation({ provider: 'crossref', doi: voted.doi.toUpperCase(), title: voted.title });
+  const rank = bookmarks => rankRecommendations(recent, [], new Map(), { bookmarks });
+  const before = rank([]);
+  const after = rank([voted, crossref]);
+  assert.equal(before[0].paper.id, unrelated.id);
+  assert.equal(after[0].paper.id, similar.id);
+  assert.deepEqual(after[0].matched, ['phosphatase']);
+  assert.equal(after[0].bookmarkDays, 1);
+  assert.equal(after.find(row => row.paper === voted).bookmarkDays, 0);
+  assert.deepEqual(after, rank([crossref]));
+  assert.deepEqual(rank([]), before);
+});
+
+test('显式反馈优先，撤回后恢复收藏影响，已知撤稿不贡献偏好或进入推荐', () => {
+  const options = { bookmarks: [voted] };
+  const first = votes => rankRecommendations([similar], votes, new Map(), options)[0];
+  assert.equal(first([signal]).bookmarkDays, 0);
+  const down = first([{ ...signal, choice: -1 }]);
+  assert.equal(down.rankDay, down.date - 2);
+  assert.equal(first([]).bookmarkDays, 1);
+  const withdrawn = { ...voted, id: 'another-source', isRetraction: true };
+  const rows = rankRecommendations([voted, similar], [signal], new Map(), { ...options, knownPapers: [withdrawn] });
+  assert.deepEqual(rows.map(r => [r.paper.id, r.score, r.bookmarkDays]), [['b', 0, 0]]);
+  assert.equal(rankRecommendations([similar], [], new Map(), { bookmarks: [withdrawn] })[0].bookmarkDays, 0);
+});
+
+test('单一常见词不扩散收藏偏好，多项收藏合计最多提前三天', () => {
+  const many = Array.from({ length: 6 }, (_, i) => ({ ...similar, id: 'other-' + i }));
+  const rank = bookmarks => rankRecommendations(many, [], new Map(), { bookmarks });
+  assert.ok(rank([voted]).every(r => !r.bookmarkDays));
+  const saved = Array.from({ length: 5 }, (_, i) => ({ ...similar, id: 'saved-' + i }));
+  assert.ok(rank(saved).every(r => r.bookmarkDays === 3 && r.rankDay === r.date + 3));
+  const unknown = { ...similar, publishedAt: null };
+  assert.equal(rankRecommendations([unknown, unrelated], [], new Map(), { bookmarks: saved }).at(-1).paper, unknown);
+});
+
 test('在线题录可影响主库的其他近期论文，完整 DOI 跨来源共用同一可撤回偏好', () => {
   const doi = '10.12345/supplement/v1';
   const citation = onlineCitation({ provider: 'crossref', doi, title: 'Phosphatase observations' });

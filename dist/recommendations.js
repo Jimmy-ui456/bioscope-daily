@@ -1,4 +1,4 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.73';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.74';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 const stop = new Set('about against among analysis based between during effects from into novel paper study their these this through using were which with without'.split(' '));
@@ -47,22 +47,69 @@ export function restoreRecommendationVotes(value) {
   return { votes, skipped: value.length - votes.length };
 }
 
-export function rankRecommendations(papers, votes, topicMatches = new Map()) {
-  const signals = votes.map(vote => ({ ...vote, terms: new Set(recommendationTerms(vote.title)) }));
-  return papers.filter(paper => !isRetracted(paper)).map((paper, index) => {
-    const id = recommendationId(paper), terms = recommendationTerms(paper.title);
-    const matched = new Set();
-    let score = 0;
-    for (const vote of signals) {
-      if (vote.id === id) continue;
-      const common = terms.filter(term => vote.terms.has(term));
-      for (const term of common) matched.add(term);
-      score += vote.choice * Math.min(common.length, 3);
+// A saved citation may also be in the main library or have an explicit vote.
+// Resolve it on each ranking pass so undo never leaves a hidden preference.
+function signalsByTerm(votes, bookmarks, excluded) {
+  const signals = new Map();
+  for (const vote of votes) if (!excluded.has(vote.id)) signals.set(vote.id, vote);
+  for (const paper of bookmarks) {
+    const id = recommendationId(paper);
+    if (id && !excluded.has(id) && !signals.has(id)) signals.set(id, { id, title: paper.title, choice: 0 });
+  }
+  const index = new Map();
+  for (const signal of signals.values()) {
+    for (const term of recommendationTerms(signal.title)) {
+      if (!index.has(term)) index.set(term, []);
+      index.get(term).push(signal);
+    }
+  }
+  return index;
+}
+
+export function rankRecommendations(papers, votes, topicMatches = new Map(), { bookmarks = [], knownPapers = [] } = {}) {
+  const excluded = new Set();
+  for (const source of [papers, knownPapers, bookmarks]) {
+    for (const paper of source) if (isRetracted(paper)) {
+      const id = recommendationId(paper);
+      if (id) excluded.add(id);
+    }
+  }
+  const signals = signalsByTerm(votes, bookmarks, excluded);
+  const frequencies = new Map();
+  const candidates = [];
+  for (const paper of papers) {
+    const id = recommendationId(paper);
+    if (excluded.has(id) || (!id && isRetracted(paper))) continue;
+    const terms = signals.size ? recommendationTerms(paper.title).filter(term => signals.has(term)) : [];
+    if (bookmarks.length) for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
+    candidates.push({ paper, id, terms });
+  }
+  const rareLimit = Math.max(2, candidates.length / 40);
+  return candidates.map(({ paper, id, terms }, index) => {
+    const overlaps = new Map();
+    for (const term of terms) for (const signal of signals.get(term)) {
+      if (signal.id === id) continue;
+      if (!overlaps.has(signal)) overlaps.set(signal, []);
+      overlaps.get(signal).push(term);
+    }
+    let score = 0, savedDays = 0;
+    const positive = new Set(), negative = new Set(), saved = new Set();
+    for (const [signal, common] of overlaps) {
+      if (signal.choice) {
+        score += signal.choice * Math.min(common.length, 3);
+        for (const term of common) (signal.choice > 0 ? positive : negative).add(term);
+      } else if (common.length >= 2 || frequencies.get(common[0]) <= rareLimit) {
+        // A single frequent word is too broad to infer interest from saving.
+        savedDays = Math.min(3, savedDays + common.length);
+        for (const term of common) saved.add(term);
+      }
     }
     const date = validPublicationDate(paper.publishedAt) ? Date.parse(paper.publishedAt) / DAY_MS : -Infinity;
     const bounded = Math.max(-8, Math.min(8, score));
     const topicNames = topicMatches.get(paper.id) || [];
-    return { paper, index, score: bounded, date, rankDay: date + 2 * bounded + Math.min(6, 3 * topicNames.length),
+    const bookmarkDays = score ? 0 : savedDays;
+    const matched = score > 0 ? positive : score < 0 ? negative : saved;
+    return { paper, index, score: bounded, bookmarkDays, date, rankDay: date + 2 * bounded + bookmarkDays + Math.min(6, 3 * topicNames.length),
       matched: [...matched].slice(0, 4), topicNames };
   }).sort((a, b) => (b.rankDay - a.rankDay) || (b.date - a.date) || a.index - b.index);
 }
