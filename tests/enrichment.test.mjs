@@ -6,6 +6,15 @@ import { reportMarkdown } from '../dist/core.js';
 import { validateInterpretation, interpretPaper } from '../backend/interpret.mjs';
 import { applyPublisherMetrics, fetchZenodoMetric } from '../backend/downloads.mjs';
 import { dueSlot } from '../backend/scheduler.mjs';
+import { translationCatalogItems } from '../dist/enrichment.js';
+test('共享译文加载失败或结构损坏时允许重试，合法空库和有内容的库可用', () => {
+  for (const bad of [null, undefined, {}, { items: [] }, { items: 'unavailable' }, { items: {}, paperCount: 5 }]) {
+    assert.equal(translationCatalogItems(bad), null);
+  }
+  assert.deepEqual(translationCatalogItems({ items: {}, paperCount: 0 }), {});
+  const items = { example: { titleZh: '示例' } };
+  assert.equal(translationCatalogItems({ items }), items);
+});
 const paper = { id: 'paper-1', doi: '10.1234/example', title: 'Metabolic engineering of yeast.', abstract: 'We engineered yeast to produce 10 g/L of a target product in shake flasks.', topics: ['metabolic'], authors: 'A', journal: 'J', url: 'https://doi.org/10.1234/example', publishedAt: '2026-10-28', readingScope: '仅摘要', status: '待核验' };
 const translated = { titleZh: '酵母代谢工程', abstractZh: '研究者改造酵母，在摇瓶中生产目标产物，浓度为10 g/L。', sourceFingerprint: sourceFingerprint(paper), origin: 'assistant_translation' };
 test('译文仅绑定原文版本，更新摘要后不继续展示旧译文', () => {

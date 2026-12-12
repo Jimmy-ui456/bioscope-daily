@@ -1,6 +1,15 @@
-import { checkEvidenceClaim } from './evidence.js?v=0.2.74';
+import { checkEvidenceClaim } from './evidence.js?v=0.2.75';
 
 // Shared by the static reader and the unattended collection job. No credentials here.
+// An empty catalog is a successful read. A failed request or a malformed
+// envelope is different: the reader must offer recovery in that case.
+export function translationCatalogItems(data) {
+  const items = data?.items;
+  if (!items || typeof items !== 'object' || Array.isArray(items)) return null;
+  if (data.paperCount > 0 && !Object.keys(items).length) return null;
+  return items;
+}
+
 const fingerprints = new WeakMap();
 export function sourceFingerprint(paper) {
   const cached = fingerprints.get(paper);

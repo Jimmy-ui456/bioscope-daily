@@ -1,28 +1,28 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.74';
-import { collectionHealth } from './health.js?v=0.2.74';
-import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.74';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.74';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.74';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.74';
-import { evidenceContext } from './evidence.js?v=0.2.74';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.74';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.74';
-import { planSharedRefresh } from './shared-refresh.js?v=0.2.74';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.74';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.74';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.74';
-import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.74';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.74';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.74';
-import { reportRis } from './report-ris.js?v=0.2.74';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.74';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.74';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.74';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.74';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.74';
-import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.74';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.75';
+import { collectionHealth } from './health.js?v=0.2.75';
+import { snapshotCoverage, snapshotDirections } from './snapshot-coverage.js?v=0.2.75';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.75';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.75';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.75';
+import { evidenceContext } from './evidence.js?v=0.2.75';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.75';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation } from './paper-navigation.js?v=0.2.75';
+import { planSharedRefresh } from './shared-refresh.js?v=0.2.75';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.75';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.75';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.75';
+import { RECOMMENDATION_VOTE_LIMIT, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.75';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.75';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.75';
+import { reportRis } from './report-ris.js?v=0.2.75';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.75';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.75';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.75';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, searchReadingPapers, discoveryDay } from './reader.js?v=0.2.75';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.75';
+import { TOPICS, paperPmcid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.75';
 
-import { attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.74';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.75';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -71,6 +71,7 @@ let publicArchive = { reports: [], status: 'unavailable', skipped: 0 };
 let publicArchiveBusy = false;
 function allReports() { return [...publicReports, ...state.reports]; }
 let translations = {};
+let translationStatus = 'idle', readerReady = false;
 let libraryMeta = null;
 let displayMode = localState.displayMode;
 let downloadGroup = '';
@@ -136,6 +137,13 @@ function toast(message) {
 }
 function cacheValue() { return { papers: state.papers, origin: state.origin, containsImported: state.containsImported === true, updatedAt: state.updatedAt, stats: state.stats }; }
 function cacheActive() { return write('cache', cacheValue()); }
+function translationNotice() {
+  if (!['failed', 'retrying'].includes(translationStatus) || ['settings', 'online'].includes(state.view)) return '';
+  const retrying = translationStatus === 'retrying';
+  return `<div class="reading-status reading-status-title" role="status">
+    <strong>补充译文未能加载。原文和已载入的译文仍可阅读。</strong>
+    <button class="button small" data-action="retry-translations" aria-disabled="${retrying}">${retrying ? '正在重试…' : '重新加载译文'}</button></div>`;
+}
 function localRecoveryMarkup() {
   if (!protectedStorageKeys.size) return '';
   const issues = localState.issues.filter(issue => protectedStorageKeys.has(issue.key));
@@ -952,7 +960,7 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const healthMarkup = collectionStatusMarkup();
   const detailsOpen = $('#collection-health-details')?.open;
   const votesOpen = state.view === 'recommendations' && $('#recommendation-votes')?.open;
-  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
+  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   updateOnlineConditionsNote();
   if (detailsOpen) $('#collection-health-details').open = true;
   const votes = $('#recommendation-votes');
@@ -1322,6 +1330,7 @@ document.addEventListener('click', async event => {
       localRecoveryMessage = [result.changed.length ? '部分本机记录已在其他页面变化，为避免覆盖，请刷新后重新核对。' : '', result.failed.length ? '部分恢复内容未能保存，原记录继续保护；请保留原始副本并检查浏览器存储权限或空间。' : ''].filter(Boolean).join(' ');
       render(); toast(localRecoveryMessage || '已按你的选择保存恢复内容，相关本机记录可继续正常保存。'); break;
     }
+    case 'retry-translations': await loadTranslations(true); break;
     case 'retry-public-reports': {
       if (publicArchiveBusy) break;
       await refreshPublicArchive();
@@ -1542,6 +1551,24 @@ async function fetchJson(url) {
   catch { return null; }
   finally { clearTimeout(timer); }
 }
+async function loadTranslations(manual = false) {
+  if (!['idle', 'failed'].includes(translationStatus)) return;
+  translationStatus = translationStatus === 'idle' ? 'loading' : 'retrying';
+  const button = $('[data-action="retry-translations"]');
+  if (button) {
+    button.setAttribute('aria-disabled', 'true');
+    button.textContent = '正在重试…';
+  }
+  const items = translationCatalogItems(await fetchJson('./translations.json'));
+  translationStatus = items ? 'ready' : 'failed';
+  if (items) translations = items;
+  if (!readerReady) return;
+  const onRetry = document.activeElement?.dataset.action === 'retry-translations';
+  pendingReadingRender = true;
+  flushReadingRender();
+  if (items && onRetry && !pendingReadingRender) $('#main')?.focus({ preventScroll: true });
+  if (manual) toast(items ? '补充译文已恢复。' : '译文仍无法加载，请稍后重试。');
+}
 function acceptPublicArchive(data) {
   const prepared = preparePublicArchive(data, publicArchive);
   const changed = JSON.stringify(prepared) !== JSON.stringify(publicArchive);
@@ -1554,10 +1581,10 @@ async function refreshPublicArchive() {
   try { return acceptPublicArchive(await fetchJson('./public-reports.json')); }
   finally { publicArchiveBusy = false; }
 }
-const [sampleData, translationData, sharedData, statusData, publicData] = await Promise.all([fetchJson('./sample.json'), fetchJson('./translations.json'), fetchJson('./library.json'), fetchJson('./api/status'), fetchJson('./public-reports.json')]);
+const initialTranslations = loadTranslations();
+const [sampleData, sharedData, statusData, publicData] = await Promise.all([fetchJson('./sample.json'), fetchJson('./library.json'), fetchJson('./api/status'), fetchJson('./public-reports.json')]);
 acceptPublicArchive(publicData);
 sample = sampleData;
-translations = translationData?.items || {};
 const initialRefresh = planSharedRefresh(null, sharedData, cacheValue(), false);
 sharedSnapshotStatus = initialRefresh.status;
 libraryMeta = initialRefresh.library;
@@ -1567,6 +1594,10 @@ if (initialRefresh.patch) Object.assign(state, initialRefresh.patch);
 else if (!cache && sample) { state.papers = sample.papers; state.updatedAt = sample.fetchedAt; }
 else if (!cache && !sample) state.error = INITIAL_LIBRARY_ERROR;
 const initialNavigation = incomingPaperNavigation(location.href);
+// Live snapshots carry their own translations. Direct links and saved or
+// sample libraries may depend on the separate catalog for the first paper.
+if (initialNavigation.paper || initialNavigation.reportId || location.hash === '#daily' ||
+    state.containsImported || !state.papers.some(paper => paper.enrichment)) await initialTranslations;
 state.reportId = initialNavigation.reportId;
 const linkedPaper = initialNavigation.paper ? resolveSharedPaper(initialNavigation.paper, sharedRecordIndex()) : null;
 if (linkedPaper && linkedPaper.status !== 'found') {
@@ -1574,6 +1605,7 @@ if (linkedPaper && linkedPaper.status !== 'found') {
   paperLinkStatus = linkedPaper.status;
 }
 state.view = state.reportId ? 'daily' : linkedPaper ? 'overview' : (views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview');
+readerReady = true;
 render({ keepScroll: false });
 if (linkedPaper?.status === 'found') showPaperRecord(linkedPaper.paper, { readOnly: true });
 async function refreshBackendStatus() {
@@ -1586,6 +1618,9 @@ async function refreshBackendStatus() {
   } finally { runtimeRefreshBusy = false; }
 }
 setInterval(refreshBackendStatus, 15000);
+document.addEventListener('visibilitychange', flushReadingRender);
+window.addEventListener('online', () => loadTranslations());
+setTimeout(() => { if (!document.hidden && navigator.onLine) loadTranslations(); }, 60000);
 async function refreshSharedData() {
   if (sharedRefreshBusy || document.hidden || $('#paper-dialog').open) return;
   sharedRefreshBusy = true;
