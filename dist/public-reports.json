@@ -2,6 +2,339 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-13",
+      "kind": "public_daily",
+      "date": "2026-12-13",
+      "windowStart": "2026-12-07",
+      "createdAt": "2026-12-13T09:59:45.955Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1093/nar/gkag1161",
+          "title": "MIBiG 5.0: advancing biosynthetic gene cluster curation through global collaboration.",
+          "abstract": "Natural products, also known as specialized metabolites or secondary metabolites, often confer a competitive advantage to the producing organism through specific and potent biological activities. The biosynthesis of these structurally and functionally diverse molecules can be leveraged for a wide variety of applications in drug discovery, biotechnology, and agriculture through increasingly sustainable and scalable methods. Natural product biosynthesis is frequently governed by sets of genes that are physically clustered, commonly known as biosynthetic gene clusters (BGCs). There is an ever-expanding need to have machine readable data that can be utilized for bioinformatic analysis, genome mining efforts, and to guide synthetic biology efforts. To achieve this end, the Minimum Information about a Biosynthetic Gene Cluster (MIBiG) data standard was developed in 2015, which has set the standard for data deposition for BGCs. With biennial community annotation events, the repository has been expanded and updated to reflect the growing number of identified BGCs linked to secondary metabolites as well as the ever-advancing technology that is bolstering discovery efforts. Here, we describe the extensive community curation efforts to create MIBiG version 5.0, in which 411 scientists joined globally to input 1279 edits, creating 724 new entries, and modifying 555 existing entries, of which a total of 158 new and 149 updated BGC entries were thus far peer-reviewed and validated to be added to the repository. Additionally, substantial improvements were made to the workflow, including a more streamlined submission portal and an additional layer of expert review before release of new and updated entries. MIBiG 5.0 is accessible online at https://mibig.secondarymetabolites.org/.",
+          "authors": "Avalon NE, Blin K, Draisma A, Terlouw BR, Louwen NLL, Aguilar C, Loureiro C, Adamek M, Al-Salihi SAA, Alberti F, Anaia RA, Augustijn HE, Bader CD, Bailey CB, Baunach M, Beemelmanns C, Bertin MJ, Biermann F, Bozhüyük KAJ, Carrion VJ, Castro-Falcón G, Cediel-Becerra JDD, Charria-Girón E, Chooi YH, Crüsemann M, Cumsille A, D'Agostino PM, de Rond T, Del Pup E, Duncan KR, Ganley JG, Gregor R, Hanif N, Hart LN, He R, Holland DC, Kalkreuter E, Kang KB, Libis V, Licona-Cassani C, Lopez JAV, Lund GA, Mantri S, Mast Y, McCallum ME, Melkonian C, Mergola Greef J, Morgan KD, Parra J, Philmus B, Pidot SJ, Robinson SL, Schlemper-Scheidt MD, Smith JD, Stegmann E, Teufel R, Tiedge K, Tong Y, Tugizimana F, Ulanova D, Villalobos Escobedo JM, Winter JM, Yang D, Ziemert N, Abbas GSK, Ahmed N, Akiyama DY, Alegría Gómez J, Aleti G, Ali T, Alsherbiny M, Amazonas JN, Antido JWA, Arishi AA, Aubry C, Augustine AT, Avila MJ, Bagci C, Barbosa JCJ, Bayardo NA, Beattie AW, Benedict RP, Beqaj D, Berg A, Berger T, Bernaldo-Agüero JE, Bertoletti Barbieri H, Bettenbühl SM, Beyer-Pedersen TSB, Birkelbach J, Bogdanov A, Böhm PJN, Borkar SP, Borriss R, Braatz GM, Brand B, Breitenbach M, Bremges A, Bretscher KM, Brigham MW, Brockmann S, Brungs C, Bulcock BW, Bursali F, Bushman TJ, Calheiros de Carvalho A, Cámara B, Cano-Prieto C, Canto-Encalada G, Carnevale Neto F, Castelo-Branco R, Chagas FO, Chakrabortty A, Chaudhri AA, Chaudhry V, Chen L, Chen S, Chen Y, Chevrette MG, Chibuogwu MO, Chicoma Rojas LA, Choi H, Choi I, Choi JW, Choi Y, Chu J, Chua J, Chue Donahey MS, Chung N, Collemare J, Cosner JB, Creamer KE, Cuau M, Dacal-Barahona TD, Dallery JF, Damas-Ramos LC, Dashti Y, David-Belgacem I, Dayras M, De França P, Decker T, Defour NU, Delgadillo DA, Della Sala G, Deroubaix AE, Di Cosmo D, Di Matteo V, Dillen J, Ding Y, Disney-McKeethen S, Doering DT, Dommaraju SR, Dreckmann TM, Du Q, Durusu S, Eckhardt CW, Egbert S, Fernandez-Bunster G, Ferreira D, Foldi J, Fraley AE, Franco MEE, François RMM, Frediansyah A, Gabrielli M, Gadar-Lopez AE, Gale A, Gallardo Camarena MV, García-Ausencio C, Garmaeva S, Gavriilidou A, Gbadebo OS, Gentile A, Georgiades JD, Geremia F, Gerstmans H, González-Salazar LA, González-Sanabria M, Greco C, Guerra A, Guerrero-Flores S, Gui C, Gulder TAM, Gutiérrez García K, Haahr M, Haeckl FPJ, Hagen S, Harryvan TJ, Hasberg KS, Haslinger K, Haverney L, Hemmann JL, Hernández-González HA, Hioki Y, Hubrich F, Hwang JY, Iacovelli R, Iftime D, Jangra M, Janzen DJ, Jarmusch SA, Jeong E, Jetha P, Jeunehomme CC, Ji H, Jin S, Jing J, Johnson RA, Juenger S, Juyal K, Kang S, Kania AK, Kaur B, Kaur M, Khalid A, Khan AH, Kiefer AF, Kim GJ, Kim HU, Kim J, Kim S, Kim W, Klapper M, Kollten C, Korenskaia A, Kralova S, Kretzschmar M, Krishnan M, Kriukova Y, Kronborg Cantalapiedra C, Kwon JY, Lambert C, Larralde M, Larsen NJ, Le NT, Lebeer S, Lee B, Lee B, Lee BT, Lee H, Lee K, Lemos Araujo BC, Li SM, Li TX, Li Y, Lien A, Liong A, Liu J, Liu L, Lopez IJ, Lotfi S, Lovaco Flores JA, Machushynets NV, Magyari S, Malit JJL, Manzo-Ruiz M, Marques F, Martin MV, Martínez-Matus E, Masloub JA, Masschelein J, Maw ZA, Maximo M, May DS, McBride CM, McCauslin SA, Medeiros WB, Melnyk S, Meloch J, Merrild A, Messenger SR, Miró-García N, Mitrevska JA, Moreira R, Nachawati R, Nam J, Nepper JF, Nguyen DT, Nguyen GS, Nguyen HT, Nötzel MC, Nuijten P, O'Hare J, Orito SO, Ossowicki A, Ostash B, Otani H, Otto DJ, Paliyal S, Palma Esposito F, Palmon SU, Pan X, Parade DS, Park B, Park EJ, Park J, Pascual MKL, Pedraza Rubio M, Pentón Delgado KA, Pham HT, Phan TN, Pommer V, Pourmohsenin B, Prakinee K, Putnam JHI, Rakhmanov M, Ramesh S, Ramos-Figueroa J, Reher R, Reis de Sousa DR, Rey T, Ribeiro Monteiro S, Rigali S, Rigolet A, Rodriguez Orduña L, Ruiz-Muñoz B, Rutz A, Ryu B, Sala S, Saldanha M, Salvi L, Sanchez S, Sánchez-Carvajal E, Sarmiento Castañeda C, Sauter AK, Sbaraini N, Schandl A, Schiavo APM, Schilling PS, Scott AF, Sehnal L, Selten G, Seo B, Serna-Cardona N, Sester A, Shah AD, Shakirova A, Shang Z, Shim K, Shishido TK, Sieber S, Singh G, Saurabh Singh K, Singh L, Skellam E, Sokolova N, Sosio M, Sousa CIF, Spies J, Staiano I, Steiger MG, Strüder A, Stubbendieck RM, Svenningsen T, Sweeney D, Szenei J, Szwarc S, Tadesse BT, Tagirdzhanov A, Tembeni B, Teta R, Thakur A, Thamm S, Tistechok S, Ortega LRT, Touray M, Tran NNH, Tsai HY, Tsutsumi H, Uka V, Ungaro WR, Usha U, Vader L, Vaiana A, Valdeiglesias Ichillumpa S, Van Hee M, van Wezel GP, Vernay T, Vianey L, Vind K, Walesch S, Walieddine R, Wang RG, Weddeling HG, Westphal CV, Whitford CM, Wicaksono WA, Wieder C, Willenborg F, Williams K, Williams SE, Witte TE, Yang D, Yang X, Yeom J, Yin Z, Yoon H, Yunus IS, Yushchuk O, Zamora-Leiva L, Zapata-García S, Zimmermann A, Zimmermann C, Zou Y, Zuniga C, Sélem-Mojica N, Linington RG, van der Hooft JJJ, Zdouc MM, Weber T, Medema MH.",
+          "journal": "Nucleic acids research",
+          "doi": "10.1093/nar/gkag1161",
+          "pmid": "43177858",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43177858",
+          "url": "https://doi.org/10.1093/nar/gkag1161",
+          "publishedAt": "2026-12-12",
+          "discoveredAt": "2026-12-13T09:59:56.315Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "epmc:PMC:PMC13859201",
+          "title": "Synthetic biology-enabled plant molecular farming for vaccines and monoclonal antibodies",
+          "abstract": "",
+          "authors": "Du Z, Zhang T, Wu J, Jiang L, Wang Y, Hao P, Chen L, Teng S.",
+          "journal": "Frontiers in plant science",
+          "doi": null,
+          "pmid": null,
+          "pmcid": "PMC13859201",
+          "source": "PMC",
+          "sourceId": "PMC13859201",
+          "url": "https://europepmc.org/article/PMC/PMC13859201",
+          "publishedAt": "2026-12-12",
+          "discoveredAt": "2026-12-13T09:59:56.314Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅题录",
+          "license": "cc by",
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/s10822-026-00995-z",
+          "title": "SMarT-CEEA: novel rational design strategy for enzymes applied to CALB engineering.",
+          "abstract": "Enzyme engineering remains a central challenge in synthetic biology and green catalysis. Despite recent advances in computational and experimental techniques in protein engineering, enzyme engineering still depends on traditional strategies such as directed evolution and suffers from large screening scales, long cycles, and limited accuracy. Here, we propose a Computational Enzyme Engineering Strategy Marked by TorchANI (SMarT-CEEA). By integrating conventional physics-based conformation space sampling and neural network potential-based interaction energy prediction, SMarT-CEEA exhibits high efficiency in screening for high-activity enzyme mutants. SMarT-CEEA was benchmarked on Candida antarctica lipase B (CALB) and its known twelve mutants and successfully distinguished experimentally validated high-activity mutants and low-activity ones. Compared with geometry-only catalytic evaluation, this strategy demonstrated superior qualitative predictive accuracy in the case of CALB and its twelve mutants, suggesting that SMarT-CEEA has the potential to enable rapid, cost-effective enzyme activity prediction.",
+          "authors": "Wang Y, Zhu L, Sun X, Zhao Y, Kong C.",
+          "journal": "Journal of computer-aided molecular design",
+          "doi": "10.1007/s10822-026-00995-z",
+          "pmid": "43170861",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43170861",
+          "url": "https://doi.org/10.1007/s10822-026-00995-z",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-13T09:59:56.315Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/s00253-026-13998-5",
+          "title": "Mining rare actinomycetes for future medicines using omics and synthetic biology.",
+          "abstract": "Antimicrobial resistance coupled with the stagnation of the existing drug discovery paradigm highlights the critical need for the discovery of new bioactive molecules. While most of the past discoveries of natural products have been derived from species of the genus Streptomyces, the increasing frequency of re-isolation of previously known molecules has necessitated shifting the focus towards \"rare\" actinomycetes. These relatively underexplored taxa, often isolated from extreme and highly specialized ecological niches, constitute a largely unexplored source of unexploited biosynthetic potential. Accessing this biosynthetic potential, however, has been consistently difficult due to deep-seated cultivation bottlenecks and the broad invisibility of cryptic biosynthetic gene clusters (BGCs) under standard laboratory conditions. This review gives a complete survey of the technology paradigm shift that would be needed for the discovery of \"biosynthetic dark matter\" from rare actinomycetes. We focus on bioprospecting methods applied in previously unexplored environments and novel cultivation techniques that include approaches to bypass limitations imposed by culturing procedures (e.g., microfluidics/co-cultivation). As needs arise, we further describe how multi-omics approaches that encompass genomics, transcriptomics, and advanced bioinformatics can effectively identify and characterize new BGCs in a swift process. Importantly, we outline cutting-edge interventions in synthetic biology such as genome editing using CRISPR-Cas, and engineering of promoters, and an efficient heterologous expression chassis, which is crucial for reservicing dormant metabolic routes. This review serves as guide, closing the gap between fundamental ecological discoveries and molecular innovations to allow for the effective translation of the untapped genetic diversity from these rare actinomycetes into therapeutics and bioproducts. KEY POINTS: • Rare actinomycetes offer an untapped source of novel bioactive molecules. • Multi-omics and novel cultivation bypass classic biosynthetic bottlenecks. • Synthetic biology translates cryptic genetic diversity into new therapeutics.",
+          "authors": "El-Enain IMA, Hegazy GE.",
+          "journal": "Applied microbiology and biotechnology",
+          "doi": "10.1007/s00253-026-13998-5",
+          "pmid": "43164914",
+          "pmcid": "PMC13855626",
+          "source": "MED",
+          "sourceId": "43164914",
+          "url": "https://doi.org/10.1007/s00253-026-13998-5",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-11T06:45:02.920Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": "cc by-nc-nd",
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.ijpharm.2026.127772",
+          "title": "Spore-based drug targeting systems: biological self-encapsulation for controlled therapeutic delivery.",
+          "abstract": "The development of efficient targeted delivery systems remains a major challenge, especially in hypoxic, necrotic, and inaccessible disease microenvironments, including those associated with solid tumours, chronic infections, and gastrointestinal disorders. Conventional delivery platforms, like liposomes and polymeric nanoparticles, are often limited by poor tissue penetration, premature drug release, and insufficient site-specific targeting. Spore-forming bacteria have recently emerged as promising biological delivery vehicles owing to their intrinsic resistance to harsh physiological conditions, programmable germination, and selective activation within disease-specific microenvironments. This review highlights the potential of bacterial spores as living drug-targeting platforms that protect therapeutic payloads and enable controlled, stimuli-responsive release. It further details the mechanisms of spore-mediated encapsulation, including sporulation-driven structural organisation, passive adsorption, and active intracellular biosynthesis of therapeutic agents. Special emphasis is placed on germination-induced delivery mechanisms that respond to environmental factors such as hypoxia and nutrient availability, while recognising that these cues provide preferential rather than universally selective or predictable activation. They have therapeutic potential, as highlighted by several applications, including tumour-targeted therapy, gastrointestinal drug delivery, microbiome modulation, and infection control. A critical comparison of spore-based delivery platforms with conventional nanocarriers, in terms of stability, targetability, payload capacity, and clinical translation, is also discussed. Despite these advantages, there are certain challenges to clinical implementation. In summary, spore-based biological delivery systems are a next-generation platform that combines sensing, protection, and controlled release into a single adaptive system. Innovations in synthetic biology, systems engineering, and precision medicine are expected to continue accelerating the clinical translation of spore-based delivery systems into patient-specific therapeutic strategies.",
+          "authors": "Sajeev D, Shenoy PA, Bharath Prasad AS, Nayak UY.",
+          "journal": "International journal of pharmaceutics",
+          "doi": "10.1016/j.ijpharm.2026.127772",
+          "pmid": "43172591",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43172591",
+          "url": "https://doi.org/10.1016/j.ijpharm.2026.127772",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-13T09:59:56.315Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jafc.6c10252",
+          "title": "Identification and CreA-Mediated Regulation of the Key Extracellular Lipase MaLip1 Involved in Mannosylerythritol Lipid Biosynthesis.",
+          "abstract": "Mannosylerythritol lipids (MELs) are fungal glycolipids primarily biosynthesized from plant oils, yet the key extracellular lipase responsible for initiating oil hydrolysis remains unclear. Here, we employed genomic, transcriptional, proteomic, and genetic analyses to identify MaLip1 as an essential extracellular lipase required for oil utilization during MEL fermentation in Moesziomyces aphidis. Biochemical characterization of MaLip1 revealed its temperature and pH stability, kinetic parameters, and substrate specificity, explaining how the nitrogen source and oil type influence MEL fermentation. We further showed that MaLIP1 expression is repressed by glucose via the transcriptional regulator MaCreA. Deletion of MaCREA relieved this repression and increased the MEL titer up to 80.8 g/L under glucose supplementation. This study establishes MaLip1 as the key lipase involved in MEL biosynthesis and highlights relieving MaCreA-mediated glucose repression as an effective metabolic engineering strategy for enhancing MEL production from mixed carbon sources.",
+          "authors": "Sun Z, Qin YX, Zheng FH, Gui ZT, Chi ZM, Song JZ, Liu GL.",
+          "journal": "Journal of agricultural and food chemistry",
+          "doi": "10.1021/acs.jafc.6c10252",
+          "pmid": "43170809",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43170809",
+          "url": "https://doi.org/10.1021/acs.jafc.6c10252",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-13T09:59:56.319Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/bab.70228",
+          "title": "Engineered Microbial Co-Cultures for Flavonoid Biosynthesis: Pathway Partitioning, Population Control, and Potential Application.",
+          "abstract": "Flavonoids are high-value plant polyphenols used in foods, pharmaceuticals, cosmetics, and functional materials, but plant extraction is constrained by low abundance, seasonal variability, and difficult purification. Engineered microbial production offers renewable carbon use and intracellular cofactor regeneration, although monocultures become increasingly burdened as pathways are extended to cytochrome P450-dependent hydroxylation, glycosylation, methylation, and anthocyanin formation. Microbial co-cultures distribute these functions among specialized strains and permit metabolic flux to be tuned through population composition. This critical scoping review evaluates direct flavonoid co-culture studies published through 2026 and distinguishes them from adjacent monoculture, cell-free, and prospective evidence. Quantitative advances include two-strain systems for flavanone and methylated-flavonoid production, a four-strain anthocyanin polyculture, a mutualistic consortium for genistein biosynthesis, dynamic quorum-sensing-based population control, and a modular platform capable of producing 12 flavonoids and 36 glycosides. The analysis identifies four conditions required for a defensible pathway partition: measurable intermediate transport, reduced intracellular burden, compatible module kinetics, and stable population control. Persistent limitations include incomplete transport data, plasmid and population instability, discontinuous strain-specific monitoring, scarce pilot-scale validation, and uncertain downstream and economic advantages. Mechanistic models, Bayesian optimization, soft sensors, and digital-twin concepts are evaluated according to the strength of available evidence. Co-culture should, therefore, be selected for complex products only when gains in yield, productivity, product selectivity, robustness, or recovery outweigh additional monitoring and scale-up costs.",
+          "authors": "Quyen PT, Thuan NH.",
+          "journal": "Biotechnology and applied biochemistry",
+          "doi": "10.1002/bab.70228",
+          "pmid": "43168120",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43168120",
+          "url": "https://doi.org/10.1002/bab.70228",
+          "publishedAt": "2026-12-10",
+          "discoveredAt": "2026-12-12T12:20:10.359Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.copbio.2026.103601",
+          "title": "Coupled electrocatalytic-biocatalytic strategies for CO 2 -based biomanufacturing.",
+          "abstract": "Electro-driven biomanufacturing combines renewable electricity with biological selectivity to convert CO 2 into fuels and chemicals. Its central challenge is matching electrochemical electron carriers and carbon intermediates to the carbon-skeleton and reducing-power demands of downstream metabolism. We classify coupling strategies into two groups: extracellular electron support through direct electron transfer or mediator regeneration, and carbon intermediate-mediated conversion through formate, methanol, acetate, ethanol, or mixed streams that supply carbon and reducing equivalents. A first-order stoichiometric model uses biomass formation as a common endpoint to compare carbon retention across electrochemically produced intermediates. The analysis concludes that no intermediate is universally optimal: efficient integration therefore requires careful product-first selection of the metabolic precursor, host pathway and electrochemical output.",
+          "authors": "Liu J, Lei H, Mao Y, Zeng AP.",
+          "journal": "Current opinion in biotechnology",
+          "doi": "10.1016/j.copbio.2026.103601",
+          "pmid": "43171869",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43171869",
+          "url": "https://doi.org/10.1016/j.copbio.2026.103601",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-13T10:00:03.099Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.3724/abbs.2026204",
+          "title": "Reconstitution and optimization of a modular pathway in Escherichia coli for producing phloretin and phloretin glycosides from glucose.",
+          "abstract": "Phloretin and its glycosylated derivatives are plant-derived dihydrochalcones with potential pharmaceutical and nutritional values. However, their microbial biosynthesis in Escherichia coli remains challenging, largely due to the absence of a native reductive phenylpropanoid pathway, tight regulation of intracellular malonyl-CoA, and low catalytic efficiency of chalcone synthase (CHS) toward reduced intermediates, with previously reported bacterial phloretin titers directly from glucose reaching only ~20 μg/L. In this study, we develop a modular metabolic engineering framework to reconstitute the biosynthetic pathway for phloretin and phloretin glycosides from glucose in E . coli without feeding phenylpropanoid precursors. An L-tyrosine-producing chassis (SDJM3) is utilized, and the upstream TAL-ER operon is architecturally adjusted to facilitate phloretic acid formation. For downstream polyketide assembly, evaluating chalcone synthases and screening active-site variants identifies Gu CHS V261A , which, together with Hl CHIL1 co-expression and malonyl-CoA enhancement, supports phloretin production from glucose at a titer of 0.95 mg/L. To extend the pathway toward glycosylated products, regioselective glycosyltransferases are introduced, and target products (phlorizin, trilobatin, and nothofagin) are verified by LC-QTOF-MS and 1 H-NMR analyses. Whole-cell biotransformation coupled with a sucrose-assisted UDP-glucose supply module yields 137.26 mg/L phlorizin from supplemented phloretin. Furthermore, consolidating the pathway into a three-plasmid configuration in the SDJM3 chassis enables phlorizin accumulation to 2.08 mg/L directly from glucose. Metabolite profiling indicates that the downstream conversion of phloretic acid and precursor competition remain primary constraints. This work demonstrates the feasibility of modular pathway assembly for dihydrochalcone production in E . coli and provides useful insights into constructing non-native reductive pathways in bacterial hosts.",
+          "authors": "Xiao H, Yue R, Yang Y, Li J, Wang Y.",
+          "journal": "Acta biochimica et biophysica Sinica",
+          "doi": "10.3724/abbs.2026204",
+          "pmid": "43171160",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43171160",
+          "url": "https://doi.org/10.3724/abbs.2026204",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-13T09:59:56.319Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.64898/2026.12.09.772503",
+          "title": "DuoSparse: Dual-agent-guided Sparse Multi-objective Optimization for Microbial Cell Factory Design",
+          "abstract": "Microbial cell factories produce specialty chemicals and can supply organic acids for metal recovery from industrial residues. Selecting sparse edit combinations that balance product secretion, growth and substrate use is challenging because of the large combinatorial search space and context-dependent intervention effects. Here, we present DuoSparse, a large-scale sparse multi-objective evolutionary algorithm guided by biological priors for strain design. We configured two agents based on a large language model: the Analyst combines tool-assisted retrieval from literature, databases and the host model with task-specific reasoning, while the Reviewer checks source-linked claims and assigns gene importance and confidence ratings. Frozen before optimization, these priors direct search effort towards higher-priority genes while keeping all model-supported editable genes eligible. An adapted evaluation module maps complete edit combinations to enzyme-use constraints and predicts phenotypes using enzyme-constrained genome-scale metabolic models. For 2-phenylethanol production from glucose in Saccharomyces cerevisiae, DuoSparse improved convergence and coverage of predicted metabolic trade-offs relative to the nondominated sorting genetic algorithm II (NSGA-II) and numerically prescored sparse methods, with 69.4% fewer edited genes on average than NSGA-II. Shuffling gene priorities reduced trade-off coverage and increased mean edit count. For citrate production from glycerol in Yarrowia lipolytica, DuoSparse more consistently identified designs combining high predicted secretion with few edits than numerically prescored sparse methods. Overall, DuoSparse advances evidence-guided sparse strain design across production tasks and provides a computational foundation for developing glycerol-derived bioleachants for rare-earth recovery and circular resource use.",
+          "authors": "Liao W, Wang L, Yan X.",
+          "journal": "预印本平台",
+          "doi": "10.64898/2026.12.09.772503",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1391013",
+          "url": "https://doi.org/10.64898/2026.12.09.772503",
+          "publishedAt": "2026-12-11",
+          "discoveredAt": "2026-12-12T12:20:10.358Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1093/nar/gkag1161",
+            "epmc:PMC:PMC13859201",
+            "doi:10.1007/s10822-026-00995-z",
+            "doi:10.1007/s00253-026-13998-5"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1016/j.ijpharm.2026.127772",
+            "doi:10.1021/acs.jafc.6c10252",
+            "doi:10.1002/bab.70228"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1016/j.copbio.2026.103601",
+            "doi:10.3724/abbs.2026204",
+            "doi:10.64898/2026.12.09.772503"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-13T10:00:29.009Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/49095684317"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 51,
+        "selectedCount": 10,
+        "sectionCount": 3
+      }
+    },
+    {
       "id": "public-daily-2026-12-12",
       "kind": "public_daily",
       "date": "2026-12-12",
@@ -4043,365 +4376,6 @@
         "inputCount": 430,
         "uniqueCount": 430,
         "candidateCount": 37,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-11-29",
-      "kind": "public_daily",
-      "date": "2026-11-29",
-      "windowStart": "2026-11-23",
-      "createdAt": "2026-11-29T03:45:22.298Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1007/s00299-026-04060-9",
-          "title": "Biotechnological advances in rare earth element (REE) phytomining: toward future bio-engineered metal recovery.",
-          "abstract": "This review summarizes current progress in biotechnological approaches to enhance rare earth element (REE) phytomining through sustainable, plant-based recovery systems. Rare earth elements (REEs) are critical components of modern technologies, including renewable energy systems, electronics, and advanced materials. However, their extraction is largely dependent on conventional mining practices that are energy-intensive, environmentally damaging, and constrained by geopolitical factors. The relatively low natural abundance and uneven global distribution of REEs further intensify supply challenges. As a sustainable alternative, phytomining has attracted significant research interest as a green strategy that uses plants to extract metals from soils, low-grade ores, and mine wastes. Certain plant species have been identified as REE hyperaccumulators capable of absorbing and concentrating these elements from their surrounding environment. The natural efficiency of REEs uptake, translocation, and accumulation in plants remains limited by low bioavailability, lack of specialized transport mechanisms, and lower biomass production. In addition, the biology underlying plant uptake of REEs remains poorly understood. Recent advances in plant synthetic biology and genome engineering could offer promising opportunities to overcome these limitations through genetic engineering. This review highlights current progress in biotechnological strategies to improve REE phytomining using sustainable plant-based recovery systems.",
-          "authors": "Das PR, Danielson M, Occhialini A.",
-          "journal": "Plant cell reports",
-          "doi": "10.1007/s00299-026-04060-9",
-          "pmid": "43102623",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43102623",
-          "url": "https://doi.org/10.1007/s00299-026-04060-9",
-          "publishedAt": "2026-11-27",
-          "discoveredAt": "2026-11-29T03:45:23.385Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1038/s41568-026-00994-0",
-          "title": "Programmable immunity: Logic-gated CAR T cells for precision cancer therapy.",
-          "abstract": "Chimeric antigen receptor (CAR) T cells have transformed cancer immunotherapy, yet their clinical impact remains constrained by systemic toxicity and poor performance in solid tumours. These limitations can be addressed by embedding Boolean computation, a mathematical principle relying on binary inputs for decision-making, directly into immune cells. This enables context-dependent control over cytotoxicity, persistence and therapeutic payload delivery. Rather than responding to single antigens, logic-gated circuits integrate multiple input cues from tumour cells and their microenvironment and execute precise, programmable behaviors. In this Review, we define the emerging design principles that underlie logic-gated CAR T cell therapies spanning receptor-level, transcriptional and genome-integrated architectures. We examine how these systems alter safety and efficacy trade-offs, highlight translational barriers in manufacturing, immunogenicity and circuit stability, and outline how advances in synthetic biology are enabling increasingly autonomous cellular control. Together, these technologies establish a foundation for programmable immune therapies capable of treating cancer and other complex diseases.",
-          "authors": "Foisey MG, Wyman S, Roybal KT.",
-          "journal": "Nature reviews. Cancer",
-          "doi": "10.1038/s41568-026-00994-0",
-          "pmid": "43104122",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43104122",
-          "url": "https://doi.org/10.1038/s41568-026-00994-0",
-          "publishedAt": "2026-11-27",
-          "discoveredAt": "2026-11-29T03:45:23.384Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.cbpa.2026.102828",
-          "title": "Glycyl radical enzymes: Biocatalytic magicians of the anaerobic biosphere.",
-          "abstract": "Glycyl radical enzymes (GREs) use an O 2 -sensitive peptide-based glycyl radical to catalyse chemically challenging reactions in microorganisms. Since its discovery in pyruvate formate-lyase, characterization of an expanding repertoire of GREs has broadened our understanding of their catalytic mechanisms and functions in anaerobic metabolism. Characterized GREs generally act on abundant substrates including carbohydrates, nucleotides, amino acids, and lipid headgroups, as well as the organosulfonates and aromatic fermentation products derived from them, often connecting their products to central metabolism or energy conservation. In this Review, we highlight a selection of recently characterized GREs, with emphasis on their cellular and metabolic context, how their physiological roles track taxonomic distribution, the environmental and biological sources of their substrates, and their divergent catalytic mechanisms. Continued biochemical and computational studies are needed to discover additional GRE functions, elucidate GRE mechanisms, particularly how stereoelectronic effects fine-tune radical reactions, and develop synthetic biology applications that complement aerobic biocatalysis.",
-          "authors": "Zhang Y, Wei Y, Wang PH, Hu Y.",
-          "journal": "Current opinion in chemical biology",
-          "doi": "10.1016/j.cbpa.2026.102828",
-          "pmid": "43098081",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43098081",
-          "url": "https://doi.org/10.1016/j.cbpa.2026.102828",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.864Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.molp.2026.11.011",
-          "title": "Development of Rubus hirsutus as a woody-plant model system.",
-          "abstract": "Model systems for long-lived woody plants are urgently needed to accelerate research in plant, evolutionary, and synthetic biology. Ideal model systems should combine well-annotated genomes with robust, user-friendly transformation and genome-editing platforms, as well as efficient strategies for multigene pyramiding. Here, we established a model system based on the woody shrub hirsute raspberry (Rubus hirsutus). First, we de novo assembled two telomere-to-telomere (T2T) Rosoideae genomes. Transcriptomic and pan-genomic analyses revealed extensive gene-level and genome-level diversification within these Rosoideae genomes, underpinning remarkable phenotypic variation across hundreds of wild species and thousands of cultivars. We then developed a leaf-based, tissue-culture-free, antibiotic-free transformation method and an Agrobacterium rhizogenes-mediated gene editing approach for R. hirsutus. We used these methods to establish an efficient sequential transformation strategy for multigene pyramiding and also generated early-flowering transgenic lines of R. hirsutus. Using our newly designed system, we rapidly and stably transformed R. hirsutus with approximately 500 genes and functionally characterized a series of genes and regulatory networks. This de novo-designed, long-lived woody-plant model system, which was derived from phylogenetically close but taxonomically diverse lineages, should greatly accelerate the advancement of our fundamental knowledge and advance translational research in plants.",
-          "authors": "Liu H, Chen R, Zeng Z, Xu D, Wang L, Liu J, Zhang Y, Chen H, Liu Z, He Y, Liang M, Zhang T, Shang J, Zhao Q, Yuan YW, Ning G.",
-          "journal": "Molecular plant",
-          "doi": "10.1016/j.molp.2026.11.011",
-          "pmid": "43099931",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43099931",
-          "url": "https://doi.org/10.1016/j.molp.2026.11.011",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.864Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by-nc-nd",
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109117",
-          "title": "Biotechnological approaches for the production of paclitaxel.",
-          "abstract": "Paclitaxel (trade name Taxol), a diterpenoid anticancer compound, exerts its therapeutic effect by binding to β-tubulin and stabilizing microtubules, thereby inhibiting mitotic cell division. Structurally, paclitaxel possesses a complex tetracyclic taxane core derived from a C20 diterpenoid skeleton, with a characteristic N-benzoyl-(2R,3S)-phenylisoserine side chain attached at the C13 position (using conventional taxane numbering). Semisynthetic analogues such as Docetaxel incorporate structural modifications that enhance solubility and therapeutic efficacy. The primary natural source of paclitaxel, the bark of Taxus brevifolia, yields extremely low quantities, making extraction both environmentally unsustainable and economically inefficient. Consequently, alternative production strategies, including Taxus cell and organ cultures, have been developed to enable controlled and scalable biosynthesis, although yield limitations and process optimization remain significant challenges. Endophytic fungi capable of producing paclitaxel have also been reported. However, issues related to yield instability and loss of biosynthetic capability during subculturing limit their current industrial applicability. Despite substantial advancements in biotechnological approaches for paclitaxel production, a comprehensive and critical comparative evaluation of these strategies remains lacking. The present review addresses this gap by systematically analysing paclitaxel distribution, biosynthesis, and production across natural Taxus species and associated endophytes. Furthermore, it critically examines key biotechnological interventions, including cell and organ culture systems, elicitation strategies, metabolic engineering approaches with integration of multi-omics data, as well as downstream processing and bioreactor-scale production, highlighting current limitations and prospects for sustainable and economically viable paclitaxel production.",
-          "authors": "Subramanya SH, Nagella P, Lakshamaiah VV, Nath C, Murthy HN, Al-Khayri JM.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109117",
-          "pmid": "43103645",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43103645",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109117",
-          "publishedAt": "2026-11-27",
-          "discoveredAt": "2026-11-29T03:45:23.419Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s11274-026-05430-x",
-          "title": "Adaptive laboratory evolution expands microbial substrate utilization for sustainable bioconversion: from conventional sugars to C1 feedstocks.",
-          "abstract": "Adaptive laboratory evolution (ALE) leverages natural selection to enhance microbial substrate utilization. The review summarizes ALE advances across conventional sugars (glucose, xylose, fructose), challenging feedstocks (glycerol, galactose, lignocellulosic biomass), and C1 and other non-traditional substrates (CO₂, methanol, acetic acid, formic acid). Comparative studies show that ALE primarily targets substrate uptake, cofactor balance, and toxicity tolerance, while its efficacy is substantially enhanced by combining metabolic engineering with biosensor-based selection. However, ALE faces several limitations, including lengthy timelines, unintended mutations, scale-up challenges regarding genetic stability, and unpredictable adaptive pathways. Future progress will be driven by advances in prediction through multi-omics data and machine learning, in automation via biosensors and microfluidic platforms, and in integration through synthetic consortia, all aiming to overcome these bottlenecks. Overall, ALE shows significant promise for constructing efficient and sustainable microbial cell factories.",
-          "authors": "Ding LM, Xie ZY, Zhu MY, Duan XY, Yang XN, Tian Y, Lu XY, Sun XM, Liu HH.",
-          "journal": "World journal of microbiology & biotechnology",
-          "doi": "10.1007/s11274-026-05430-x",
-          "pmid": "43097292",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43097292",
-          "url": "https://doi.org/10.1007/s11274-026-05430-x",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.799Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1080/07388551.2026.2758737",
-          "title": "RNA manipulation for synthetic biology: from molecular tools to programmable cellular systems.",
-          "abstract": "Beyond traditional transcriptional regulation, synthetic biology is increasingly turning its focus to the direct manipulation of RNA molecules, leveraging RNA stability, localization, translation, and processing to impose dynamic, reversible, and resource-efficient control over gene expression. This review presents a comprehensive overview of the evolving RNA manipulation toolkit, ranging from fundamental molecular tools to sophisticated and programmable cellular systems. We categorize existing strategies into two primary paradigms: RNA-centric approaches (e.g., synthetic riboregulators) and protein-coupled systems (e.g., RNA-binding proteins and CRISPR-Cas effectors). A central theme of this review is the integration of these tools with functional modules, such as translation control mechanisms, RNA modification enzymes, and synthetic biomolecular condensates, to construct higher-order cellular systems capable of precise spatiotemporal regulation. We discuss the significant potential of these programmable RNA systems in circuit design, metabolic engineering, and RNA modification. Additionally, we critically evaluate challenges related to specificity, orthogonality, and host compatibility, and propose future directions focused on multiplexed RNA circuit design, modular standardization, and the development of closed-loop control architectures. This review aims to highlight the emerging utility of RNA manipulation tools and their integration into synthetic biology frameworks.",
-          "authors": "Ke J, Chen M, Gao Y, Cao Y, Wan L, Zhang W, Mu W.",
-          "journal": "Critical reviews in biotechnology",
-          "doi": "10.1080/07388551.2026.2758737",
-          "pmid": "43098556",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43098556",
-          "url": "https://doi.org/10.1080/07388551.2026.2758737",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.798Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/adma.75810",
-          "title": "Xeno-Free Peptide-Functionalized Hydrogels Support hiPSC Encapsulation and In Situ Differentiation Into Cardiomyocytes With Enhanced Structural Maturation.",
-          "abstract": "While defined synthetic substrates can replace Matrigel for human induced pluripotent stem cell (hiPSC) culture and hiPSC-derived cardiomyocyte (hiPSC-CM) production, existing approaches culture cells on two-dimensional surfaces and yield structurally immature cardiomyocytes, limiting their use in disease modeling and regenerative medicine. Here, we developed a xeno-free, fully defined cyclic RGD (cRGD)-functionalized alginate platform in which we encapsulated hiPSCs to support their expansion and in situ cardiac differentiation. cRGD functionalization was essential for hiPSC survival and pluripotency, with maximal support achieved at a low ligand density (25 µM). In the presence of cRGD, hiPSC encapsulation into softer gels made from lower molecular weight alginates led to enhanced hiPSC expansion and improved cardiogenesis. Strikingly, differentiation in situ within 3D gels led to hiPSC-CMs with higher structural maturity, including a markedly increased proportion of cardiomyocytes positive for the structural maturation markers Desmin and MYH7. Finally, after enzymatic retrieval from hydrogels, cardiomyocytes derived from softer gels formed tissue-engineered myocardium with superior contractile stress compared to tissue fashioned from hiPSC-CMs derived from more rigid gels. Together, these results demonstrate the promise of this defined, tunable platform for biomanufacturing of structurally more mature cardiomyocytes from hiPSCs.",
-          "authors": "Hashemi M, Devi ND, Kooh YKG, Chen C, Malayath G, Victor J, Bahmani B, Huebsch N.",
-          "journal": "Advanced materials (Deerfield Beach, Fla.)",
-          "doi": "10.1002/adma.75810",
-          "pmid": "43104613",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43104613",
-          "url": "https://doi.org/10.1002/adma.75810",
-          "publishedAt": "2026-11-27",
-          "discoveredAt": "2026-11-29T03:45:25.633Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s12010-026-05990-6",
-          "title": "Bacterial Valorization of Poultry Feather Waste: Keratinolytic Mechanisms, Bioprocesses, and Biotechnological Products.",
-          "abstract": "Poultry feather waste is a major keratin-rich residue whose recalcitrant β-keratin structure limits its efficient biological utilization. Bacterial biodegradation offers an alternative to conventional feather disposal by converting keratin into soluble peptides, amino acids, and other potentially useful bioproducts. This critical review synthesizes current evidence on bacterial feather valorization and identifies the microbial and process factors that determine degradation efficiency. Comparative analysis indicates that keratin degradation is not governed by keratinase activity alone but by the coordinated action of extracellular keratinases and accessory proteases, disulfide-bond reduction, sulfur metabolism, nutrient transport, and cellular responses to keratin-derived substrates. Bacillus and related keratinolytic bacteria remain the most extensively investigated groups, whereas performance across reported strains varies substantially with substrate characteristics, inoculum, pH, temperature, cultivation mode, and process duration, limiting direct comparison among studies. The review further identifies a recurrent gap between high laboratory scale feather degradation and reproducible bioprocess performance, particularly regarding process standardization, enzyme stability, product composition, and scale-up. Available evidence suggests that controlled microbial consortia, genome- and transcriptome-guided strain selection, metabolic engineering, and integrated bioprocess optimization could improve conversion efficiency and product consistency. The resulting feather hydrolysates have demonstrated potential as sources of bioactive peptides, nitrogen-rich agricultural inputs, feed-related products, and other biomaterials, although application-specific validation and product standardization remain insufficient. Overall, the review proposes a mechanistic view of bacterial feather valorization in which microbial physiology, keratinolytic pathways, and process engineering must be integrated to achieve reliable conversion of feather waste into defined biotechnological products.",
-          "authors": "Dubey N, Singhvi K, Sharma A, Chandra S.",
-          "journal": "Applied biochemistry and biotechnology",
-          "doi": "10.1007/s12010-026-05990-6",
-          "pmid": "43097307",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43097307",
-          "url": "https://doi.org/10.1007/s12010-026-05990-6",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-28T04:45:09.799Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1039/d6cc01792d",
-          "title": "Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.",
-          "abstract": "Over the next few decades, there is a compelling need to build a new sustainable energy infrastructure to replace the fossil fuel system that we have relied on since the 1700s. This infrastructure must not only replace what exists but also far exceed its capabilities, delivering more power to more people to meet the growing demands from both developing and advanced economies. But how do we increase energy use without harming the Earth? Biology drives the Earth's geochemical cycles, operating with far greater elemental and energy fluxes than all of human civilization. This suggests that synthetic biology could solve at least some of our environmental problems while providing access to much greater energy. However, leveraging biology remains a formidable challenge, in part because we do not yet understand nearly enough about the basic science underlying the biological systems that bring the most unusual and useful capabilities to sustainability and energy. This challenge is not unique to biology and sustainability - groundbreaking technologies of the past have required not only curiosity-driven basic research but also use-inspired basic research. Over the past decade, our lab has discovered new basic science needed to build synthetic biology technologies and established itself as a leader in sustainability and synthetic biology. This review summarizes breakthroughs from our lab over the past decade in three key areas: biomining, electrically driven metabolism, and hyper-engineerable microbes.",
-          "authors": "Vengerova G, Barstow B.",
-          "journal": "Chemical communications (Cambridge, England)",
-          "doi": "10.1039/d6cc01792d",
-          "pmid": "43006193",
-          "pmcid": "PMC13752747",
-          "source": "MED",
-          "sourceId": "43006193",
-          "url": "https://doi.org/10.1039/d6cc01792d",
-          "publishedAt": "2026-11-26",
-          "discoveredAt": "2026-11-13T03:25:54.797Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by",
-          "version": null,
-          "collection": "Europe PMC",
-          "enrichment": {
-            "titleZh": "合成生物学以实现可持续的丰裕：生物采矿、电微生物生产和超可工程化微生物。",
-            "abstractZh": "在接下来的几十年里，迫切需要建立一种新的可持续能源基础设施，以取代自17世纪以来我们依赖的化石燃料系统。这种基础设施不仅要取代现有的系统，还要远远超越其能力，为更多人提供更大的电力，以满足发达国家和发展中国家不断增长的需求。但是，我们如何在不对地球造成伤害的情况下增加能源使用呢？生物学驱动着地球的地球化学循环，其元素和能量通量远超整个人类文明。这表明合成生物学可以解决我们的一些环境问题，同时提供获取更大能量的途径。然而，利用生物学仍然是一个巨大的挑战，部分原因是我们对于带来最独特和有用可持续性/能源能力的生物系统背后的基础科学了解得还不够。这一挑战并非生物学和可持续发展所独有——过去的突破性技术不仅需要好奇心驱动的基础研究，还需要应用启发的基础研究。在过去十年中，我们的实验室发现了构建合成生物学技术所需的新基础科学，并确立了自己在可持续发展和合成生物学领域的领先地位。本综述总结了我们在过去十年中在三个关键领域取得的突破：生物采矿、电驱动代谢和超可工程化微生物。",
-            "question": null,
-            "methods": null,
-            "findings": null,
-            "limitations": [],
-            "sourceTitle": "Synthetic biology for sustainable abundance: biomining, electromicrobial production, and hyper-engineerable microbes.",
-            "sourceAbstract": "Over the next few decades, there is a compelling need to build a new sustainable energy infrastructure to replace the fossil fuel system that we have relied on since the 1700s. This infrastructure must not only replace what exists but also far exceed its capabilities, delivering more power to more people to meet the growing demands from both developing and advanced economies. But how do we increase energy use without harming the Earth? Biology drives the Earth's geochemical cycles, operating with far greater elemental and energy fluxes than all of human civilization. This suggests that synthetic biology could solve at least some of our environmental problems while providing access to much greater energy. However, leveraging biology remains a formidable challenge, in part because we do not yet understand nearly enough about the basic science underlying the biological systems that bring the most unusual and useful capabilities to sustainability and energy. This challenge is not unique to biology and sustainability - groundbreaking technologies of the past have required not only curiosity-driven basic research but also use-inspired basic research. Over the past decade, our lab has discovered new basic science needed to build synthetic biology technologies and established itself as a leader in sustainability and synthetic biology. This review summarizes breakthroughs from our lab over the past decade in three key areas: biomining, electrically driven metabolism, and hyper-engineerable microbes.",
-            "sourceFingerprint": "7afaaa4d-1633",
-            "origin": "model",
-            "model": "qwen3.7-flash",
-            "promptVersion": "bioscope-zh-interpret-v2",
-            "createdAt": "2026-11-14T07:49:26.240Z",
-            "reviewed": false,
-            "scope": "abstract_only",
-            "modelUsage": {
-              "inputTokens": 722,
-              "outputTokens": 476,
-              "totalTokens": 1198,
-              "cachedInputTokens": 0
-            },
-            "terminologyVersion": "bioscope-bio-glossary-v1",
-            "analysisStatus": "translation_only",
-            "analysisFailureCode": "invalid_evidence"
-          }
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1007/s00299-026-04060-9",
-            "doi:10.1038/s41568-026-00994-0",
-            "doi:10.1016/j.cbpa.2026.102828",
-            "doi:10.1016/j.molp.2026.11.011"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1016/j.biotechadv.2026.109117",
-            "doi:10.1007/s11274-026-05430-x",
-            "doi:10.1080/07388551.2026.2758737"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1002/adma.75810",
-            "doi:10.1007/s12010-026-05990-6",
-            "doi:10.1039/d6cc01792d"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-11-29T03:45:32.667Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/46221771338"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 427,
-        "uniqueCount": 427,
-        "candidateCount": 45,
         "selectedCount": 10,
         "sectionCount": 3
       }

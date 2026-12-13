@@ -1,8 +1,87 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-12T12:20:34.259Z",
+  "fetchedAt": "2026-12-13T10:00:29.009Z",
   "papers": [
+    {
+      "id": "doi:10.1093/nar/gkag1161",
+      "title": "MIBiG 5.0: advancing biosynthetic gene cluster curation through global collaboration.",
+      "abstract": "Natural products, also known as specialized metabolites or secondary metabolites, often confer a competitive advantage to the producing organism through specific and potent biological activities. The biosynthesis of these structurally and functionally diverse molecules can be leveraged for a wide variety of applications in drug discovery, biotechnology, and agriculture through increasingly sustainable and scalable methods. Natural product biosynthesis is frequently governed by sets of genes that are physically clustered, commonly known as biosynthetic gene clusters (BGCs). There is an ever-expanding need to have machine readable data that can be utilized for bioinformatic analysis, genome mining efforts, and to guide synthetic biology efforts. To achieve this end, the Minimum Information about a Biosynthetic Gene Cluster (MIBiG) data standard was developed in 2015, which has set the standard for data deposition for BGCs. With biennial community annotation events, the repository has been expanded and updated to reflect the growing number of identified BGCs linked to secondary metabolites as well as the ever-advancing technology that is bolstering discovery efforts. Here, we describe the extensive community curation efforts to create MIBiG version 5.0, in which 411 scientists joined globally to input 1279 edits, creating 724 new entries, and modifying 555 existing entries, of which a total of 158 new and 149 updated BGC entries were thus far peer-reviewed and validated to be added to the repository. Additionally, substantial improvements were made to the workflow, including a more streamlined submission portal and an additional layer of expert review before release of new and updated entries. MIBiG 5.0 is accessible online at https://mibig.secondarymetabolites.org/.",
+      "authors": "Avalon NE, Blin K, Draisma A, Terlouw BR, Louwen NLL, Aguilar C, Loureiro C, Adamek M, Al-Salihi SAA, Alberti F, Anaia RA, Augustijn HE, Bader CD, Bailey CB, Baunach M, Beemelmanns C, Bertin MJ, Biermann F, Bozhüyük KAJ, Carrion VJ, Castro-Falcón G, Cediel-Becerra JDD, Charria-Girón E, Chooi YH, Crüsemann M, Cumsille A, D'Agostino PM, de Rond T, Del Pup E, Duncan KR, Ganley JG, Gregor R, Hanif N, Hart LN, He R, Holland DC, Kalkreuter E, Kang KB, Libis V, Licona-Cassani C, Lopez JAV, Lund GA, Mantri S, Mast Y, McCallum ME, Melkonian C, Mergola Greef J, Morgan KD, Parra J, Philmus B, Pidot SJ, Robinson SL, Schlemper-Scheidt MD, Smith JD, Stegmann E, Teufel R, Tiedge K, Tong Y, Tugizimana F, Ulanova D, Villalobos Escobedo JM, Winter JM, Yang D, Ziemert N, Abbas GSK, Ahmed N, Akiyama DY, Alegría Gómez J, Aleti G, Ali T, Alsherbiny M, Amazonas JN, Antido JWA, Arishi AA, Aubry C, Augustine AT, Avila MJ, Bagci C, Barbosa JCJ, Bayardo NA, Beattie AW, Benedict RP, Beqaj D, Berg A, Berger T, Bernaldo-Agüero JE, Bertoletti Barbieri H, Bettenbühl SM, Beyer-Pedersen TSB, Birkelbach J, Bogdanov A, Böhm PJN, Borkar SP, Borriss R, Braatz GM, Brand B, Breitenbach M, Bremges A, Bretscher KM, Brigham MW, Brockmann S, Brungs C, Bulcock BW, Bursali F, Bushman TJ, Calheiros de Carvalho A, Cámara B, Cano-Prieto C, Canto-Encalada G, Carnevale Neto F, Castelo-Branco R, Chagas FO, Chakrabortty A, Chaudhri AA, Chaudhry V, Chen L, Chen S, Chen Y, Chevrette MG, Chibuogwu MO, Chicoma Rojas LA, Choi H, Choi I, Choi JW, Choi Y, Chu J, Chua J, Chue Donahey MS, Chung N, Collemare J, Cosner JB, Creamer KE, Cuau M, Dacal-Barahona TD, Dallery JF, Damas-Ramos LC, Dashti Y, David-Belgacem I, Dayras M, De França P, Decker T, Defour NU, Delgadillo DA, Della Sala G, Deroubaix AE, Di Cosmo D, Di Matteo V, Dillen J, Ding Y, Disney-McKeethen S, Doering DT, Dommaraju SR, Dreckmann TM, Du Q, Durusu S, Eckhardt CW, Egbert S, Fernandez-Bunster G, Ferreira D, Foldi J, Fraley AE, Franco MEE, François RMM, Frediansyah A, Gabrielli M, Gadar-Lopez AE, Gale A, Gallardo Camarena MV, García-Ausencio C, Garmaeva S, Gavriilidou A, Gbadebo OS, Gentile A, Georgiades JD, Geremia F, Gerstmans H, González-Salazar LA, González-Sanabria M, Greco C, Guerra A, Guerrero-Flores S, Gui C, Gulder TAM, Gutiérrez García K, Haahr M, Haeckl FPJ, Hagen S, Harryvan TJ, Hasberg KS, Haslinger K, Haverney L, Hemmann JL, Hernández-González HA, Hioki Y, Hubrich F, Hwang JY, Iacovelli R, Iftime D, Jangra M, Janzen DJ, Jarmusch SA, Jeong E, Jetha P, Jeunehomme CC, Ji H, Jin S, Jing J, Johnson RA, Juenger S, Juyal K, Kang S, Kania AK, Kaur B, Kaur M, Khalid A, Khan AH, Kiefer AF, Kim GJ, Kim HU, Kim J, Kim S, Kim W, Klapper M, Kollten C, Korenskaia A, Kralova S, Kretzschmar M, Krishnan M, Kriukova Y, Kronborg Cantalapiedra C, Kwon JY, Lambert C, Larralde M, Larsen NJ, Le NT, Lebeer S, Lee B, Lee B, Lee BT, Lee H, Lee K, Lemos Araujo BC, Li SM, Li TX, Li Y, Lien A, Liong A, Liu J, Liu L, Lopez IJ, Lotfi S, Lovaco Flores JA, Machushynets NV, Magyari S, Malit JJL, Manzo-Ruiz M, Marques F, Martin MV, Martínez-Matus E, Masloub JA, Masschelein J, Maw ZA, Maximo M, May DS, McBride CM, McCauslin SA, Medeiros WB, Melnyk S, Meloch J, Merrild A, Messenger SR, Miró-García N, Mitrevska JA, Moreira R, Nachawati R, Nam J, Nepper JF, Nguyen DT, Nguyen GS, Nguyen HT, Nötzel MC, Nuijten P, O'Hare J, Orito SO, Ossowicki A, Ostash B, Otani H, Otto DJ, Paliyal S, Palma Esposito F, Palmon SU, Pan X, Parade DS, Park B, Park EJ, Park J, Pascual MKL, Pedraza Rubio M, Pentón Delgado KA, Pham HT, Phan TN, Pommer V, Pourmohsenin B, Prakinee K, Putnam JHI, Rakhmanov M, Ramesh S, Ramos-Figueroa J, Reher R, Reis de Sousa DR, Rey T, Ribeiro Monteiro S, Rigali S, Rigolet A, Rodriguez Orduña L, Ruiz-Muñoz B, Rutz A, Ryu B, Sala S, Saldanha M, Salvi L, Sanchez S, Sánchez-Carvajal E, Sarmiento Castañeda C, Sauter AK, Sbaraini N, Schandl A, Schiavo APM, Schilling PS, Scott AF, Sehnal L, Selten G, Seo B, Serna-Cardona N, Sester A, Shah AD, Shakirova A, Shang Z, Shim K, Shishido TK, Sieber S, Singh G, Saurabh Singh K, Singh L, Skellam E, Sokolova N, Sosio M, Sousa CIF, Spies J, Staiano I, Steiger MG, Strüder A, Stubbendieck RM, Svenningsen T, Sweeney D, Szenei J, Szwarc S, Tadesse BT, Tagirdzhanov A, Tembeni B, Teta R, Thakur A, Thamm S, Tistechok S, Ortega LRT, Touray M, Tran NNH, Tsai HY, Tsutsumi H, Uka V, Ungaro WR, Usha U, Vader L, Vaiana A, Valdeiglesias Ichillumpa S, Van Hee M, van Wezel GP, Vernay T, Vianey L, Vind K, Walesch S, Walieddine R, Wang RG, Weddeling HG, Westphal CV, Whitford CM, Wicaksono WA, Wieder C, Willenborg F, Williams K, Williams SE, Witte TE, Yang D, Yang X, Yeom J, Yin Z, Yoon H, Yunus IS, Yushchuk O, Zamora-Leiva L, Zapata-García S, Zimmermann A, Zimmermann C, Zou Y, Zuniga C, Sélem-Mojica N, Linington RG, van der Hooft JJJ, Zdouc MM, Weber T, Medema MH.",
+      "journal": "Nucleic acids research",
+      "doi": "10.1093/nar/gkag1161",
+      "pmid": "43177858",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43177858",
+      "url": "https://doi.org/10.1093/nar/gkag1161",
+      "publishedAt": "2026-12-12",
+      "discoveredAt": "2026-12-13T09:59:56.315Z",
+      "topics": [
+        "synthetic",
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "epmc:PMC:PMC13859201",
+      "title": "Synthetic biology-enabled plant molecular farming for vaccines and monoclonal antibodies",
+      "abstract": "",
+      "authors": "Du Z, Zhang T, Wu J, Jiang L, Wang Y, Hao P, Chen L, Teng S.",
+      "journal": "Frontiers in plant science",
+      "doi": null,
+      "pmid": null,
+      "pmcid": "PMC13859201",
+      "source": "PMC",
+      "sourceId": "PMC13859201",
+      "url": "https://europepmc.org/article/PMC/PMC13859201",
+      "publishedAt": "2026-12-12",
+      "discoveredAt": "2026-12-13T09:59:56.314Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": "cc by",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.copbio.2026.103601",
+      "title": "Coupled electrocatalytic-biocatalytic strategies for CO 2 -based biomanufacturing.",
+      "abstract": "Electro-driven biomanufacturing combines renewable electricity with biological selectivity to convert CO 2 into fuels and chemicals. Its central challenge is matching electrochemical electron carriers and carbon intermediates to the carbon-skeleton and reducing-power demands of downstream metabolism. We classify coupling strategies into two groups: extracellular electron support through direct electron transfer or mediator regeneration, and carbon intermediate-mediated conversion through formate, methanol, acetate, ethanol, or mixed streams that supply carbon and reducing equivalents. A first-order stoichiometric model uses biomass formation as a common endpoint to compare carbon retention across electrochemically produced intermediates. The analysis concludes that no intermediate is universally optimal: efficient integration therefore requires careful product-first selection of the metabolic precursor, host pathway and electrochemical output.",
+      "authors": "Liu J, Lei H, Mao Y, Zeng AP.",
+      "journal": "Current opinion in biotechnology",
+      "doi": "10.1016/j.copbio.2026.103601",
+      "pmid": "43171869",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43171869",
+      "url": "https://doi.org/10.1016/j.copbio.2026.103601",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-13T10:00:03.099Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.64898/2026.12.09.772503",
       "title": "DuoSparse: Dual-agent-guided Sparse Multi-objective Optimization for Microbial Cell Factory Design",
@@ -23,6 +102,112 @@
       "type": "预印本",
       "status": "预印本 · 未经同行评审",
       "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acs.jafc.6c10252",
+      "title": "Identification and CreA-Mediated Regulation of the Key Extracellular Lipase MaLip1 Involved in Mannosylerythritol Lipid Biosynthesis.",
+      "abstract": "Mannosylerythritol lipids (MELs) are fungal glycolipids primarily biosynthesized from plant oils, yet the key extracellular lipase responsible for initiating oil hydrolysis remains unclear. Here, we employed genomic, transcriptional, proteomic, and genetic analyses to identify MaLip1 as an essential extracellular lipase required for oil utilization during MEL fermentation in Moesziomyces aphidis. Biochemical characterization of MaLip1 revealed its temperature and pH stability, kinetic parameters, and substrate specificity, explaining how the nitrogen source and oil type influence MEL fermentation. We further showed that MaLIP1 expression is repressed by glucose via the transcriptional regulator MaCreA. Deletion of MaCREA relieved this repression and increased the MEL titer up to 80.8 g/L under glucose supplementation. This study establishes MaLip1 as the key lipase involved in MEL biosynthesis and highlights relieving MaCreA-mediated glucose repression as an effective metabolic engineering strategy for enhancing MEL production from mixed carbon sources.",
+      "authors": "Sun Z, Qin YX, Zheng FH, Gui ZT, Chi ZM, Song JZ, Liu GL.",
+      "journal": "Journal of agricultural and food chemistry",
+      "doi": "10.1021/acs.jafc.6c10252",
+      "pmid": "43170809",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43170809",
+      "url": "https://doi.org/10.1021/acs.jafc.6c10252",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-13T09:59:56.319Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.3724/abbs.2026204",
+      "title": "Reconstitution and optimization of a modular pathway in Escherichia coli for producing phloretin and phloretin glycosides from glucose.",
+      "abstract": "Phloretin and its glycosylated derivatives are plant-derived dihydrochalcones with potential pharmaceutical and nutritional values. However, their microbial biosynthesis in Escherichia coli remains challenging, largely due to the absence of a native reductive phenylpropanoid pathway, tight regulation of intracellular malonyl-CoA, and low catalytic efficiency of chalcone synthase (CHS) toward reduced intermediates, with previously reported bacterial phloretin titers directly from glucose reaching only ~20 μg/L. In this study, we develop a modular metabolic engineering framework to reconstitute the biosynthetic pathway for phloretin and phloretin glycosides from glucose in E . coli without feeding phenylpropanoid precursors. An L-tyrosine-producing chassis (SDJM3) is utilized, and the upstream TAL-ER operon is architecturally adjusted to facilitate phloretic acid formation. For downstream polyketide assembly, evaluating chalcone synthases and screening active-site variants identifies Gu CHS V261A , which, together with Hl CHIL1 co-expression and malonyl-CoA enhancement, supports phloretin production from glucose at a titer of 0.95 mg/L. To extend the pathway toward glycosylated products, regioselective glycosyltransferases are introduced, and target products (phlorizin, trilobatin, and nothofagin) are verified by LC-QTOF-MS and 1 H-NMR analyses. Whole-cell biotransformation coupled with a sucrose-assisted UDP-glucose supply module yields 137.26 mg/L phlorizin from supplemented phloretin. Furthermore, consolidating the pathway into a three-plasmid configuration in the SDJM3 chassis enables phlorizin accumulation to 2.08 mg/L directly from glucose. Metabolite profiling indicates that the downstream conversion of phloretic acid and precursor competition remain primary constraints. This work demonstrates the feasibility of modular pathway assembly for dihydrochalcone production in E . coli and provides useful insights into constructing non-native reductive pathways in bacterial hosts.",
+      "authors": "Xiao H, Yue R, Yang Y, Li J, Wang Y.",
+      "journal": "Acta biochimica et biophysica Sinica",
+      "doi": "10.3724/abbs.2026204",
+      "pmid": "43171160",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43171160",
+      "url": "https://doi.org/10.3724/abbs.2026204",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-13T09:59:56.319Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1007/s10822-026-00995-z",
+      "title": "SMarT-CEEA: novel rational design strategy for enzymes applied to CALB engineering.",
+      "abstract": "Enzyme engineering remains a central challenge in synthetic biology and green catalysis. Despite recent advances in computational and experimental techniques in protein engineering, enzyme engineering still depends on traditional strategies such as directed evolution and suffers from large screening scales, long cycles, and limited accuracy. Here, we propose a Computational Enzyme Engineering Strategy Marked by TorchANI (SMarT-CEEA). By integrating conventional physics-based conformation space sampling and neural network potential-based interaction energy prediction, SMarT-CEEA exhibits high efficiency in screening for high-activity enzyme mutants. SMarT-CEEA was benchmarked on Candida antarctica lipase B (CALB) and its known twelve mutants and successfully distinguished experimentally validated high-activity mutants and low-activity ones. Compared with geometry-only catalytic evaluation, this strategy demonstrated superior qualitative predictive accuracy in the case of CALB and its twelve mutants, suggesting that SMarT-CEEA has the potential to enable rapid, cost-effective enzyme activity prediction.",
+      "authors": "Wang Y, Zhu L, Sun X, Zhao Y, Kong C.",
+      "journal": "Journal of computer-aided molecular design",
+      "doi": "10.1007/s10822-026-00995-z",
+      "pmid": "43170861",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43170861",
+      "url": "https://doi.org/10.1007/s10822-026-00995-z",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-13T09:59:56.315Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.ijpharm.2026.127772",
+      "title": "Spore-based drug targeting systems: biological self-encapsulation for controlled therapeutic delivery.",
+      "abstract": "The development of efficient targeted delivery systems remains a major challenge, especially in hypoxic, necrotic, and inaccessible disease microenvironments, including those associated with solid tumours, chronic infections, and gastrointestinal disorders. Conventional delivery platforms, like liposomes and polymeric nanoparticles, are often limited by poor tissue penetration, premature drug release, and insufficient site-specific targeting. Spore-forming bacteria have recently emerged as promising biological delivery vehicles owing to their intrinsic resistance to harsh physiological conditions, programmable germination, and selective activation within disease-specific microenvironments. This review highlights the potential of bacterial spores as living drug-targeting platforms that protect therapeutic payloads and enable controlled, stimuli-responsive release. It further details the mechanisms of spore-mediated encapsulation, including sporulation-driven structural organisation, passive adsorption, and active intracellular biosynthesis of therapeutic agents. Special emphasis is placed on germination-induced delivery mechanisms that respond to environmental factors such as hypoxia and nutrient availability, while recognising that these cues provide preferential rather than universally selective or predictable activation. They have therapeutic potential, as highlighted by several applications, including tumour-targeted therapy, gastrointestinal drug delivery, microbiome modulation, and infection control. A critical comparison of spore-based delivery platforms with conventional nanocarriers, in terms of stability, targetability, payload capacity, and clinical translation, is also discussed. Despite these advantages, there are certain challenges to clinical implementation. In summary, spore-based biological delivery systems are a next-generation platform that combines sensing, protection, and controlled release into a single adaptive system. Innovations in synthetic biology, systems engineering, and precision medicine are expected to continue accelerating the clinical translation of spore-based delivery systems into patient-specific therapeutic strategies.",
+      "authors": "Sajeev D, Shenoy PA, Bharath Prasad AS, Nayak UY.",
+      "journal": "International journal of pharmaceutics",
+      "doi": "10.1016/j.ijpharm.2026.127772",
+      "pmid": "43172591",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43172591",
+      "url": "https://doi.org/10.1016/j.ijpharm.2026.127772",
+      "publishedAt": "2026-12-11",
+      "discoveredAt": "2026-12-13T09:59:56.315Z",
+      "topics": [
+        "synthetic",
+        "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -58,7 +243,7 @@
     {
       "id": "doi:10.64898/2026.12.08.772173",
       "title": "Boil-sterilizable robust miniprotein condensates programmed by orthogonal interactions for intracellular delivery",
-      "abstract": "Biomolecular condensates are attractive programable soft materials, but they face a fundamental trap: shared structural and binding interactions couple cargo release to condensate dissolution, rendering condensates too fragile for sterilization, storage and redeployment. Here we resolve this trade-off by designing STAND (Sterilize-And-Deliver) miniproteins with an orthogonal interaction architecture. Aromatic interactions create a stable scaffold, while tunable electrostatics control reversible cargo exchange without compromising condensate integrity. STAND condensates remain functional after boiling, drying-rehydration, and repeated freeze-thaw cycling, enabling a boil-to-sterilize-and-deliver workflow that preserves delivery activity after bacterial decontamination. STANDs outperform benchmark protein delivery reagents under both standard and heat-stress conditions, with 15-fold greater efficiency post-desiccation. In vivo, STAND delivers intact protein into NeuN+; spinal cord neurons, a refractory target for macromolecular delivery. Sequence scrambling reveals that composition and charge density more than precise residue order dictate activity, defining a generalizable design grammar for robust condensate carriers, with broad potential to advance intracellular delivery, neurotherapeutics, and synthetic biology.",
+      "abstract": "Biomolecular condensates are attractive programable soft materials, but they face a fundamental trap: shared structural and binding interactions couple cargo release to condensate dissolution, rendering condensates too fragile for sterilization, storage and redeployment. Here we resolve this trade-off by designing STAND (Sterilize-And-Deliver) miniproteins with an orthogonal interaction architecture. Aromatic interactions create a stable scaffold, while tunable electrostatics control reversible cargo exchange without compromising condensate integrity. STAND condensates remain functional after boiling, drying-rehydration, and repeated freeze–thaw cycling, enabling a boil-to-sterilize-and-deliver workflow that preserves delivery activity after bacterial decontamination. STANDs outperform benchmark protein delivery reagents under both standard and heat-stress conditions, with 15-fold greater efficiency post-desiccation. In vivo, STAND delivers intact protein into NeuN⁺ spinal cord neurons, a refractory target for macromolecular delivery. Sequence scrambling reveals that composition and charge density more than precise residue order dictate activity, defining a generalizable design grammar for robust condensate carriers, with broad potential to advance intracellular delivery, neurotherapeutics, and synthetic biology.",
       "authors": "Ou Y, Li S, Liu G, Wang R, Zhou R, Wang G.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.12.08.772173",
@@ -157,32 +342,6 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1038/s41565-026-02368-x",
-      "title": "Engineering life and matter with synthetic biology.",
-      "abstract": "",
-      "authors": "作者信息未提供",
-      "journal": "Nature nanotechnology",
-      "doi": "10.1038/s41565-026-02368-x",
-      "pmid": "43167379",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43167379",
-      "url": "https://doi.org/10.1038/s41565-026-02368-x",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-12T12:19:55.285Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "文献记录",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅题录",
       "license": null,
       "version": null,
       "collection": "Europe PMC"
@@ -328,7 +487,7 @@
       "journal": "Applied microbiology and biotechnology",
       "doi": "10.1007/s00253-026-13998-5",
       "pmid": "43164914",
-      "pmcid": null,
+      "pmcid": "PMC13855626",
       "source": "MED",
       "sourceId": "43164914",
       "url": "https://doi.org/10.1007/s00253-026-13998-5",
@@ -343,7 +502,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by-nc-nd",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -376,8 +535,8 @@
     {
       "id": "doi:10.64898/2026.12.07.771820",
       "title": "Plasmid clustering slows redistribution driving a trade-off between growth and plasmid stability",
-      "abstract": "High-copy-number plasmids are usually assumed to freely diffuse in the cytoplasm, segregating randomly at cell division. These assumptions imply vanishingly small plasmid loss probabilities that are inconsistent with experimental measurements. Microscopy further challenges this view, revealing that ColE1-type plasmids form largely immobile clusters at the cell poles. To understand how this spatial organization impacts plasmid inheritance and loss, we develop a stochastic model that restricts inter-pole exchange to the unclustered plasmid pool and couples ColE1 plasmid replication, clustering dynamics, and cell division. In this model, sequestration of the majority of plasmids slows down post-division equilibration of their spatial distribution. This effect yields a counterintuitive prediction about growth across different media: despite carrying more plasmids on average, faster-growing cells can exhibit higher plasmid loss rates because rapid cell division truncates equilibration. We confirm this prediction experimentally using a fluctuation-based assay that isolates loss events from subsequent growth. The results show that, as the generation time increases from 30 to 52 minutes, the loss probability decreases by more than 20-fold while plasmid copy numbers fall by 43%. Together, these results demonstrate that growth rate, rather than copy number alone, is a key determinant of ColE1 plasmid stability. Thus, there is a fundamental trade-off between rapid host growth and reliable plasmid maintenance, with implications for host cell-plasmid co-evolution and design principles for synthetic biology.",
-      "authors": "Cortez MJ, Giannitsis C, Alexander AM, Bennett MR, Igoshin OA, Josic K.",
+      "abstract": "High-copy-number plasmids are usually assumed to freely diffuse in the cytoplasm, segregating randomly at cell division. These assumptions imply vanishingly small plasmid loss probabilities that are inconsistent with experimental measurements. Microscopy further challenges this view, revealing that ColE1-type plasmids form largely immobile clusters at the cell poles. To understand how this spatial organization impacts plasmid inheritance and loss, we develop a stochastic model that restricts inter-pole exchange to the unclustered plasmid pool and couples ColE1 plasmid replication, clustering dynamics, and cell division. In this model, sequestration of the majority of plasmids slows down post-division equilibration of their spatial distribution. This effect yields a counterintuitive prediction about growth across different media: despite carrying more plasmids on average, faster-growing cells can exhibit higher plasmid loss rates because rapid cell division truncates equilibration. We confirm this prediction experimentally using a fluctuation-based assay that isolates loss events from subsequent growth. The results show that, as the generation time increases from 30 to 52 minutes, the loss probability decreases by more than 20-fold while plasmid copy numbers fall by 43%. Together, these results demonstrate that growth rate, rather than copy number alone, is a key determinant of ColE1 plasmid stability. Thus, there is a fundamental trade-off between rapid host growth and reliable plasmid maintenance, with implications for host cell-plasmid co-evolution and design principles for synthetic biology. Author summary Plasmids are small, circular pieces of DNA that enable bacteria to acquire new traits and are widely used in biotechnology. With many identical plasmid copies in each cell, it is commonly assumed that each daughter cell will inherit some of them because random partition leads to a vanishing chance of leaving a daughter cell plasmid-free. However, relatively high loss rates have been observed experimentally. This contradiction can be potentially explained by the observation that plasmids often form localized clusters near cell poles. We therefore asked what effect such clustering has on the probability of plasmid loss at cell division. To answer this question, we built a computational model combining plasmid replication, clustering, and plasmid movement. The model shows that clustering reduces the pool of unclustered plasmids that move through the cell, leading to slower balancing of plasmid numbers between cell poles. This effect is more pronounced in cells that divide quickly, increasing the chance a daughter cell will inherit no plasmids. We confirmed this prediction experimentally, showing that cells that divide faster are more likely to lose plasmids despite carrying more of them. Thus, the time for plasmids to redistribute between cell poles impacts how often plasmids are lost, revealing a trade-off between rapid host growth and plasmid maintenance.",
+      "authors": "Cortez MJ, Giannitsis C, Alexander AM, Bennett MR, Igoshin O, Josić K.",
       "journal": "预印本平台",
       "doi": "10.64898/2026.12.07.771820",
       "pmid": null,
@@ -885,7 +1044,7 @@
       "journal": "Plant-environment interactions (Hoboken, N.J.)",
       "doi": "10.1002/pei3.70264",
       "pmid": "43163467",
-      "pmcid": null,
+      "pmcid": "PMC13849011",
       "source": "MED",
       "sourceId": "43163467",
       "url": "https://doi.org/10.1002/pei3.70264",
@@ -899,7 +1058,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -1468,6 +1627,33 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.3390/foods15234399",
+      "title": "Advances in Metabolic Engineering of Escherichia coli for Methionine Biosynthesis.",
+      "abstract": "As an essential sulfur-containing amino acid, L-methionine is widely used in the pharmaceutical, food, and feed additive industries. Traditional chemical synthesis poses environmental concerns and requires chiral separation when enantiomerically pure L-Met is desired, whereas current microbial fermentation processes remain limited by product yields. This review comprehensively outlines the metabolic pathways of L-methionine biosynthesis in Escherichia coli and the regulatory mechanisms governing its biosynthesis. Furthermore, it systematically evaluates core metabolic engineering strategies designed to enhance L-methionine production. These strategies include alleviating enzyme-level feedback inhibition and transcriptional repression, attenuating competitive and consumptive pathways, redirecting central carbon flux, enhancing precursor supply, engineering membrane transporters, and increasing intracellular NADPH supply. To date, the maximum reported fermentation titers of O-succinyl-L-homoserine (OSH) and O-acetyl-L-homoserine (OAH), two important precursors for L-methionine biosynthesis, have reached 131.99 and 94.1 g/L, respectively, both achieved in 5-L bioreactors. Meanwhile, L-methionine concentrations of 36.06 and 62.6 g/L have been reported for direct fermentation and a two-step fermentation-enzymatic conversion process, respectively. These advances provide different strategies for the microbial production of L-methionine. This review further discusses the challenges and future research directions for microbial L-methionine production, with consideration of its potential applications in the food and feed industries.",
+      "authors": "Yue L, Liu X, Liang S, Zhang K, Wang W.",
+      "journal": "Foods (Basel, Switzerland)",
+      "doi": "10.3390/foods15234399",
+      "pmid": "43177683",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43177683",
+      "url": "https://doi.org/10.3390/foods15234399",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-13T09:59:56.319Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1021/acssynbio.6c00423",
       "title": "Chimeric Ribosomal RNA Assembly Modules Allow Engineering and Expansion of Ribosome Function.",
       "abstract": "Engineering the ribosomal RNA (rRNA) sequence is essential for both probing the fundamental mechanisms of protein biosynthesis and expanding the scope of synthetic biology. However, efforts to modify rRNA are often hampered by an incomplete understanding of its complex sequence-function relationships. Here, we use an in vitro ribosome synthesis, assembly, and translation system to investigate whether preserving rRNA secondary structure can guide rRNA engineering. Specifically, we explore the exchange of entire rRNA assembly modules from phylogenetically diverse bacteria into chimeric Escherichia coli ribosomes. We identify several regions, including the 16S rRNA head domain, the 23S rRNA domain V, and helices H37-39, H42-44, and H68-71, that support translation activity when exchanged. Surprisingly, an engineered ribosome containing 230 combined mutations across the 16S and 23S rRNAs retains 65 ± 7% activity as compared to a wild-type ribosome. We further demonstrate the versatility of this structural preservation approach by extending 16S rRNA h44 and 23S rRNA H68 with fluorescent RNA aptamers, successfully integrating new-to-nature functions. We anticipate that this framework will accelerate the study of rRNA sequence-function landscapes and facilitate the evolution of ribosomes with expanded capabilities.",
@@ -1650,7 +1836,7 @@
       "journal": "Bio-protocol",
       "doi": "10.21769/bioprotoc.5881",
       "pmid": "43169090",
-      "pmcid": null,
+      "pmcid": "PMC13852900",
       "source": "MED",
       "sourceId": "43169090",
       "url": "https://doi.org/10.21769/bioprotoc.5881",
@@ -1660,6 +1846,34 @@
         "synthetic"
       ],
       "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": "cc by-nc",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.3390/plants15233845",
+      "title": "There Is No Place Like Home: Plant Specialized Metabolism Engineering in Plant Hosts.",
+      "abstract": "Advances in plant and microbial biotechnology have significantly improved the production of bioactive plant specialized metabolites. Recent efforts have focused on heterologous expression in microorganisms, particularly yeast, as engineered plant metabolite production platforms. This is mostly due to advantages related to cultivation control and scaling up. However, the concerted structural, functional, spatial, and temporal complexity of the multilayer regulation of plant specialized metabolism poses a significant challenge to achieve high-yield production in microbial cells. Engineering both the original source and alternative plant species remains a powerful tool for sourcing target metabolites. Publications from our dataset date back to 1998, with increasing focus on precise pathway regulation through transcription factor overexpression and biosynthetic gene control driven by constitutive or organ-specific promoters. More recently, genome editing strategies emphasize silencing or knockout of competing pathway genes, as well as the development of more efficient biosynthetic enzymes. Key engineering strategies encompass biosynthetic gene overexpression, transcriptional regulation, co-expression of pathway genes, regulatory gene modification, genome editing, and applying hosts such as Nicotiana benthamiana for pathway discovery and production of complex metabolites using synthetic biology. Herein, major advances and emerging strategies of plant metabolic engineering for enhanced specialized metabolite production in plant hosts are discussed.",
+      "authors": "Antonelo FA, Ribeiro POS, Magedans YVDS, Fett-Neto AG.",
+      "journal": "Plants (Basel, Switzerland)",
+      "doi": "10.3390/plants15233845",
+      "pmid": "43174175",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43174175",
+      "url": "https://doi.org/10.3390/plants15233845",
+      "publishedAt": "2026-12-05",
+      "discoveredAt": "2026-12-13T09:59:56.319Z",
+      "topics": [
+        "synthetic",
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -1839,7 +2053,7 @@
       "journal": "Synthetic and systems biotechnology",
       "doi": "10.1016/j.synbio.2026.11.006",
       "pmid": "43170000",
-      "pmcid": null,
+      "pmcid": "PMC13854557",
       "source": "MED",
       "sourceId": "43170000",
       "url": "https://doi.org/10.1016/j.synbio.2026.11.006",
@@ -1854,7 +2068,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -2671,6 +2885,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.3390/ijms272310948",
+      "title": "PRK Introns Provide Modular Tools for Enhanced Transgene Expression in Chlamydomonas reinhardtii .",
+      "abstract": "Chlamydomonas reinhardtii is an attractive chassis for photosynthetic biotechnology, but reliable nuclear transgene expression remains a major limitation, despite continuing advances in genetic engineering. One effective strategy is the introduction of introns into transgene sequences to trigger Intron-Mediated Enhancement (IME). Genomic sequences retaining endogenous introns often show higher expression than their intronless counterparts, as we previously observed for the phosphoribulokinase (PRK) gene. Here, we investigated the IME activity of PRK introns, using the first intron of Rubisco Small Subunit 2 gene (RBCS2i1), the current reference IME element in Chlamydomonas , as a benchmark. The first two PRK introns, PRKi1 and PRKi2, emerged as the most active candidates. We assessed their IME activity using two reporter systems, two genetic backgrounds, and multiple promoter-terminator combinations, and observed enhancements up to 35-fold relative to their intronless counterparts. Finally, we validated their performance using patchoulol synthase, a challenging transgene whose expression requires introns and enables the production of the high-value sesquiterpene patchoulol. PRKi1 enabled detectable patchoulol production under conditions in which a single RBCS2i1 intron was insufficient. Overall, our results establish PRKi1 and PRKi2 as versatile, Modular Cloning (MoClo)-compatible IME tools and provide a modular, Biofoundry-compatible framework for optimizing transgene expression for synthetic biology and biotechnological applications in C. reinhardtii .",
+      "authors": "Bertolini M, Jomat L, Gilard F, Gakiere B, Lemaire SD, Crozet P.",
+      "journal": "International journal of molecular sciences",
+      "doi": "10.3390/ijms272310948",
+      "pmid": "43176386",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43176386",
+      "url": "https://doi.org/10.3390/ijms272310948",
+      "publishedAt": "2026-12-03",
+      "discoveredAt": "2026-12-13T10:00:15.994Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1038/s41563-026-02810-4",
       "title": "Programmable assembly of living materials via microbial consortia.",
       "abstract": "Synthetic biology has made substantial progress in engineering single-species biofilms as living materials, yet controlling their macroscopic architecture and functional diversity remains a challenge. Here we present a modular platform that programmes microbial consortia to self-assemble into spatially organized, multifunctional living materials. We create discrete microbial niches by encapsulating microorganisms with stimulus-responsive polysaccharides. As these communities grow, their metabolic activity remodels the surrounding environment, triggering a phase transition that fuses the dispersed niches into a compartmentalized yet interconnected living assembly. We demonstrate the versatility of this framework by engineering materials capable of patterning, communication and division of labour. The functionality of the system can be expanded through integration with automation to serve as an evolutionary platform, or deployment as a living seed coating to enhance plant-based bioremediation and nitrogen fixation. Together, this approach bridges synthetic biology with materials science, offering a scalable and modular framework for tailoring next-generation living materials.",
@@ -3458,6 +3698,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "epmc:PMC:PMC13859762",
+      "title": "Advances in Metabolic Engineering of Escherichia coli for Methionine Biosynthesis",
+      "abstract": "",
+      "authors": "Yue L, Liu X, Liang S, Zhang K, Wang W.",
+      "journal": "Foods (Basel, Switzerland)",
+      "doi": null,
+      "pmid": null,
+      "pmcid": "PMC13859762",
+      "source": "PMC",
+      "sourceId": "PMC13859762",
+      "url": "https://europepmc.org/article/PMC/PMC13859762",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-13T09:59:56.320Z",
+      "topics": [
+        "metabolic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": "cc by",
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1021/acsabm.6c01317",
       "title": "Biomimetic Nanosystems as Emerging Catalysts for Translational Innovation in Healthcare.",
       "abstract": "Biomimetic nanosystems are engineered platforms at the nanoscale range that emulate selected structural and compositional features to reproduce their advantageous interactions with the complex biological environments. These systems, inspired by the biological cell membrane(s), have emerged as a promising technology with a variety of biomedical applications. However, they are still in their early stage of clinical development. Biomimetic nanosystems may be produced by incorporating the desired nanoparticles into synthesized membrane(s). Such nanosystems exhibit greater immunocompatibility, immune evasion, and extended circulation times. Therefore, this study examines the latest advancements in the design and engineering of biomimetic nanosystems, focusing on membrane insertion/integration, hybridization, surface functionalization and modification, and metabolic engineering that could enhance the multifunctionality, hybrid membrane engineering, stimulus-responsive behavior, and scalability of these systems. The unique characteristics of these nanosystems have been investigated and applied in various fields, including medicine delivery, vaccine research, antidote(s) manufacturing, imaging, and sensing, which are critically discussed. Furthermore, this review has summarized the practical challenges related to translation, such as stability, reproducibility, functionality, regulatory complexity, and efficacy. This review also highlights both the opportunities and limitations of these emerging platforms and outlines key directions for the development of clinically relevant nanomedicine. As a result, this study serves as the foundation for future research into the multifunctional nanobiomimetic system.",
@@ -3588,6 +3854,32 @@
         },
         "terminologyVersion": "bioscope-bio-glossary-v1"
       }
+    },
+    {
+      "id": "doi:10.1038/s41565-026-02368-x",
+      "title": "Engineering life and matter with synthetic biology.",
+      "abstract": "",
+      "authors": "作者信息未提供",
+      "journal": "Nature nanotechnology",
+      "doi": "10.1038/s41565-026-02368-x",
+      "pmid": "43167379",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43167379",
+      "url": "https://doi.org/10.1038/s41565-026-02368-x",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-12T12:19:55.285Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "文献记录",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅题录",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1016/j.pbi.2026.103008",
@@ -3806,7 +4098,7 @@
       "journal": "Journal of agricultural and food chemistry",
       "doi": "10.1021/acs.jafc.6c10401",
       "pmid": "43125291",
-      "pmcid": null,
+      "pmcid": "PMC13858688",
       "source": "MED",
       "sourceId": "43125291",
       "url": "https://doi.org/10.1021/acs.jafc.6c10401",
@@ -3820,7 +4112,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC",
       "enrichment": {
@@ -3954,6 +4246,33 @@
         "analysisStatus": "translation_only",
         "analysisFailureCode": "invalid_evidence"
       }
+    },
+    {
+      "id": "doi:10.1099/jgv.0.002391",
+      "title": "Modular assembly of an infectious clone of the Akata strain of Epstein-Barr virus using synthetic genomics methods in yeast.",
+      "abstract": "We first showed in 2015 the use of synthetic biology recombination methods in yeast to build herpes simplex virus type-1 and human cytomegalovirus genomes from multiple fragments. The genomes were built using transformation-associated recombination (TAR) in yeast, by virtue of overlapping sequences between the different fragments. In the present study, we demonstrate the successful assembly of the Epstein-Barr virus (EBV) genome using similar methods. We used as the model genome, the Akata Burkitt's lymphoma genome, specifically the BX1 genome which encodes a neomycin selectable marker and a GFP expression cassette in the BXLF1 region. The 171.3 kb genome was first deconstructed into 11 fragments in silico , each having 79 bp overlapping sequence between the fragments. The 11 fragments (TAR 1-TAR 11) were cloned using TAR in yeast, analysed by restriction enzyme analyses and Nanopore sequencing to validate the cloned fragment. The EBV genome was built in two stages: TAR fragments 1-6 and TAR fragments 7-11 were assembled to generate two half-genomes. The whole genome (TAR 1-11) was then assembled by joining TAR 1-6 with TAR 7-11. EBV yeast-assembled genomes were examined by PCR assays, restriction enzyme analyses and sequencing and then transfected into HEK-293 cells to generate virus producer cell lines. The HEK-293 cell clones were tested for virus production following lytic induction using a novel baculovirus transduction method for expression of Zta, Rta and glycoprotein B ( BALF4 ). The supernatants from these induced cells were harvested and used to infect Raji cells. This analysis revealed a significant number of cells displaying strong GFP fluorescence indicative of infectious virus. We used this supernatant virus to infect primary B cells and were able to derive lymphoblastoid cell lines indicative of the ability of this virus to transform B cells. We tested the yeast TAR method for engineering different mutations. Two mutations were made, one in Zta and the other in the small capsid protein (SCP) ( BFRF3 ). Mutations were engineered in the TAR plasmid in which the genes reside and after sequence validation, assembled into the TAR 1-6 half genome and then the TAR 1-11 genome, which was used to generate HEK-293 cell clones. For the ∆Zta cell lines, we could detect virus in the supernatants only if the baculovirus expressing Zta in trans was included, this ∆Zta EBV could transform B cells. The SCP (BFRF3) decorates the capsid shell and is required for EBV capsid assembly in a self-assembly system. When the ∆BFRF3 HEK-293 cell clones were induced using co-expression of Zta, Rta and gB, no virus was detected in the culture supernatants. However, if we also provided BFRF3 in trans using transduction with a baculovirus expressing this protein, virus was detected in the supernatants. This provides the first report of the essential role of the SCP in EBV-infected cells.",
+      "authors": "Raviv A, Smith K, Chang S, Prasad S, Grzesik P, Ghoreishi S, Paun B, Oldfield L, Contreras A, Petr J, Dittmer D, Xian R, Ghiaur G, Vashee S, Ambinder RF, Desai PJ.",
+      "journal": "The Journal of general virology",
+      "doi": "10.1099/jgv.0.002391",
+      "pmid": "43171282",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43171282",
+      "url": "https://doi.org/10.1099/jgv.0.002391",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-13T10:00:15.994Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1093/plphys/kiag876",
@@ -4328,6 +4647,32 @@
         "analysisStatus": "translation_only",
         "analysisFailureCode": "invalid_evidence"
       }
+    },
+    {
+      "id": "doi:10.3390/ijms272310888",
+      "title": "The Diet-Microbiome-Short-Chain Fatty Acid Axis in Colonic Diverticular Disease: Phenotype-Specific Evidence and Mechanistic Hypotheses.",
+      "abstract": "Diverticular conditions of the colon include asymptomatic diverticulosis and symptomatic presentations such as symptomatic uncomplicated diverticular disease, acute diverticulitis and segmental colitis associated with diverticulosis. This critical narrative review examines how the diet-microbiome-short-chain fatty acid axis may contribute to epithelial, immune and enteric neural abnormalities across these phenotypes. Human studies report small or inconsistent microbiome differences in asymptomatic diverticulosis and more variable microbial and metabolic alterations in symptomatic disease and in patients with diverticulitis. Direct measurements of short-chain fatty acids remain limited, and faecal concentrations cannot be equated with microbial production or tissue exposure. Experimental studies support effects of butyrate on epithelial peroxisome proliferator-activated receptor-γ (PPAR-γ) signalling, hypoxia-inducible factor activity, immune regulation and enteric neuronal phenotype, but these mechanisms have not been integrated and causally validated in human diverticular disease. We propose that their contribution may differ between clinical phenotypes, without assuming a linear sequence of progression. Clinical studies of fibre, probiotics, butyrate and mesalazine vary in population, intervention and endpoint; symptom relief must be distinguished from prevention of acute diverticulitis. The proposed framework identifies testable links and priorities for paired microbial, metabolic and tissue studies. It does not yet support selecting treatment using short-chain fatty acid concentrations, endoscopic severity or epithelial PPAR-γ expression alone.",
+      "authors": "Włodarczyk J.",
+      "journal": "International journal of molecular sciences",
+      "doi": "10.3390/ijms272310888",
+      "pmid": "43176325",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43176325",
+      "url": "https://doi.org/10.3390/ijms272310888",
+      "publishedAt": "2026-12-01",
+      "discoveredAt": "2026-12-13T10:00:20.943Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1016/j.carbpol.2026.126075",
@@ -5290,7 +5635,7 @@
       "journal": "Frontiers in plant science",
       "doi": "10.3389/fpls.2026.2044500",
       "pmid": "43170028",
-      "pmcid": null,
+      "pmcid": "PMC13854688",
       "source": "MED",
       "sourceId": "43170028",
       "url": "https://doi.org/10.3389/fpls.2026.2044500",
@@ -5304,7 +5649,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -6026,7 +6371,7 @@
       "journal": "Frontiers in bioengineering and biotechnology",
       "doi": "10.3389/fbioe.2026.2021700",
       "pmid": "43162943",
-      "pmcid": null,
+      "pmcid": "PMC13848145",
       "source": "MED",
       "sourceId": "43162943",
       "url": "https://doi.org/10.3389/fbioe.2026.2021700",
@@ -6041,7 +6386,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -6245,6 +6590,33 @@
         },
         "terminologyVersion": "bioscope-bio-glossary-v1"
       }
+    },
+    {
+      "id": "doi:10.3390/molecules31234309",
+      "title": "Pulcherrimin and Pulcherriminic Acid: From Microbial Biosynthesis to Iron Homeostasis, Ecological Interactions, and Biotechnological Applications.",
+      "abstract": "Pulcherrimin is a poorly soluble ferric complex formed through the interaction of iron with pulcherriminic acid, a leucine-derived microbial metabolite produced by selected bacteria and yeasts. Despite growing interest in its biological functions and biotechnological potential, the relationships among pulcherriminic acid biosynthesis, pigment formation, iron homeostasis, and microbial antagonism remain incompletely understood. This review critically examines the chemical properties, analytical characterisation, microbial distribution, biosynthetic pathways, and biological functions of pulcherrimin-associated metabolism, with particular emphasis on comparisons between Bacillus species and pulcherrimin-producing yeasts, including Metschnikowia pulcherrima . Available evidence highlights distinct biosynthetic and regulatory systems, differences in metabolite transport, and experimental data showing that extracellular pulcherrimin-associated iron can be recovered under specific conditions. Iron sequestration contributes to microbial antagonism in selected yeasts and restricts biofilm expansion in Bacillus subtilis . However, pigmentation intensity does not necessarily reflect biosynthetic activity or antimicrobial efficacy, and the biological effects of producing microorganisms cannot be directly attributed to isolated pulcherrimin. Potential applications include biological control, fermentation, metabolic engineering, and functional materials, although methodological limitations and incomplete mechanistic understanding currently constrain their development. Future progress will require integration of functional genetics, chemically specific analytical methods, and direct measurements of iron bioavailability to establish causal relationships between pulcherrimin-associated metabolism, microbial ecology, and biotechnological performance.",
+      "authors": "Boccalone FM, Coppola F, Testa B, Succi M, Lombardi SJ, Vergalito F, Bagnoli D, Tremonte P, Coppola R, Iorizzo M.",
+      "journal": "Molecules (Basel, Switzerland)",
+      "doi": "10.3390/molecules31234309",
+      "pmid": "43176740",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43176740",
+      "url": "https://doi.org/10.3390/molecules31234309",
+      "publishedAt": "2026-11-25",
+      "discoveredAt": "2026-12-13T10:00:16.197Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1016/j.biortech.2026.136348",
@@ -14513,13 +14885,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 460,
+        "count": 465,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014881",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014881/format/json",
-        "fetchedAt": "2026-12-12T12:20:34.204Z",
+        "fetchedAt": "2026-12-13T10:00:28.968Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-11",
         "coverageEnd": "2026-12",
@@ -14533,7 +14905,7 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-12T12:20:34.132Z"
+        "checkedAt": "2026-12-13T10:00:28.835Z"
       },
       "enrichment": {
         "titleZh": "kinGEMs：通过随机调优深度学习预测的动力学参数，构建稳健且可扩展的资源约束模型框架",
@@ -14546,7 +14918,7 @@
         "reviewed": false,
         "scope": "abstract_only"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-12T12:20:34.132Z"
+      "downloadRefreshLastAttemptAt": "2026-12-13T10:00:28.835Z"
     },
     {
       "id": "doi:10.1007/s00253-026-14083-7",
@@ -23875,869 +24247,30 @@
         },
         "terminologyVersion": "bioscope-bio-glossary-v1"
       }
-    },
-    {
-      "id": "doi:10.1016/j.tibtech.2026.09.024",
-      "title": "From genome editing to chromosome engineering in plants.",
-      "abstract": "Engineering large genomic segments is rapidly expanding the scope of plant genome manipulation from individual genes to chromosome-scale redesign. Recent advances in double-strand break-, prime-editing-, recombinase-, and transposase-based technologies now enable programmable deletion, insertion, replacement, duplication, inversion, and translocation of DNA fragments ranging from kilobases to megabases. In this review, we summarize the major strategies for large-fragment genome engineering in plants, compare their strengths and limitations, and discuss their applications in both fundamental plant biology and crop breeding. We further highlight that the integration of artificial intelligence is catalyzing the rapid optimization of large-fragment genome engineering. The ongoing transition from genome editing to chromosome engineering promises to revolutionize crop breeding and plant synthetic biology, ultimately enabling rational design of plant genomes.",
-      "authors": "Lei Y, Wu J, Gao C.",
-      "journal": "Trends in biotechnology",
-      "doi": "10.1016/j.tibtech.2026.09.024",
-      "pmid": "42901830",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42901830",
-      "url": "https://doi.org/10.1016/j.tibtech.2026.09.024",
-      "publishedAt": "2026-10-20",
-      "discoveredAt": "2026-10-28T16:24:49.687Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "从基因组编辑到植物染色体工程",
-        "abstractZh": "大规模基因组片段的工程化正在迅速扩大植物基因组操作的范围，从单个基因扩展到染色体规模的重新设计。基于双链断裂、先导编辑、重组酶和转座酶的近期技术进步，现在能够实现可编程的DNA片段删除、插入、替换、重复、倒位和易位，片段大小范围从千碱基对到兆碱基对。在本综述中，我们总结了植物大片段基因组工程的主要策略，比较了它们的优点和局限性，并讨论了它们在基础植物生物学和作物育种中的应用。我们进一步强调，人工智能的整合正在催化大片段基因组工程的快速优化。从基因组编辑向染色体工程的持续过渡有望彻底改变作物育种和植物合成生物学，最终实现植物基因组的理性设计。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "From genome editing to chromosome engineering in plants.",
-        "sourceAbstract": "Engineering large genomic segments is rapidly expanding the scope of plant genome manipulation from individual genes to chromosome-scale redesign. Recent advances in double-strand break-, prime-editing-, recombinase-, and transposase-based technologies now enable programmable deletion, insertion, replacement, duplication, inversion, and translocation of DNA fragments ranging from kilobases to megabases. In this review, we summarize the major strategies for large-fragment genome engineering in plants, compare their strengths and limitations, and discuss their applications in both fundamental plant biology and crop breeding. We further highlight that the integration of artificial intelligence is catalyzing the rapid optimization of large-fragment genome engineering. The ongoing transition from genome editing to chromosome engineering promises to revolutionize crop breeding and plant synthetic biology, ultimately enabling rational design of plant genomes.",
-        "sourceFingerprint": "6acc0746-1023",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:15.715Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 575,
-          "outputTokens": 316,
-          "totalTokens": 891,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.nbt.2026.10.008",
-      "title": "Host physiological constraints limit microbial production of partially acetylated chitooligosaccharides.",
-      "abstract": "Chitooligosaccharides (COS) are versatile biomolecules with applications across food, pharmaceutical, and cosmetic industries. Expanding the COS portfolio, particularly with partially acetylated COS (paCOS) possessing defined structural characteristics, including degree of deacetylation and pattern of acetylation, is essential for advancing structure-function studies and enabling tailored applications. This study investigates the heterologous co-expression of chitin deacetylases (CDAs) with a chitin oligosaccharide synthase (oCS) RhNodC in Escherichia coli for the in vivo production of paCOS. Although this approach enables paCOS formation, co-expression of NodC and CDAs results in reduced COS yields and incomplete conversion of fully acetylated COS into paCOS. To identify potential cellular bottlenecks underlying these limitations, stress responses were monitored using a stress promoter-based fluorescent reporter system. CDA co-expression activated protein quality control and membrane-associated stress responses. Furthermore, confocal microscopy revealed altered intracellular localization of both RhNodC and CDAs compared to individual expression, with enzymes detected in the cytoplasm, membrane and inclusion bodies. Co-expression also resulted in pronounced cellular elongation, further indicating cellular stress during pathway implementation. Together, these findings reveal cellular bottlenecks associated with enzyme co-expression and highlight the need for deeper exploration of RhNodC-CDA co-expression and approaches to mitigate cellular stress to improve in vivo paCOS production.",
-      "authors": "Snoeck S, Malik H, Demeester W, Duchi D, Lips W, Guidi C, Moerschbacher BM, De Mey M.",
-      "journal": "New biotechnology",
-      "doi": "10.1016/j.nbt.2026.10.008",
-      "pmid": "42901377",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42901377",
-      "url": "https://doi.org/10.1016/j.nbt.2026.10.008",
-      "publishedAt": "2026-10-20",
-      "discoveredAt": "2026-10-28T16:24:49.732Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc-nd",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "宿主生理限制因素制约微生物生产部分乙酰化的几丁 oligosaccharides",
-        "abstractZh": "几丁 oligosaccharides (COS) 是具有多种应用的生物分子，广泛应用于食品、制药和化妆品行业。扩展 COS 组合，特别是具有明确结构特征（包括脱乙酰度和乙酰化模式）的部分乙酰化 COS (paCOS)，对于推进结构-功能研究及实现定制化应用至关重要。本研究调查了在 Escherichia coli 中异源共表达几丁脱乙酰酶 (CDAs) 与几丁 oligosaccharide 合酶 (oCS) RhNodC，以进行 paCOS 的体内生产。尽管该方法能够实现 paCOS 的形成，但 NodC 和 CDAs 的共表达导致 COS 产量降低，且未能将完全乙酰化的 COS 完全转化为 paCOS。为了确定这些限制背后的潜在细胞瓶颈，使用基于应激启动子的荧光报告系统监测了应激反应。CDA 共表达激活了蛋白质质量控制和膜相关应激反应。此外，共聚焦显微镜显示，与单独表达相比，RhNodC 和 CDAs 的细胞内定位发生改变，酶被检测到位于细胞质、膜和包涵体中。共表达还导致明显的细胞伸长，进一步表明在通路实施过程中存在细胞应激。综上所述，这些发现揭示了与酶共表达相关的细胞瓶颈，并强调需要更深入地探索 RhNodC-CDA 共表达以及减轻细胞应激的方法，以提高体内 paCOS 的生产。",
-        "question": {
-          "text": "在 Escherichia coli 中异源共表达几丁脱乙酰酶 (CDAs) 与几丁 oligosaccharide 合酶 RhNodC 是否能有效生产部分乙酰化的几丁 oligosaccharides (paCOS)，以及其潜在的细胞限制因素是什么？",
-          "evidence": "This study investigates the heterologous co-expression of chitin deacetylases (CDAs) with a chitin oligosaccharide synthase (oCS) RhNodC in Escherichia coli for the in vivo production of paCOS. ",
-          "source": "abstract",
-          "start": 406,
-          "end": 600
-        },
-        "methods": {
-          "text": "在 Escherichia coli 中异源共表达 CDAs 与 oCS RhNodC；使用基于应激启动子的荧光报告系统监测应激反应；利用共聚焦显微镜观察酶的细胞内定位；观察细胞形态变化。",
-          "evidence": "To identify potential cellular bottlenecks underlying these limitations, stress responses were monitored using a stress promoter-based fluorescent reporter system. ",
-          "source": "abstract",
-          "start": 771,
-          "end": 935
-        },
-        "findings": {
-          "text": "共表达导致 paCOS 形成，但 COS 产量降低且转化不完全；CDA 共表达激活了蛋白质质量控制和膜相关应激反应；RhNodC 和 CDAs 的定位发生改变，分布于细胞质、膜和包涵体中；共表达引起明显的细胞伸长，指示细胞应激。",
-          "evidence": "Although this approach enables paCOS formation, co-expression of NodC and CDAs results in reduced COS yields and incomplete conversion of fully acetylated COS into paCOS. ",
-          "source": "abstract",
-          "start": 600,
-          "end": 771
-        },
-        "limitations": [
-          {
-            "text": "共表达导致 COS 产量降低和不完全转化，且存在由酶共表达引起的细胞瓶颈和应激问题。",
-            "evidence": "Co-expression also resulted in pronounced cellular elongation, further indicating cellular stress during pathway implementation. ",
-            "source": "abstract",
-            "start": 1236,
-            "end": 1365
-          }
-        ],
-        "sourceTitle": "Host physiological constraints limit microbial production of partially acetylated chitooligosaccharides.",
-        "sourceAbstract": "Chitooligosaccharides (COS) are versatile biomolecules with applications across food, pharmaceutical, and cosmetic industries. Expanding the COS portfolio, particularly with partially acetylated COS (paCOS) possessing defined structural characteristics, including degree of deacetylation and pattern of acetylation, is essential for advancing structure-function studies and enabling tailored applications. This study investigates the heterologous co-expression of chitin deacetylases (CDAs) with a chitin oligosaccharide synthase (oCS) RhNodC in Escherichia coli for the in vivo production of paCOS. Although this approach enables paCOS formation, co-expression of NodC and CDAs results in reduced COS yields and incomplete conversion of fully acetylated COS into paCOS. To identify potential cellular bottlenecks underlying these limitations, stress responses were monitored using a stress promoter-based fluorescent reporter system. CDA co-expression activated protein quality control and membrane-associated stress responses. Furthermore, confocal microscopy revealed altered intracellular localization of both RhNodC and CDAs compared to individual expression, with enzymes detected in the cytoplasm, membrane and inclusion bodies. Co-expression also resulted in pronounced cellular elongation, further indicating cellular stress during pathway implementation. Together, these findings reveal cellular bottlenecks associated with enzyme co-expression and highlight the need for deeper exploration of RhNodC-CDA co-expression and approaches to mitigate cellular stress to improve in vivo paCOS production.",
-        "sourceFingerprint": "d2609d71-1713",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:22.163Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 760,
-          "outputTokens": 647,
-          "totalTokens": 1407,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.plaphy.2026.111876",
-      "title": "Interaction between the oxidative pentose phosphate pathway and chlororespiration sustains high-rate algal exoelectrogenesis.",
-      "abstract": "Photosynthetic microorganisms enable the conversion of sunlight into electricity via exoelectrogenesis - the export of electrons to the extracellular environment. However, current strategies to enhance this process often rely on nutrient deprivation, such as iron limitation, which inevitably compromises the photosynthetic apparatus and arrests cell growth. Here, we investigate the physiological basis of the inherently enhanced exoelectrogenesis in the green microalga Parachlorella kessleri MACC-38 - a strain that exhibits tenfold higher electric current production than the model alga Chlamydomonas reinhardtii without requiring stress treatments. We propose that upon exposure to ferricyanide as an extracellular electron sink, the oxidative pentose phosphate pathway (OPPP) is upregulated - specifically via glucose-6-phosphate dehydrogenase - to supply NADPH as the primary reducing power for exoelectrogenesis. Furthermore, we suggest that while the OPPP supports electron export, it simultaneously induces a transient over-reduction of the photosynthetic electron transport chain. Our data indicates that chlororespiration, mediated by the plastid terminal oxidase (PTOX), is essential to maintain redox homeostasis by re-oxidizing the plastoquinone pool, while sustaining exoelectrogenesis. These results may find application in the rational design of highly exoelectrogenic microorganisms with synthetic biology tools for sustainable, high-efficiency biophotovoltaic systems.",
-      "authors": "Petrova NZ, Kuntam S, Szabó M, Shaikh KM, Kajner G, Zlámal T, Zavřel T, Galbács G, Tóth SZ.",
-      "journal": "Plant physiology and biochemistry : PPB",
-      "doi": "10.1016/j.plaphy.2026.111876",
-      "pmid": "42914797",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42914797",
-      "url": "https://doi.org/10.1016/j.plaphy.2026.111876",
-      "publishedAt": "2026-10-20",
-      "discoveredAt": "2026-10-28T16:24:49.687Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "氧化戊糖磷酸途径与叶绿呼吸的相互作用维持高速率藻类外电子传递",
-        "abstractZh": "光合微生物通过外电子传递（将电子输出到细胞外环境）实现将太阳能转化为电能。然而，目前增强该过程的策略通常依赖于营养剥夺，如铁限制，这不可避免地会损害光合作用装置并阻止细胞生长。在此，我们研究了绿微藻 Parachlorella kessleri MACC-38 中内在增强的外电子传递的生理基础——这是一种在不需要胁迫处理的情况下，其电流产生量比模式藻类 Chlamydomonas reinhardtii 高出十倍 strains。我们提出，当暴露于作为细胞外电子受体的铁氰化钾时，氧化戊糖磷酸途径（OPPP）被上调——特别是通过葡萄糖-6-磷酸脱氢酶——以提供 NADPH 作为外电子传递的主要还原力。此外，我们认为虽然 OPPP 支持电子输出，但它同时导致光合作用电子传递链的瞬时过度还原。我们的数据表明，由质体末端氧化酶（PTOX）介导的叶绿呼吸对于通过重新氧化质体醌库来维持氧化还原稳态至关重要，从而维持外电子传递。这些结果可能在利用合成生物学工具理性设计具有高外电子传递能力的微生物以实现可持续、高效生物光伏系统的应用中找到用途。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Interaction between the oxidative pentose phosphate pathway and chlororespiration sustains high-rate algal exoelectrogenesis.",
-        "sourceAbstract": "Photosynthetic microorganisms enable the conversion of sunlight into electricity via exoelectrogenesis - the export of electrons to the extracellular environment. However, current strategies to enhance this process often rely on nutrient deprivation, such as iron limitation, which inevitably compromises the photosynthetic apparatus and arrests cell growth. Here, we investigate the physiological basis of the inherently enhanced exoelectrogenesis in the green microalga Parachlorella kessleri MACC-38 - a strain that exhibits tenfold higher electric current production than the model alga Chlamydomonas reinhardtii without requiring stress treatments. We propose that upon exposure to ferricyanide as an extracellular electron sink, the oxidative pentose phosphate pathway (OPPP) is upregulated - specifically via glucose-6-phosphate dehydrogenase - to supply NADPH as the primary reducing power for exoelectrogenesis. Furthermore, we suggest that while the OPPP supports electron export, it simultaneously induces a transient over-reduction of the photosynthetic electron transport chain. Our data indicates that chlororespiration, mediated by the plastid terminal oxidase (PTOX), is essential to maintain redox homeostasis by re-oxidizing the plastoquinone pool, while sustaining exoelectrogenesis. These results may find application in the rational design of highly exoelectrogenic microorganisms with synthetic biology tools for sustainable, high-efficiency biophotovoltaic systems.",
-        "sourceFingerprint": "6cf38800-1614",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:23.144Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 745,
-          "outputTokens": 724,
-          "totalTokens": 1469,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109082",
-      "title": "Multienzyme cascades for non-grain carbon feedstocks valorization: Recent advances and perspectives.",
-      "abstract": "Biomanufacturing is increasingly transitioning toward sustainable non-grain carbon feedstocks, including gaseous C1 compounds, liquid C1 substrates, and solid non-grain biomass. However, the efficient utilization of these feedstocks remains hindered by mass-transfer limitations, thermodynamic constraints, substrate and intermediate cytotoxicity, and the inherent physical limitations of macromolecular catalysts. Intracellular multienzyme cascade catalysis offers a promising solution by organizing highly coordinated catalytic networks within living cells, thereby enhancing metabolic efficiency and overcoming multiple bioconversion barriers. In this review, we systematically analyze the mechanisms and engineering strategies underlying whole-cell cascade systems from the integrated perspectives of material, energy, and information flows. Based on these principles, we propose a generalizable diagnostic and design framework for the bioconversion of non-grain carbon feedstocks. We further illustrate how these general design rules can be tailored and implemented at the systems level for the efficient conversion of specific substrate classes. In addition, we highlight the emerging role of artificial intelligence in enabling predictive system reconstruction through generative design, global pathway optimization, and automated design-build-test-learn (DBTL) cycles. Collectively, this review establishes a unified theoretical and practical framework for the rational design of next-generation biomanufacturing platforms based on intracellular multienzyme cascade catalysis.",
-      "authors": "Wang X, Chen H, Ma CJ, Zhang JJ, Cheng F, Xue YP, Zheng YG.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109082",
-      "pmid": "42901309",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42901309",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109082",
-      "publishedAt": "2026-10-20",
-      "discoveredAt": "2026-10-28T16:24:49.732Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "用于非粮碳底物高值化的多酶级联：最新进展与展望",
-        "abstractZh": "生物制造正日益向可持续的非粮碳底物转型，包括气态C1化合物、液态C1底物和固态非粮生物质。然而，这些底物的有效利用仍受到传质限制、热力学约束、底物及中间产物细胞毒性以及大分子催化剂固有物理局限性的阻碍。细胞内多酶级联催化通过在活细胞内组织高度协调的催化网络，从而提高代谢效率并克服多种生物转化障碍，提供了一种有希望的解决方案。在本综述中，我们从物质、能量和信息流动的综合视角，系统地分析了全细胞级联系统的机制和工程策略。基于这些原理，我们提出了一个通用的非粮碳底物生物转化诊断和设计框架。我们进一步说明了这些通用设计规则如何针对特定底物类别进行定制并在系统层面实施，以实现高效转化。此外，我们强调了人工智能在通过生成式设计、全局通路优化和自动化设计-构建-测试-学习（DBTL）循环实现预测性系统重建中的新兴作用。总之，本综述建立了基于细胞内多酶级联催化的下一代生物制造平台理性设计的统一理论和实践框架。",
-        "question": {
-          "text": "如何实现非粮碳底物的有效生物转化？",
-          "evidence": "Biomanufacturing is increasingly transitioning toward sustainable non-grain carbon feedstocks, including gaseous C1 compounds, liquid C1 substrates, and solid non-grain biomass. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 178
-        },
-        "methods": {
-          "text": "从物质、能量和信息流动的综合视角分析全细胞级联系统的机制和工程策略，提出通用诊断和设计框架，并结合人工智能进行生成式设计、全局通路优化和自动化DBBL循环。",
-          "evidence": "In this review, we systematically analyze the mechanisms and engineering strategies underlying whole-cell cascade systems from the integrated perspectives of material, energy, and information flows. ",
-          "source": "abstract",
-          "start": 647,
-          "end": 846
-        },
-        "findings": {
-          "text": "细胞内多酶级联催化能克服传质、热力学及毒性等障碍；提出的通用框架可指导特定底物的高效转化；人工智能有助于预测性系统重建。",
-          "evidence": "Intracellular multienzyme cascade catalysis offers a promising solution by organizing highly coordinated catalytic networks within living cells, thereby enhancing metabolic efficiency and overcoming multiple bioconversion barriers. ",
-          "source": "abstract",
-          "start": 415,
-          "end": 647
-        },
-        "limitations": [],
-        "sourceTitle": "Multienzyme cascades for non-grain carbon feedstocks valorization: Recent advances and perspectives.",
-        "sourceAbstract": "Biomanufacturing is increasingly transitioning toward sustainable non-grain carbon feedstocks, including gaseous C1 compounds, liquid C1 substrates, and solid non-grain biomass. However, the efficient utilization of these feedstocks remains hindered by mass-transfer limitations, thermodynamic constraints, substrate and intermediate cytotoxicity, and the inherent physical limitations of macromolecular catalysts. Intracellular multienzyme cascade catalysis offers a promising solution by organizing highly coordinated catalytic networks within living cells, thereby enhancing metabolic efficiency and overcoming multiple bioconversion barriers. In this review, we systematically analyze the mechanisms and engineering strategies underlying whole-cell cascade systems from the integrated perspectives of material, energy, and information flows. Based on these principles, we propose a generalizable diagnostic and design framework for the bioconversion of non-grain carbon feedstocks. We further illustrate how these general design rules can be tailored and implemented at the systems level for the efficient conversion of specific substrate classes. In addition, we highlight the emerging role of artificial intelligence in enabling predictive system reconstruction through generative design, global pathway optimization, and automated design-build-test-learn (DBTL) cycles. Collectively, this review establishes a unified theoretical and practical framework for the rational design of next-generation biomanufacturing platforms based on intracellular multienzyme cascade catalysis.",
-        "sourceFingerprint": "833b1ffd-1685",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:23.759Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 717,
-          "outputTokens": 419,
-          "totalTokens": 1136,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1007/s11274-026-05313-1",
-      "title": "Overexpression of endogenous aldehyde:ferredoxin oxidoreductase genes enhances ethanol biosynthesis in Clostridium autoethanogenum.",
-      "abstract": "Bioethanol is a promising renewable fuel that mitigates dependence on fossil resources. As a potential candidate for bioethanol production, the homoacetogen Clostridium autoethanogenum is capable of metabolizing diverse carbon substrates, such as syngas components (CO and/or CO 2 /H 2 ) and xylose. Since acetate formation is energetically favored over ethanol synthesis in acetogens, reassimilation of acetate through the aldehyde:ferredoxin oxidoreductase (AOR) pathway offers a feasible approach to enhance ethanol production. To improve AOR activity, two endogenous aor genes (CAETHG_0092 and CAETHG_0102) were individually overexpressed in C. autoethanogenum under the control of two separate constitutive promoters, P thl and P pta , generating four engineered strains: Ca(pta92), Ca(pta102), Ca(thl92), and Ca(thl102). Fermentation performance of the engineered strains was evaluated with xylose as the substrate. Compared to the wild-type strain, all engineered strains showed less acetate accumulation and higher ethanol yield. Moreover, the highest ethanol yield, specific productivity, and ethanol-to-acetate molar ratio were achieved in strain Ca(pta102), reaching 3.19-fold, 2.86-fold, and 11-fold of those in the wild-type strain, respectively. Engineered strains also exhibited elevated AOR activity in crude extracts, ranging from 2.52 to 4.74 times that of the wild-type strain. Results demonstrated that overexpressing either of the endogenous aor genes shifted product distribution toward ethanol in C. autoethanogenum, which provides a promising metabolic engineering strategy to boost ethanol biosynthesis.",
-      "authors": "Lin S, Zhou Y, Chen X, Xu H, Fang C, Ruan Z, Guo Y.",
-      "journal": "World journal of microbiology & biotechnology",
-      "doi": "10.1007/s11274-026-05313-1",
-      "pmid": "42900441",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42900441",
-      "url": "https://doi.org/10.1007/s11274-026-05313-1",
-      "publishedAt": "2026-10-20",
-      "discoveredAt": "2026-10-28T16:24:50.551Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "内源醛：铁氧还蛋白氧化还原酶基因过表达增强梭菌乙醇发酵生产乙醇",
-        "abstractZh": "生物乙醇是一种有前景的可再生燃料，可减轻对化石资源的依赖。作为生物乙醇生产的潜在候选者，同型乙酸生成梭菌（Clostridium autoethanogenum）能够代谢多种碳底物，如合成气成分（CO和/或CO2/H2）和木糖。由于在乙酸生成菌中乙酸盐形成在能量上优于乙醇合成，通过醛：铁氧还蛋白氧化还原酶（AOR）途径重新同化乙酸盐是提高乙醇产量的可行方法。为了提高AOR活性，在两种单独组成的启动子Pthl和Ppta的控制下，分别在C. autoethanogenum中过表达了两个内源aor基因（CAETHG_0092和CAETHG_0102），生成了四种工程菌株：Ca(pta92)、Ca(pta102)、Ca(thl92)和Ca(thl102)。以木糖为底物评估了工程菌株的发酵性能。与野生型菌株相比，所有工程菌株的乙酸盐积累更少，乙醇产率更高。此外，菌株Ca(pta102)实现了最高的乙醇产率、比生产率和乙醇与乙酸盐的摩尔比，分别达到野生型菌株的3.19倍、2.86倍和11倍。工程菌株在粗提物中也表现出升高的AOR活性，范围是野生型菌株的2.52至4.74倍。结果表明，过表达任一内源aor基因都使C. autoethanogenum的产品分布向乙醇偏移，这为提高乙醇生物合成提供了一种有前景的代谢工程策略。",
-        "question": {
-          "text": "如何通过过表达内源醛：铁氧还蛋白氧化还原酶（AOR）基因来提高同型乙酸生成梭菌（Clostridium autoethanogenum）的乙醇产量？",
-          "evidence": "Since acetate formation is energetically favored over ethanol synthesis in acetogens, reassimilation of acetate through the aldehyde:ferredoxin oxidoreductase (AOR) pathway offers a feasible approach to enhance ethanol production. ",
-          "source": "abstract",
-          "start": 300,
-          "end": 531
-        },
-        "methods": {
-          "text": "在组成型启动子Pthl和Ppta控制下，分别在C. autoethanogenum中过表达两个内源aor基因（CAETHG_0092和CAETHG_0102），构建四种工程菌株，并以木糖为底物进行发酵评估。",
-          "evidence": "To improve AOR activity, two endogenous aor genes (CAETHG_0092 and CAETHG_0102) were individually overexpressed in C. autoethanogenum under the control of two separate constitutive promoters, P thl and P pta , generating four engineered strains: Ca(pta92), Ca(pta102), Ca(thl92), and Ca(thl102). ",
-          "source": "abstract",
-          "start": 531,
-          "end": 827
-        },
-        "findings": {
-          "text": "所有工程菌株相比野生型显示乙酸盐积累减少和乙醇产率提高；其中Ca(pta102)菌株表现最佳，其乙醇产率、比生产率和乙醇/乙酸盐摩尔比分别为野生型的3.19倍、2.86倍和11倍；工程菌株粗提物中AOR活性为野生型的2.52至4.74倍。",
-          "evidence": "Moreover, the highest ethanol yield, specific productivity, and ethanol-to-acetate molar ratio were achieved in strain Ca(pta102), reaching 3.19-fold, 2.86-fold, and 11-fold of those in the wild-type strain, respectively. ",
-          "source": "abstract",
-          "start": 1038,
-          "end": 1260
-        },
-        "limitations": [],
-        "sourceTitle": "Overexpression of endogenous aldehyde:ferredoxin oxidoreductase genes enhances ethanol biosynthesis in Clostridium autoethanogenum.",
-        "sourceAbstract": "Bioethanol is a promising renewable fuel that mitigates dependence on fossil resources. As a potential candidate for bioethanol production, the homoacetogen Clostridium autoethanogenum is capable of metabolizing diverse carbon substrates, such as syngas components (CO and/or CO 2 /H 2 ) and xylose. Since acetate formation is energetically favored over ethanol synthesis in acetogens, reassimilation of acetate through the aldehyde:ferredoxin oxidoreductase (AOR) pathway offers a feasible approach to enhance ethanol production. To improve AOR activity, two endogenous aor genes (CAETHG_0092 and CAETHG_0102) were individually overexpressed in C. autoethanogenum under the control of two separate constitutive promoters, P thl and P pta , generating four engineered strains: Ca(pta92), Ca(pta102), Ca(thl92), and Ca(thl102). Fermentation performance of the engineered strains was evaluated with xylose as the substrate. Compared to the wild-type strain, all engineered strains showed less acetate accumulation and higher ethanol yield. Moreover, the highest ethanol yield, specific productivity, and ethanol-to-acetate molar ratio were achieved in strain Ca(pta102), reaching 3.19-fold, 2.86-fold, and 11-fold of those in the wild-type strain, respectively. Engineered strains also exhibited elevated AOR activity in crude extracts, ranging from 2.52 to 4.74 times that of the wild-type strain. Results demonstrated that overexpressing either of the endogenous aor genes shifted product distribution toward ethanol in C. autoethanogenum, which provides a promising metabolic engineering strategy to boost ethanol biosynthesis.",
-        "sourceFingerprint": "7ccded45-1760",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:29.013Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 854,
-          "outputTokens": 666,
-          "totalTokens": 1520,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.3390/molecules31203746",
-      "title": "A Review on the Microbial Synthesis of Cadmium-Based Quantum Dots and Their Applications.",
-      "abstract": "Cadmium (Cd)-based quantum dots (QDs), noted for their size-tunable optoelectronic properties and remarkable photoluminescence, have attracted considerable interest and found widespread commercial applications. Preparation methods for Cd-based QDs typically involve harsh, environmentally hazardous chemical and/or physical processes, whereas microbial biosynthesis offers a sustainable, green alternative. This review provides an overview of microbial production of Cd-based QDs (cadmium sulfide (CdS), cadmium selenide (CdSe), and cadmium telluride (CdTe)) using wild-type and genetically engineered bacteria, fungi, and viruses, with particular attention to the underlying biosynthesis mechanisms. Key proteins and peptides implicated in catalyzing or promoting QD biosynthesis include cystathionine γ-lyase, threonine dehydratase, sulfide-quinone reductase, phytochelatin (oligoglutathione peptides), and other metal-binding proteins such as metallothionein. The roles of capping agents (e.g., phosphates, L-cysteine, and glutathione), Cd (II) efflux genes, and extracellular polymeric substances are discussed. The application of this process in hazardous waste bioremediation, whereby Cd- or sulfur-containing waste is converted into valuable Cd-based QDs, is also addressed. Diverse applications are summarized, including QD-sensitized solar cells, fluorescent labeling, photocatalytic degradation of organic pollutants, and CdS-bacterial hybrid systems enabling photosynthetic production of organic compounds. This review contributes to a better understanding of Cd-based QD biosynthesis, although further efforts are needed to control synthesis and address biosafety concerns.",
-      "authors": "Li X, Lin J.",
-      "journal": "Molecules (Basel, Switzerland)",
-      "doi": "10.3390/molecules31203746",
-      "pmid": "42943815",
-      "pmcid": "PMC13707897",
-      "source": "MED",
-      "sourceId": "42943815",
-      "url": "https://doi.org/10.3390/molecules31203746",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.308Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "基于微生物合成的镉基量子点及其应用综述",
-        "abstractZh": "镉（Cd）基量子点（QDs）因其尺寸可调的光电特性和卓越的荧光性能而备受关注，并得到了广泛的商业应用。Cd基QDs的制备通常涉及苛刻、对环境有害的化学和/或物理过程，而微生物生物合成提供了一种可持续的绿色替代方案。本综述概述了利用野生型和基因工程细菌、真菌及病毒生产Cd基QDs（硫化镉（CdS）、硒化镉（CdSe）和碲化镉（CdTe））的情况，特别关注其潜在的生物合成机制。参与催化或促进QD生物合成的关键蛋白质和多肽包括胱硫醚γ-裂解酶、苏氨酸脱水酶、硫化物-泛醌还原酶、植物螯合素（寡谷胱甘肽多肽）以及其他金属结合蛋白如金属硫蛋白。文中还讨论了封端剂（如磷酸盐、L-半胱氨酸和谷胱甘肽）、Cd(II)外排基因和胞外聚合物在其中的作用。此外，还探讨了该过程在危险废物生物修复中的应用，即将含Cd或含硫废物转化为有价值的Cd基QDs。总结了多样化的应用，包括QD敏化太阳能电池、荧光标记、有机污染物的光催化降解以及实现有机物光合作用生产的CdS-细菌杂化系统。本综述有助于更好地理解Cd基QDs的生物合成，尽管仍需进一步努力以控制合成过程并解决生物安全问题。",
-        "question": {
-          "text": "如何利用微生物绿色合成镉基量子点及其潜在机制与应用？",
-          "evidence": "Cadmium (Cd)-based quantum dots (QDs), noted for their size-tunable optoelectronic properties and remarkable photoluminescence, have attracted considerable interest and found widespread commercial applications. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 211
-        },
-        "methods": {
-          "text": "使用野生型和基因工程细菌、真菌和病毒进行微生物生物合成；涉及的关键蛋白包括胱硫醚γ-裂解酶、苏氨酸脱水酶、硫化物-泛醌还原酶、植物螯合素和金属硫蛋白；涉及封端剂、Cd(II)外排基因和胞外聚合物。",
-          "evidence": "This review provides an overview of microbial production of Cd-based QDs (cadmium sulfide (CdS), cadmium selenide (CdSe), and cadmium telluride (CdTe)) using wild-type and genetically engineered bacteria, fungi, and viruses, with particular attention to the underlying biosynthesis mechanisms. ",
-          "source": "abstract",
-          "start": 407,
-          "end": 701
-        },
-        "findings": {
-          "text": "微生物生物合成是比传统化学/物理方法更可持续的绿色替代方案；该过程可用于将含Cd或含硫危险废物转化为Cd基QDs；应用领域包括QD敏化太阳能电池、荧光标记、有机污染物光催化降解及CdS-细菌杂化系统中的光合作用产有机物。",
-          "evidence": "The application of this process in hazardous waste bioremediation, whereby Cd- or sulfur-containing waste is converted into valuable Cd-based QDs, is also addressed. ",
-          "source": "abstract",
-          "start": 1116,
-          "end": 1282
-        },
-        "limitations": [
-          {
-            "text": "需要进一步努力来控制合成过程并解决生物安全问题。",
-            "evidence": "This review contributes to a better understanding of Cd-based QD biosynthesis, although further efforts are needed to control synthesis and address biosafety concerns.",
-            "source": "abstract",
-            "start": 1518,
-            "end": 1685
-          }
-        ],
-        "sourceTitle": "A Review on the Microbial Synthesis of Cadmium-Based Quantum Dots and Their Applications.",
-        "sourceAbstract": "Cadmium (Cd)-based quantum dots (QDs), noted for their size-tunable optoelectronic properties and remarkable photoluminescence, have attracted considerable interest and found widespread commercial applications. Preparation methods for Cd-based QDs typically involve harsh, environmentally hazardous chemical and/or physical processes, whereas microbial biosynthesis offers a sustainable, green alternative. This review provides an overview of microbial production of Cd-based QDs (cadmium sulfide (CdS), cadmium selenide (CdSe), and cadmium telluride (CdTe)) using wild-type and genetically engineered bacteria, fungi, and viruses, with particular attention to the underlying biosynthesis mechanisms. Key proteins and peptides implicated in catalyzing or promoting QD biosynthesis include cystathionine γ-lyase, threonine dehydratase, sulfide-quinone reductase, phytochelatin (oligoglutathione peptides), and other metal-binding proteins such as metallothionein. The roles of capping agents (e.g., phosphates, L-cysteine, and glutathione), Cd (II) efflux genes, and extracellular polymeric substances are discussed. The application of this process in hazardous waste bioremediation, whereby Cd- or sulfur-containing waste is converted into valuable Cd-based QDs, is also addressed. Diverse applications are summarized, including QD-sensitized solar cells, fluorescent labeling, photocatalytic degradation of organic pollutants, and CdS-bacterial hybrid systems enabling photosynthetic production of organic compounds. This review contributes to a better understanding of Cd-based QD biosynthesis, although further efforts are needed to control synthesis and address biosafety concerns.",
-        "sourceFingerprint": "4fcb7b4d-1775",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:29.519Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 798,
-          "outputTokens": 593,
-          "totalTokens": 1391,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.biortech.2026.136096",
-      "title": "Expanding photosynthesis through biosolar oxic N 2 fixation: toward a sustainable BioNitrogen Economy.",
-      "abstract": "Atmospheric dinitrogen (N 2 ) is far more abundant than carbon dioxide (CO 2 ), yet photosynthesis has been studied and harnessed predominantly for photosynthetic carbon fixation (PCF), underpinning the global biocarbon economy. In contrast, biological N 2 fixation-the natural gateway for atmospheric nitrogen into the biosphere-remains comparatively underexploited. Modern agriculture and industry consequently depend heavily on the fossil-fuel-intensive Haber-Bosch process, with substantial energy and environmental costs. Diazotrophic cyanobacteria offer a fundamentally different paradigm by coupling oxygenic photosynthesis to nitrogenase-mediated N 2 fixation. We term this process photosynthetic nitrogen fixation (PNF), which uses solar energy to convert water and atmospheric N 2 into bioavailable nitrogen. Beyond its ecological significance, PNF expands the functional scope of photosynthesis beyond carbon fixation and provides a biological foundation for sustainable nitrogen production, biofertilization, and N 2 -based biosolar manufacturing. Recent advances in cyanobacterial physiology, ecology, evolution, synthetic biology, and AI-enabled multi-omics are accelerating efforts to harness this potential. This review examines the diversity of diazotrophic cyanobacteria, their strategies for protecting oxygen-sensitive nitrogenase, and emerging approaches for genetic engineering cyanobacteria as programmable platforms for nitrogen production and crop-associated nitrogen delivery. We further propose a roadmap toward a solar-powered BioNitrogen Economy encompassing bioprospecting, synthetic biology, genomic engineering, crop integration, and scalable agricultural and industrial deployment. By expanding photosynthesis from carbon fixation to the solar-powered capture of both carbon and atmospheric nitrogen, PNF could help drive the transition from a fossil-fuel-dependent chemo-nitrogen economy toward a sustainable BioNitrogen Civilization.",
-      "authors": "Nawaz T, Gu L, Young J, Fahad S, Klein N, Sani R, Zhou R.",
-      "journal": "Bioresource technology",
-      "doi": "10.1016/j.biortech.2026.136096",
-      "pmid": "42896677",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42896677",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136096",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "通过生物太阳能好氧固氮扩展光合作用：迈向可持续的生物氮气经济",
-        "abstractZh": "大气中的二氮（N2）远比二氧化碳（CO2）丰富，但光合作用主要被研究和利用于光合碳固定（PCF），这构成了全球生物碳经济的基础。相比之下，作为大气氮进入生物圈自然通道的生物N2固定仍未得到充分开发。因此，现代农业和工业严重依赖高化石燃料消耗的哈伯-博施法，伴随着巨大的能源和环境成本。固氮蓝细菌提供了一种根本不同的范式，将产氧光合作用与氮酶介导的N2固定耦合在一起。我们将这一过程称为光合氮固定（PNF），它利用太阳能将水和大气N2转化为生物可利用的氮。除了其生态意义外，PNF将光合作用的功能范围扩展到碳固定之外，并为可持续氮生产、生物施肥和基于N2的生物太阳能制造提供了生物学基础。蓝细菌生理学、生态学、进化、合成生物学以及人工智能支持的多组学的最新进展正在加速利用这一潜力的努力。本综述考察了固氮蓝细菌的多样性、它们保护对氧敏感的氮酶的策略，以及将蓝细菌基因工程改造为用于氮生产和作物相关氮递送的可编程平台的新兴方法。我们进一步提出了一条通向太阳能驱动的生物氮气经济的路线图，涵盖生物勘探、合成生物学、基因组工程、作物整合以及可扩展的农业和工业部署。通过将光合作用从碳固定扩展到太阳能驱动的碳和大气氮捕获，PNF可能有助于推动从依赖化石燃料的化学氮经济向可持续的生物氮气文明过渡。",
-        "question": {
-          "text": "如何利用固氮蓝细菌的光合氮固定（PNF）替代高能耗的哈伯-博施法，构建可持续的生物氮气经济？",
-          "evidence": "Atmospheric dinitrogen (N 2 ) is far more abundant than carbon dioxide (CO 2 ), yet photosynthesis has been studied and harnessed predominantly for photosynthetic carbon fixation (PCF), underpinning the global biocarbon economy. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 229
-        },
-        "methods": {
-          "text": "本综述考察固氮蓝细菌的多样性、其保护氮酶的策略，以及将蓝细菌基因工程改造为可编程平台的新技术，并提出了包含生物勘探、合成生物学等的实施路线图。",
-          "evidence": "This review examines the diversity of diazotrophic cyanobacteria, their strategies for protecting oxygen-sensitive nitrogenase, and emerging approaches for genetic engineering cyanobacteria as programmable platforms for nitrogen production and crop-associated nitrogen delivery. ",
-          "source": "abstract",
-          "start": 1224,
-          "end": 1503
-        },
-        "findings": {
-          "text": "光合氮固定（PNF）利用太阳能将水和大气N2转化为生物可利用氮；固氮蓝细菌通过将产氧光合作用与氮酶介导的N2固定耦合提供新范式；PNF为可持续氮生产和生物施肥提供生物学基础；该领域正受生理、生态及AI多组学进展加速推动。",
-          "evidence": "We term this process photosynthetic nitrogen fixation (PNF), which uses solar energy to convert water and atmospheric N 2 into bioavailable nitrogen. ",
-          "source": "abstract",
-          "start": 669,
-          "end": 819
-        },
-        "limitations": [],
-        "sourceTitle": "Expanding photosynthesis through biosolar oxic N 2 fixation: toward a sustainable BioNitrogen Economy.",
-        "sourceAbstract": "Atmospheric dinitrogen (N 2 ) is far more abundant than carbon dioxide (CO 2 ), yet photosynthesis has been studied and harnessed predominantly for photosynthetic carbon fixation (PCF), underpinning the global biocarbon economy. In contrast, biological N 2 fixation-the natural gateway for atmospheric nitrogen into the biosphere-remains comparatively underexploited. Modern agriculture and industry consequently depend heavily on the fossil-fuel-intensive Haber-Bosch process, with substantial energy and environmental costs. Diazotrophic cyanobacteria offer a fundamentally different paradigm by coupling oxygenic photosynthesis to nitrogenase-mediated N 2 fixation. We term this process photosynthetic nitrogen fixation (PNF), which uses solar energy to convert water and atmospheric N 2 into bioavailable nitrogen. Beyond its ecological significance, PNF expands the functional scope of photosynthesis beyond carbon fixation and provides a biological foundation for sustainable nitrogen production, biofertilization, and N 2 -based biosolar manufacturing. Recent advances in cyanobacterial physiology, ecology, evolution, synthetic biology, and AI-enabled multi-omics are accelerating efforts to harness this potential. This review examines the diversity of diazotrophic cyanobacteria, their strategies for protecting oxygen-sensitive nitrogenase, and emerging approaches for genetic engineering cyanobacteria as programmable platforms for nitrogen production and crop-associated nitrogen delivery. We further propose a roadmap toward a solar-powered BioNitrogen Economy encompassing bioprospecting, synthetic biology, genomic engineering, crop integration, and scalable agricultural and industrial deployment. By expanding photosynthesis from carbon fixation to the solar-powered capture of both carbon and atmospheric nitrogen, PNF could help drive the transition from a fossil-fuel-dependent chemo-nitrogen economy toward a sustainable BioNitrogen Civilization.",
-        "sourceFingerprint": "aaf261dc-2071",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:30.111Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 834,
-          "outputTokens": 564,
-          "totalTokens": 1398,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "epmc:PMC:PMC13670341",
-      "title": "Metabolic Engineering and Bioprocess Optimization Strategies Promote l‑Azidohomoalanine Biosynthesis in Fed-Batch Bioreactor Culture",
-      "abstract": "",
-      "authors": "Lacombe C, Striedner G, Wiltschi B.",
-      "journal": "ACS omega",
-      "doi": null,
-      "pmid": null,
-      "pmcid": "PMC13670341",
-      "source": "PMC",
-      "sourceId": "PMC13670341",
-      "url": "https://europepmc.org/article/PMC/PMC13670341",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.551Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅题录",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.2147/jir.s641770",
-      "title": "Microbiota-Associated Metabolites as Immunometabolic Regulators of Glomerular Inflammation: Disease-Specific Mechanisms and Therapeutic Opportunities.",
-      "abstract": "Background Immunoglobulin A nephropathy (IgAN), membranous nephropathy (MN), and lupus nephritis (LN) are immune-mediated glomerular diseases in which dysregulated adaptive immunity converges with innate inflammatory and filtration-barrier injury. Clinical relapse and incomplete recovery despite upstream immune control motivate investigation of additional injury modifiers. Main body This review evaluates five microbiota-associated metabolite families-short-chain fatty acids (SCFAs), tryptophan-derived metabolites, aromatic amino acid-derived uremic solutes, trimethylamine N-oxide (TMAO), and bile acids-across three modules: immune-tolerance failure, innate inflammatory amplification, and filtration-barrier disruption. In IgAN, multi-omics data showing preserved or elevated systemic acetate with reduced glomerular free fatty acid receptor 2/3 (FFAR2/FFAR3)-associated signaling suggest impaired renal SCFA sensing, but do not establish receptor competence as the dominant target. In MN, disease-specific studies support podocyte injury mediated by complement C3a and its receptor (C3a/C3aR) and complement-associated NOD-, LRR- and pyrin domain-containing protein 3 (NLRP3)-caspase-1-gasdermin D (GSDMD) pyroptosis as related injury processes, whereas proposed SCFA-regulatory T cell (Treg)-B-cell and SCFA-inflammasome interactions remain largely hypothesis-generating; experimental Lactobacillus-indole-aryl hydrocarbon receptor (AhR) data provide preliminary evidence. In LN, microbiota-dependent tryptophan pathway perturbation and treatment-associated metabolomic changes support the kynurenine-to-tryptophan ratio as a readily measurable candidate biomarker requiring prospective validation. Across diseases, interpretation requires separating microbial production from renal retention, metabolite abundance from receptor signaling competence, and total from unbound exposure for protein-bound solutes. Conclusion Microbiota-associated metabolites constitute a plausible immunometabolic layer rather than established causal pathways in immune-mediated glomerular disease. Priorities include disease-specific longitudinal phenotyping, compartment-resolved metabolite measurement, target-engagement studies, and biomarker-embedded clinical trials before therapeutic claims are advanced.",
-      "authors": "Hou F, Yang L, Liu W, Liu W, Cui Y, Rui H, Liu B.",
-      "journal": "Journal of inflammation research",
-      "doi": "10.2147/jir.s641770",
-      "pmid": "42921202",
-      "pmcid": "PMC13693518",
-      "source": "MED",
-      "sourceId": "42921202",
-      "url": "https://doi.org/10.2147/jir.s641770",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.308Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "微生物群相关代谢物作为肾小球炎症的免疫代谢调节剂：疾病特异性机制与治疗机遇",
-        "abstractZh": "背景 免疫球蛋白A肾病（IgAN）、膜性肾病（MN）和狼疮肾炎（LN）是免疫介导的肾小球疾病，其中失调的适应性免疫与先天炎症及滤过屏障损伤相汇聚。尽管上游免疫控制得到管理，但临床复发和恢复不完全促使对其他损伤修饰因子的调查。主体 本综述评估了五类微生物群相关代谢物家族——短链脂肪酸（SCFAs）、色氨酸衍生物、芳香族氨基酸衍生的尿毒症溶质、氧化三甲胺（TMAO）和胆汁酸——在三个模块中的作用：免疫耐受失败、先天炎症放大和滤过屏障破坏。在IgAN中，多组学数据显示全身乙酸水平保持或升高，而肾小球游离脂肪酸受体2/3（FFAR2/FFAR3）相关信号传导降低，提示肾脏SCFA感知受损，但这并未确立受体功能状态为主要靶点。在MN中，疾病特异性研究支持由补体C3a及其受体（C3a/C3aR）以及补体相关的含NOD、LRR和吡啶结构域蛋白3（NLRP3）-caspase-1-gasdermin D（GSDMD）焦亡介足的足细胞损伤，而提出的SCFA调节调节性T细胞（Treg）-B细胞相互作用及SCFA-炎症小体相互作用仍主要处于假设生成阶段；实验性乳杆菌-吲哚-芳烃受体（AhR）数据提供了初步证据。在LN中，微生物依赖性色氨酸通路扰动和治疗相关的代谢组学变化支持犬尿氨酸与色氨酸比率作为易于测量的候选生物标志物，需前瞻性验证。跨疾病解读时，需区分微生物产生与肾脏滞留、代谢物丰度与受体信号传导能力，以及总暴露量与未结合暴露量（针对蛋白结合溶质）。结论 微生物群相关代谢物构成了免疫介导肾小球疾病中一个合理的免疫代谢层，而非已确立的因果通路。优先事项包括疾病特异性纵向表型分析、隔室分辨代谢物测量、靶点参与研究和嵌入生物标志物的临床试验，在此之后方可推进治疗主张。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Microbiota-Associated Metabolites as Immunometabolic Regulators of Glomerular Inflammation: Disease-Specific Mechanisms and Therapeutic Opportunities.",
-        "sourceAbstract": "Background Immunoglobulin A nephropathy (IgAN), membranous nephropathy (MN), and lupus nephritis (LN) are immune-mediated glomerular diseases in which dysregulated adaptive immunity converges with innate inflammatory and filtration-barrier injury. Clinical relapse and incomplete recovery despite upstream immune control motivate investigation of additional injury modifiers. Main body This review evaluates five microbiota-associated metabolite families-short-chain fatty acids (SCFAs), tryptophan-derived metabolites, aromatic amino acid-derived uremic solutes, trimethylamine N-oxide (TMAO), and bile acids-across three modules: immune-tolerance failure, innate inflammatory amplification, and filtration-barrier disruption. In IgAN, multi-omics data showing preserved or elevated systemic acetate with reduced glomerular free fatty acid receptor 2/3 (FFAR2/FFAR3)-associated signaling suggest impaired renal SCFA sensing, but do not establish receptor competence as the dominant target. In MN, disease-specific studies support podocyte injury mediated by complement C3a and its receptor (C3a/C3aR) and complement-associated NOD-, LRR- and pyrin domain-containing protein 3 (NLRP3)-caspase-1-gasdermin D (GSDMD) pyroptosis as related injury processes, whereas proposed SCFA-regulatory T cell (Treg)-B-cell and SCFA-inflammasome interactions remain largely hypothesis-generating; experimental Lactobacillus-indole-aryl hydrocarbon receptor (AhR) data provide preliminary evidence. In LN, microbiota-dependent tryptophan pathway perturbation and treatment-associated metabolomic changes support the kynurenine-to-tryptophan ratio as a readily measurable candidate biomarker requiring prospective validation. Across diseases, interpretation requires separating microbial production from renal retention, metabolite abundance from receptor signaling competence, and total from unbound exposure for protein-bound solutes. Conclusion Microbiota-associated metabolites constitute a plausible immunometabolic layer rather than established causal pathways in immune-mediated glomerular disease. Priorities include disease-specific longitudinal phenotyping, compartment-resolved metabolite measurement, target-engagement studies, and biomarker-embedded clinical trials before therapeutic claims are advanced.",
-        "sourceFingerprint": "9805c1de-2452",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:39.573Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 933,
-          "outputTokens": 1041,
-          "totalTokens": 1974,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.16.759771",
-      "title": "Multiplexed mammalian gene control via modular splicing riboswitches",
-      "abstract": "Precise, multiplexed gene regulation in mammalian cells remains constrained by a heavy reliance on heterologous protein regulators, whose associated immunogenicity and strict cargo-size limits impede clinical translation. Here, we introduce SpliceRACER (Splice-based R iboswitch A rray for C ombinatorial E xpression R egulation), a multiplexed RNA switch platform that achieves scalable, orthogonal, and combinatorial control of gene expression in mammalian cells through alternative splicing, eliminating the need for exogenous protein co-expression. SpliceRACER independently orchestrates three orthogonal channels to regulate fluorescent reporter outputs, yielding 3³ = 27 discrete combinatorial expression states, vastly exceeding the capacity of conventional binary gene switches. Furthermore, we engineered three generalizable strategies to effectively suppress the basal leakage inherent to synthetic riboswitches, thereby enabling tight OFF-state control of the potent pyroptotic effector GSDMD-NT for precise cell-death induction. This work offers broad utility in synthetic biology and therapeutic applications. Graphical abstract",
-      "authors": "Jiang J, Ma T.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.16.759771",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1345251",
-      "url": "https://doi.org/10.64898/2026.10.16.759771",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "通过模块化剪接核酶实现哺乳动物基因的多路复用控制",
-        "abstractZh": "在哺乳动物细胞中，精确的多路复用基因调控仍然受到对外源蛋白调节因子严重依赖的限制，其相关的免疫原性和严格的货物尺寸限制阻碍了临床转化。在此，我们引入了 SpliceRACER（基于剪接的核酶阵列用于组合表达调控），这是一个多路复用 RNA 开关平台，它通过可变剪接在哺乳动物细胞中实现了可扩展、正交且可组合的基因表达控制，消除了对外源蛋白共表达的需求。SpliceRACER 独立协调三个正交通道以调控荧光报告基因输出，产生 3³ = 27 种离散的组合表达状态，远远超过了传统二元基因开关的能力。此外，我们设计了三种通用策略来有效抑制合成核酶固有的基础泄漏，从而实现对强效焦亡效应因子 GSDMD-NT 的严格 OFF 态控制，以实现精确的细胞死亡诱导。这项工作为合成生物学和治疗应用提供了广泛的实用性。图形摘要",
-        "question": {
-          "text": "如何解决哺乳动物细胞中多路复用基因调控因依赖外源蛋白而面临的免疫原性和尺寸限制问题，并实现可扩展的正交基因表达控制？",
-          "evidence": "Precise, multiplexed gene regulation in mammalian cells remains constrained by a heavy reliance on heterologous protein regulators, whose associated immunogenicity and strict cargo-size limits impede clinical translation. ",
-          "source": "abstract",
-          "start": 0,
-          "end": 222
-        },
-        "methods": {
-          "text": "开发了 SpliceRACER 平台，利用可变剪接机制在哺乳动物细胞中实现基因表达的模块化、正交和组合控制；设计了三种策略以抑制合成核酶的基础泄漏。",
-          "evidence": "Here, we introduce SpliceRACER (Splice-based R iboswitch A rray for C ombinatorial E xpression R egulation), a multiplexed RNA switch platform that achieves scalable, orthogonal, and combinatorial control of gene expression in mammalian cells through alternative splicing, eliminating the need for exogenous protein co-expression. ",
-          "source": "abstract",
-          "start": 222,
-          "end": 553
-        },
-        "findings": {
-          "text": "SpliceRACER 成功独立协调三个正交通道，产生 27 种离散的组合表达状态；通过工程化策略实现了对 GSDMD-NT 的严格 OFF 态控制及精确细胞死亡诱导。",
-          "evidence": "SpliceRACER independently orchestrates three orthogonal channels to regulate fluorescent reporter outputs, yielding 3³ = 27 discrete combinatorial expression states, vastly exceeding the capacity of conventional binary gene switches. ",
-          "source": "abstract",
-          "start": 553,
-          "end": 787
-        },
-        "limitations": [],
-        "sourceTitle": "Multiplexed mammalian gene control via modular splicing riboswitches",
-        "sourceAbstract": "Precise, multiplexed gene regulation in mammalian cells remains constrained by a heavy reliance on heterologous protein regulators, whose associated immunogenicity and strict cargo-size limits impede clinical translation. Here, we introduce SpliceRACER (Splice-based R iboswitch A rray for C ombinatorial E xpression R egulation), a multiplexed RNA switch platform that achieves scalable, orthogonal, and combinatorial control of gene expression in mammalian cells through alternative splicing, eliminating the need for exogenous protein co-expression. SpliceRACER independently orchestrates three orthogonal channels to regulate fluorescent reporter outputs, yielding 3³ = 27 discrete combinatorial expression states, vastly exceeding the capacity of conventional binary gene switches. Furthermore, we engineered three generalizable strategies to effectively suppress the basal leakage inherent to synthetic riboswitches, thereby enabling tight OFF-state control of the potent pyroptotic effector GSDMD-NT for precise cell-death induction. This work offers broad utility in synthetic biology and therapeutic applications. Graphical abstract",
-        "sourceFingerprint": "d026b1ba-1210",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:34.362Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 647,
-          "outputTokens": 442,
-          "totalTokens": 1089,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.18.759890",
-      "title": "RegDesign-Bench: Benchmarking computational methods for cell-type-specific regulatory DNA design",
-      "abstract": "The de novo design of regulatory DNA sequences that drive cell-type-specific gene expression could enable precise gene control in synthetic biology, cell engineering and gene therapy. Various computational methods have been developed for this task, yet systematic comparisons that guide method selection for different design objectives remain limited. Here, we introduce RegDesign-Bench, a standardized framework for evaluating cell-type-specific cis-regulatory element design through a comprehensive set of computational analyses. Among the methods tested, strong predicted activity was not consistently accompanied by cell-type-selective accessibility or prominent cell-type-associated motif signals. Similarity to reference sequence distributions also did not ensure high predicted target-cell activity or specificity. These findings demonstrate that favourable performance on individual measurements does not necessarily extend across regulatory properties and library characteristics, revealing application-dependent strengths and limitations of current design methods. Overall, RegDesign-Bench offers a general-purpose computational framework for comparing and selecting methods to design regulatory DNA that drives cell-type-specific gene expression.",
-      "authors": "Xu J, Guo Z, Zhong C, Yin Q, He Y, Chen Z, Xin H, Jin P, Deng P.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.18.759890",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1345357",
-      "url": "https://doi.org/10.64898/2026.10.18.759890",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "RegDesign-Bench：用于细胞类型特异性调控DNA设计的计算方法基准测试",
-        "abstractZh": "从头设计驱动细胞类型特异性基因表达的调控DNA序列，有望在合成生物学、细胞工程和基因治疗中实现精确的基因控制。为此任务开发了多种计算方法，但针对不同设计目标指导方法选择的系统比较仍然有限。在此，我们介绍了RegDesign-Bench，这是一个标准化的框架，通过一系列全面的计算分析来评估细胞类型特异性顺式调控元件的设计。在所测试的方法中，强预测活性并未始终伴随细胞类型选择性可及性或显著的细胞类型相关基序信号。与参考序列分布的相似性也不能确保高预测靶细胞活性或特异性。这些发现表明，单个测量的有利表现并不一定延伸到其他调控特性和文库特征，揭示了当前设计方法的依赖应用的优缺点。总体而言，RegDesign-Bench提供了一个通用的计算框架，用于比较和选择设计驱动细胞类型特异性基因表达的调控DNA的方法。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "RegDesign-Bench: Benchmarking computational methods for cell-type-specific regulatory DNA design",
-        "sourceAbstract": "The de novo design of regulatory DNA sequences that drive cell-type-specific gene expression could enable precise gene control in synthetic biology, cell engineering and gene therapy. Various computational methods have been developed for this task, yet systematic comparisons that guide method selection for different design objectives remain limited. Here, we introduce RegDesign-Bench, a standardized framework for evaluating cell-type-specific cis-regulatory element design through a comprehensive set of computational analyses. Among the methods tested, strong predicted activity was not consistently accompanied by cell-type-selective accessibility or prominent cell-type-associated motif signals. Similarity to reference sequence distributions also did not ensure high predicted target-cell activity or specificity. These findings demonstrate that favourable performance on individual measurements does not necessarily extend across regulatory properties and library characteristics, revealing application-dependent strengths and limitations of current design methods. Overall, RegDesign-Bench offers a general-purpose computational framework for comparing and selecting methods to design regulatory DNA that drives cell-type-specific gene expression.",
-        "sourceFingerprint": "81234aa-1354",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:35.242Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 628,
-          "outputTokens": 506,
-          "totalTokens": 1134,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.64898/2026.10.16.759639",
-      "title": "SYNBRIDGE: A VERSATILE FRAMEWORK FOR BIDIRECTIONAL INTERCONVERSION BETWEEN BIOBRICKS AND GOLDEN GATE ASSEMBLY STANDARDS",
-      "abstract": "ABSTRACT Component reusability and interoperability are fundamental to synthetic biology. While BioBricks laid the groundwork for part domestication, Golden Gate-based assembly standards, in particular Modular Cloning (MoClo), revolutionized multipart assembly. Despite widespread adoption, standardized conversion between these two popular frameworks remains challenging due to sequence incompatibilities. While de novo synthesis remains constrained by cost and sequence complexity, conventional PCR-based conversion suffers from off-target binding driven by sequence redundancy in multigene devices, unscalable primer optimization costs, and amplicon size constraints. To address interconversion from an engineering perspective, we present SynBridge: a closed-loop idempotent workflow for bidirectional BioBrick-MoClo conversion built around two core operations, Bri2Mo and Mo2Bri. As a proof of concept, we validated SynBridge by constructing a composite genetic system integrating a BioBrick module for LuxR-mediated RFP expression with a MoClo-assembled device for thermoregulated GFP expression. Quantitative cloning efficiency and functional characterization confirmed a robust and reproducible workflow that operates without requiring ad-hoc solutions. SynBridge provides a versatile engineering tool that ensures backward compatibility, maximizes part reusability, and establishes a standardized interchangeability framework suitable for automated procedures. GRAPHICAL ABSTRACT",
-      "authors": "Molina-Calvo A, Navarro-Fernandez A, Morales P, Bernal M, Rodriguez-Caso C.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.10.16.759639",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1345245",
-      "url": "https://doi.org/10.64898/2026.10.16.759639",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "SYNBRIDGE：一种用于BioBricks与Golden Gate组装标准之间双向转换的通用框架",
-        "abstractZh": "组件的可重用性和互操作性是合成生物学的基础。虽然BioBricks为部件驯化奠定了基础，但基于Golden Gate的组装标准，特别是模块化克隆（MoClo），彻底改变了多片段组装。尽管已被广泛采用，但由于序列不兼容性，在这两种流行框架之间进行标准化转换仍然具有挑战性。尽管从头合成仍受成本和序列复杂性的限制，但传统的基于PCR的转换方法会受到多基因装置中序列冗余驱动的脱靶结合、不可扩展的引物优化成本以及扩增子大小限制的影响。为了从工程角度解决相互转换问题，我们提出了SynBridge：一个围绕两个核心操作Bri2Mo和Mo2Bri构建的双向BioBrick-MoClo转换闭环幂等工作流。作为概念验证，我们通过构建一个复合遗传系统验证了SynBridge，该系统整合了用于LuxR介导RFP表达的BioBrick模块和用于热调控GFP表达的MoClo组装装置。定量克隆效率和功能表征确认了一种稳健且可重复的工作流，无需依赖临时解决方案即可运行。SynBridge提供了一种通用的工程工具，确保向后兼容性，最大化部件可重用性，并建立适合自动化程序的标准互换框架。图形摘要",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "SYNBRIDGE: A VERSATILE FRAMEWORK FOR BIDIRECTIONAL INTERCONVERSION BETWEEN BIOBRICKS AND GOLDEN GATE ASSEMBLY STANDARDS",
-        "sourceAbstract": "ABSTRACT Component reusability and interoperability are fundamental to synthetic biology. While BioBricks laid the groundwork for part domestication, Golden Gate-based assembly standards, in particular Modular Cloning (MoClo), revolutionized multipart assembly. Despite widespread adoption, standardized conversion between these two popular frameworks remains challenging due to sequence incompatibilities. While de novo synthesis remains constrained by cost and sequence complexity, conventional PCR-based conversion suffers from off-target binding driven by sequence redundancy in multigene devices, unscalable primer optimization costs, and amplicon size constraints. To address interconversion from an engineering perspective, we present SynBridge: a closed-loop idempotent workflow for bidirectional BioBrick-MoClo conversion built around two core operations, Bri2Mo and Mo2Bri. As a proof of concept, we validated SynBridge by constructing a composite genetic system integrating a BioBrick module for LuxR-mediated RFP expression with a MoClo-assembled device for thermoregulated GFP expression. Quantitative cloning efficiency and functional characterization confirmed a robust and reproducible workflow that operates without requiring ad-hoc solutions. SynBridge provides a versatile engineering tool that ensures backward compatibility, maximizes part reusability, and establishes a standardized interchangeability framework suitable for automated procedures. GRAPHICAL ABSTRACT",
-        "sourceFingerprint": "4093e6eb-1607",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:40.237Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 734,
-          "outputTokens": 570,
-          "totalTokens": 1304,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.3390/v18101159",
-      "title": "Synthetic Reconstruction and Characterization of Endogenous Bacteriophage Genomes from Desulfovibrio vulgaris .",
-      "abstract": "Microbiologically influenced corrosion (MIC) caused by sulfate-reducing bacteria (SRB) is a major challenge in industrial infrastructure, yet the limited availability of well-characterized bacteriophages has hindered the development of phage-based strategies for controlling these organisms. Here, we present an integrated genome-guided workflow for the discovery, validation, and synthetic reconstruction of endogenous prophages from the model sulfate-reducing bacterium Desulfovibrio vulgaris Hildenborough. Bioinformatic analysis using PHASTEST identified seven prophage-like regions distributed throughout the bacterial chromosome, including five classified as intact prophages. Ultraviolet (UV)-mediated induction followed by whole-genome sequencing of purified phage DNA experimentally validated four inducible prophage loci (Regions 1, 5, 6 and 7) detected in all three biological replicates, together with a fifth locus (Region 2) detected less consistently, demonstrating strong agreement between computational prediction and biological activity. Comparative analysis further showed that prophage functionality was not always correlated with computational completeness, as one computationally \"questionable\" region exhibited robust induction whereas another \"intact\" region remained inactive under the conditions tested. Based on these results, one highly inducible prophage was selected for synthetic engineering. Three progressively truncated synthetic prophage genomes (approximately 36, 33, and 29 kb) were assembled using long-range PCR and scarless isothermal DNA assembly and verified by Nanopore sequencing, which confirmed accurate reconstruction without detectable rearrangements. Following electroporation into D. vulgaris and UV induction, the engineered genomes produced reproducible localized turbid phenotypes rather than classical lytic plaques, indicating that the synthetic constructs remained biologically active but did not undergo efficient lytic propagation under the experimental conditions examined. Quantitative PCR analysis of representative structural and lytic genes in wild-type cells revealed coordinated transcriptional activation by 21 h after UV induction, defining a practical harvest time for subsequent characterization. Collectively, this work establishes an integrated computational and synthetic biology framework for engineering endogenous prophages from anaerobic SRB. The approach provides a foundation for investigating temperate phage biology in D. vulgaris and represents an important step toward the future development of engineered phage platforms for MIC control.",
-      "authors": "Lim B, Fida T, Crippen K, Wilson R, Lee SW.",
-      "journal": "Viruses",
-      "doi": "10.3390/v18101159",
-      "pmid": "42944078",
-      "pmcid": "PMC13709724",
-      "source": "MED",
-      "sourceId": "42944078",
-      "url": "https://doi.org/10.3390/v18101159",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "脱硫弧菌内源性噬菌体基因组的合成重建与表征",
-        "abstractZh": "由硫酸盐还原菌（SRB）引起的微生物影响腐蚀（MIC）是工业基础设施面临的主要挑战，然而，由于缺乏充分表征的噬菌体，阻碍了基于噬菌体的控制策略的发展。在此，我们提出了一种整合的基因组引导工作流程，用于从模式硫酸盐还原菌脱硫弧菌 Hildenborough 中发现、验证和内源前噬菌体的合成重建。使用 PHASTEST 的生物信息学分析在细菌染色体中鉴定出七个分布的前噬菌体样区域，其中五个被归类为完整前噬菌体。紫外线（UV）介导的诱导结合纯化噬菌体 DNA 的全基因组测序实验验证了在所有三个生物学重复中检测到的四个可诱导前噬菌体位点（区域 1、5、6 和 7），以及一个检测一致性较低的第五个位点（区域 2），显示出计算预测与生物活性之间的高度一致性。比较分析进一步表明，前噬菌体功能性与计算完整性并不总是相关，因为一个计算上“可疑”的区域表现出强烈的诱导性，而另一个“完整”的区域在测试条件下保持非活性。基于这些结果，选择了一个高诱导性的前噬菌体进行合成工程改造。利用长片段 PCR 和无痕等温 DNA 组装技术构建了三种逐渐截短的合成前噬菌体基因组（约 36、33 和 29 kb），并通过 Nanopore 测序验证，确认了无可见重排的精确实重建。经电穿孔导入 D. vulgaris 并进行 UV 诱导后，工程化基因组产生了可重现的局部浑浊表型，而非经典的溶菌斑，表明合成构建体仍具有生物活性，但在所检查的实验条件下未进行有效的裂解传播。对野生型细胞中代表性结构和裂解基因的定量 PCR 分析显示，UV 诱导后 21 小时内发生协调的转录激活，定义了后续表征的实际收获时间。总之，这项工作建立了一个整合的计算和合成生物学框架，用于工程化厌氧 SRB 的内源前噬菌体。该方法为研究 D. vulgaris 中的温和噬菌体生物学奠定了基础，并代表了未来开发用于 MIC 控制的工程化噬菌体平台的重要一步。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Synthetic Reconstruction and Characterization of Endogenous Bacteriophage Genomes from Desulfovibrio vulgaris .",
-        "sourceAbstract": "Microbiologically influenced corrosion (MIC) caused by sulfate-reducing bacteria (SRB) is a major challenge in industrial infrastructure, yet the limited availability of well-characterized bacteriophages has hindered the development of phage-based strategies for controlling these organisms. Here, we present an integrated genome-guided workflow for the discovery, validation, and synthetic reconstruction of endogenous prophages from the model sulfate-reducing bacterium Desulfovibrio vulgaris Hildenborough. Bioinformatic analysis using PHASTEST identified seven prophage-like regions distributed throughout the bacterial chromosome, including five classified as intact prophages. Ultraviolet (UV)-mediated induction followed by whole-genome sequencing of purified phage DNA experimentally validated four inducible prophage loci (Regions 1, 5, 6 and 7) detected in all three biological replicates, together with a fifth locus (Region 2) detected less consistently, demonstrating strong agreement between computational prediction and biological activity. Comparative analysis further showed that prophage functionality was not always correlated with computational completeness, as one computationally \"questionable\" region exhibited robust induction whereas another \"intact\" region remained inactive under the conditions tested. Based on these results, one highly inducible prophage was selected for synthetic engineering. Three progressively truncated synthetic prophage genomes (approximately 36, 33, and 29 kb) were assembled using long-range PCR and scarless isothermal DNA assembly and verified by Nanopore sequencing, which confirmed accurate reconstruction without detectable rearrangements. Following electroporation into D. vulgaris and UV induction, the engineered genomes produced reproducible localized turbid phenotypes rather than classical lytic plaques, indicating that the synthetic constructs remained biologically active but did not undergo efficient lytic propagation under the experimental conditions examined. Quantitative PCR analysis of representative structural and lytic genes in wild-type cells revealed coordinated transcriptional activation by 21 h after UV induction, defining a practical harvest time for subsequent characterization. Collectively, this work establishes an integrated computational and synthetic biology framework for engineering endogenous prophages from anaerobic SRB. The approach provides a foundation for investigating temperate phage biology in D. vulgaris and represents an important step toward the future development of engineered phage platforms for MIC control.",
-        "sourceFingerprint": "1ebd63df-2732",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:47.218Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 959,
-          "outputTokens": 1159,
-          "totalTokens": 2118,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1080/17460913.2026.2751166",
-      "title": "Targeting phenol-soluble modulins: eco-friendly theragnostic strategies against Staphylococcus aureus biofilms.",
-      "abstract": "The growing resistance to antibiotics by Staphylococcus aureus and methicillin-resistant Staphylococcus aureus (MRSA) is a global health threat. Traditional antibiotics act on the viability of bacteria, whereas new ones are now increasingly targeting virulence factors. Phenol-soluble modulins (PSMs) are essential virulence factors that play important roles in inflammation, neutrophil lysis, cytotoxicity and biofilm formation. PubMed, Scopus, Web of Science and Google Scholar were used for literature search of articles published between 2010 and 2026. Green-synthesized metal nanoparticles (NPs) have been found to be capable of altering these mechanisms by inducing reactive oxygen species (ROS) production, membrane damage, and by interfering with the quorum-sensing mechanism of the bacteria, along with inhibiting the Agr system. Optimization of NP-based interventions can be supported by multi-omics approaches such as genomics, transcriptomics, proteomics and metabolomics. Other potential methods of targeted PSM pathway and Agr pathway suppression are also available, such as CRISPR-Cas9 and dCas9, but there are delivery difficulties. The potential use of combining nanotechnology, gene editing, multi-omics, artificial intelligence, and synthetic biology could allow for development of more advanced anti-virulence strategies against S. aureus infections targeted at PSM.",
-      "authors": "Chakraborty A, De A, Sharma S, Prakash Dwivedi S, Bhattacharya D, Lahiri D, Nag M, Singh Gill H, Pandit S.",
-      "journal": "Future microbiology",
-      "doi": "10.1080/17460913.2026.2751166",
-      "pmid": "42897951",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42897951",
-      "url": "https://doi.org/10.1080/17460913.2026.2751166",
-      "publishedAt": "2026-10-19",
-      "discoveredAt": "2026-10-28T16:24:50.320Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "靶向苯酚可溶性调节蛋白：对抗金黄色葡萄球菌生物膜的环保型诊疗策略",
-        "abstractZh": "金黄色葡萄球菌和耐甲氧西林金黄色葡萄球菌（MRSA）对抗生素的耐药性日益增强，构成全球健康威胁。传统抗生素作用于细菌的活力，而新型抗生素越来越多地针对毒力因子。苯酚可溶性调节蛋白（PSMs）是重要的毒力因子，在炎症、中性粒细胞裂解、细胞毒性和生物膜形成中发挥重要作用。使用PubMed、Scopus、Web of Science和Google Scholar检索了2010年至2026年间发表的文献。研究发现，绿色合成的金属纳米颗粒（NPs）能够通过诱导活性氧（ROS）产生、造成膜损伤以及干扰细菌的群体感应机制并抑制Agr系统来改变这些机制。基于纳米颗粒的干预措施的优化可以得到基因组学、转录组学、蛋白质组学和代谢组学等多组学方法的支持。其他潜在的靶向PSM通路和Agr通路抑制的方法也存在，例如CRISPR-Cas9和dCas9，但存在递送难题。结合纳米技术、基因编辑、多组学、人工智能和合成生物学的潜在用途，可能有助于开发更先进的针对PSM的金黄色葡萄球菌感染的抗毒力策略。",
-        "question": {
-          "text": "如何靶向苯酚可溶性调节蛋白（PSMs）以对抗金黄色葡萄球菌生物膜及耐药性问题？",
-          "evidence": "Phenol-soluble modulins (PSMs) are essential virulence factors that play important roles in inflammation, neutrophil lysis, cytotoxicity and biofilm formation. ",
-          "source": "abstract",
-          "start": 270,
-          "end": 430
-        },
-        "methods": {
-          "text": "通过PubMed、Scopus、Web of Science和Google Scholar检索2010年至2026年的文献；探讨绿色合成纳米颗粒、多组学分析、CRISPR-Cas9/dCas9以及结合纳米技术、基因编辑、人工智能和合成生物学的策略。",
-          "evidence": "PubMed, Scopus, Web of Science and Google Scholar were used for literature search of articles published between 2010 and 2026. ",
-          "source": "abstract",
-          "start": 430,
-          "end": 557
-        },
-        "findings": {
-          "text": "绿色合成金属纳米颗粒可通过诱导ROS、损伤膜、干扰群体感应及抑制Agr系统来影响PSM相关机制；多组学方法可支持纳米干预优化；CRISPR-Cas9等递送存在困难；结合多种前沿技术有望开发先进抗毒力策略。",
-          "evidence": "Green-synthesized metal nanoparticles (NPs) have been found to be capable of altering these mechanisms by inducing reactive oxygen species (ROS) production, membrane damage, and by interfering with the quorum-sensing mechanism of the bacteria, along with inhibiting the Agr system. ",
-          "source": "abstract",
-          "start": 557,
-          "end": 839
-        },
-        "limitations": [
-          {
-            "text": "CRISPR-Cas9和dCas9等方法存在递送困难。",
-            "evidence": "Other potential methods of targeted PSM pathway and Agr pathway suppression are also available, such as CRISPR-Cas9 and dCas9, but there are delivery difficulties. ",
-            "source": "abstract",
-            "start": 985,
-            "end": 1149
-          }
-        ],
-        "sourceTitle": "Targeting phenol-soluble modulins: eco-friendly theragnostic strategies against Staphylococcus aureus biofilms.",
-        "sourceAbstract": "The growing resistance to antibiotics by Staphylococcus aureus and methicillin-resistant Staphylococcus aureus (MRSA) is a global health threat. Traditional antibiotics act on the viability of bacteria, whereas new ones are now increasingly targeting virulence factors. Phenol-soluble modulins (PSMs) are essential virulence factors that play important roles in inflammation, neutrophil lysis, cytotoxicity and biofilm formation. PubMed, Scopus, Web of Science and Google Scholar were used for literature search of articles published between 2010 and 2026. Green-synthesized metal nanoparticles (NPs) have been found to be capable of altering these mechanisms by inducing reactive oxygen species (ROS) production, membrane damage, and by interfering with the quorum-sensing mechanism of the bacteria, along with inhibiting the Agr system. Optimization of NP-based interventions can be supported by multi-omics approaches such as genomics, transcriptomics, proteomics and metabolomics. Other potential methods of targeted PSM pathway and Agr pathway suppression are also available, such as CRISPR-Cas9 and dCas9, but there are delivery difficulties. The potential use of combining nanotechnology, gene editing, multi-omics, artificial intelligence, and synthetic biology could allow for development of more advanced anti-virulence strategies against S. aureus infections targeted at PSM.",
-        "sourceFingerprint": "b375864a-1498",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-11-14T07:54:45.798Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 745,
-          "outputTokens": 551,
-          "totalTokens": 1296,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 124,
+      "hitCount": 123,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 76,
+      "hitCount": 74,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "微生物制造",
-      "hitCount": 93,
+      "hitCount": 91,
       "count": 50,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "requests": 0
   },
   "receipts": {
@@ -33749,11 +33282,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-12T12:20:34.259Z",
+    "lastRunAt": "2026-12-13T10:00:29.009Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48973423211"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/49095684317"
     },
     "downloadRefresh": {
       "supported": 1,
@@ -33767,17 +33300,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-12T12:20:34.354Z"
+    "completedAt": "2026-12-13T10:00:29.085Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-13",
-    "through": "2026-12-12",
+    "from": "2026-11-14",
+    "through": "2026-12-13",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 6831,
+        "hits": 6701,
         "received": 20,
         "eligible": 5,
         "fresh": 3,
@@ -33802,7 +33335,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 30398,
+        "hits": 30052,
         "received": 20,
         "eligible": 0,
         "fresh": 0,
@@ -33811,16 +33344,11 @@
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 32,
+        "hits": 31,
         "received": 20,
-        "eligible": 5,
-        "fresh": 2,
+        "eligible": 4,
+        "fresh": 1,
         "records": [
-          {
-            "doi": "10.1021/acsmaterialslett.6c00653",
-            "date": "2026-11-13",
-            "title": "Biomanufacturing and Deployment of Engineered Living Materials in Challenging and Extreme Environments"
-          },
           {
             "doi": "10.1186/s12934-026-03175-8",
             "date": "2026-11-18",
