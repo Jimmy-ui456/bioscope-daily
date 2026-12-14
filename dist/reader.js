@@ -1,5 +1,6 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.77';
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.77';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.78';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.78';
+import { compileReaderQuery } from './reader-query.js?v=0.2.78';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -58,51 +59,50 @@ function searchableText(value) {
   return (typeof value === 'string' || typeof value === 'number' ? String(value) : '')
     .normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
 }
-function explicitAndTerms(raw) {
-  const terms = []; let start = 0, quote = null;
-  for (let i = 0; i < raw.length; i++) {
-    const ch = raw[i];
-    if (ch === '"' && raw[i - 1] !== '\\') quote = !quote;
-    if (!quote && raw.startsWith(' AND ', i)) { terms.push(raw.slice(start, i)); i += 4; start = i + 1; }
-  }
-  if (quote || (!terms.length && !raw.startsWith('"'))) return null;
-  terms.push(raw.slice(start));
-  const cleaned = terms.map(term => searchableText(term.trim().replace(/^"([^"]*)"$/, '$1')));
-  return cleaned.every(Boolean) ? cleaned : null;
-}
-export function searchReadingPapers(papers, query, catalog = {}) {
-  const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
-  if (!raw) return papers.slice();
-  const identifier = searchIdentifier(raw);
-  if (identifier?.kind === 'doi') return papers.filter(paper => {
+function matchIdentifier(identifier) {
+  if (identifier.kind === 'doi') return paper => {
     const stored = typeof paper.doi === 'string' ? searchIdentifier(paper.doi.trim()) : null;
     return stored?.kind === 'doi' && stored.value === identifier.value;
-  });
-  if (identifier?.kind === 'pmid') return papers.filter(paper => {
+  };
+  if (identifier.kind === 'pmid') return paper => {
     const value = typeof paper.pmid === 'string' ? paper.pmid.trim()
       : Number.isSafeInteger(paper.pmid) && paper.pmid >= 0 ? String(paper.pmid) : null;
     return value === identifier.value;
+  };
+  return paper => paperPmcid(paper) === identifier.value;
+}
+function paperSearchText(paper, catalog) {
+  const translation = translationOf(attachEnrichment(paper, catalog));
+  const topics = Array.isArray(paper.topics) ? paper.topics.flatMap(id => {
+    const topic = TOPICS.find(item => item.id === id);
+    return [id, topic?.name, topic?.en];
+  }) : [];
+  const fields = [paper.title, paper.abstract, translation?.titleZh, translation?.abstractZh,
+    paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
+  const row = searchRows.get(paper);
+  if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) return row.text;
+  const text = fields.map(searchableText).join(' ');
+  searchRows.set(paper, { fields, text });
+  return text;
+}
+export function readingSearchResults(papers, query, catalog = {}) {
+  const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
+  if (!raw) return { papers: papers.slice() };
+  const id = searchIdentifier(raw);
+  if (id) return { papers: papers.filter(matchIdentifier(id)) };
+  let needsText = false;
+  const { test, error, compound } = compileReaderQuery(raw, value => {
+    const identifier = searchIdentifier(value);
+    if (identifier) return matchIdentifier(identifier);
+    needsText = true;
+    const term = searchableText(value);
+    return (paper, text) => text.includes(term);
   });
-  if (identifier?.kind === 'pmcid') return papers.filter(paper => paperPmcid(paper) === identifier.value);
-  const terms = explicitAndTerms(raw);
-  const text = searchableText(raw);
-  if (!text) return papers.slice();
-  return papers.filter(paper => {
-    const translation = translationOf(attachEnrichment(paper, catalog));
-    const topics = Array.isArray(paper.topics) ? paper.topics.flatMap(id => {
-      const topic = TOPICS.find(item => item.id === id);
-      return [id, topic?.name, topic?.en];
-    }) : [];
-    const fields = [paper.title, paper.abstract, translation?.titleZh, translation?.abstractZh,
-      paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
-    const row = searchRows.get(paper);
-    if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) {
-      return terms ? terms.every(term => row.text.includes(term)) : row.text.includes(text);
-    }
-    const normalized = fields.map(searchableText).join(' ');
-    searchRows.set(paper, { fields, text: normalized });
-    return terms ? terms.every(term => normalized.includes(term)) : normalized.includes(text);
-  });
+  if (error) return { papers: [], error };
+  return { papers: papers.filter(paper => test(paper, needsText ? paperSearchText(paper, catalog) : '')), compound };
+}
+export function searchReadingPapers(papers, query, catalog = {}) {
+  return readingSearchResults(papers, query, catalog).papers;
 }
 
 // Suggest AND only for a plain, whitespace-separated list of ordinary words.

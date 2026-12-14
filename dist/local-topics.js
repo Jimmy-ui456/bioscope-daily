@@ -1,4 +1,4 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.77';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.78';
 
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
