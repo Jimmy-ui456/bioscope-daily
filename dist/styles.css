@@ -24,3 +24,10 @@ dialog{background:#fcfdf9;border:1px solid #dfe7d2;border-radius:12px;color:var(
 @media print{.report .report-warning{display:block!important;color:#213a32;background:transparent;border-color:#7b867d;break-inside:avoid}.report-warning a{overflow-wrap:anywhere}}
 
 .source-note{font-size:12px;line-height:1.8;padding:10px 12px;border-left:3px solid #ad734c;background:#faf3e8;color:#76502f;overflow-wrap:anywhere}.source-note strong{font-weight:600}@media print{.source-note{display:block!important;color:#33291e;background:transparent;border-color:#76502f}}
+
+.dot.violet,.track i.violet{background:#9071b2}
+.tag.violet{background:#f0ebf6;color:#654587}
+.topic-card .topic-icon.violet{color:#75529a}
+.sidebar-topics .topic-nav[aria-current="true"]{color:#23573d;font-weight:600}
+@media(min-width:761px){.topic-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1270px){.topic-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}

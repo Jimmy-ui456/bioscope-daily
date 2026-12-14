@@ -16,7 +16,8 @@ export async function collectCrossrefSupplement({ topics, days, now, primary, fe
     attempted = true;
     try {
       const url = new URL('https://api.crossref.org/works');
-      url.search = new URLSearchParams({ 'query.bibliographic': phrase, filter: `type:journal-article,from-pub-date:${from},until-pub-date:${through}`,
+      const search = id === 'bioai' ? phrase + ' biology' : phrase;
+      url.search = new URLSearchParams({ 'query.bibliographic': search, filter: `type:journal-article,from-pub-date:${from},until-pub-date:${through}`,
         rows: String(CROSSREF_ROWS), select: 'DOI,title,issued,published,type' }).toString();
       const response = await fetchImpl(url, { signal: AbortSignal.timeout(8000), redirect: 'error' });
       if (response.status === 429) { limited = true; directions.push({ id, status: 'limited' }); continue; }

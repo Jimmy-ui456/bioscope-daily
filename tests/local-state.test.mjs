@@ -59,7 +59,7 @@ for (const key of ['bookmarks', 'selected']) {
 test('新访客仅启动时读取本机记录，旧库缺少搜索预设时使用空列表且不告警', () => {
   const storage = fakeStorage();
   const state = readLocalReaderState(storage);
-  assert.deepEqual(state.settings, { topics: ['synthetic', 'metabolic', 'microbial'], days: 30, reportDays: 7 });
+  assert.deepEqual(state.settings, { topics: ['synthetic', 'metabolic', 'microbial', 'bioai'], days: 30, reportDays: 7 });
   assert.deepEqual(state.readerFilters, { journal: 'all', days: 0, kind: 'all', abstract: 'all', dateBasis: 'published', progress: 'all' });
   assert.deepEqual(state.bookmarks, []); assert.deepEqual(state.selected, []); assert.deepEqual(state.reports, []);
   assert.deepEqual(state.readerPresets, []);

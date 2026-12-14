@@ -1,9 +1,15 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.78';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.79';
+import { matchesBioAI } from './bio-ai.js?v=0.2.79';
 
-export const CROSSREF_DIRECTIONS = [['synthetic', 'synthetic biology'], ['metabolic', 'metabolic engineering'], ['microbial', 'biomanufacturing']];
+const bioPhrase = 'machine learning';
+export const CROSSREF_DIRECTIONS = [['synthetic', 'synthetic biology'], ['metabolic', 'metabolic engineering'], ['microbial', 'biomanufacturing'], ['bioai', bioPhrase]];
 export const CROSSREF_ROWS = 20;
 export const CROSSREF_RECORD_LIMIT = 8;
 export const crossrefText = value => typeof value === 'string' ? value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim() : '';
+
+function titleMatches(title, phrase) {
+  return crossrefText(title).includes(phrase) && (phrase !== bioPhrase || matchesBioAI(title));
+}
 
 export function crossrefDoi(value) {
   return typeof value === 'string' && value.length <= 500 && !/[\p{Cc}\p{Cf}]/u.test(value) ? cleanDoi(value) : null;
@@ -18,7 +24,7 @@ export function crossrefRecord(row, phrase, from, through) {
   if (row?.type !== 'journal-article' || !Array.isArray(row.title)) return null;
   const doi = crossrefDoi(row.DOI), date = crossrefIssued(row.issued), published = crossrefIssued(row.published);
   const title = typeof row.title[0] === 'string' ? plainText(row.title[0].slice(0, 1000)) : '';
-  if (!doi || !date || date < from || date > through || (published && published !== date) || !crossrefText(title).includes(phrase)) return null;
+  if (!doi || !date || date < from || date > through || (published && published !== date) || !titleMatches(title, phrase)) return null;
   return { doi, date, title };
 }
 export function crossrefSupplementView(value) {
@@ -40,7 +46,7 @@ export function crossrefSupplementView(value) {
     for (const record of records) {
       const { doi, date, title } = record || {};
       if (!doi || crossrefDoi(doi) !== doi || seenRecords.has(doi) || !validPublicationDate(date) || date < from || date > through
-        || typeof title !== 'string' || title.length > 1000 || !crossrefText(title).includes(phrase)) return null;
+        || typeof title !== 'string' || title.length > 1000 || !titleMatches(title, phrase)) return null;
       seenRecords.add(doi); clean.push({ doi, date, title });
     }
     rows.push({ id: row.id, phrase, status: row.status, hits, received, eligible, fresh, records: clean });

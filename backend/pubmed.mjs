@@ -43,6 +43,7 @@ export async function collectPubmedCitations(topic, { days = 2, at = new Date(),
       journalInfo: { journal: { title: item.fulljournalname } },
       pubTypeList: { pubType: Array.isArray(item.pubtype) ? item.pubtype.filter(type => typeof type === 'string') : [] },
     }, topic.id, at.toISOString());
+    if (topic.id === 'bioai' && !paper.topics.includes(topic.id)) continue;
     papers.push({ ...paper, collection: 'PubMed', url: doi ? paper.url : `https://pubmed.ncbi.nlm.nih.gov/${id}/` });
   }
   return { papers, hitCount, query, truncated: hitCount > ids.length };

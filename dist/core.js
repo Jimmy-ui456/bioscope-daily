@@ -1,13 +1,15 @@
-import { readingAvailability } from './enrichment.js?v=0.2.78';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.78';
+import { readingAvailability } from './enrichment.js?v=0.2.79';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.79';
+import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.79';
 
 export const TOPICS = [
   { id: 'synthetic', name: '合成生物学', en: 'Synthetic biology', query: 'TITLE_ABS:"synthetic biology"', words: ['synthetic biology', 'synthetic circuit', 'synthetic gene', 'genome engineering'], color: 'green' },
   { id: 'metabolic', name: '代谢工程', en: 'Metabolic engineering', query: 'TITLE_ABS:"metabolic engineering"', words: ['metabolic engineering', 'metabolic pathway', 'biosynthesis', 'fermentation'], color: 'orange' },
-  { id: 'microbial', name: '微生物制造', en: 'Microbial biomanufacturing', query: '(TITLE_ABS:"microbial cell factories" OR TITLE_ABS:"microbial production" OR TITLE_ABS:"biomanufacturing")', words: ['microbial', 'biomanufacturing', 'cell factor', 'bioproduction', 'yeast'], color: 'blue' }
+  { id: 'microbial', name: '微生物制造', en: 'Microbial biomanufacturing', query: '(TITLE_ABS:"microbial cell factories" OR TITLE_ABS:"microbial production" OR TITLE_ABS:"biomanufacturing")', words: ['microbial', 'biomanufacturing', 'cell factor', 'bioproduction', 'yeast'], color: 'blue' },
+  BIO_AI_TOPIC,
 ];
 export const API_URL = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-export const APP_VERSION = '0.2.78';
+export const APP_VERSION = '0.2.79';
 
 export function plainText(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -43,8 +45,10 @@ export function validPublicationDate(value) {
 }
 export function classify(record, fallback) {
   const text = `${record.title} ${record.abstractText || ''}`.toLowerCase();
-  const tags = TOPICS.filter(t => t.words.some(w => text.includes(w))).map(t => t.id);
-  return [...new Set([...tags, ...(fallback ? [fallback] : [])])];
+  const tags = TOPICS.filter(t => t.id === 'bioai' ? matchesBioAI(record.title, record.abstractText)
+    : t.words.some(w => text.includes(w))).map(t => t.id);
+  // A broad provider hit alone is insufficient for the combined subject.
+  return [...new Set([...tags, ...(fallback && fallback !== 'bioai' ? [fallback] : [])])];
 }
 export function isRetracted(paper) {
   if (!paper || typeof paper !== 'object') return false;
@@ -100,7 +104,7 @@ export function mergePapersWithIdMap(existing, incoming) {
   }
   const idMap = new Map();
   for (const paper of out) for (const id of inputIds.get(paper)) idMap.set(id, paper.id);
-  return { papers: out.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '') || a.title.localeCompare(b.title)), idMap };
+  return { papers: out.map(withBioAITopic).sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '') || a.title.localeCompare(b.title)), idMap };
 }
 export function isValidPaper(paper) {
   if (!paper || typeof paper !== 'object') return false;
@@ -204,7 +208,8 @@ export async function collectTopic(topic, { days = 30, maxPages = 2, pageSize = 
     cursor = next;
     if (page === maxPages - 1) truncated = true;
   }
-  return { papers: mergePapers([], records), hitCount, truncated, query: buildQuery(topic, days, at), ...(interrupted ? { interrupted } : {}) };
+  const accepted = topic.id === 'bioai' ? records.filter(paper => paper.topics.includes(topic.id)) : records;
+  return { papers: mergePapers([], accepted), hitCount, truncated, query: buildQuery(topic, days, at), ...(interrupted ? { interrupted } : {}) };
 }
 export function chooseReportPapers(papers, selectedIds, { days = 7, at = new Date(), limit = 10 } = {}) {
   const start = dayBefore(Math.max(0, days - 1), at);

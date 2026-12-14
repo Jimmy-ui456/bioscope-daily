@@ -1,5 +1,5 @@
 {
-  "topics": ["synthetic", "metabolic", "microbial"],
+  "topics": ["synthetic", "metabolic", "microbial", "bioai"],
   "days": 30,
   "maxPages": 2,
   "pageSize": 25,
