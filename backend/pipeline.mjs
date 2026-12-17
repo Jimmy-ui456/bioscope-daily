@@ -56,8 +56,28 @@ export async function runPipeline({ root = PROJECT, collect = collectTopic, coll
     const topics = TOPICS.filter(t => (config.topics || TOPICS.map(t => t.id)).includes(t.id));
     if (!topics.length) throw new Error('没有有效监控主题');
     const results = await Promise.allSettled(topics.map(t => collect(t, { background: true, days: config.days || 30, maxPages: config.maxPages || 2, pageSize: config.pageSize || 25, at: now })));
+    if (collect === collectTopic) {
+      const known = [...previous.papers, ...results.flatMap(r => r.value?.papers || [])];
+      const pmids = new Set(known.map(p => p.pmid).filter(Boolean));
+      const dois = new Set(known.map(p => p.doi?.toLowerCase()).filter(Boolean));
+      for (const [i, result] of results.entries()) {
+        if (result.status !== 'rejected' || !result.reason?.retryable) continue;
+        try {
+          await new Promise(resolve => setTimeout(resolve, 500));
+          const backup = await collectPubmedCitations(topics[i], { at: now, days: config.days || 30 });
+          if (!backup.papers.length) continue;
+          const papers = backup.papers.filter(p => !pmids.has(p.pmid) && !dois.has(p.doi?.toLowerCase()));
+          if (!papers.length) continue;
+          results[i] = { status: 'fulfilled', value: { ...backup, papers, fallback: 'PubMed' } };
+          log(topics[i].name + '：Europe PMC 暂不可用，PubMed 补充题录 ' + papers.length + ' 篇');
+        } catch { log(topics[i].name + '：PubMed 备用采集失败'); }
+      }
+    }
     const good = results.filter(r => r.status === 'fulfilled');
-    const stats = results.map((result, i) => collectionTopicStats(topics[i], result));
+    const stats = results.map((result, i) => ({
+      ...collectionTopicStats(topics[i], result),
+      ...(result.value?.fallback ? { topic: topics[i].name + '（PubMed 补充题录）', fallback: 'PubMed' } : {}),
+    }));
     for (const stat of stats) if (stat.error) log(`${stat.topic}：${stat.error}`);
     if (!good.length) throw new Error('全部主题采集失败，保留上次文献库');
     const incoming = good.flatMap(r => r.value.papers);
@@ -141,3 +161,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try { process.loadEnvFile(path.join(PROJECT, '.env')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   runPipeline().catch(error => { console.error(error.message); process.exitCode = 1; });
 }
+import { collectPubmedCitations } from './pubmed.mjs';

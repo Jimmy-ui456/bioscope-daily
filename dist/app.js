@@ -336,7 +336,7 @@ function collectionStatusMarkup() {
   const link = runUrl || 'https://github.com/Jimmy-ui456/bioscope-daily/actions/workflows/pages.yml';
   const diagnostics = downloadRefreshSummaryLabel(libraryMeta?.automation?.downloadRefresh);
   const modelHistory = health.analysisFailures ? '<p>历史翻译请求中，' + health.analysisFailures + ' 次未成功或结果待确认。</p>' : '';
-  return '<section class="collection-health ' + health.level + '" aria-label="后台采集状态"><div class="collection-health-title">' + icon(health.level === 'running' ? 'refresh' : health.level === 'ok' ? 'check' : 'info', 14, health.level === 'running' ? 'spin' : '') + '<strong>' + esc(health.label) + '</strong>' + time + '</div>' + (health.message ? '<p>' + esc(health.message) + '</p>' : '')
+  return '<section class="collection-health ' + health.level + '" aria-label="后台采集状态"><div class="collection-health-title">' + icon(health.level === 'running' ? 'refresh' : health.level === 'ok' ? 'check' : 'info', 14, health.level === 'running' ? 'spin' : '') + '<strong>' + esc(health.label) + (libraryMeta?.stats?.some?.(row => row?.fallback === 'PubMed') ? ' · 含 PubMed 补充题录' : '') + '</strong>' + time + '</div>' + (health.message ? '<p>' + esc(health.message) + '</p>' : '')
     + '<p class="help">' + (source ? esc(collectionSourceLabel(source)) + ' · ' : '') + '<a id="collection-health-history" href="' + esc(link)
     + '" target="_blank" rel="noopener noreferrer">查看更新记录 ↗</a></p>'
     + '<details id="collection-health-details" class="help"><summary id="collection-health-summary">更新详情</summary><p>' + esc(diagnostics) + '</p>' + modelHistory + '</details></section>';
