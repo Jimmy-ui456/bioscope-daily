@@ -55,7 +55,7 @@ export async function runPipeline({ root = PROJECT, collect = collectTopic, coll
     const catalog = (await readJson(path.join(root, 'dist/translations.json'), { items: {} })).items;
     const topics = TOPICS.filter(t => (config.topics || TOPICS.map(t => t.id)).includes(t.id));
     if (!topics.length) throw new Error('没有有效监控主题');
-    const results = await Promise.allSettled(topics.map(t => collect(t, { days: config.days || 30, maxPages: config.maxPages || 2, pageSize: config.pageSize || 25, at: now })));
+    const results = await Promise.allSettled(topics.map(t => collect(t, { background: true, days: config.days || 30, maxPages: config.maxPages || 2, pageSize: config.pageSize || 25, at: now })));
     const good = results.filter(r => r.status === 'fulfilled');
     const stats = results.map((result, i) => collectionTopicStats(topics[i], result));
     for (const stat of stats) if (stat.error) log(`${stat.topic}：${stat.error}`);

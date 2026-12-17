@@ -35,7 +35,7 @@ npm.cmd run worker   # 只运行定时后台，不启动网页
 
 这套云端流程不依赖个人电脑开机。[GitHub官方说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)指出定时任务可能延迟，繁忙时也可能丢弃，不能据计划时间断言已经运行。可进入 Actions → Collect research and publish website → Run workflow 手动补采；完成后核对运行摘要、失败方向、模型请求数和Pages发布结果。页面快照会标明手动补采或定时采集，并链接对应运行。变更云端定时时间需同时调整工作流 cron 和 `config/monitor.json` 的显示值。公开仓库长期不活跃时也应检查任务是否被平台停用。
 
-Europe PMC 网络故障、限流或服务端暂时故障会在同一页重试一次。后续分页中断时保留已取得的结果，并将该方向标为部分完成。所有方向均未能取得有效响应时保留旧快照，Actions 日志列出各方向的失败类别。
+Europe PMC 网络故障、限流或服务端暂时故障时后台仅重试失败页，最多三次，依次等待约 2、12、45 秒并随机错开。浏览器手动检索仍重试一次。后续分页中断时保留已取得的结果，并将该方向标为部分完成。所有方向均未能取得有效响应时保留旧快照，Actions 日志列出各方向的失败类别。
 
 Europe PMC 临时不可用时，可从仓库根目录运行 `node scripts/collect-pubmed.mjs`，按已配置的研究方向补入最近两个北京日历日的 PubMed 题录。题录附原文或 PubMed 链接，已有匹配记录继续使用原题录及译文。此命令不调用模型。
 

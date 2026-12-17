@@ -207,3 +207,18 @@ test('初始样本来自真实接口，具备出处和阅读范围，身份不�
     assert.ok(['仅摘要', '仅题录'].includes(p.readingScope));
   }
 });
+test('后台连续超时后按原页恢复，永久错误不重试', async () => {
+  const waits = [], urls = [];
+  const options = { at, background: true, retryDelay: async ms => waits.push(ms) };
+  const result = await collectTopic(TOPICS[0], { ...options, fetchImpl: async url => {
+    urls.push(String(url));
+    if (urls.length < 4) throw new Error('timeout');
+    return { ok: true, json: async () => ({ hitCount: 1, resultList: { result: [record] } }) };
+  } });
+  assert.equal(result.papers.length, 1);
+  assert.equal(new Set(urls).size, 1);
+  assert.equal(waits.length, 3);
+  assert.ok(waits[0] < waits[1] && waits[1] < waits[2]);
+  await assert.rejects(collectTopic(TOPICS[0], { ...options, fetchImpl: async () => ({ ok: false, status: 400 }) }), /400/);
+  assert.equal(waits.length, 3);
+});

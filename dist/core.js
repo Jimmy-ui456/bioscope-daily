@@ -164,7 +164,9 @@ async function readCollectionPage(url, fetchImpl) {
 }
 
 export async function collectTopic(topic, { days = 30, maxPages = 2, pageSize = 25, at = new Date(), fetchImpl = fetch, onProgress = () => {},
-  retryDelay = () => new Promise(resolve => setTimeout(resolve, 1200 + Math.random() * 1000)) } = {}) {
+  background = false,
+  retryDelay = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
+  const delays = background ? [2000, 12000, 45000] : [1200];
   const records = [];
   let cursor = '*';
   const seenCursors = new Set([cursor]);
@@ -176,11 +178,12 @@ export async function collectTopic(topic, { days = 30, maxPages = 2, pageSize = 
     const url = `${API_URL}?${params}`;
     let data;
     try {
-      try { data = await readCollectionPage(url, fetchImpl); }
-      catch (error) {
-        if (!(error instanceof CollectionRequestError) || !error.retryable) throw error;
-        await retryDelay();
-        data = await readCollectionPage(url, fetchImpl);
+      for (let attempt = 0; ; attempt++) {
+        try { data = await readCollectionPage(url, fetchImpl); break; }
+        catch (error) {
+          if (!(error instanceof CollectionRequestError) || !error.retryable || attempt >= delays.length) throw error;
+          await retryDelay(delays[attempt] * (1 + Math.random() * 0.25));
+        }
       }
     } catch (error) {
       if (!records.length) throw error;
