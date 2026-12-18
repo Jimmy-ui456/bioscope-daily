@@ -1,5 +1,6 @@
-import { requestedPublicReport } from './report-navigation.js?v=0.2.84';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.84';
+import { requestedPublicReport } from './report-navigation.js?v=0.2.85';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.85';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.85';
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;
@@ -40,6 +41,33 @@ export function pendingSharedPaper(request, index, snapshotStatus) {
 
 const exactFields = ['title', 'abstract', 'authors', 'journal', 'publishedAt', 'source', 'sourceId', 'collection',
   'url', 'version', 'type', 'status', 'isPreprint', 'isRetraction'];
+
+function comparableTitle(value) {
+  if (typeof value !== 'string') return '';
+  return value.normalize('NFC').trim().replace(/\s+/gu, ' ').replace(/ ?[‐‑‒–—-] ?/gu, '-').replace(/ ?\.$/u, '');
+}
+function samePaperShape(a, b) {
+  return a?.id === b?.id && exactFields.every(field => a[field] === b[field])
+    && a.pmcid === b.pmcid && a.doi === b.doi && a.pmid === b.pmid;
+}
+export function pmcCompanion(paper, index) {
+  if (!paper || !index?.pmcGroups) return null;
+  const pmcid = paperPmcid(paper);
+  if (!pmcid || canonicalPmcid(paper.pmcid) !== pmcid) return null;
+  const group = index.pmcGroups.get(pmcid);
+  if (group?.length !== 2 || !group.some(p => samePaperShape(paper, p))) return null;
+  if (group.some(p => p.collection !== 'Europe PMC' || canonicalPmcid(p.pmcid) !== pmcid
+    || isRetracted(p) || p.isPreprint || typeof p.abstract !== 'string')) return null;
+  const pmc = group.find(p => p.source === 'PMC'), med = group.find(p => p.source === 'MED');
+  if (!pmc || !med || pmc.id === med.id || pmc.sourceId !== pmcid || pmc.abstract.trim() || !med.abstract.trim()
+    || typeof med.pmid !== 'string' || !/^[1-9]\d{0,19}$/.test(med.pmid) || med.pmid !== med.sourceId
+    || !cleanDoi(med.doi) || (pmc.doi && cleanDoi(pmc.doi) !== cleanDoi(med.doi)) || (pmc.pmid && pmc.pmid !== med.pmid)
+    || !pmc.journal || pmc.journal !== med.journal || pmc.version !== med.version || !pmc.type || pmc.type !== med.type) return null;
+  const title = comparableTitle(pmc.title);
+  if (!title || title !== comparableTitle(med.title)) return null;
+  // A cache merge creates new objects. Never choose a side by object identity.
+  return samePaperShape(paper, pmc) ? med : pmc;
+}
 
 export function sharedPaperLocation(paper, index, href) {
   if (!index || !paper) return null;

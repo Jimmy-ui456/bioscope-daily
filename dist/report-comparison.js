@@ -1,4 +1,4 @@
-import { cleanDoi, validPublicationDate } from './core.js?v=0.2.84';
+import { cleanDoi, paperPmcid, validPublicationDate } from './core.js?v=0.2.85';
 
 function canonicalDoi(paper) {
   const value = paper?.doi;
@@ -21,10 +21,13 @@ function add(index, key, paper) {
 }
 
 export function indexSharedRecords(papers) {
-  const indexes = { doi: new Map(), pmid: new Map(), source: new Map() };
+  const indexes = { doi: new Map(), pmid: new Map(), source: new Map(), pmcGroups: new Map() };
   for (const paper of Array.isArray(papers) ? papers : []) {
     const keys = sharedRecordIdentity(paper);
     for (const [key, value] of Object.entries(keys)) add(indexes[key], value, paper);
+    // Group for side-by-side reading only. This is not an identity key for
+    // sharing, merging, report comparison or resolving personal references.
+    if (paper) add(indexes.pmcGroups, paperPmcid(paper), paper);
   }
   return indexes;
 }
