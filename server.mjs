@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -26,7 +27,7 @@ export function resolveAsset(directory, pathname) {
   const target = path.resolve(base, '.' + (pathname === '/' ? '/index.html' : pathname));
   return target.startsWith(base + path.sep) ? target : null;
 }
-const server = createServer(async (req, res) => {
+export const server = createServer(async (req, res) => {
   let requestUrl;
   try { requestUrl = new URL(req.url, 'http://localhost'); } catch { json(res, 400, { error: '无效请求地址' }); return; }
   if (requestUrl.pathname === '/api/status' && req.method === 'GET') {
@@ -45,8 +46,16 @@ const server = createServer(async (req, res) => {
     const target = resolveAsset(root, name);
     if (!target) { res.writeHead(403).end(); return; }
     if (!(await stat(target)).isFile()) throw new Error('Not a file');
-    res.writeHead(200, { 'Content-Type': types[path.extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-    res.end(req.method === 'HEAD' ? undefined : await readFile(target));
+    const headers = { 'Content-Type': types[path.extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    const bytes = req.method !== 'HEAD' || name === '/library.json' ? await readFile(target) : null;
+    if (name === '/library.json') {
+      // Use the served bytes, including any same-time metadata corrections.
+      headers.ETag = '"' + createHash('sha256').update(bytes).digest('hex') + '"';
+      const tags = req.headers['if-none-match']?.split(',').map(value => value.trim().replace(/^W\//, ''));
+      if (tags?.includes(headers.ETag) || tags?.includes('*')) { res.writeHead(304, headers).end(); return; }
+    }
+    res.writeHead(200, headers);
+    res.end(req.method === 'HEAD' ? undefined : bytes);
   } catch { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('页面不存在'); }
 });
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

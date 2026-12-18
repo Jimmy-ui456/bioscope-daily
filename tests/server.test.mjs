@@ -2,7 +2,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
-import { resolveAsset, readRuntimeStatus } from '../server.mjs';
+import { resolveAsset, readRuntimeStatus, server } from '../server.mjs';
+
+test('本地共享文献库支持 304，标签不符返回完整正文，页面资源不复用文献库标签', async t => {
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  t.after(() => new Promise(resolve => { server.close(resolve); server.closeAllConnections(); }));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const url = base + '/library.json';
+  const first = await fetch(url);
+  assert.equal(first.status, 200);
+  const tag = first.headers.get('etag');
+  assert.match(tag, /^"[\da-f]{64}"$/);
+  const body = await first.text();
+  assert(Array.isArray(JSON.parse(body).papers));
+  const repeat = await fetch(url, { headers: { 'If-None-Match': tag } });
+  assert.equal(repeat.status, 304);
+  assert.equal(await repeat.text(), '');
+  const head = await fetch(url, { method: 'HEAD' });
+  assert.equal(head.headers.get('etag'), tag);
+  assert.equal(await head.text(), '');
+  const miss = await fetch(url, { headers: { 'If-None-Match': '"other"' } });
+  assert.equal(miss.status, 200);
+  assert.equal(await miss.text(), body);
+  const page = await fetch(base + '/', { headers: { 'If-None-Match': tag } });
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('etag'), null);
+  await page.text();
+});
 
 test('静态目录带末尾斜线时仍能找到首页和资源', () => {
   const root = path.resolve('dist');
