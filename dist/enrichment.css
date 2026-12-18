@@ -45,6 +45,11 @@
 .vote-controls .thumb-down{transform:rotate(180deg)}
 .recommendation-page details{margin-bottom:15px}
 .recommendation-page details button{margin:4px}
+.reader-summary>div{min-width:0}
+.reader-expand{display:block;max-width:100%;margin-top:7px;padding:6px 10px;border:1px solid #c8d8b7;background:#f3f7ec;border-radius:6px;color:#37512a;text-align:left;font-size:12px;line-height:1.6;overflow-wrap:anywhere;cursor:pointer}
+.reader-expand strong{display:inline-block;margin-left:3px;color:#294a19}
+.reader-expand:hover{background:#e6eedc}
+@media(max-width:760px){.reader-expand{min-height:40px}}
 .paper-action.pmc-preview{color:#3b6328;padding:5px 0;font-size:12px}
 .pmc-companion{margin-top:16px;border:1px solid #d4dfc8;background:#f5f8f0;border-radius:8px;padding:12px 15px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 .pmc-companion summary{color:#355625;font-weight:600;cursor:pointer}

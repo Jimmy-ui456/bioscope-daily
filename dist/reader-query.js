@@ -38,13 +38,14 @@ function tokenize(raw) {
   return { tokens };
 }
 
-function unquote(value) {
-  return value.replace(/^"([^"]+)"$/u, '$1');
+function literal(value, matchTerm) {
+  const unquoted = value.replace(/^"([^"]+)"$/u, '$1');
+  return matchTerm(unquoted, unquoted !== value);
 }
 
 export function compileReaderQuery(raw, matchTerm) {
   if (!operator.test(raw) && !(/^[（(]/u.test(raw) && /[）)]$/u.test(raw))) {
-    return { test: matchTerm(unquote(raw)) };
+    return { test: literal(raw, matchTerm) };
   }
   if (raw.length > 4096) return { error: tooLong };
   const { tokens, error } = tokenize(raw);
@@ -66,7 +67,7 @@ export function compileReaderQuery(raw, matchTerm) {
     }
     const word = tokens[pos++]?.value;
     if (!word || /^"\s*"$/.test(word)) return null;
-    return matchTerm(unquote(word));
+    return literal(word, matchTerm);
   }
   function conjunction() {
     const tests = [factor()];

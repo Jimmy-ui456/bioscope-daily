@@ -6,8 +6,8 @@
   <meta name="description" content="生研观察BioScope入门：阅读文献、理解代码结构、配置更新、核对统计与恢复个人数据。">
   <title>生研观察 · 使用与项目结构入门</title>
   <link rel="icon" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=0.2.85">
-  <link rel="stylesheet" href="./enrichment.css?v=0.2.85">
+  <link rel="stylesheet" href="./styles.css?v=0.2.86">
+  <link rel="stylesheet" href="./enrichment.css?v=0.2.86">
   <style>
     .guide-nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin:24px 0}.guide-nav a,.guide-copy a{color:#275344;text-decoration:underline;text-underline-offset:3px}.guide-copy{line-height:1.9}.guide-copy h2{scroll-margin-top:24px}.guide-copy li{margin:8px 0}.guide-copy code{overflow-wrap:anywhere;font-size:.94em}.table-scroll{overflow-x:auto;margin:18px 0}.table-scroll:focus-visible{outline:3px solid #91ac72;outline-offset:3px}.guide-table{border-collapse:collapse;min-width:650px;width:100%;font-size:13px}.guide-table th,.guide-table td{border:1px solid #dce3d6;padding:12px;text-align:left;vertical-align:top}.guide-table th{background:#eef3e8}.guide-table caption{text-align:left;font-weight:600;margin-bottom:10px}.guide-terms dt{font-weight:600;margin-top:16px}.guide-terms dd{margin:4px 0 0;color:#52634f}.guide-note{padding:12px 16px;background:#eef3e8;border-left:3px solid #718d5d}@media(max-width:600px){.guide-copy{font-size:14px}.guide-table{font-size:12px}.guide-table th,.guide-table td{padding:9px}}@media print{.guide-nav,.guide-links{display:none}.setup-main{max-width:none;margin:0;padding:0}.table-scroll{overflow:visible}.guide-table{min-width:0;font-size:10px}.guide-table th,.guide-table td{padding:6px}.settings-panel{break-inside:auto}.guide-copy a{color:inherit}}
   </style>
@@ -23,6 +23,8 @@
     <section class="settings-panel" aria-labelledby="reading">
       <h2 id="reading">1. 先从这几步开始阅读</h2>
       <ol>
+        <li>检索常用中英文术语时，结果下方会显示联查词和可增加的篇数。例如搜索“机器学习”，可以把题名和摘要中的 machine learning 与 machine-learning 加入检索。点<strong>恢复原检索</strong>即可返回。联查使用本地词表，不会生成新译文。</li>
+        <li>输入 <code>TIAB:"machine learning"</code> 或 <code>题名摘要:机器学习</code> 可限定题名和摘要，包含已核对版本的中文译文。仍可组合 AND、OR、NOT 并保存为搜索预设。</li>
         <li>在<strong>研究雷达</strong>选择方向，再按期刊、发表日期、文献类型和摘要可用性筛选。“最近7天”指今天及之前6个北京日历日期。也可输入完整DOI、doi:前缀、DOI链接、PMID:编号、PubMed链接、完整PMCID或PMC文章链接查找论文；站内搜索使用已加载的文献和当前筛选条件。需要扩大范围时，可打开在线检索。</li>
         <li>输入多个词时先查完整短语。未命中时，如果有分别包含这些词的文献，选择<strong>同时包含这些词</strong>即可保留当前筛选重新查找。也可直接输入“酵母 AND 代谢”。</li>
         <li>在站内使用大写 <strong>AND</strong> 取交集，<strong>OR</strong> 匹配任一条件，<strong>NOT</strong> 排除不需要的内容。例如 <code>(酵母 OR yeast) AND 代谢 NOT 综述</code>。先算括号内的条件，其他条件按 NOT、AND、OR 的顺序处理。用英文双引号保留短语中的运算符。在线检索请单独填写各字段。</li>

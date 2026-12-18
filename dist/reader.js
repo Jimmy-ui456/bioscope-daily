@@ -1,6 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.85';
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.85';
-import { compileReaderQuery } from './reader-query.js?v=0.2.85';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.86';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.86';
+import { compileReaderQuery } from './reader-query.js?v=0.2.86';
+import { bilingualExpansion } from './search-terms.js?v=0.2.86';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -71,7 +72,7 @@ function matchIdentifier(identifier) {
   };
   return paper => paperPmcid(paper) === identifier.value;
 }
-function paperSearchText(paper, catalog) {
+function paperSearchRow(paper, catalog) {
   const translation = translationOf(attachEnrichment(paper, catalog));
   const topics = Array.isArray(paper.topics) ? paper.topics.flatMap(id => {
     const topic = TOPICS.find(item => item.id === id);
@@ -80,26 +81,53 @@ function paperSearchText(paper, catalog) {
   const fields = [paper.title, paper.abstract, translation?.titleZh, translation?.abstractZh,
     paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
   const row = searchRows.get(paper);
-  if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) return row.text;
-  const text = fields.map(searchableText).join(' ');
-  searchRows.set(paper, { fields, text });
-  return text;
+  if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) return row;
+  const normalized = fields.map(searchableText);
+  const next = { fields, text: normalized.join(' '), titleAbstract: normalized.slice(0, 4) };
+  searchRows.set(paper, next);
+  return next;
 }
-export function readingSearchResults(papers, query, catalog = {}) {
+// A phrase must occur in one title or abstract, never across two fields.
+const inTitleAbstract = (row, term) => row.titleAbstract.some(field => field.includes(term));
+
+export function readingSearchResults(papers, query, catalog = {}, { suggestBilingual = false } = {}) {
   const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
   if (!raw) return { papers: papers.slice() };
   const id = searchIdentifier(raw);
   if (id) return { papers: papers.filter(matchIdentifier(id)) };
-  let needsText = false;
-  const { test, error, compound } = compileReaderQuery(raw, value => {
+  let needsText = false, invalidField = false;
+  const { test, error, compound } = compileReaderQuery(raw, (value, quoted) => {
+    const field = !quoted && /^(?:TIAB|题名摘要)\s*[:：]\s*(.*)$/isu.exec(value);
+    if (field) {
+      const term = searchableText(field[1].trim().replace(/^"([^"]+)"$/u, '$1'));
+      if (!term || term.includes('"')) invalidField = true;
+      needsText = true;
+      return (_, row) => inTitleAbstract(row, term);
+    }
     const identifier = searchIdentifier(value);
     if (identifier) return matchIdentifier(identifier);
     needsText = true;
     const term = searchableText(value);
-    return (paper, text) => text.includes(term);
+    return (_, row) => row.text.includes(term);
   });
   if (error) return { papers: [], error };
-  return { papers: papers.filter(paper => test(paper, needsText ? paperSearchText(paper, catalog) : '')), compound };
+  if (invalidField) return { papers: [], error: '请在 TIAB: 后输入完整的题名或摘要词组。' };
+  const expansion = suggestBilingual && !compound && bilingualExpansion(raw);
+  const terms = expansion && expansion.terms.map(searchableText);
+  let extra = 0;
+  const matches = papers.filter(paper => {
+    const row = needsText ? paperSearchRow(paper, catalog) : null;
+    if (test(paper, row)) return true;
+    if (terms && terms.some(term => inTitleAbstract(row, term))) extra++;
+    return false;
+  });
+  const result = { papers: matches, compound };
+  if (extra) result.expansion = { ...expansion, extra };
+  if (suggestBilingual && compound && raw.includes(' OR TIAB:')) {
+    const firstTerm = raw.slice(0, raw.indexOf(' OR TIAB:'));
+    if (bilingualExpansion(firstTerm)?.query === raw) result.originalTerm = firstTerm;
+  }
+  return result;
 }
 export function searchReadingPapers(papers, query, catalog = {}) {
   return readingSearchResults(papers, query, catalog).papers;

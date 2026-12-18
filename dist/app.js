@@ -1,30 +1,30 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.85';
-import { collectionHealth } from './health.js?v=0.2.85';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.85';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.85';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.85';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.85';
-import { evidenceContext } from './evidence.js?v=0.2.85';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.85';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.85';
-import { fetchSharedLibrary, planSharedRefresh } from './shared-refresh.js?v=0.2.85';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.85';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.85';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.85';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.85';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.85';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.85';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.85';
-import { reportRis } from './report-ris.js?v=0.2.85';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.85';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.85';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.85';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.85';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.85';
-import { withBioAITopic } from './bio-ai.js?v=0.2.85';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.85';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.86';
+import { collectionHealth } from './health.js?v=0.2.86';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.86';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.86';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.86';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.86';
+import { evidenceContext } from './evidence.js?v=0.2.86';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.86';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.86';
+import { fetchSharedLibrary, planSharedRefresh } from './shared-refresh.js?v=0.2.86';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.86';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.86';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.86';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.86';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.86';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.86';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.86';
+import { reportRis } from './report-ris.js?v=0.2.86';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.86';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.86';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.86';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.86';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.86';
+import { withBioAITopic } from './bio-ai.js?v=0.2.86';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.86';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.85';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.86';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -285,7 +285,7 @@ function readerResults() {
   if (state.filter === 'selected') papers = papers.filter(p => boundPaperIds('selected').has(p.id));
   if (state.filter === 'preprint') papers = papers.filter(p => p.isPreprint);
   if (state.filter === 'research') papers = papers.filter(p => p.type === '期刊论文');
-  const results = readingSearchResults(papers, state.search, translations);
+  const results = readingSearchResults(papers, state.search, translations, { suggestBilingual: true });
   const suggestion = results.papers.length || results.error || results.compound ? null : suggestAndSearch(papers, state.search, translations);
   return { base, ...results, suggestion };
 }
@@ -305,9 +305,13 @@ function activeReaderLabels() {
 }
 function hasReaderConditions() { return activeReaderLabels().length || state.topic !== 'all' || state.filter !== 'all' || state.search.trim(); }
 function readerSummaryContent(results) {
+  const { expansion, originalTerm } = results;
+  const bilingual = expansion
+    ? `<button class="reader-expand" data-action="search-bilingual" data-query="${esc(expansion.query)}">题名和摘要也查 ${esc(expansion.terms.join('、'))} <strong>多 ${expansion.extra} 篇</strong></button>`
+    : originalTerm ? `<button class="reader-expand" data-action="search-bilingual" data-query="${esc(originalTerm)}">恢复原检索「${esc(originalTerm)}」</button>` : '';
   const conditions = [state.topic !== 'all' ? topicOf(state.topic).name : '', ({ translated: '中英对照', cited: '附原文引文', selected: '人工精选', research: '期刊论文', preprint: '预印本' })[state.filter] || '', ...activeReaderLabels(), state.search.trim() ? `搜索：${state.search.trim()}` : ''].filter(Boolean);
   const status = results.error ? '检索式需要修改' : `找到 <strong>${results.papers.length}</strong> 篇 / 当前${state.view === 'bookmarks' ? '站内收藏' : browsingUnfollowedTopic() ? '临时浏览方向' : '关注方向'} ${results.base.length} 篇`;
-  return `<div><span class="reader-result-count" role="status" aria-live="polite">${status}</span>${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">组合检索可用 AND、OR、NOT，例如 (酵母 OR yeast) AND 代谢。</p>'}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
+  return `<div><span class="reader-result-count" role="status" aria-live="polite">${status}</span>${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">组合检索可用 AND、OR、NOT，例如 (酵母 OR yeast) AND 代谢。</p>'}${bilingual}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
 }
 function readerSortLabel() { return state.readerFilters.dateBasis === 'discovered' ? '按收录日期排序' : '按发表日期排序'; }
 function readerPresetTools() {
@@ -1485,7 +1489,7 @@ document.addEventListener('click', async event => {
     case 'more': { const previousCount = $('#feed-list').querySelectorAll('.paper-card').length; state.page++; updateFeed(); focusNewResults($('#feed-list'), previousCount); break; }
     case 'toggle-read': toggleRead(JSON.parse(target.dataset.readMark)); break;
     case 'edit-query': $('#search').focus(); break;
-    case 'search-all-terms': {
+    case 'search-bilingual': case 'search-all-terms': {
       state.search = target.dataset.query;
       state.page = 1;
       $('#search').value = state.search;
