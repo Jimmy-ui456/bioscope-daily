@@ -345,7 +345,7 @@
     {
       "id": "doi:10.1016/j.ymben.2026.102603",
       "title": "A CRISPR/Cas9-based approach allows efficient multiplexing in the yeast-like ascomycotic fungus Aureobasidium pullulans.",
-      "abstract": "",
+      "abstract": "Aureobasidium pullulans is a versatile yeast-like fungus with remarkable properties, including the ability to synthesize several biotechnologically interesting products. Besides the most prominent secondary metabolite pullulan, this fungus can synthesize various other products like polymalic acid, polyol lipids (a.k.a. liamocin), and many more. Rapid genome engineering is, however, still cumbersome. Here, we provide a CRISPR/Cas9-based tool for scarless genome engineering of A. pullulans. By PEG-mediated transformation of protoplasts with a single plasmid, harboring the Cas9 encoding gene and the gRNA, and the corresponding linear repair fragment, gene deletions above 7 kb could be rapidly achieved. To further expand the toolbox for genetic engineering of A. pullulans, a multiplexing approach was established, enabling the simultaneous modification of multiple genes during one transformation. For this purpose, a polycistronic tRNA-gRNA array with the tRNA Gly of Saccharomyces cerevisiae was used for gRNA processing. The presented genome editing tool enabled engineering of the two streamlined strains VA.XM9 and VA.XM10, which show an increase in pullulan and polymalic acid titers of 125% and 78%, respectively.",
       "authors": "Dielentheis-Frenken M, Driller M, Haala F, Teucher P, Rückert-Reed C, Busche T, Blank LM, Tiso T",
       "journal": "Metabolic engineering",
       "doi": "10.1016/j.ymben.2026.102603",
@@ -364,10 +364,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43198764",
+        "doi": "10.1016/j.ymben.2026.102603",
+        "sourceFingerprint": "c4e31b28-1348",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.64898/2026.12.15.774319",
@@ -792,7 +799,7 @@
     {
       "id": "doi:10.1021/acs.jafc.6c07483",
       "title": "Discovery and High-Level Expression of a Highly Active Human Type II Collagen Fragment for Skin Repair.",
-      "abstract": "",
+      "abstract": "Type II collagen (COLII) is widely used in cartilage engineering, but its role in skin repair remains obscure. By analyzing the distribution of integrin- and discoidin domain receptor (DDR)-binding motifs, we rationally designed a human COLII fragment (COLII-23) with high motif density and identified its noncanonical function in skin repair via in vitro and in vivo assays. COLII-23 was expressed at high levels in Pichia pastoris, reaching 3.9 g/L in fermenters. It enhanced chondrocyte migration and exhibited robust in vitro coagulation activity. Crucially, COLII-23 markedly promoted the proliferation, adhesion, and migration of wound-healing-associated human skin cells (HaCaT and HSF). Mechanistically, this pro-migratory effect is mediated by the MAPK signaling pathway, which upregulates migration-related genes. Mouse studies and histological analyses confirmed that COLII-23 significantly accelerates wound closure and promotes earlier entry into the proliferative phase. Collectively, COLII-23 exhibits favorable application prospects in the field of skin repair.",
       "authors": "Zhang M, Huang Y, Xu J, Shi W, Wu F, Ci C, Li B, Zhang Q, Wang H, Lu C, Huang X, Ji L, Xu C, Zhang B, Wu H",
       "journal": "Journal of agricultural and food chemistry",
       "doi": "10.1021/acs.jafc.6c07483",
@@ -810,10 +817,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43128200",
+        "doi": "10.1021/acs.jafc.6c07483",
+        "sourceFingerprint": "e8f47850-1181",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1007/s12602-026-11340-z",
@@ -845,7 +859,7 @@
     {
       "id": "doi:10.1021/acs.jafc.6c15654",
       "title": "Enhanced Allantoin Production from Xylose in Escherichia coli via Rebalancing of Purine Metabolism.",
-      "abstract": "",
+      "abstract": "Allantoin, a purine-derived heterocyclic compound, is widely applied in agriculture and pharmaceuticals. However, its low natural abundance and harsh, waste-intensive chemical synthesis limit sustainable supply. This work aimed to develop an Escherichia coli cell factory for efficient allantoin production from xylose. To achieve this, a heterologous pathway converting hypoxanthine to allantoin was introduced. The purine repressor gene purR was deleted, and feedback-resistant PRPP synthetase and PRPP amidotransferase variants were expressed to enhance endogenous purine metabolic pathway flux. The degradation of AMP and IMP to hypoxanthine was enhanced by overexpressing Add, Ade, Isn1, and XapA, while the deletion of genes hpt, apt, and gpt was implemented to prevent precursor consumption. Fermentation temperature and inducer concentration were optimized. In fed-batch cultivation, the strain JM-17 produced 10.93 g/L allantoin in a 5 L bioreactor, achieving a yield of 0.19 g/g on xylose and a productivity of 0.08 g/L/h. This xylose-based microbial cell factory provides a promising alternative for allantoin biosynthesis.",
       "authors": "Luo X, Zheng WX, Li YT, Zeng GJ, Zheng LJ, Guo Q, Lin X, Fan LH",
       "journal": "Journal of agricultural and food chemistry",
       "doi": "10.1021/acs.jafc.6c15654",
@@ -863,10 +877,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43149245",
+        "doi": "10.1021/acs.jafc.6c15654",
+        "sourceFingerprint": "ce26428f-1234",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.64898/2026.12.15.774141",
@@ -1369,7 +1390,7 @@
     {
       "id": "doi:10.1073/pnas.2617054123",
       "title": "The role of ribosome hibernation factors on physiology and bioproduction: Beyond ribosomal dormancy.",
-      "abstract": "",
+      "abstract": "Ribosome hibernation factors (RHF) reversibly inactivate ribosomes under stress to promote survival, but their regulation and physiological role during active growth remain poorly understood. We found that RHF are expressed during growth, not just at stationary phase, with expression levels dependent on growth rate and nutrient quality. RHF promoter activity was transient in rich media but sustained in poor carbon sources, linking hibernation to nutrient limitation. Growth profiling in many carbon sources showed that Δ rmf strain exhibited fitness benefits, whereas Δ raiA mutants displayed condition-dependent effects, indicating distinct regulatory roles. We also analyzed data from bioproduction showing that RHF expression is affected by protein identity, displaying an increased expression in hard to express proteins. Furthermore, RHF expression is elevated during industrially relevant fed batch cultivation and during nutrient starvation in scale-down experiments. Motivated by the apparent constraint in bioproduction from RHF expression, we showed that the deletion of raiA or rmf in Escherichia coli increased translational capacity, improving heterologous protein yields up to twofold and metabolite production up to 62%. Transcriptomic analysis of Δ raiA revealed a metabolic shift from stress-responsive to growth-promoting programs, with RpoS downregulation and CRP-cAMP activation that redirect resources from stress responses to translation. Extending this approach, RHF inactivation enhanced protein production in Pseudomonas putida and Saccharomyces cerevisiae , demonstrating conservation of this constraint across domains. These findings identify ribosome hibernation as a constraint on the proteome budget available for heterologous expression and establish RHF deletion as a strategy to enhance microbial biosynthesis.",
       "authors": "Díaz-Ramírez J, Miranda-Neri A, Díaz-Méndez R, Rosas-Santiago P, Utrilla J",
       "journal": "Proceedings of the National Academy of Sciences of the United States of America",
       "doi": "10.1073/pnas.2617054123",
@@ -1388,10 +1409,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43197619",
+        "doi": "10.1073/pnas.2617054123",
+        "sourceFingerprint": "7dbbd461-1948",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.21203/rs.3.rs-6481622/v1",
@@ -1450,7 +1478,7 @@
     {
       "id": "doi:10.1093/jxb/erag227",
       "title": "Understanding cell wall enzyme function: from classical approaches to new biotechnology.",
-      "abstract": "",
+      "abstract": "Plant cell walls are complex networks of polysaccharides that underpin plant structure and provide dietary fibers that promote human health. These polymers are assembled and remodeled by carbohydrate-active enzymes (CAZymes), which have been more challenging to characterize in plants than in microbes for technical reasons, and due to genetic redundancy. This review serves as a primer on strategies to gain functional insights into cell wall-related CAZymes, which are needed for advancing plant biology and the development of applications in food, bioenergy, and bioproducts such as materials with functional structures and composition. We summarize classical biochemical assays and genetic approaches alongside emerging solutions, including high-throughput screening, cell-free systems, microbial hosts, and plant-based platforms. We also highlight synthetic biology tools such as CRISPR/Cas9 genome editing and base editing, which accelerate functional annotation and enzyme engineering. Integrative approaches that combine modular expression systems, artificial intelligence (AI) protein models, and lab automation have the potential to efficiently design plant cell walls for improved nutrition and sustainable bioproducts in a circular bioeconomy.",
       "authors": "Edwards M, Qiande M, Gomez Vargas AD, Jacobson T, Spicer RL, Lin A, Xie WJ, Voiniciuc C",
       "journal": "Journal of experimental botany",
       "doi": "10.1093/jxb/erag227",
@@ -1462,16 +1490,24 @@
       "publishedAt": "2026-12-16",
       "discoveredAt": "2026-12-17T08:24:49.741Z",
       "topics": [
-        "synthetic"
+        "synthetic",
+        "bioai"
       ],
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "42135035",
+        "doi": "10.1093/jxb/erag227",
+        "sourceFingerprint": "f01e4768-1344",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.20944/preprints202612.1669.v1",
@@ -2185,7 +2221,7 @@
     {
       "id": "doi:10.1002/bit.70466",
       "title": "Genome-Scale Metabolic Models Identify Metabolic Bottlenecks in Production of Recombinant Proteins by Komagataella phaffii.",
-      "abstract": "",
+      "abstract": "Recombinant proteins for vaccines, biotherapies, food supplements, and industrial enzymes are growing in demand, motivating novel strategies to increase their production by cellular hosts. Here, we demonstrate the use of Genome Scale Metabolic Models (GEMs) to develop a systems-level understanding of how producing large quantities of recombinant protein impacts cellular metabolism. We designed GEMs to model the production of human serum albumin (HSA), a variable domain on a heavy chain (VHH), a SARS-Cov2 Receptor Binding Domain (RBD) vaccine candidate, and an immunoglobulin G (IgG1) monoclonal antibody in K. phaffii. We confirmed the accuracy of the predictions under multiple metabolic perturbations (R = 0.38-0.79), with accuracy inversely related to protein size and post-translational modification burden. Using the FSEOF algorithm, analysis of transcription factor networks, and a custom nutrient-cost pipeline, we identified 140 unique genetic modifications that improved production across all four proteins by up to 4.5-fold. Modifications targeting availability of amino acid and generation of energy consistently improved production across tested proteins. Additionally, in three of the four proteins, we observed a negative correlation between growth and protein/biomass ratio, suggesting cells can be engineered to redirect resources from growth towards production of protein. Analysis of protein-specific responses revealed distinct nutrient bottlenecks: production of IgG1 was limited by availability of phosphorus, likely due to ATP-intensive translation and post-translational modifications; production of VHH was limited by sulfur, driven by the high frequency of translation initiation required for this smaller protein. These results identify both universal and protein-specific metabolic bottlenecks and establish a reusable, GEM-based platform for the rational design of high-production K. phaffii strains.",
       "authors": "Acharya R, Cha E, Atufa A, Wang E, Narayanan H, Sunday BC, Love JC",
       "journal": "Biotechnology and bioengineering",
       "doi": "10.1002/bit.70466",
@@ -2203,10 +2239,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43194298",
+        "doi": "10.1002/bit.70466",
+        "sourceFingerprint": "e8ae2df4-2058",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.64898/2026.12.13.773200",
@@ -4409,7 +4452,7 @@
     {
       "id": "doi:10.1177/09636625261491170",
       "title": "In search of nuance: Appraising news media tone and (de)polarisation across 30 years of genetic modification reporting in New Zealand.",
-      "abstract": "",
+      "abstract": "Depolarisation of public discourse around genetic modification (GM) is important, given rapid technological advances at a time of growing science polarisation, distrust in institutions, and - in New Zealand (NZ) - significant regulatory changes. Considerable attention has been given to how news media may amplify polarisation around GM. In this paper, we additionally call attention to its potential depolarising role. We examined 869 news media texts in NZ from 1995 to 2025. Over this period, polarising tendencies included a prevalence of for-or-against framing and explicit descriptions of GM as contentious. There was a relatively even split between pieces with a pro- or anti-GM tone in early reporting, but a skew towards pro-GM perspectives in recent years. We explore in depth the notable, although rare, practices where news media captured nuance and complexity on GM: characterising perspectives on GM as mixed; recognising the significance of different contexts of GM; acknowledging uncertainty; and dialoguing with opponents' views.",
       "authors": "Palmer A, Nissen S, Cretney R, Bülow F, Black A",
       "journal": "Public understanding of science (Bristol, England)",
       "doi": "10.1177/09636625261491170",
@@ -4427,10 +4470,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43179162",
+        "doi": "10.1177/09636625261491170",
+        "sourceFingerprint": "3868cb02-1181",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1007/s00449-026-03466-9",
@@ -4676,7 +4726,7 @@
     {
       "id": "doi:10.1080/20002297.2026.2774541",
       "title": "Oral microbiome-based therapeutics: clinical evidence, translational barriers, and potential systemic implications.",
-      "abstract": "",
+      "abstract": "Background The oral microbiome maintains mucosal, dental and periodontal health; its disturbance contributes to caries, periodontal and peri-implant diseases, halitosis, endodontic infection and some mucosal disorders, and has also been associated with systemic inflammatory and metabolic conditions, although causality remains uncertain. Objective To examine probiotics, postbiotics, prebiotics, synbiotics, bacteriophages and lysins, predatory bacteria, oral microbiota transplantation (OMT), and engineered live biotherapeutics. Design A structured narrative review with systematic literature identification and evidence mapping. Results Probiotics have the strongest human evidence, mainly as short-term adjuncts to nonsurgical periodontal therapy and, with greater uncertainty, in selected pediatric caries-prevention settings. Evidence for postbiotics, prebiotics and synbiotics is limited by product heterogeneity, short follow-up and surrogate outcomes. Oral phage therapy shows consistent preclinical activity, especially against Enterococcus faecalis biofilms, but no completed human therapeutic trial was identified. Predatory bacteria and OMT remain experimental. Engineered local-delivery platforms such as AG013 have reached human clinical evaluation without established efficacy, whereas ecological-replacement and CRISPR-based approaches remain predominantly preclinical. Conclusions Translation requires indication-specific trials, standardized products, effective local delivery, durable outcomes, genome-level safety assessment, manufacturing control and clear regulatory pathways. Whether oral microbiome modification improves systemic outcomes remains to be established; direct human evidence is limited, and trials must distinguish microbiome-specific effects from benefits mediated by conventional oral treatment.",
       "authors": "Ismail H, Al-Daoud F, Mushtaq G",
       "journal": "Journal of oral microbiology",
       "doi": "10.1080/20002297.2026.2774541",
@@ -4694,10 +4744,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43195956",
+        "doi": "10.1080/20002297.2026.2774541",
+        "sourceFingerprint": "f165bada-1952",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.3724/abbs.2026204",
@@ -5209,7 +5266,7 @@
     {
       "id": "doi:10.1128/mra.00885-26",
       "title": "Targeted and untargeted metabolomics with absolute quantification of intracellular metabolites in the hyperthermophilic archaeon Pyrococcus furiosus during 2,3-butanediol production.",
-      "abstract": "",
+      "abstract": "We report targeted and untargeted intracellular metabolomics data sets for the hyperthermophilic archaeon Pyrococcus furiosus , comparing a parent strain and a 2,3-butanediol-producing engineered strain. Absolute intracellular concentrations were evaluated for 21 metabolites using external calibration curves, providing quantitative metabolic insights into this unique archaeon.",
       "authors": "Vailionis JL, O'Quinn HC, Holandez-Lopez KS, Faltane M, Tanwee TNN, Ford KC, Poole FL, Louie KB, Bowen BP, Kelly RM, Adams MWW, Zhang Y",
       "journal": "Microbiology resource announcements",
       "doi": "10.1128/mra.00885-26",
@@ -5227,10 +5284,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43164456",
+        "doi": "10.1128/mra.00885-26",
+        "sourceFingerprint": "1f6834da-562",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1016/j.biortech.2026.136470",
@@ -5314,7 +5378,7 @@
     {
       "id": "doi:10.1093/jimb/kuag035",
       "title": "Engineering biosynthetic gene cluster-associated regulators, transporters, and precursor supply for enhanced spectinabilin production.",
-      "abstract": "",
+      "abstract": "Spectinabilin is a nitroaryl-substituted polyketide with antitumor, antiviral, and nematicidal activities; however, its low natural yield has limited further development. Here, we genetically evaluated two predicted regulators (spnD and spnR2) and three putative transporter-related genes (spnM, spnT2, and spnT3) associated with the spectinabilin biosynthetic gene cluster in Streptomyces spectabilis KCTC9218T. Deletion and overexpression of spnR2, spnT2, and spnT3 produced comparatively minor changes in spectinabilin production. By contrast, deletion of spnD abolished production, whereas its overexpression increased the titer to approximately 1.5 times that of the wild-type strain and elevated transcript levels of core biosynthetic genes, identifying SpnD as a positive pathway-specific regulator of spectinabilin biosynthesis. Deletion of spnM, encoding a putative major facilitator superfamily transporter, approximately tripled total production, shifted product accumulation toward the mycelial fraction, and elevated core biosynthetic gene transcription. These findings suggest that SpnM negatively affects net production and is linked to biosynthetic gene cluster transcription through a currently unknown mechanism. To further improve production, four heterologous precursor supply strategies were evaluated in the spnM-deleted strain: expression of matB, mcm, pccAB, or bkdA1B1C1, which affect CoA activation of malonate and methylmalonate, succinyl-CoA/methylmalonyl-CoA interconversion, propionyl-CoA carboxylation, and branched-chain acyl-CoA formation, respectively. Among these, matB overexpression was the most effective, and the resulting strain reached a maximum spectinabilin titer of 253.8 mg/L, 5.3 times the wild-type strain titer. Together, these results provide insights into the regulatory and transport-related functions associated with spectinabilin biosynthesis and demonstrate that combining transporter engineering with precursor supply engineering can substantially improve spectinabilin production in S. spectabilis.",
       "authors": "Kim JM, Yi JS, Kim JH, Ban YH, Yoon YJ",
       "journal": "Journal of industrial microbiology & biotechnology",
       "doi": "10.1093/jimb/kuag035",
@@ -5333,10 +5397,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43158525",
+        "doi": "10.1093/jimb/kuag035",
+        "sourceFingerprint": "91d65638-2189",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1016/j.copbio.2026.103599",
@@ -5394,7 +5465,7 @@
     {
       "id": "doi:10.1021/acsabm.6c02116",
       "title": "Formate-Driven Biomineralized Nano-CaCO3 for Toughened Polyhydroxyalkanoate Biocomposites.",
-      "abstract": "",
+      "abstract": "Conventional calcium carbonate (CaCO3) precipitation often involves energy-intensive processes, whereas ureolysis-based microbial precipitation generates ammonium/ammonia by-products. Here, a urea-free, formate-driven route using Vibrio diabolicus LHF01 was coupled to polyhydroxyalkanoate (PHA) composite fabrication. A two-stage cell-free process produced 12.79 g/L CaCO3 at 94.65% calcium conversion; higher substrate loading increased the titer to 31.82 g/L, accompanied by a decrease in apparent formate-to-CaCO3 conversion. Organic-additive regulation yielded CaCO3 particles with apparent dimensions of approximately 100-150 nm. Following surface treatment with hexadecyltriethoxysilane, the biomineralized nano-CaCO3 was incorporated into poly(3-hydroxybutyrate) (PHB) and poly(3-hydroxybutyrate-co-4-hydroxybutyrate) (P34HB). At 10 wt % filler loading, P34HB elongation at break increased from 223 to 319%, whereas higher loadings reduced ductility. These findings provide a basis for integrating urea-free biomineralization with the development of mechanically tunable biodegradable PHA composites.",
       "authors": "Huo K, Lian G, He Y, Cao H, Li ZJ",
       "journal": "ACS applied bio materials",
       "doi": "10.1021/acsabm.6c02116",
@@ -5412,10 +5483,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43158716",
+        "doi": "10.1021/acsabm.6c02116",
+        "sourceFingerprint": "1a822e1-1199",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1016/j.envres.2026.126396",
@@ -5582,7 +5660,7 @@
     {
       "id": "doi:10.1002/anie.4346892",
       "title": "Reticular-Engineering-Guided Electron Relay Within Hydrogen-Bonded Organic Frameworks for Photoenzymatic Catalysis With Cofactor Recycling.",
-      "abstract": "",
+      "abstract": "Hydrogen-bonded organic frameworks (HOFs), featuring biocompatible supramolecular assembly, represent advantageous platforms for constructing integrated photoenzymatic catalytic systems. However, their inefficient regulation of charge transport severely limits solar-to-chemical energy conversion. To overcome this, we engineer an electron-relay pathway along the HOF topology to accelerate electron transfer, thus enabling efficient photocatalytic cofactor regeneration and subsequent enzymatic reduction. Three organic building blocks performing light-harvesting, electronic-coupling, and single-atom redox functions, respectively, are organized within a single crystalline HOF unit, establishing a tightly coupled, sequential charge-transfer cascade at the molecular scale, reminiscent of that in natural photosystem I. The resulting PM3-HOF-Rh exhibits outstanding activity for regenerating bioactive nicotinamide cofactors (NAD(P)H), achieving a turnover frequency of 464.7 h -1 and an apparent quantum efficiency (AQE) of 25%, outperforming most previously reported photocatalysts. Furthermore, PM3-HOF-Rh enables in situ encapsulation of NADH- and NADPH-dependent enzymes with full activity recovery. Under visible-light irradiation, the two integrated photoenzymatic systems reduce CO 2 to formic acid and 4-nitrophenol to 4-aminophenol at rates of 2.71 and 43.3 mmol g -1 h -1 , respectively, while retaining up to 80% of their initial activity over 40 h of repeated uses. This work opens a new avenue for regulating electron transfer through reticular engineering in artificial photosynthesis.",
       "authors": "Liu S, Ruan J, Xu H, Li S, Chang S, Wen H, Rawal A, Deng P, Hassan NU, Wei F, Bird SA, Liang K",
       "journal": "Angewandte Chemie (International ed. in English)",
       "doi": "10.1002/anie.4346892",
@@ -5600,10 +5678,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43156941",
+        "doi": "10.1002/anie.4346892",
+        "sourceFingerprint": "f88e8ffb-1743",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1093/jimb/kuag034",
@@ -5740,7 +5825,7 @@
     {
       "id": "doi:10.1016/j.tibtech.2026.11.012",
       "title": "Electrifying biomineralization: engineering synthetic consortia for resilient, self-healing living interfaces.",
-      "abstract": "",
+      "abstract": "Metals and their alloys are foundational to modern infrastructure because of their robust mechanical, physical, and electrical properties, yet their susceptibility to corrosion compromises their performance and service life. Since conventional mitigation often relies on toxic coatings, biomineralization has emerged as a sustainable alternative. However, scaling single-strain applications reveals bottlenecks such as metabolic exhaustion and structural instability. This review examines the paradigm shift toward rationally designed synthetic microbial consortia. Engineered microbiomes use modular division of labor to precipitate protective biominerals for distinct metals, an approach increasingly explored in concert with artificial intelligence and machine learning. Integrating predictive computational design will transition the field from empirical trial-and-error to the deployment of resilient, carbon-negative living biomaterials.",
       "authors": "Dorfan Y, Flatau R, Kravchik V, Suissa-Vaknin R, Tchelet D, Daniel R, Kolodkin-Gal I",
       "journal": "Trends in biotechnology",
       "doi": "10.1016/j.tibtech.2026.11.012",
@@ -5752,16 +5837,24 @@
       "publishedAt": "2026-12-08",
       "discoveredAt": "2026-12-17T08:24:49.741Z",
       "topics": [
-        "synthetic"
+        "synthetic",
+        "bioai"
       ],
       "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43154921",
+        "doi": "10.1016/j.tibtech.2026.11.012",
+        "sourceFingerprint": "cb7cd84-1054",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1007/s00203-026-05311-9",
@@ -5818,7 +5911,7 @@
     {
       "id": "doi:10.1016/j.biotechadv.2026.109129",
       "title": "Formate as a programmable carbon-electron currency: Production, assimilation, and route selection for the formate biorefinery.",
-      "abstract": "",
+      "abstract": "Formate is emerging not simply as a C1 feedstock but as a programmable carbon-electron currency linking electrochemical, biocatalytic, and hybrid CO₂-reduction processes with biological manufacturing. Cells can deploy formate either as assimilable carbon or as a sacrificial reductant, with the optimal partition determined by the ATP and redox demands of the target product. Because formate carbon is relatively oxidized, cells using formate as both a carbon source and an energy source must oxidize part of it to CO₂ to reduce and assimilate the remainder. Thus, formate uptake alone is an incomplete performance metric, and achievable formate-carbon retention depends strongly on product redox chemistry. This review integrates formate-production technologies, enzymatic interconversion systems, and biological assimilation pathways within a route-selection framework grounded in thermodynamic, kinetic, and techno-economic considerations. We compare electrochemical, biocatalytic, and hybrid formate-production routes; evaluate the Calvin-Benson-Bassham cycle, serine cycle, Wood-Ljungdahl pathway, and reductive glycine pathway; and assess engineered formate utilization across multiple chassis organisms, including synthetic formatotrophy where demonstrated. The analysis reveals context-dependent trade-offs in energy demand, carbon conversion, growth performance, oxygen compatibility, product class, and chassis tractability. Key bottlenecks include formate toxicity, cofactor imbalance, enzyme O₂ sensitivity, feed compatibility, and regulatory constraints, while emerging solutions include AI-assisted enzyme engineering and electro-bio process integration. Quantitative performance indicators and illustrative industrial milestones are proposed to guide route selection and development of formate-based biorefineries.",
       "authors": "Tiwari R, Sathesh-Prabu C, Kim YH, Lee SK",
       "journal": "Biotechnology advances",
       "doi": "10.1016/j.biotechadv.2026.109129",
@@ -5830,16 +5923,24 @@
       "publishedAt": "2026-12-08",
       "discoveredAt": "2026-12-17T08:24:49.741Z",
       "topics": [
-        "microbial"
+        "microbial",
+        "bioai"
       ],
       "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43154439",
+        "doi": "10.1016/j.biotechadv.2026.109129",
+        "sourceFingerprint": "217431a4-1956",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1007/s10142-026-02156-9",
@@ -6020,7 +6121,7 @@
     {
       "id": "doi:10.1016/j.biortech.2026.136442",
       "title": "Pathway engineering coupled with transcriptome-guided rational modification of Fusarium fujikuroi for high-yield production of gibberellin GA4 + 7.",
-      "abstract": "",
+      "abstract": "Gibberellin 4 and 7 mixtures (GA4 + 7) are essential plant hormones widely used in agriculture for their milder effects and versatile physiological roles compared to GA3. However, the low yield of GA4 + 7 in Fusarium fujikuroi, attributed to multiple metabolic steps and unclear bottlenecks, hindered its widespread application. In this study, a strategy combining pathway engineering with transcriptome-guided rational modification was employed in F. fujikuroi for high-yield production of GA4 + 7. First, the p450-3 gene was deleted to block the conversion of GA4/GA7 to GA1/GA3 and established an initial GA4 + 7 producing chassis. To drive more carbon flux toward GA4 + 7 biosynthesis, we identified and overexpressed the rate-limiting enzymes and enhanced the gibberellin specific biosynthetic pathway. Meanwhile, AcCoA supply was optimized by adding 7.5 g/L colza oil as an auxiliary carbon source, which increased GA4 + 7 production to 2.85 g/L. Transcriptomic analysis of the engineered strain H15 revealed that fatty acid metabolism reprogrammed global carbon flux, thereby guiding the systematic rational enhancement of the β-oxidation pathway. The ultimate strain H37 produced 3.51 g/L GA4 + 7 in a 5-L bioreactor, which represents the highest titer reported to date. This work established an efficient cell factory for GA4 + 7 production and provided a generalizable paradigm for the synthesis of complex terpenoid natural products.",
       "authors": "Huang L, Gao J, Huang L, Xue M, Zhou J, Zhang B, Liu Z, Zheng Y",
       "journal": "Bioresource technology",
       "doi": "10.1016/j.biortech.2026.136442",
@@ -6038,10 +6139,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43154343",
+        "doi": "10.1016/j.biortech.2026.136442",
+        "sourceFingerprint": "7ec3cca9-1592",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1021/acs.jafc.6c13551",
@@ -6168,7 +6276,7 @@
     {
       "id": "doi:10.1080/15592324.2026.2772215",
       "title": "Decoding the rice root under drought: integrating spatial multi-omics, AI-driven root phenomics and precision genome editing for climate-resilient breeding.",
-      "abstract": "",
+      "abstract": "Drought is one of the most limiting factors to rice ( Oryza sativa L.) productivity and yield stability. Root-mediated water uptake and utilization is an important opportunity for drought-resistant rice cultivars. Rice root responses to water limitation are complex and depend on genotype, developmental stage, drought intensity, soil properties, and drought timing, making it difficult to translate the understanding of root biology into breeding outcomes. Functional genomics, single-cell and spatial multi-omics, high-throughput phenomics, and Artificial Intelligence (AI) are complementary approaches that can be used to investigate drought adaptation at the molecular, cellular, architectural, and environmental levels. This review critically evaluates the genetic, anatomical, physiological, and regulatory mechanisms of drought-responsive root architecture, water transport, and root-shoot signaling, and the role of quantitative trait locus mapping, genome-wide association studies, transcriptomics, epigenomics, and regulatory-network analysis in identifying candidate drought-response determinants. A particular focus is placed on single-cell and spatial multi-omics to address cell-type- and tissue-level responses that are hard to discern with traditional bulk profiling approaches. We also assess the use of AI tools, such as root phenomics, computer vision, machine learning, explainable AI, and genotype-environment-phenotype modeling for root-trait characterization and drought-performance prediction. These approaches can complement and enhance prioritization of candidate genes and rational selection of targets for CRISPR/Cas-mediated gene editing, promoter engineering, base editing, and prime editing. New methods, such as graph-based regulatory modeling, multimodal AI, and digital root twins, have been developed for root-ideotype prediction, but need to be further tested in rice drought-breeding programs. To translate these advances into crop improvement, we suggest a Root-to-Genome Design Framework that combines the use of root phenotyping, AI-assisted prediction, ideotype design, precision genome editing, and multi-environment field validation. This framework offers a conceptual approach to shift from description of genes and traits to more predictive and mechanistically based root improvement, ultimately leading to improved water acquisition, resource-use efficiency, and yield stability under varying water regimes.",
       "authors": "Mani M, Subramanian P",
       "journal": "Plant signaling & behavior",
       "doi": "10.1080/15592324.2026.2772215",
@@ -6186,15 +6294,22 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43147690",
+        "doi": "10.1080/15592324.2026.2772215",
+        "sourceFingerprint": "808368cc-2610",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1021/acssynbio.6c00351",
       "title": "Development of Novel Artificial Promoters in Saccharomyces Cerevisiae and Their Application in 7-Dehydrocholesterol Production.",
-      "abstract": "",
+      "abstract": "This study aimed to design a series of novel promoters for extending the strength range of traditional promoters and establishing a more continuous promoter strength gradient to meet the precise regulation requirements of complex metabolic pathways in biosynthesis. We first modified the GAL1 promoter, one of the strongest promoters in Saccharomyces cerevisiae. We fused the N-terminal DNA-binding domain of LexA with transcription factors such as RNA polymerase subunits. LexA-binding DNA sequences were inserted upstream of the TATA box of the GAL1 promoter. This fusion strategy enabled the recruitment of various transcription initiation complexes and other transcriptional regulatory factors, thereby altering the strength of the GAL1 promoter. A scaffold protein composed of tandem receptor domains was introduced to simultaneously recruit multiple transcription factors. Its N-terminus was fused to the DNA-binding domain of LexA and targeted to lexA-inserted promoters. The ligands of receptor proteins were fused to transcription factors, which were recruited to the promoter via the scaffold. The synergistic regulatory effects among various transcription factors were then harnessed to regulate promoter strength. Ultimately, the strength of the artificial promoters was altered to varying degrees. The strongest promoters achieved a maximum fluorescence intensity of 2.51 times that of the GAL1 promoter for red fluorescent protein expression and increased the maximum 7-dehydrocholesterol yield to 2.29 times the pGAL1 level during 24-dehydrocholesterol reductase expression.",
       "authors": "Guo X, Zhang H, Hu N, Rui S, Li W",
       "journal": "ACS synthetic biology",
       "doi": "10.1021/acssynbio.6c00351",
@@ -6212,10 +6327,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43146861",
+        "doi": "10.1021/acssynbio.6c00351",
+        "sourceFingerprint": "79b1eb21-1717",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.64898/2026.12.03.771130",
@@ -10357,7 +10479,7 @@
     {
       "id": "doi:10.1007/s10616-026-01131-3",
       "title": "Paraptosis-related gene UQCRC1 downregulation in clear cell renal cell carcinoma: an integrated machine learning, multi-omics and single-cell study.",
-      "abstract": "",
+      "abstract": "Clear cell renal cell carcinoma (ccRCC) is the most common subtype of renal cell carcinoma and is characterized by pronounced intratumoral heterogeneity and limited efficacy of apoptosis-targeted therapies. Paraptosis-like cell death, a caspase-independent death modality linked to endoplasmic reticulum and mitochondrial stress, may provide new insights into ccRCC biology. However, the functional significance of paraptosis-related genes, particularly UQCRC1, in ccRCC remains unclear. This study aimed to identify paraptosis-related diagnostic biomarkers and to characterize the biological and clinical relevance of UQCRC1 in ccRCC. Multiple public ccRCC datasets from GEO, TCGA and HPA were integrated. After batch-effect correction, differentially expressed genes (DEGs) were intersected with 65 paraptosis-related genes. Twelve machine-learning algorithms with 113 combinations were used to construct and validate a diagnostic model in training, test and external validation datasets. Model performance was assessed by ROC, calibration curves, decision curve analysis and SHAP interpretability. UQCRC1 expression, clinical correlation and survival were analyzed using TCGA, UALCAN, GEPIA2 and HPA. Immune infiltration and tumor microenvironment were evaluated by CIBERSORT, ESTIMATE and immune checkpoint analyses. GSEA, single-cell trajectory analysis, in silico gene knockout perturbation and spatial transcriptomics were further performed. The integrated dataset contained 99 ccRCC and 99 normal renal samples, and 20 overlapping paraptosis-related DEGs were identified. Random forest yielded the optimal four-gene diagnostic model (PDCD6IP, MAPK1, PEBP1 and UQCRC1), with AUCs above 0.9 in training, test and external validation sets. UQCRC1 showed the best single-gene diagnostic performance (AUC = 0.978) and was consistently downregulated in ccRCC at mRNA and protein levels. Low UQCRC1 expression was associated with adverse clinicopathological features and shorter survival. Low-UQCRC1 tumors exhibited altered immune infiltration, tumor microenvironment scores and immune checkpoint profiles. GSEA linked low UQCRC1 expression to chemokine, cytokine-receptor and JAK/STAT signaling. Single-cell and spatial analyses showed low UQCRC1 expression in hypoxic tumor cells and marked spatial heterogeneity in tumor parenchymal niches adjacent to myeloid and T cells. In silico gene knockout perturbation and correlation analyses suggested an AMPK-IL-6-JAK-STAT axis as a candidate UQCRC1-related pathway. UQCRC1 is consistently downregulated in ccRCC and is associated with adverse clinical features, poor survival and immune microenvironment remodeling. It may serve as a candidate tumor suppressor, diagnostic biomarker and prognostic indicator, potentially acting through metabolic-immune and AMPK-IL-6-JAK-STAT-related mechanisms. These findings are mainly bioinformatics-based and require further cellular, in vivo and mechanistic experimental validation.",
       "authors": "Hu G, Mo J, Gong Y, Lan X, Ge B",
       "journal": "Cytotechnology",
       "doi": "10.1007/s10616-026-01131-3",
@@ -10375,10 +10497,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43106868",
+        "doi": "10.1007/s10616-026-01131-3",
+        "sourceFingerprint": "8befb991-3120",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1038/s41568-026-00994-0",
@@ -10827,7 +10956,7 @@
     {
       "id": "doi:10.1007/s44164-026-00164-4",
       "title": "Engineering human biology In vitro: a comparative assessment of biodesign, manufacturing and validation strategies for next-generation non-animal models and new approach methodologies.",
-      "abstract": "",
+      "abstract": "Animal models have long underpinned pre-clinical biomedical research, but ethical concerns, cost, species differences and frequent discordance between animal and clinical outcomes have driven the search for human-relevant alternatives. Non-animal models, which overlap with but are not synonymous with New Approach Methodologies (NAMs; a regulatory term whose definition is still evolving), now include 3D spheroids and organoids, organ-on-chip systems, 3D bioprinted tissues, the in ovo chorioallantoic membrane (CAM) model and AI-enabled in silico tools. Rather than describing each technology in isolation, this review compares them on cost, throughput, biological complexity, reproducibility, regulatory qualification status, manufacturing maturity and potential for adoption, and benchmarks them against animal models where concordance data exist. It treats engineering as a central topic, examining biomaterial reproducibility, automation, GMP-adjacent production and quality control as the factors that currently limit clinical and industrial translation. Only a few platforms tested against well-defined endpoints, such as the Liver-Chip for drug-induced liver injury and reconstructed human epidermis for skin irritation, have shown quantitative parity with, or superiority to, animal benchmarks; most organoid, spheroid and multi-organ systems remain limited by variability, incomplete vascularisation and a lack of prospective, blinded validation. Regulators and standards bodies in the European Union, the USA, the UK, China, India and elsewhere are increasingly enabling NAMs, yet limited validation, lack of standards and institutional inertia persist. We outline mitigation strategies, including defined matrices, automation, staged multi-laboratory validation and tiered testing in which NAMs complement animal studies, and discuss opportunities for future adoption.",
       "authors": "Ganapathisankarakrishnan A, Murali SK, Shaji D, Sethuraman S, Oliveira JM, Sundaramurthi D, Kalaskar DM",
       "journal": "In vitro models",
       "doi": "10.1007/s44164-026-00164-4",
@@ -10845,10 +10974,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43105020",
+        "doi": "10.1007/s44164-026-00164-4",
+        "sourceFingerprint": "dc28c732-2067",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1080/07388551.2026.2756945",
@@ -13066,7 +13202,7 @@
     {
       "id": "doi:10.1021/acsomega.6c09044",
       "title": "X‑MAS: A Web-Based Computational Tool for the Efficient Mass Spectrometric Analysis of Peptides Synthesized In Vitro.",
-      "abstract": "",
+      "abstract": "Reconstituted cell-free systems (rCFSs) enable rapid synthesis of short peptides and site-specific incorporation of noncanonical amino acids (ncAAs) under precisely controlled conditions, thereby expanding the genetic code beyond the 20 proteinogenic amino acids. Matrix-assisted laser desorption/ionization (MALDI) mass spectrometry is widely used to analyze rCFS products because it captures diverse biosynthetic species within a single spectrum. However, because the ribosome evolved to translate only canonical L -α-amino acids, ncAA incorporation is often inefficient, producing undesired peptides and complex MALDI spectra with unexpected peaks arising from non-AUG initiation, misincorporation, and ribosome stalling or skipping. To address these challenges, we developed X-MAS (eXpanded-code Mass Analysis System), a web-based computational tool for systematic interpretation of MALDI spectra from rCFS reactions. X-MAS integrates two core functions: sequence-to-mass analysis, which calculates theoretical peptide masses from user-defined ncAA structures and genetic-code assignments, and mass-to-sequence analysis, which identifies candidate peptide sequences corresponding to observed mass peaks while accounting for common ribosome-mediated translational errors. By directly linking biochemical design parameters to spectral interpretation, X-MAS enables rapid and accurate analysis of complex MALDI data, advancing applications in cell-free translation, peptide drug discovery, and synthetic biology.",
       "authors": "Lee K, Kwon G, Park H, Lee J, Kim D, Kim H, Jeon H, Lee J",
       "journal": "ACS omega",
       "doi": "10.1021/acsomega.6c09044",
@@ -13084,10 +13220,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43169845",
+        "doi": "10.1021/acsomega.6c09044",
+        "sourceFingerprint": "5daea575-1631",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1002/advs.78798",
@@ -13572,7 +13715,7 @@
     {
       "id": "doi:10.1016/j.ejphar.2026.179598",
       "title": "Small molecule-protein target validation strategies from biophysical binding analysis to AI-assisted mechanistic discovery.",
-      "abstract": "",
+      "abstract": "The rapid development of phenotypic screening, omics technologies, and artificial intelligence (AI)-driven drug discovery has accelerated the identification of bioactive small molecules and potential therapeutic targets. However, establishing reliable relationships between small molecules and their functional protein targets remains a major challenge in modern drug discovery. Precise characterization of small molecule-protein interactions is essential for elucidating mechanisms of action, optimizing lead compounds, improving target selectivity, and minimizing off-target effects. Nevertheless, phenotypic responses or individual binding assays alone are often insufficient to confirm bona fide pharmacological targets and define their functional consequences. This review summarizes current strategies for small molecule-protein target validation, including quantitative biophysical binding analysis, cellular target engagement assessment, stability- and affinity-based target identification, chemical proteomics, and structural characterization of ligand binding sites and key residues. We discuss how complementary approaches, such as surface plasmon resonance, biolayer interferometry, isothermal titration calorimetry, microscale thermophoresis, nuclear magnetic resonance, cellular thermal shift assay, and proteome-based technologies, provide distinct layers of evidence for defining molecular recognition, intracellular target engagement, and functional regulation. In addition, emerging applications of AI-assisted approaches in protein structure prediction, binding pocket identification, virtual screening, affinity prediction, and rational compound optimization are highlighted. We propose that reliable mechanism of action elucidation requires an integrated evidence framework combining computational prediction, biochemical validation, cellular evaluation, structural analysis, mutational studies, and functional confirmation. Such multidisciplinary strategies will strengthen target validation, reduce mechanistic uncertainty, facilitate rational drug optimization, and accelerate the development of safer and more effective therapeutics.",
       "authors": "Zhang Y, Chen X, Hao X, Ye J",
       "journal": "European journal of pharmacology",
       "doi": "10.1016/j.ejphar.2026.179598",
@@ -13590,10 +13733,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43064277",
+        "doi": "10.1016/j.ejphar.2026.179598",
+        "sourceFingerprint": "b9272aca-2282",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.21203/rs.3.rs-11374334/v1",
@@ -13718,7 +13868,7 @@
     {
       "id": "doi:10.1016/j.neunet.2026.109941",
       "title": "AdaFGNN: An adaptive filtering graph neural network for protein-protein interaction site prediction.",
-      "abstract": "",
+      "abstract": "Accurate identification of protein-protein interaction (PPI) sites is essential for understanding molecular mechanisms and reconstructing cellular interaction networks. Structure-based graph neural networks (GNNs) have become powerful tools for this task by modeling proteins as residue-level graphs. However, from a graph signal processing perspective, conventional graph convolutional operators mainly act as low-pass filters, preserving global structural smoothness while suppressing mid- and high-frequency signals that may encode localized interfacial variations. To address this limitation, we propose the Adaptive Filtering Graph Neural Network (AdaFGNN), a full-spectrum graph filtering framework for residue-level PPI-site prediction. AdaFGNN constructs low-pass, mid-pass, and high-pass graph filters based on the graph Laplacian and applies them at multiple filtering orders to extract multi-band and multi-order residue representations. These raw and filtered features are further transformed into frequency-aware spectral tokens through band-specific normalization, shared projection, and learnable band and filtering-order embeddings. A Transformer encoder models cross-band and cross-order dependencies among the spectral tokens, and a gated attention pooling module adaptively aggregates them into residue-specific representations. To handle severe class imbalance and enhance boundary discrimination, AdaFGNN is optimized with a class-balanced binary objective and a boundary-aware four-class auxiliary task. Extensive experiments on multiple benchmark datasets demonstrate that AdaFGNN consistently outperforms competitive baseline methods, validating the effectiveness of adaptive full-spectrum graph filtering for PPI-site prediction.",
       "authors": "Zhang Q, Si M, Wang X, Lu X, Wang H, Zhang L",
       "journal": "Neural networks : the official journal of the International Neural Network Society",
       "doi": "10.1016/j.neunet.2026.109941",
@@ -13736,15 +13886,22 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43063581",
+        "doi": "10.1016/j.neunet.2026.109941",
+        "sourceFingerprint": "bd417253-1855",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.1128/aem.01751-26",
       "title": "Comparative transcriptomics reveals the electrosynthesis mechanisms of Sporomusa ovata under different reduction potentials.",
-      "abstract": "",
+      "abstract": "Understanding the metabolic mechanism of Sporomusa ovata is crucial for the practical applications of microbial electrosynthesis systems (MESs), a promising technology to sequester CO 2 . This study aims to investigate the electrosynthesis mechanisms of S. ovata under different cathodic potentials using comparative transcriptomics. As the cathodic potential became more negative from -0.4 to -0.7 V (vs standard hydrogen electrode [SHE]), acetate synthesis in MESs increased from 0.59 ± 0.05 to 6.03 ± 0.23 mM, while electron recovery efficiency decreased from 117.7 ± 6.8% to 52.5 ± 2.4%. Transcriptional analysis revealed that H 2 -mediated indirect extracellular electron uptake may be the core mechanism of S. ovata at -0.7 and -0.4 V. At both potentials, S. ovata relied on ATP synthesis from membrane hydrogenase-dependent respiratory chains. Compared with -0.4 V, upregulation of hydABC at -0.7 V enhanced cytoplasmic hydrogenase-based reducing power, dominating CO 2 fixation via the Wood-Ljungdahl pathway. Compared with -0.7 V, the transcriptional activity of membrane hydrogenase ( hupSL , hydA2B2 ) and higher expression of membrane electron transport components reflected the importance of the membrane-bound respiratory chain for S. ovata survival at -0.4 V. This work provides strategies for fine-tuning MESs to optimize energy efficiency and product specificity in sustainable biomanufacturing.IMPORTANCEMicrobial electrosynthesis (MES) is a promising CO 2 sequestration technology and contributes to climate mitigation. Sporomusa ovata has been widely used as a cathode catalyst in MES research due to its extracellular respiratory capacity and two distinct H + -driven respiratory chains for chemolithoautotrophy. Understanding the electron transfer and metabolic mechanisms from cathodic potentials to S. ovata is important for the implementation of MES. This study demonstrated that cathodic potential regulated gene expression in S. ovata by driving metabolic switching involving energy conversion and electron transfer. In particular, expression of cytoplasmic and cytochrome b -containing hydrogenases was modulated under cathodic potentials of -0.7 and -0.4 V, respectively. The results broaden our understanding of microbial metabolic adaptation to diverse environments and provide valuable insights into how such adaptive processes can be manipulated for MES applications.",
       "authors": "Hu J, Gao S, Liu G, Chen B, Luo H",
       "journal": "Applied and environmental microbiology",
       "doi": "10.1128/aem.01751-26",
@@ -13762,10 +13919,17 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": null,
       "version": null,
-      "collection": "PubMed"
+      "collection": "PubMed",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43049342",
+        "doi": "10.1128/aem.01751-26",
+        "sourceFingerprint": "59927298-2525",
+        "retrievedAt": "2026-12-18T15:51:53.837Z"
+      }
     },
     {
       "id": "doi:10.64898/2026.11.10.765552",

@@ -13,6 +13,7 @@ import { createDailyRss } from './feeds.mjs';
 import { publicCollectionSource } from '../dist/collection-source.js';
 import { collectCrossrefSupplement } from './crossref-supplement.mjs';
 import { crossrefSupplementView } from '../dist/crossref-supplement.js';
+import { recoverPubmedAbstracts } from './abstract-recovery.mjs';
 
 export const PROJECT = fileURLToPath(new URL('../', import.meta.url));
 export async function readJson(file, fallback) { try { return JSON.parse(await readFile(file, 'utf8')); } catch (error) { if (error.code === 'ENOENT') return fallback; throw error; } }
@@ -90,7 +91,16 @@ export async function runPipeline({ root = PROJECT, collect = collectTopic, coll
       }
       catch { log('Crossref 补充题录未能读取，继续生成主文献库和日报。'); }
     }
-    let papers = mergePapers(previous.papers, incoming).slice(0, config.maxPapers || 500).map(p => attachEnrichment(p, catalog));
+    let papers = mergePapers(previous.papers, incoming).slice(0, config.maxPapers || 500);
+    // Wait for at least one healthy primary response. Do not turn an outage
+    // into extra traffic, or enlarge the input of an enabled model run.
+    if (collect === collectTopic && !modelEnabled && good.some(r => !r.value.fallback && r.value.papers.length)) {
+      const recovery = await recoverPubmedAbstracts(papers);
+      if (recovery.failed) log('备用题录摘要核对暂不可用，保留现有内容。');
+      else if (recovery.requested) log(`核对 PubMed 备用题录 ${recovery.requested} 条，补回原文摘要 ${recovery.recovered} 条。`);
+      papers = recovery.papers;
+    }
+    papers = papers.map(p => attachEnrichment(p, catalog));
     const publisherRecords = (await readJson(path.join(root, 'config/download-metrics.json'), { records: [] })).records;
     papers = applyPublisherMetrics(papers, publisherRecords);
     papers = await refreshPublisherMetrics(papers, { fetchMetric });

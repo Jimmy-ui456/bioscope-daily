@@ -1,6 +1,6 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.79';
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.79';
-import { compileReaderQuery } from './reader-query.js?v=0.2.79';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.80';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.80';
+import { compileReaderQuery } from './reader-query.js?v=0.2.80';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
