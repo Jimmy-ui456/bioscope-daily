@@ -2,6 +2,348 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-18",
+      "kind": "public_daily",
+      "date": "2026-12-18",
+      "windowStart": "2026-12-12",
+      "createdAt": "2026-12-18T02:20:52.412Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1007/s12602-026-11340-z",
+          "title": "Engineered Probiotics: A Novel Strategy to Combat Hand-Foot-and-Mouth Disease.",
+          "abstract": "Hand, foot, and mouth disease (HFMD) is a contagious viral infection primarily affecting young children and caused mainly by enteroviruses (EVs), including enterovirus A71 (EV-A71), coxsackievirus A16 (CV-A16), and coxsackievirus A6 (CV-A6). Infection may begin at oral and gastrointestinal mucosal surfaces, where epithelial barrier integrity and mucosal immunity play pivotal roles in restricting viral entry and replication. Barrier disruption, particularly during gut microbiota dysbiosis, may increase viral loads and dysregulate inflammation, suggesting microbiota homeostasis influences host susceptibility to HFMD. The intestinal immune system, shaped by interactions between host immune cells and commensal microbes, contributes to mucosal defense against enteroviral infections. Restoring microbial balance and reinforcing mucosal immunity are being explored as adjunctive strategies. Probiotic strains may strengthen epithelial tight junctions, modulate innate and adaptive immune responses, and regulate cytokine and antiviral mediator production. Advances in genetic engineering and synthetic biology have enabled engineered probiotics with targeted functions. These microorganisms could deliver or produce virus-specific antiviral molecules, immunomodulatory factors, or anti-inflammatory metabolites. Although findings from other viral and inflammatory models support this rationale, antiviral efficacy and protection against HFMD-associated EVs have not been directly established. Their effects on viral infection and mucosal immunity require investigation and preclinical validation. Optimizing gene-expression systems and strain adaptation to gut conditions may improve stability and efficacy. This review proposes combining engineered probiotics with vaccination to reduce HFMD severity, incidence, and disease burden. However, the effectiveness and safety of this strategy remain to be determined through experimental and clinical investigations.",
+          "authors": "Mahooti M, Hemati S, Amiri A, Pajand O, Sanami S, Tabibian SS.",
+          "journal": "Probiotics and antimicrobial proteins",
+          "doi": "10.1007/s12602-026-11340-z",
+          "pmid": "43197370",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43197370",
+          "url": "https://doi.org/10.1007/s12602-026-11340-z",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-17T08:24:49.741Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.cell.2026.11.031",
+          "title": "Complete biosynthesis of paclitaxel guided by its biosynthetic network.",
+          "abstract": "Paclitaxel is a complex terpenoid alkaloid from the Taxus genus and is widely used in medicine. Its biosynthesis network, key metabolic points, and de novo production are not yet fully understood, limiting progress in paclitaxel biosynthesis. In this study, we mapped the paclitaxel biosynthetic network, involving 32 genes across 18 pathways grouped into four modules. We identified specific steps and sequences in its biosynthesis and reconstituted over twenty enzymatic reactions in tobacco, achieving paclitaxel production comparable to that in Taxus needles. This work not only clarifies the detailed biosynthetic pathway but also demonstrates de novo paclitaxel synthesis in a heterologous system, advancing biomanufacturing prospects.",
+          "authors": "Jiang B, Sun Y, Chen L, Wang Y, Zhang Y, Liu X, Du T, Liang R, Tang J, Du R, Liu Y, Peng Y, Wang H, Pei H, Fan R, Lu R, Cheng Y, Nan F, Xie D, Yan J.",
+          "journal": "Cell",
+          "doi": "10.1016/j.cell.2026.11.031",
+          "pmid": "43198520",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43198520",
+          "url": "https://doi.org/10.1016/j.cell.2026.11.031",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-17T08:24:49.741Z",
+          "topics": [
+            "metabolic",
+            "synthetic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.tibtech.2026.11.021",
+          "title": "Plant synthetic biology risk assessment: a hybrid proposal.",
+          "abstract": "Plants with synthetic genomes and synthetic gene circuits have much to offer to agricultural and environmental sustainability. We propose a tiered, product-based risk assessment framework in which the molecular mechanism embodied in the product is a product attribute, and the technique used to install it is not a regulatory trigger.",
+          "authors": "Liu Y, Stewart CN.",
+          "journal": "Trends in biotechnology",
+          "doi": "10.1016/j.tibtech.2026.11.021",
+          "pmid": "43199298",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43199298",
+          "url": "https://doi.org/10.1016/j.tibtech.2026.11.021",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-17T08:24:49.741Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109137",
+          "title": "Unlocking selenium's potential: precision speciation analysis and the One Health framework.",
+          "abstract": "Selenium is a critical micronutrient; however, its narrow safety margin between deficiency and toxicity necessitates precise management. Importantly, the bioactivity, bioavailability, and safety of selenium are governed by its specific chemical forms (speciation), such as selenoamino acids, selenoproteins, selenopolysaccharides, and selenium nanoparticles, rather than by its total concentration. However, current research remains fragmented, lacking an integrated framework that links selenium sources, speciation, bioactivity, and applications. In this review, we evaluate the biosynthesis and distinct biological roles of these key selenium species. We critically examine state-of-the-art analytical techniques for the targeted extraction, separation, and characterisation of selenium species, highlighting current bottlenecks in standardisation, the preservation of native selenium species, and scalable industrial applications. To bridge the gap between analytical science and practical application, we propose a 'chain empowerment' framework under the 'One Health' concept. This approach interconnects plant, animal, and human health through the paradigms of 'medicine-fertiliser', 'medicine-feed', and 'medicine-food' homologies. Finally, we outline future priorities, including dynamic in situ monitoring, artificial intelligence (AI)-driven predictive models, and closed-loop agricultural practices. We also highlight the emerging role of selenium speciation in clinical diagnosis and precision medicine, discussing potential species-specific biomarkers and the need for validated clinical studies. Transitioning from 'total-concentration control' to a speciation-centric approach will enable the safe, efficient, and sustainable utilisation of selenium resources to support global health and ecological security.",
+          "authors": "Xie X, Baloch H, Zhai W, Tursun I, Gan RY, Ren M.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109137",
+          "pmid": "43198800",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43198800",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109137",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-18T02:20:53.872Z",
+          "topics": [
+            "metabolic",
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.ymben.2026.102603",
+          "title": "A CRISPR/Cas9-based approach allows efficient multiplexing in the yeast-like ascomycotic fungus Aureobasidium pullulans.",
+          "abstract": "",
+          "authors": "Dielentheis-Frenken M, Driller M, Haala F, Teucher P, Rückert-Reed C, Busche T, Blank LM, Tiso T",
+          "journal": "Metabolic engineering",
+          "doi": "10.1016/j.ymben.2026.102603",
+          "pmid": "43198764",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43198764",
+          "url": "https://doi.org/10.1016/j.ymben.2026.102603",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-17T08:24:49.741Z",
+          "topics": [
+            "microbial",
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅题录",
+          "license": null,
+          "version": null,
+          "collection": "PubMed"
+        },
+        {
+          "id": "doi:10.1021/acs.jafc.6c15654",
+          "title": "Enhanced Allantoin Production from Xylose in Escherichia coli via Rebalancing of Purine Metabolism.",
+          "abstract": "",
+          "authors": "Luo X, Zheng WX, Li YT, Zeng GJ, Zheng LJ, Guo Q, Lin X, Fan LH",
+          "journal": "Journal of agricultural and food chemistry",
+          "doi": "10.1021/acs.jafc.6c15654",
+          "pmid": "43149245",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43149245",
+          "url": "https://doi.org/10.1021/acs.jafc.6c15654",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-17T08:24:49.741Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅题录",
+          "license": null,
+          "version": null,
+          "collection": "PubMed"
+        },
+        {
+          "id": "doi:10.1007/s11306-026-02566-7",
+          "title": "Exploratory machine learning analysis of a targeted serum metabolomics panel for mild cognitive impairment.",
+          "abstract": "Introduction Alzheimer's disease (AD) is preceded by mild cognitive impairment (MCI), subdivided into early (EMCI) and late (LMCI) stages. Whether serum-derived gut microbial metabolite profiles alone provide discriminatory signals between MCI stages remains underexplored. Objectives To conduct an exploratory evaluation of whether a serum gut microbial metabolite panel distinguishes EMCI from LMCI, assess feature selection stability, and evaluate metabolite associations with clinical cognition and neurodegenerative biomarkers. Methods Baseline serum metabolomic data from 643 ADNI participants across ADNI-1, ADNI-GO, and ADNI-2 (222 EMCI, 421 LMCI) were screened for a targeted panel of 104 serum-derived gut microbial metabolites. Two-stage feature selection (Mutual Information Filter + Logistic Regression RFE) was embedded within 5-fold cross-validation repeated 10 times and identified a consensus panel of 8 metabolites. A Random Forest classifier trained on these 8 consensus metabolites was evaluated across 1,000 Monte Carlo partitions for the primary EMCI vs. LMCI comparison and secondary stage comparisons. Secondary analyses evaluated out-of-fold performance by ADNI phase and selected metabolite correlations with clinical variables. Results The 8-metabolite consensus panel demonstrated high selection stability across folds (Nogueira Selection Stability Index (ɸ) = 0.723) and achieved an out-of-fold AUROC of 0.878 (specificity = 0.805, sensitivity = 0.794). Post-hoc resampling across Monte Carlo splits yielded a mean AUROC of 0.893 ± 0.024. However, classification performance attenuated when evaluating single-protocol ADNI-2 data. Consensus metabolites showed significant FDR-adjusted correlations with ADAS-Cog13 scores and CSF p-tau181/Aβ42 ratios (q Conclusion These exploratory findings provide support that serum gut microbial metabolites are potentially predictive of baseline MCI stage severity.",
+          "authors": "Cserepy A, Chuah J, Alzheimer’s Disease Neuroimaging Initiative, Alzheimer’s Disease Metabolomics Consortium.",
+          "journal": "Metabolomics : Official journal of the Metabolomic Society",
+          "doi": "10.1007/s11306-026-02566-7",
+          "pmid": "43197323",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43197323",
+          "url": "https://doi.org/10.1007/s11306-026-02566-7",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-18T02:20:54.226Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/s44197-026-00683-z",
+          "title": "Artificial Intelligence for Integrated One Health Disease Intelligence: From Multisectoral Surveillance to Implementation.",
+          "abstract": "Emerging infectious diseases and antimicrobial resistance arise across interconnected human, animal, environmental, and food systems, yet surveillance remains fragmented. This critical narrative review examines how artificial intelligence (AI) can integrate heterogeneous multisectoral data to support One Health disease intelligence and distinguishes demonstrated applications from developmental and conceptual approaches. We evaluate AI applications in zoonotic disease surveillance, antimicrobial resistance, pathogen genomics, environmental and wastewater monitoring, and food and agricultural systems, with particular attention to fungal genomic surveillance and antifungal resistance. Across these domains, major barriers include data fragmentation, limited external and prospective validation, geographic and population bias, weak interoperability, and uncertain integration into operational decision-making. We propose an iterative data-to-action framework linking multisectoral data harmonization, AI analysis, human-validated decision support, coordinated cross-sector action, and outcome evaluation. Effective deployment will require transparent governance, human oversight, equitable data representation, and evaluation based on measurable public-health and One Health outcomes.",
+          "authors": "Sheikh TMM, Ahmed N, Khalid AR, Jiao X, Goldman GH.",
+          "journal": "Journal of epidemiology and global health",
+          "doi": "10.1007/s44197-026-00683-z",
+          "pmid": "43197104",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43197104",
+          "url": "https://doi.org/10.1007/s44197-026-00683-z",
+          "publishedAt": "2026-12-16",
+          "discoveredAt": "2026-12-18T02:20:54.227Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.14252/foodsafetyfscj.d-26-00001",
+          "title": "Integrating Artificial Intelligence and Next-Generation Exposure Assessment into Food Safety Risk Assessment: Opportunities, Limitations, and Regulatory Implications.",
+          "abstract": "Food safety risk assessment is increasingly challenged by the complexity of global food systems, emerging contaminants, and rapidly changing consumption patterns. Conventional exposure assessment and hazard characterization methods, while robust, often struggle to integrate large-scale, heterogeneous datasets generated from modern surveillance, omics technologies, and real-time monitoring systems. Recently, artificial intelligence (AI) and advanced data analytics have emerged as promising tools to enhance food safety risk assessment by improving data integration, predictive accuracy, and decision-making efficiency. This review critically examines recent advances (2022-2025) in the application of AI-driven approaches-including machine learning, deep learning, and hybrid modeling frameworks-for hazard identification, exposure assessment, and risk characterization in food safety. Particular attention is given to how AI can support probabilistic exposure assessment, early detection of foodborne hazards, and dynamic risk estimation across the food chain. We also discuss the integration of AI with next-generation data sources such as high-resolution dietary surveys, metabolomics, and real-time contamination monitoring. Importantly, this review highlights current limitations related to data quality, model transparency, reproducibility, and regulatory acceptance, which remain major barriers to practical implementation. From a regulatory science perspective, we analyze how explainable AI and standardized validation frameworks can bridge the gap between innovative analytical methods and established risk assessment paradigms used by food safety authorities. By synthesizing recent scientific evidence and regulatory considerations, this review provides a balanced evaluation of AI-enabled risk assessment as a complementary-not replacement-tool for conventional approaches. The findings are intended to support future methodological development and informed adoption of AI technologies in food safety risk assessment to better protect public health.",
+          "authors": "Sophian A.",
+          "journal": "Food safety (Tokyo, Japan)",
+          "doi": "10.14252/foodsafetyfscj.d-26-00001",
+          "pmid": "43180619",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43180619",
+          "url": "https://doi.org/10.14252/foodsafetyfscj.d-26-00001",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-18T02:20:53.871Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.xplc.2026.102259",
+          "title": "DeepASMM: a deep learning framework for quantifying motif autonomy and contextual synergy in plant cis-regulatory sequences.",
+          "abstract": "Motif mining and functional interpretation remain central challenges in the study of gene regulation. However, existing methods often fail to adequately capture the autonomous effects of motifs and their synergistic interactions with surrounding sequence contexts, thereby limiting the accuracy of motif identification. Here, we propose DeepASMM (Deep Learning Driven Autonomous and Synergic Motif Mining Framework), a motif mining framework operating on neural network-based models that quantifies both autonomous functionality and sequence context synergy of motifs through forward-propagation perturbation analysis. DeepASMM generally outperformed the five comparison methods in terms of the number of identified motifs, the number of matches to reported motifs in curated databases, and motif sequence similarity, while achieving higher database match rates than most comparison methods across different species, tissues, and prediction tasks. The motifs identified by DeepASMM were significantly enriched in core transcriptional regulatory regions and trait-associated variant loci, exhibiting tissue-specific regulatory functions. Further analysis revealed that motifs identified by DeepASMM achieve precise control of gene expression through positional distribution, dosage regulation, and spatial organization. Finally, we validated the predicted motif regulatory effects in the genes of BZR1, EIL3, and SACD1 using dual-luciferase reporter assays. Collectively, the autonomous and synergic motifs identified by DeepASMM provide reliable molecular targets for precise genome editing and trait improvement in maize, advancing the intelligent design of crops for future breeding applications.",
+          "authors": "Li J, Yuan H, Song W, Tong Z, Tao J, Wang S, Wang M, Xiao Y, Liu J.",
+          "journal": "Plant communications",
+          "doi": "10.1016/j.xplc.2026.102259",
+          "pmid": "43200604",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43200604",
+          "url": "https://doi.org/10.1016/j.xplc.2026.102259",
+          "publishedAt": "2026-12-17",
+          "discoveredAt": "2026-12-18T02:20:53.871Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1007/s12602-026-11340-z",
+            "doi:10.1016/j.cell.2026.11.031",
+            "doi:10.1016/j.tibtech.2026.11.021"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1016/j.biotechadv.2026.109137",
+            "doi:10.1016/j.ymben.2026.102603",
+            "doi:10.1021/acs.jafc.6c15654"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1007/s11306-026-02566-7",
+            "doi:10.1007/s44197-026-00683-z"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.14252/foodsafetyfscj.d-26-00001",
+            "doi:10.1016/j.xplc.2026.102259"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-18T02:21:07.349Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/50208609154"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 171,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-17",
       "kind": "public_daily",
       "date": "2026-12-17",
@@ -3738,340 +4080,6 @@
         "inputCount": 493,
         "uniqueCount": 493,
         "candidateCount": 49,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-12-04",
-      "kind": "public_daily",
-      "date": "2026-12-04",
-      "windowStart": "2026-11-28",
-      "createdAt": "2026-12-03T22:07:45.874Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1007/s00299-026-04065-4",
-          "title": "From physicochemical stress perception to adaptive signaling in plants: calcium, condensates, receptor kinases and growth-stress integration.",
-          "abstract": "Plant abiotic-stress perception relies on mechanosensitive channels, biomolecular condensation, and cell-wall receptor kinases, whose outputs are integrated, to varying degrees of certainty, by RAF-SnRK2, TOR, and DELLA hubs. Abiotic stresses such as drought, salinity, extreme temperatures, flooding, and nutrient deficiency are major constraints on crop productivity, with combined stresses estimated to reduce the potential productivity of major cereal crops by more than 50%. Recent advances in molecular genetics, structural biology, and live-cell imaging have illuminated three mechanistically distinct sensing systems: (1) mechanosensitive ion channels of the MscS-like (MSL), Mid1-complementing activity (MCA), and hyperosmolality-gated calcium-permeable channel (OSCA)/transmembrane protein 63 (TMEM63) families, of which MCA and OSCA/TMEM63 are Ca2+-permeable, that initiate or contribute to cytosolic Ca2+ transients within seconds of stress perception; (2) liquid-liquid phase separation (LLPS) of regulatory proteins, enabling reversible compartmentalization of stress-responsive machinery; and (3) cell wall-associated receptor-like kinases, particularly the FERONIA-rapid alkalinization factor (RALF) module, that integrate apoplastic cues with intracellular responses. Current evidence indicates that these systems feed into the RAF (rapidly accelerated fibrosarcoma-related)-SnRK2 (sucrose non-fermenting 1-related protein kinase 2) kinase cascade, DELLA proteins, and the TOR (target of rapamycin)-abscisic acid (ABA) regulatory axis, but whether they constitute a single, temporally coordinated signaling hierarchy or a set of partially overlapping, context-dependent modules remains unresolved; this review therefore distinguishes established mechanisms from emerging and proposed models throughout. We also examine how these pathways intersect with immune and growth-regulatory networks, identify knowledge gaps (including the molecular bridges between rapid and sustained Ca2+ signaling and the causal role of LLPS in stress sensing), and develop a mechanism-to-application framework connecting these discoveries to genomics, chemical biology, synthetic biology, and artificial-intelligence-guided strategies for engineering climate-resilient crops.",
-          "authors": "Mohamed G, Sun Y.",
-          "journal": "Plant cell reports",
-          "doi": "10.1007/s00299-026-04065-4",
-          "pmid": "43123346",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43123346",
-          "url": "https://doi.org/10.1007/s00299-026-04065-4",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.072Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1080/07388551.2026.2759142",
-          "title": "Engineering fungal cell factories for the circular bioeconomy: plastic biodegradation and biopolymer synthesis from a synthetic biology perspective.",
-          "abstract": "The dual challenges of plastic pollution and fossil resource depletion necessitate a transition towards a circular bioeconomy. Filamentous fungi represent promising cell factories due to their ability to degrade complex polymers and their efficient protein secretion machinery. This review explores their dual role in (1) producing biodegradable polyhydroxyalkanoates (PHAs), with reported yields of up to 1.5 g/L, and (2) bioremediating petrochemical plastics through hydrolytic enzymes, achieving specific activities of 62.4 U/mg against polyethylene terephthalate (PET). A central focus is the potential integration of these processes into a closed-loop system, in which enzymatic depolymerization of end-of-life plastics releases monomers, such as terephthalic acid, that can serve as carbon feedstocks for engineered fungal metabolic pathways and subsequent PHA biosynthesis. We examine how synthetic biology tools, including CRISPR-Cas editing, modular DNA assembly, and AI-driven enzyme design, can enhance fungal chassis performance, alongside morphological and bioprocess optimization. Furthermore, techno-economic analyses, life cycle assessments, and regulatory considerations are discussed to evaluate industrial feasibility. Finally, we propose a strategic 5- and 10-year research roadmap, identifying key performance targets in broth viscosity, protein secretion rates, and pH tolerance required to improve the commercial competitiveness of fungal platforms. This review highlights the potential of filamentous fungi as versatile microbial platforms for integrating plastic waste valorization with sustainable biopolymer production.",
-          "authors": "Coca-Ruiz V, Bolívar-Anillo HJ, Aleu J, Collado IG.",
-          "journal": "Critical reviews in biotechnology",
-          "doi": "10.1080/07388551.2026.2759142",
-          "pmid": "43122491",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43122491",
-          "url": "https://doi.org/10.1080/07388551.2026.2759142",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.073Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1128/msystems.00331-26",
-          "title": "Cell factories for antimicrobial peptide production: comparison of host systems and synthetic biology strategies.",
-          "abstract": "Antimicrobial peptides (AMPs) have recently gained increasing attention due to the escalating antimicrobial resistance crisis. While natural extraction and chemical synthesis face limitations in scalability, cost, and environmental sustainability, the expression of AMPs in diverse cell factories provides a flexible and cost-effective approach for AMP preparation. This review systematically compares major bacterial and eukaryotic host systems alongside emerging platforms, evaluating their respective advantages, limitations, and optimization strategies. A multidimensional comparative framework, illustrated with representative case studies, is presented to guide host selection based on AMP structural features, physicochemical properties, and intended applications. Furthermore, recent advances in bridging the gap between computational prediction and experimental validation are reviewed. The possibility of integrating expression feasibility and manufacturability constraints upstream in artificial intelligence-driven mining and design of AMPs is discussed. Meanwhile, as high-throughput expression and screening platforms continue to accelerate the functional validation process, these efforts are expected to establish a closed-loop paradigm for efficient development of AMPs.",
-          "authors": "Liu H, Shi H, Liu Y, Wang W, Yin M, Chen Y, Zhang Y.",
-          "journal": "mSystems",
-          "doi": "10.1128/msystems.00331-26",
-          "pmid": "43122795",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43122795",
-          "url": "https://doi.org/10.1128/msystems.00331-26",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.073Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.64898/2026.11.30.770293",
-          "title": "Generalizable biosensor design using multidrug regulators as versatile scaffolds",
-          "abstract": "Genetically encoded small-molecule biosensors underpin a wide range of synthetic biology applications. Their applications are limited by the time required for typical evolution campaigns and the lack of generalizability to other chemical targets. Here we characterize two bacterial multidrug regulators, RamR and MtrR, as broadly binding and evolvable biosensor scaffolds. We profiled their response to over 3,000 diverse pharmaceuticals, defining the chemical landscape accessible to each protein. Using this dataset, we benchmarked four classes of computational approaches for predicting compound response from chemical structure: structure-based co-folding, similarity in fingerprint and learned-embedding space, classical supervised learning, and a deep learning model. To map the mutational space available for engineering, we assessed over 10⁶ binding-pocket variants for each regulator and identified the substitutions that disrupt DNA binding. A single round of evolution identified biosensors that improved in sensitivity and/or selectivity for 13 chiral drug targets from RamR, and 8 steroid targets and 1 chiral drug target from MtrR. From RamR, we identified enantioselective biosensors for both enantiomers of praziquantel, bupivacaine, ketamine, and vesamicol and enantioselective sensors for only one enantiomer of citalopram, omeprazole, and tomoxetine. From MtrR, improvements were concentrated in sensitivity towards steroids, with improved variants for formestane, androstenedione, exemestane, boldione, ethinyl estradiol, 16-epiestriol, estradiol, estriol, and an enantioselective biosensor for R-Bay-K-8644. Our methods present RamR and MtrR as two complementary scaffolds for biosensor engineering and establish a route towards a broader panel of promiscuous, highly evolvable scaffolds for chemical-agnostic biosensor design.",
-          "authors": "Zhao NN, Funk J, Gazizov A, Silver PA, d'Oelsnitz S.",
-          "journal": "预印本平台",
-          "doi": "10.64898/2026.11.30.770293",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1383919",
-          "url": "https://doi.org/10.64898/2026.11.30.770293",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.072Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s10482-026-02474-9",
-          "title": "Microbial extracellular polymeric substances for dye removal from textile wastewater: bibliometric, mechanistic review and emerging strategies.",
-          "abstract": "The textile industry generates substantial volumes of dye-laden wastewater containing complex chemical mixtures, high salinity, and toxic constituents, posing environmental and public health risks. Conventional treatment methods, including coagulation, adsorption, and advanced oxidation, often involve high operational costs, secondary pollution, and sustainability limitations. Microbial extracellular polymeric substances (EPS) offer a promising alternative owing to their diverse physicochemical properties and interactions with textile dyes and other contaminants. Their polymeric composition, comprising polysaccharides, proteins, and other extracellular components, enables dye removal through adsorption, electrostatic interactions, complexation, and bioflocculation, while supporting microbial aggregation, biofilm formation, and biodegradation. This review examines the sources, composition, functional properties, and mechanisms of EPS-mediated dye removal, emphasizing their integration into biological and hybrid systems for textile wastewater treatment. A bibliometric analysis of publications from 2016 to 2026 using VOSviewer identifies research trends and emerging themes. Applications in bioreactors, granular sludge systems, membrane bioreactors, immobilized platforms, and hybrid materials are discussed, alongside challenges to practical implementation. Despite promising laboratory-scale findings, industrial translation remains constrained by compositional variability, low production yields, inconsistent extraction protocols, stability concerns, and techno-economic limitations. Emerging strategies, including metabolic engineering, agro-waste valorization, hybrid material development, and circular bioeconomy approaches, offer opportunities to enhance EPS production and functionality. Overall, EPS represent promising functional components for textile wastewater remediation; however, their industrial application requires distinguishing EPS-specific contributions from whole-cell and carrier-material effects, alongside real-effluent testing, pilot-scale validation, and life cycle assessment.",
-          "authors": "Mitra S, Pandit NK, Chauhan S, Sharma P, Meena SS.",
-          "journal": "Antonie van Leeuwenhoek",
-          "doi": "10.1007/s10482-026-02474-9",
-          "pmid": "43127117",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43127117",
-          "url": "https://doi.org/10.1007/s10482-026-02474-9",
-          "publishedAt": "2026-12-03",
-          "discoveredAt": "2026-12-03T22:08:10.080Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1186/s43897-026-00286-z",
-          "title": "Overcoming plant transformation recalcitrance: a regeneration-centered framework.",
-          "abstract": "Plant genetic transformation underpins functional genomics and precision breeding, but its application remains severely constrained by recalcitrance in many non-model plants. Certain medicinal plants and metabolite-rich taxa provide informative examples, in which complex secondary metabolism, strong wound- and pathogen-responsive defenses, and genotype-dependent regeneration can intensify a defense-regeneration trade-off under transformation-associated stress, causing transformed cells to arrest or lose regenerative competence. This review synthesizes the ongoing paradigm shift in plant transformation from empirical trial-and-error tissue culture protocols toward mechanism-informed, regeneration-enabled pipelines. We examine the mechanistic basis of the defense-regeneration trade-off and evaluate strategies that maintain, restore, or bypass regenerative competence. These include morphogenic regulators (MRs), particularly the WUSCHEL-BABY BOOM (WUS-BBM) and GROWTH-REGULATING FACTOR-GRF-INTERACTING FACTOR (GRF-GIF) modules, and emerging tissue-culture-free in planta systems (e.g., cut-dip-budding) that exploit endogenous regenerative plasticity. Hairy root transformation is further considered as a rapid, organ-specific platform for gene-function analysis, metabolic engineering, and genome editing when whole-plant recovery is unnecessary. We also assess complementary delivery routes, including biolistic, virus-mediated, and nanomaterial-enabled systems, while distinguishing transient expression, stable transformation, and heritable editing. Finally, we propose an integrated decision framework that matches the stage of recalcitrance, regenerative capacity, tissue characteristics, and desired genetic outcome with appropriate engineering strategies. By linking defense biology, developmental reprogramming, and gene delivery, this review provides a practical framework for advancing genetic engineering in recalcitrant medicinal and metabolite-rich taxa.",
-          "authors": "Long YB, Li P, Hu YH, Xu L, Chen HR, Xiang CB, Xu P.",
-          "journal": "Molecular horticulture",
-          "doi": "10.1186/s43897-026-00286-z",
-          "pmid": "43120618",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43120618",
-          "url": "https://doi.org/10.1186/s43897-026-00286-z",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-02T18:14:34.853Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.20944/preprints202612.0136.v1",
-          "title": "Structure-Guided Semi-Rational Engineering of a Taraxerol Synthase KdTAS from Kalanchoe daigremontiana for Heterologous Production of Taraxerol",
-          "abstract": "Taraxerol is a pentacyclic triterpenoid with antibacterial, anti-inflammatory, and antitumor activities. Its low abundance in plants and the limitations of extraction and chemical synthesis hinder sustainable production. In this study, a structure-guided semi-rational engineering strategy was employed to improve the performance of the taraxerol synthase KdTAS from Kalanchoe daigremontiana in engineered yeast. Structural analysis, molecular docking, and hotspot screening identified M275 near the substrate access channel as a potential engineering site. Among the variants, M275F increased taraxerol production to 61.61 mg/L, approximately 2.4 times the WT level. Relative squalene GC-MS peak areas and growth profiles did not differ significantly between WT and M275F strains. PLIP analysis indicated that M275F altered the hydrophobic interaction pattern within the substrate-binding pocket. Molecular dynamics simulations revealed reduced conformational fluctuations and a more constrained conformational state in M275F, while MM/PBSA calculations indicated a more favorable binding free energy for the M275F-2,3-oxidosqualene complex than for the wild-type complex. These findings suggest that engineering residues surrounding the substrate access channel can modulate the substrate-binding environment and improve plant oxidosqualene cyclase performance. This study provides a structure-guided framework for enhancing microbial taraxerol production and may inform engineering strategies for high-value triterpenoid biosynthesis in microbial cell factories.",
-          "authors": "Zheng J, Zhang Y, Xu Y, Pyatt IH, Zhong L.",
-          "journal": "预印本平台",
-          "doi": "10.20944/preprints202612.0136.v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1383068",
-          "url": "https://doi.org/10.20944/preprints202612.0136.v1",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.237Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1021/acs.jafc.6c07846",
-          "title": "Combinatorial Biosynthesis Reveals New Oxidative Modifications of the Lupeol Scaffold in Yeast.",
-          "abstract": "Betulinic acid (BA) derivatives have attracted considerable attention because of their broad pharmacological activities, including anti-HIV, antitumor, anti-inflammatory, and antimalarial effects. However, further development of BA is constrained by its poor aqueous solubility, limited bioavailability, and the restricted structural diversity of the lupeol/BA scaffold, whose readily accessible modifications are predominantly concentrated at C-3 and C-28. Here, we employed a yeast-based combinatorial biosynthesis approach to screen 28 plant-derived CYP450 enzymes by coexpression with the lupeol synthase GgLUS1. CYP51H10, CYP93E3, CYP88D6, and CYP716A83 catalyzed regioselective oxidation of lupeol at C-16, C-23, C-11, and C-28, respectively. GC-MS and NMR analyses identified 16β-hydroxy-lupeol, 23-hydroxy-lupeol, and 11α-hydroxy-lupeol, while metabolic engineering enabled an estimated cell-associated 11α-hydroxy-lupeol level of approximately 71.4 mg/L betulin equivalents during fed-batch cultivation. These findings expand the characterized substrate scope of triterpenoid-modifying P450s and demonstrate a yeast-based route for producing selected oxidized lupane-type triterpenoids.",
-          "authors": "Yi R, Xiong W, Jian Y, Zhang X, Chen J, Wang Q, Duan L, Yang L.",
-          "journal": "Journal of agricultural and food chemistry",
-          "doi": "10.1021/acs.jafc.6c07846",
-          "pmid": "43123228",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43123228",
-          "url": "https://doi.org/10.1021/acs.jafc.6c07846",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.080Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1021/acsbiomaterials.6c01240",
-          "title": "Multiscale Alignment Governs Strength and Energy Dissipation in Titin-like Fibers.",
-          "abstract": "Microbial production and spinning of proteins into fibers result in sustainable materials with exceptional mechanical properties. However, these properties are very sensitive to emergent hierarchical structures that arise from coupled effects of sequence, process, and post-spin drawing, specifically molecular and mesoscopic alignment of folded domains, which remains poorly understood. To shed light on this matter, we present a simulation framework that mimics post-spinning drawing by applying controlled alignment forces during fiber assembly, enabling systematic investigation of how processing-induced structural changes give rise to distinct mechanical responses in fibers made from immunoglobulin-like tandem repeats found in human muscle protein titin. Our results reveal two distinct alignment regimes depending on the alignment force: a domain-level alignment regime, where folded domains remain intact, and a chain-level alignment regime, where extensive domain unfolding occurs under large alignment forces during processing. These regimes lead to fundamentally different tensile responses. Domain-level alignment is associated with increased extensibility through domain unfolding and lower peak stress, whereas chain-level alignment is associated with backbone stretching and higher peak stress. Beyond tensile properties, we show that the alignment force critically modulates energy dissipation under cyclic loading. Fibers near the transition between alignment regimes exhibit the highest damping ratio and hysteresis, while further increasing alignment through extension reduces dissipation. This trade-off highlights the importance of intermediate alignment states in optimizing mechanical resilience. By linking processing-induced hierarchical alignment to emergent mechanical behavior across scales, this work contributes mechanistic insights that can help guide the rational design of high-performance protein-based materials.",
-          "authors": "Guo Q, Keten S.",
-          "journal": "ACS biomaterials science & engineering",
-          "doi": "10.1021/acsbiomaterials.6c01240",
-          "pmid": "43125587",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43125587",
-          "url": "https://doi.org/10.1021/acsbiomaterials.6c01240",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.236Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.64898/2026.12.01.770195",
-          "title": "Protist parasite infection alters phytoplankton-derived metabolites and restructures coastal bacterial communities",
-          "abstract": "Labile dissolved organic matter (DOM) released through phytoplankton mortality influences microbial production and biogeochemical cycling. Widespread protist parasites are likely to contribute to the turnover of this material through infection and lysis, yet their effects on DOM composition and subsequent microbial processing remain poorly understood. We applied a multi-omics approach to characterize host-parasite dynamics and exometabolites over a 4-d infection cycle in the parasite Amoebophrya sp. and the dinoflagellate host Scrippsiella acuminata . Field incubations then tested the impact of infection-derived filtrate on coastal bacterial communities using time-resolved DNA metabarcoding and RNA sequencing at the experimental endpoint (48 h). Infection significantly influenced exometabolite composition, which included 185 features enriched relative to host- and spore-only controls and was represented by compounds like benzoic acids, amino acids, and dicarboxylic acids. Exposure to host- and infection-derived filtrates increased heterotrophic bacterial abundance ~2.5-fold compared to the media control. Infection-derived filtrate led to greater restructuring of the bacterial community over time, marked by decreased diversity, a shift toward Rhodobacterales and Cytophagales, and a disproportionate contribution of Leptospirales to differential transcript abundance relative to their overall presence in the dataset (<1% of transcripts). Functional profiles were similar between host- and infection-derived DOM, although the latter elicited greater representation of differentially expressed genes associated with energy metabolism, signal transduction, cell wall/membrane biogenesis, lipid transport, and cell motility. These findings provide an experimental link between intracellular protist parasitism, labile DOM, and bacterial activity, supporting a pathway through which widespread protist parasites can influence carbon cycling within microbial food webs.",
-          "authors": "Anderson SR, Place PF, Cohen NR, Poulson-Ellestad KL, Harvey EL.",
-          "journal": "预印本平台",
-          "doi": "10.64898/2026.12.01.770195",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1384073",
-          "url": "https://doi.org/10.64898/2026.12.01.770195",
-          "publishedAt": "2026-12-02",
-          "discoveredAt": "2026-12-03T22:08:10.237Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1007/s00299-026-04065-4",
-            "doi:10.1080/07388551.2026.2759142",
-            "doi:10.1128/msystems.00331-26",
-            "doi:10.64898/2026.11.30.770293"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1007/s10482-026-02474-9",
-            "doi:10.1186/s43897-026-00286-z",
-            "doi:10.20944/preprints202612.0136.v1"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1021/acs.jafc.6c07846",
-            "doi:10.1021/acsbiomaterials.6c01240",
-            "doi:10.64898/2026.12.01.770195"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-12-03T22:08:23.142Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47214034045"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 473,
-        "uniqueCount": 473,
-        "candidateCount": 31,
         "selectedCount": 10,
         "sectionCount": 3
       }
