@@ -45,21 +45,26 @@ async function project(t, { count = 4, task = {}, papers, usage = { date: '2026-
 const opts = { env, clock: () => now };
 const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
-test('批量最多3并发，所有请求在磁盘预留后才开始，落盘串行且不重采或改首刊', async t => {
+test('批量最多3并发，所有请求在磁盘预留后才开始，落盘串行且不重采或改首刊', { timeout: 15_000 }, async t => {
   const { root, library } = await project(t, { count: 7 });
   const frozen = await readFile(path.join(root, 'dist/public-reports.json'), 'utf8');
   let active = 0, maximum = 0, writes = 0, maximumWrites = 0;
+  // Keep the first mock request open until a second starts. A fixed delay
+  // could expire before the next reservation reaches disk on a busy runner.
+  let confirmOverlap;
+  const overlapping = new Promise(resolve => { confirmOverlap = resolve; });
   const status = await runBatchTranslation({ root, ...opts, save: async (file, value) => {
     writes++; maximumWrites = Math.max(maximumWrites, writes);
     try { await delay(1); await saveJson(file, value); } finally { writes--; }
   }, interpret: async p => {
     active++; maximum = Math.max(maximum, active);
+    if (active > 1) confirmOverlap();
     try {
       const saved = await readJson(path.join(root, 'dist/library.json'));
       const receipt = saved.receipts[requestKey(p, configuration)];
       assert.equal(receipt.status, 'pending'); assert.equal(receipt.reservedMicroYuan, 11200);
       assert.equal(receipt.taskId, taskDefault.taskId); assert.ok(saved.modelUsage.requests >= 2);
-      await delay(15); return result(p);
+      await overlapping; return result(p);
     } finally { active--; }
   } });
   assert.ok(maximum > 1); assert.ok(maximum <= 3); assert.equal(maximumWrites, 1);
