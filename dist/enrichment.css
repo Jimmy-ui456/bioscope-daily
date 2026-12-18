@@ -45,4 +45,9 @@
 .vote-controls .thumb-down{transform:rotate(180deg)}
 .recommendation-page details{margin-bottom:15px}
 .recommendation-page details button{margin:4px}
+.checkpoint,.checkpoint-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.checkpoint{justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #d3ddc6;color:#465739;font-size:12px;line-height:1.6}
+.checkpoint .paper-action{font-size:12px}
+.checkpoint .button:disabled{opacity:.65;cursor:default}
+@media(max-width:760px){.checkpoint .button,.checkpoint .paper-action{min-height:36px}.checkpoint-actions{gap:6px}}
 .online-search-fields textarea{width:100%;min-width:0;padding:8px;border:1px solid #b7c5a7;border-radius:5px;background:#fff;color:#293b28;resize:vertical}
