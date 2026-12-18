@@ -1,6 +1,6 @@
-import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.86';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.86';
-import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.86';
+import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.87';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.87';
+import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.87';
 
 export const TOPICS = [
   { id: 'synthetic', name: '合成生物学', en: 'Synthetic biology', query: 'TITLE_ABS:"synthetic biology"', words: ['synthetic biology', 'synthetic circuit', 'synthetic gene', 'genome engineering'], color: 'green' },
@@ -9,7 +9,7 @@ export const TOPICS = [
   BIO_AI_TOPIC,
 ];
 export const API_URL = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-export const APP_VERSION = '0.2.86';
+export const APP_VERSION = '0.2.87';
 
 export function plainText(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -87,33 +87,59 @@ export function normalizePaper(record, topic, fetchedAt = new Date().toISOString
 export function mergePapers(existing, incoming) {
   return mergePapersWithIdMap(existing, incoming).papers;
 }
-// Backup selections may reference a duplicate's old ID, so retain each input ID's destination.
+function combineRecords(previous, incoming) {
+  return { ...previous, ...incoming, id: previous.id,
+    doi: incoming.doi || previous.doi, pmid: incoming.pmid || previous.pmid,
+    abstract: incoming.abstract || previous.abstract,
+    discoveredAt: previous.discoveredAt < incoming.discoveredAt ? previous.discoveredAt : incoming.discoveredAt,
+    topics: [...new Set([...previous.topics, ...incoming.topics])] };
+}
+
+// Only the currently retained IDs are lookup keys. Historical IDs are needed
+// for bookmarks and imports, but must not absorb a later unrelated record.
 export function mergePapersWithIdMap(existing, incoming) {
-  let out = [];
-  const inputIds = new Map();
+  const byId = new Map(), byDoi = new Map(), byPmid = new Map();
+  let order = 0;
   for (const paper of [...existing, ...incoming]) {
     const doi = cleanDoi(paper.doi);
-    const matches = out.filter(p => p.id === paper.id || (doi && cleanDoi(p.doi) === doi) || (p.pmid && paper.pmid && p.pmid === paper.pmid));
-    if (!matches.length) {
-      const added = { ...paper };
-      if (isRetracted(paper)) { added.isRetraction = true; added.type = '撤稿相关'; added.status = '撤稿相关'; }
-      out.push(added); inputIds.set(added, new Set([paper.id])); continue;
+    const hits = [];
+    for (const hit of [byId.get(paper.id), doi && byDoi.get(doi), paper.pmid && byPmid.get(paper.pmid)]) {
+      if (hit && !hits.includes(hit)) hits.push(hit);
     }
-    const previous = matches.reduce((a, b) => ({ ...a, ...b, id: a.id, doi: b.doi || a.doi, pmid: b.pmid || a.pmid, abstract: b.abstract || a.abstract, discoveredAt: a.discoveredAt < b.discoveredAt ? a.discoveredAt : b.discoveredAt, topics: [...new Set([...a.topics, ...b.topics])] }));
-    const abstract = paper.abstract || previous.abstract;
-    const merged = { ...previous, ...paper, id: previous.id, doi: doi || previous.doi, pmid: paper.pmid || previous.pmid, discoveredAt: previous.discoveredAt < paper.discoveredAt ? previous.discoveredAt : paper.discoveredAt, abstract, readingScope: abstract ? '仅摘要' : '仅题录', topics: [...new Set([...previous.topics, ...paper.topics])] };
-    // Missing metadata in a later discovery cannot undo an earlier retraction signal.
+    // A bridge can match up to three groups. Preserve the previous list's
+    // order, including its rule that a merged group moves to the end.
+    hits.sort((a, b) => a.order - b.order);
+    const matches = hits.map(hit => hit.paper);
+    const merged = matches.length
+      ? combineRecords(matches.reduce(combineRecords), { ...paper, doi })
+      : { ...paper };
+    if (matches.length) merged.readingScope = merged.abstract ? '仅摘要' : '仅题录';
     if (isRetracted(paper) || matches.some(isRetracted)) {
       merged.isRetraction = true; merged.type = '撤稿相关'; merged.status = '撤稿相关';
     }
-    inputIds.set(merged, new Set([paper.id, ...matches.flatMap(p => [...inputIds.get(p)])]));
-    matches.forEach(p => inputIds.delete(p));
-    out = out.filter(p => !matches.includes(p));
-    out.push(merged);
+
+    // Splice input-ID lists in constant time, even for a long duplicate run.
+    const head = { id: paper.id, next: null };
+    let tail = head;
+    for (const hit of hits) {
+      byId.delete(hit.paper.id);
+      if (hit.doi) byDoi.delete(hit.doi);
+      if (hit.paper.pmid) byPmid.delete(hit.paper.pmid);
+      tail.next = hit.head;
+      tail = hit.tail;
+    }
+    const row = { paper: merged, doi: doi || cleanDoi(merged.doi), order: order++, head, tail };
+    byId.set(merged.id, row);
+    if (row.doi) byDoi.set(row.doi, row);
+    if (merged.pmid) byPmid.set(merged.pmid, row);
   }
-  const idMap = new Map();
-  for (const paper of out) for (const id of inputIds.get(paper)) idMap.set(id, paper.id);
-  return { papers: out.map(withBioAITopic).sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '') || a.title.localeCompare(b.title)), idMap };
+  const papers = [], idMap = new Map();
+  for (const { paper, head } of byId.values()) {
+    for (let input = head; input; input = input.next) idMap.set(input.id, paper.id);
+    papers.push(withBioAITopic(paper));
+  }
+  papers.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || '') || a.title.localeCompare(b.title));
+  return { papers, idMap };
 }
 export function isValidPaper(paper) {
   if (!paper || typeof paper !== 'object') return false;
