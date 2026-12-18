@@ -1,6 +1,7 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.80';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.81';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
+export const RECOMMENDATION_PAGE_SIZE = 8;
 const stop = new Set('about against among analysis based between during effects from into novel paper study their these this through using were which with without'.split(' '));
 const DAY_MS = 86_400_000;
 
@@ -66,7 +67,39 @@ function signalsByTerm(votes, bookmarks, excluded) {
   return index;
 }
 
-export function rankRecommendations(papers, votes, topicMatches = new Map(), { bookmarks = [], knownPapers = [] } = {}) {
+// An exact local match can otherwise sit hundreds of results below the fold
+// when translations lag. Preserve the first six results and all original scores.
+function surfaceTopicMatches(ranked, votes, isRead) {
+  if (ranked.length <= RECOMMENDATION_PAGE_SIZE) return ranked;
+  const latest = ranked.reduce((day, row) => Math.max(day, row.date), -Infinity);
+  const disliked = new Set(votes.filter(vote => vote.choice < 0).map(vote => vote.id));
+  const eligible = row => row.topicNames.length && Number.isFinite(row.date) && row.date >= latest - 30
+    && row.score >= 0 && !disliked.has(recommendationId(row.paper)) && !isRead(row.paper);
+  const page = ranked.slice(0, RECOMMENDATION_PAGE_SIZE);
+  const visible = page.filter(eligible);
+  const needed = 2 - visible.length;
+  if (needed <= 0) return ranked;
+  const covered = new Set(visible.flatMap(row => row.topicNames));
+  const extra = [];
+  let fallback;
+  for (let i = RECOMMENDATION_PAGE_SIZE; i < ranked.length; i++) {
+    const row = ranked[i];
+    if (!eligible(row)) continue;
+    if (row.topicNames.every(name => covered.has(name))) { fallback ??= row; continue; }
+    extra.push(row);
+    if (extra.length === needed) break;
+    for (const name of row.topicNames) covered.add(name);
+  }
+  if (extra.length < needed && fallback) extra.push(fallback);
+  if (!extra.length) return ranked;
+  for (let i = page.length - 1; i >= 0 && page.length > RECOMMENDATION_PAGE_SIZE - extra.length; i--) {
+    if (!visible.includes(page[i])) page.splice(i, 1);
+  }
+  const selected = new Set([...page, ...extra]);
+  return [...page, ...extra.map(row => ({ ...row, topicPriority: true })), ...ranked.filter(row => !selected.has(row))];
+}
+
+export function rankRecommendations(papers, votes, topicMatches = new Map(), { bookmarks = [], knownPapers = [], isRead = () => false } = {}) {
   const excluded = new Set();
   for (const source of [papers, knownPapers, bookmarks]) {
     for (const paper of source) if (isRetracted(paper)) {
@@ -85,7 +118,7 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(), { b
     candidates.push({ paper, id, terms });
   }
   const rareLimit = Math.max(2, candidates.length / 40);
-  return candidates.map(({ paper, id, terms }, index) => {
+  const ranked = candidates.map(({ paper, id, terms }, index) => {
     const overlaps = new Map();
     for (const term of terms) for (const signal of signals.get(term)) {
       if (signal.id === id) continue;
@@ -112,4 +145,5 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(), { b
     return { paper, index, score: bounded, bookmarkDays, date, rankDay: date + 2 * bounded + bookmarkDays + Math.min(6, 3 * topicNames.length),
       matched: [...matched].slice(0, 4), topicNames };
   }).sort((a, b) => (b.rankDay - a.rankDay) || (b.date - a.date) || a.index - b.index);
+  return topicMatches.size ? surfaceTopicMatches(ranked, votes, isRead) : ranked;
 }
