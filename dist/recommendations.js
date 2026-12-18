@@ -1,7 +1,15 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.81';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.82';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
+
+// Filter after ranking so votes, exclusions and explanations stay identical.
+export function recommendationPage(ranked, page, topicsOnly) {
+  const matches = ranked.filter(row => row.topicNames.length);
+  const rows = topicsOnly ? matches : ranked;
+  const shown = rows.slice(0, page * RECOMMENDATION_PAGE_SIZE);
+  return { shown, topicCount: matches.length, remaining: rows.length - shown.length };
+}
 const stop = new Set('about against among analysis based between during effects from into novel paper study their these this through using were which with without'.split(' '));
 const DAY_MS = 86_400_000;
 

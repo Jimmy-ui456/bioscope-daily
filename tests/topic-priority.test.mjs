@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rankRecommendations } from '../dist/recommendations.js';
+import { rankRecommendations, recommendationPage } from '../dist/recommendations.js';
 
 const papers = Array.from({ length: 14 }, (_, i) => ({
   id: `p${i}`, title: `Archive${i}`, publishedAt: i < 8 ? '2026-12-19' : '2026-12-09'
@@ -48,4 +48,21 @@ test('已有匹配占用优先名额，另一个位置优先覆盖不同主题',
   assert.deepEqual(promoted(rankRecommendations(papers, [], topics)), ['p12']);
   topics.set('p1', ['Second']);
   assert.deepEqual(promoted(rankRecommendations(papers, [], topics)), []);
+});
+
+test('只看本机主题沿用推荐顺序，按论文计数，多主题不重复，撤稿不回流', () => {
+  const many = papers.map((paper, i) => i === 12 ? { ...paper, isRetraction: true } : paper);
+  const matches = new Map(many.slice(2).map(p => [p.id, ['甲', '乙']]));
+  const all = rankRecommendations(many, [], matches);
+  const expected = all.filter(row => matches.has(row.paper.id));
+  const first = recommendationPage(all, 1, true);
+  assert.equal(first.topicCount, 11);
+  assert.equal(first.remaining, 3);
+  assert.deepEqual(first.shown, expected.slice(0, 8));
+  const second = recommendationPage(all, 2, true);
+  assert.equal(second.remaining, 0);
+  assert.deepEqual(second.shown, expected);
+  assert.equal(new Set(ids(second.shown)).size, 11);
+  assert.deepEqual(recommendationPage(all, 1, false).shown, all.slice(0, 8));
+  assert.deepEqual(recommendationPage(rankRecommendations(many, []), 1, true), { shown: [], topicCount: 0, remaining: 0 });
 });
