@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.99';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.100';
 
 export const DISCOVERY_SOURCES = Object.freeze({ openalex: 'OpenAlex', biorxiv: 'bioRxiv', arxiv: 'arXiv' });
 export const DISCOVERY_TOPICS = ['synthetic', 'metabolic', 'microbial', 'bioai'];
@@ -72,11 +72,13 @@ export function discoveryView(value, known = []) {
     if (!source || typeof source.provider !== 'string' || !Object.hasOwn(DISCOVERY_SOURCES, source.provider) || providers.has(source.provider)
         || ![source.success, source.planned, source.received, source.eligible, source.duplicate].every(n => Number.isSafeInteger(n) && n >= 0)
         || source.planned < 1 || source.planned > 8 || source.success > source.planned
+        || (source.retained !== undefined && (!Number.isSafeInteger(source.retained) || source.retained < 1
+          || source.retained > 450 || source.success === source.planned))
         || source.duplicate > source.eligible || source.received > source.success * 50 || (!source.previous && source.eligible > source.received) || typeof source.limited !== 'boolean'
         || (source.previous && (!validPublicationDate(source.previous) || source.previous > value.through || source.success))) return null;
     providers.add(source.provider);
   }
-  const seen = new Set(known.flatMap(discoveryKeys)), items = [];
+  const seen = new Set(known.flatMap(discoveryKeys)), items = [], held = new Map();
   for (const row of value.items) {
     const item = discoveryCitation(row);
     if (!item || item.publishedAt < value.from || item.publishedAt > value.through
@@ -84,12 +86,20 @@ export function discoveryView(value, known = []) {
         || !row.topics.every(topic => DISCOVERY_TOPICS.includes(topic))) return null;
     const source = value.sources.find(s => s.provider === item.provider);
     if (!source.success && !source.previous) return null;
+    // Older snapshots only recorded a single fallback date per source.
+    const previous = row.previous ?? source.previous;
+    if (previous !== undefined) {
+      if (!validPublicationDate(previous) || previous < item.publishedAt || previous > value.through
+          || source.success === source.planned || (source.success && !source.retained)) return null;
+      held.set(source.provider, (held.get(source.provider) || 0) + 1);
+    }
     const keys = discoveryKeys(item);
     if (keys.some(key => seen.has(key))) continue;
     keys.forEach(key => seen.add(key));
     const evidence = discoveryAbstract(item, value.abstracts?.[item.id]);
-    items.push({ ...item, topics: row.topics, ...evidence });
+    items.push({ ...item, topics: row.topics, ...evidence, ...(previous ? { previous } : {}) });
   }
+  if (value.sources.some(s => s.retained && s.retained !== held.get(s.provider))) return null;
   return { from: value.from, through: value.through, sources: value.sources, items };
 }
 

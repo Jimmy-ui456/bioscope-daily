@@ -83,7 +83,7 @@ test('the published citation rows contain only approved fields and every separat
   assert.equal(view.items.length,data.items.length);
   assert.equal(view.items.filter(x=>x.abstract).length,Object.keys(data.abstracts || {}).length);
   for(const row of data.items) {
-    assert.deepEqual(Object.keys(row).filter(k=>!['provider','sourceId','title','publishedAt','doi','pmid','version','publishedDoi','topics'].includes(k)),[]);
+    assert.deepEqual(Object.keys(row).filter(k=>!['provider','sourceId','title','publishedAt','doi','pmid','version','publishedDoi','topics','previous'].includes(k)),[]);
     assert.ok(discoveryCitation(row).url.startsWith('https://'));
   }
 });

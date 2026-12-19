@@ -23,7 +23,7 @@ const snapshot = await collectDiscoveries({ known, previous, fetchImpl: async (u
   }
 } });
 for (const s of snapshot.sources) console.log(s.provider, s.success + '/' + s.planned, 'received', s.received,
-  'eligible', s.eligible, 'excluded', s.duplicate, 'retained', s.eligible - s.duplicate, s.previous || '');
+  'eligible', s.eligible, 'excluded', s.duplicate, 'fresh', s.eligible - s.duplicate, 'retained', s.retained || 0);
 if (!snapshot.sources.some(s => s.success)) throw new Error('No source responded. Keeping the previous discovery file.');
 const temp = file('discovery.stage');
 await writeFile(temp, JSON.stringify(snapshot) + '\n');

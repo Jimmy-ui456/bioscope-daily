@@ -41,7 +41,7 @@ export function discoveryRequests(at) {
 
 async function readPages(provider, urls, fetchImpl, wait) {
   let retryAvailable = true;
-  const rows = [];
+  const rows = [], observed = new Set(), withdrawn = new Set();
   const meta = { provider, planned: urls.length, success: 0, received: 0, limited: false };
   for (const [index, url] of urls.entries()) {
     if (index) await wait(1200);
@@ -66,7 +66,21 @@ async function readPages(provider, urls, fetchImpl, wait) {
       } else {
         const data = JSON.parse(body);
         parsed = provider === 'openalex' ? parseOpenAlex(data) : parseBioRxiv(data);
-        received = (provider === 'openalex' ? data.results : data.collection).length;
+        const raw = provider === 'openalex' ? data.results : data.collection;
+        received = raw.length;
+        // Even a filtered-out revision must supersede the old citation. Never
+        // use fallback data to restore an explicitly withdrawn work.
+        for (const record of raw.slice(0, 50)) {
+          const sourceId = provider === 'openalex' ? /^https:\/\/openalex\.org\/(W\d+)$/.exec(record?.id)?.[1] : record?.doi;
+          const keys = discoveryKeys({ provider, sourceId, doi: record?.doi, publishedDoi: record?.published,
+            pmid: /\/(\d+)\/?$/.exec(record?.ids?.pmid)?.[1] });
+          const removed = record?.is_retracted === true || record?.withdrawn === true ||
+            /^(?:withdrawn|retracted|retraction)\b/i.test(record?.type || '') || /^(?:withdrawn|retracted|retraction)\b/i.test(record?.title || '');
+          for (const key of keys) {
+            observed.add(key);
+            if (removed) withdrawn.add(key);
+          }
+        }
       }
       if (received > 50) continue;
       meta.received += received;
@@ -74,7 +88,7 @@ async function readPages(provider, urls, fetchImpl, wait) {
       rows.push(...parsed);
     } catch { /* Each request has a separate deadline and contributes to the visible success count. */ }
   }
-  return { meta, rows };
+  return { meta, rows, observed, withdrawn };
 }
 
 export async function collectDiscoveries({ at = new Date(), known, previous, fetchImpl = fetch, wait = delay }) {
@@ -83,33 +97,43 @@ export async function collectDiscoveries({ at = new Date(), known, previous, fet
   const batches = await Promise.all(Object.keys(DISCOVERY_SOURCES).map(id => readPages(id, plan[id], fetchImpl, wait)));
   const old = discoveryView(previous);
   const seen = new Set(known.flatMap(discoveryKeys));
+  for (const { withdrawn } of batches) for (const key of withdrawn) seen.add(key);
   const items = [], sources = [], abstracts = {};
-  // Rank formal records first, then the highest observed preprint version.
-  // Stale fallbacks must not hide any newly verified record from a different source.
-  batches.sort((a,b) => Number(!a.meta.success) - Number(!b.meta.success));
+  function append(item, candidate, topics, previous) {
+    const keys = discoveryKeys(item);
+    if (keys.some(key => seen.has(key))) return false;
+    keys.forEach(key => seen.add(key));
+    const { provider, sourceId, title, publishedAt, doi, pmid, version, publishedDoi } = item;
+    items.push({ provider, sourceId, title, publishedAt, doi, pmid, version, publishedDoi, topics,
+      ...(previous ? { previous } : {}) });
+    const evidence = discoveryAbstract(item, candidate);
+    if (evidence) abstracts[item.id] = { provider, sourceId, title, publishedAt, version, ...evidence };
+    return true;
+  }
+  // Fresh results from every provider go first. One failed page must neither
+  // erase unrelated records nor let an older version displace a verified one.
   for (const { meta, rows } of batches) {
-    const previousRows = old?.items.filter(r => r.provider === meta.provider && inWindow(r, from, through)) || [];
-    if (!meta.success && previousRows.length) {
-      meta.previous = old.sources.find(s => s.provider === meta.provider).previous || old.through;
-      rows.push(...previousRows);
-    }
     let eligible = 0, duplicate = 0;
     rows.sort((a,b) => (b.version || 0) - (a.version || 0));
     for (const candidate of rows) {
       const item = discoveryCitation(candidate);
       if (!item || !inWindow(item, from, through)) continue;
-      const topics = meta.previous ? candidate.topics : discoveryTopics(item.title, plainText(candidate.abstract));
+      const topics = discoveryTopics(item.title, plainText(candidate.abstract));
       if (!topics.length) continue;
       eligible++;
-      const keys = discoveryKeys(item);
-      if (keys.some(key => seen.has(key))) { duplicate++; continue; }
-      keys.forEach(key => seen.add(key));
-      const { provider, sourceId, title, publishedAt, doi, pmid, version, publishedDoi } = item;
-      items.push({ provider, sourceId, title, publishedAt, doi, pmid, version, publishedDoi, topics });
-      const evidence = discoveryAbstract(item, candidate);
-      if (evidence) abstracts[item.id] = { provider, sourceId, title, publishedAt, version, ...evidence };
+      if (!append(item, candidate, topics)) duplicate++;
     }
     sources.push({ ...meta, eligible, duplicate });
+  }
+  for (const { observed } of batches) for (const key of observed) seen.add(key);
+  if (old && old.through <= through) for (const item of old.items) {
+    if (items.length >= 450) break;
+    const source = sources.find(s => s.provider === item.provider);
+    if (source.success === source.planned || !inWindow(item, from, through)) continue;
+    const last = item.previous || old.through;
+    if (!append(item, item, item.topics, last)) continue;
+    source.retained = (source.retained || 0) + 1;
+    if (!source.success && (!source.previous || last < source.previous)) source.previous = last;
   }
   items.sort((a,b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title, 'en'));
   const snapshot = { version: 1, from, through, sources, items, abstracts };
