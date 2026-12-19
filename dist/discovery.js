@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.96';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.97';
 
 export const DISCOVERY_SOURCES = Object.freeze({ openalex: 'OpenAlex', biorxiv: 'bioRxiv', arxiv: 'arXiv' });
 export const DISCOVERY_TOPICS = ['synthetic', 'metabolic', 'microbial', 'bioai'];
@@ -51,6 +51,18 @@ export function discoveryKeys(row) {
   return keys;
 }
 
+// Optional abstracts belong to the exact version that supplied the metadata.
+export function discoveryAbstract(item, record) {
+  if (!record || !['arxiv', 'biorxiv'].includes(item.provider) || record.provider !== item.provider
+    || record.sourceId !== item.sourceId || record.version !== item.version || record.title !== item.title
+    || record.publishedAt !== item.publishedAt || (item.provider === 'biorxiv' && item.sourceId !== item.doi)
+    || record.rights !== (item.provider === 'arxiv' ? 'arxiv_metadata' : 'cc_by')
+    || typeof record.attribution !== 'string' || !record.attribution.trim() || record.attribution.length > 4000
+    || typeof record.abstract !== 'string' || !record.abstract.trim() || record.abstract.length > 20000
+    || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(record.abstract + record.attribution)) return null;
+  return { abstract: record.abstract, attribution: record.attribution, rights: record.rights };
+}
+
 export function discoveryView(value, known = []) {
   if (value?.version !== 1 || !validPublicationDate(value.from) || !validPublicationDate(value.through)
       || value.from > value.through || !Array.isArray(value.sources) || !Array.isArray(value.items)
@@ -75,7 +87,8 @@ export function discoveryView(value, known = []) {
     const keys = discoveryKeys(item);
     if (keys.some(key => seen.has(key))) continue;
     keys.forEach(key => seen.add(key));
-    items.push({ ...item, topics: row.topics });
+    const evidence = discoveryAbstract(item, value.abstracts?.[item.id]);
+    items.push({ ...item, topics: row.topics, ...evidence });
   }
   return { from: value.from, through: value.through, sources: value.sources, items };
 }

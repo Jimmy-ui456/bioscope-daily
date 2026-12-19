@@ -77,10 +77,11 @@ test('rate limits stop that provider, one transient retry, previous rows identif
   const expired=await run({at:new Date('2027-02-20T12:00Z'),previous,fetchImpl});
   assert.equal(discoveryView(expired).items.length,0);
 });
-test('the published supplement has no duplicate identifiers, no abstracts and no arbitrary outgoing links', async () => {
+test('the published citation rows contain only approved fields and every separate abstract is bound to one version', async () => {
   const data=JSON.parse(await readFile(new URL('../dist/discovery.json',import.meta.url)));
   const view=discoveryView(data);
   assert.equal(view.items.length,data.items.length);
+  assert.equal(view.items.filter(x=>x.abstract).length,Object.keys(data.abstracts || {}).length);
   for(const row of data.items) {
     assert.deepEqual(Object.keys(row).filter(k=>!['provider','sourceId','title','publishedAt','doi','pmid','version','publishedDoi','topics'].includes(k)),[]);
     assert.ok(discoveryCitation(row).url.startsWith('https://'));

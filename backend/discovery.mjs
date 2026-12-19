@@ -1,6 +1,6 @@
 import { beijingDay, dayBefore, plainText } from '../dist/core.js';
 import { matchesBioAI } from '../dist/bio-ai.js';
-import { DISCOVERY_SOURCES, discoveryCitation, discoveryKeys, discoveryView } from '../dist/discovery.js';
+import { DISCOVERY_SOURCES, discoveryCitation, discoveryKeys, discoveryView, discoveryAbstract } from '../dist/discovery.js';
 import { parseArxiv, parseBioRxiv, parseOpenAlex } from './discovery-parsers.mjs';
 
 const searches = [
@@ -83,7 +83,7 @@ export async function collectDiscoveries({ at = new Date(), known, previous, fet
   const batches = await Promise.all(Object.keys(DISCOVERY_SOURCES).map(id => readPages(id, plan[id], fetchImpl, wait)));
   const old = discoveryView(previous);
   const seen = new Set(known.flatMap(discoveryKeys));
-  const items = [], sources = [];
+  const items = [], sources = [], abstracts = {};
   // Rank formal records first, then the highest observed preprint version.
   // Stale fallbacks must not hide any newly verified record from a different source.
   batches.sort((a,b) => Number(!a.meta.success) - Number(!b.meta.success));
@@ -106,11 +106,13 @@ export async function collectDiscoveries({ at = new Date(), known, previous, fet
       keys.forEach(key => seen.add(key));
       const { provider, sourceId, title, publishedAt, doi, pmid, version, publishedDoi } = item;
       items.push({ provider, sourceId, title, publishedAt, doi, pmid, version, publishedDoi, topics });
+      const evidence = discoveryAbstract(item, candidate);
+      if (evidence) abstracts[item.id] = { provider, sourceId, title, publishedAt, version, ...evidence };
     }
     sources.push({ ...meta, eligible, duplicate });
   }
   items.sort((a,b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title, 'en'));
-  const snapshot = { version: 1, from, through, sources, items };
+  const snapshot = { version: 1, from, through, sources, items, abstracts };
   if (discoveryView(snapshot)?.items.length !== items.length) throw new Error('Invalid source snapshot');
   return snapshot;
 }

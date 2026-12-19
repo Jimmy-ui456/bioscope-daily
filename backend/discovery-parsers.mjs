@@ -28,7 +28,9 @@ export function parseBioRxiv(data) {
     if (r?.server !== 'bioRxiv' || r.type !== 'new results' || !/^[1-9]\d{0,2}$/.test(String(r.version))) return [];
     const doi = cleanDoi(r.doi), publishedAt = date(r.date);
     if (!doi || !/^10\.(?:1101|64898)\/[\d.]+$/.test(doi) || withdrawn(r) || !publishedAt || !text(r.title)) return [];
-    return [{ provider:'biorxiv', sourceId:doi, title:text(r.title), publishedAt, abstract:text(r.abstract), doi, pmid:null, version:Number(r.version), publishedDoi:cleanDoi(r.published) }];
+    return [{ provider:'biorxiv', sourceId:doi, title:text(r.title), publishedAt, abstract:text(r.abstract), doi, pmid:null, version:Number(r.version), publishedDoi:cleanDoi(r.published),
+      ...(r.license === 'cc_by' && text(r.authors) && !/[<>]/.test(r.abstract || '')
+        ? { attribution: text(r.authors), rights: 'cc_by' } : {}) }];
   });
 }
 export function parseArxiv(xml) {
@@ -42,6 +44,14 @@ export function parseArxiv(xml) {
     const publishedAt = date(unesc(val('published')).slice(0,10)), title=text(unesc(val('title')));
     if (!id || !publishedAt || !title || withdrawn({title,abstract:val('summary')})) return [];
     const version = Number(id[2]);
-    return [{ provider:'arxiv', sourceId:id[1], title, publishedAt, abstract:text(unesc(val('summary'))), doi:null, pmid:null, version, publishedDoi:cleanDoi(e.match(/<arxiv:doi[^>]*>([\s\S]*?)<\/arxiv:doi>/)?.[1] || null) }];
+    const authors = [...e.matchAll(/<author\b[^>]*>([\s\S]*?)<\/author>/g)]
+      .map(([,a]) => unesc(a.match(/<name>([\s\S]*?)<\/name>/)?.[1] || '')).filter(Boolean);
+    // Atom summary is text, not HTML. Keep mathematical angle brackets.
+    const abstract = val('summary').replace(/&#x([\da-f]+);/gi, (_,n) => '&#' + parseInt(n,16) + ';')
+      .replace(/&#(\d+);/g, (_,n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+      .replace(/\s+/gu, ' ').trim();
+    return [{ provider:'arxiv', sourceId:id[1], title, publishedAt, abstract, doi:null,
+      ...(authors.length ? { attribution: authors.join(', '), rights: 'arxiv_metadata' } : {}), pmid:null, version, publishedDoi:cleanDoi(e.match(/<arxiv:doi[^>]*>([\s\S]*?)<\/arxiv:doi>/)?.[1] || null) }];
   });
 }
