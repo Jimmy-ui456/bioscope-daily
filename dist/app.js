@@ -1,35 +1,35 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.103';
-import { collectionHealth } from './health.js?v=0.2.103';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.103';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.103';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.103';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.103';
-import { evidenceContext } from './evidence.js?v=0.2.103';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.103';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.103';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.103';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.103';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.103';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.103';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.103';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.103';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.103';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.103';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.103';
-import { createComparison } from './comparison.js?v=0.2.103';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.103';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.103';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.103';
-import { reportRis } from './report-ris.js?v=0.2.103';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.103';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.103';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.103';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.103';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.103';
-import { withBioAITopic } from './bio-ai.js?v=0.2.103';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.103';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.104';
+import { collectionHealth } from './health.js?v=0.2.104';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.104';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.104';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.104';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.104';
+import { evidenceContext } from './evidence.js?v=0.2.104';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.104';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.104';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.104';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.104';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.104';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.104';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.104';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.104';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.104';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.104';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.104';
+import { createComparison } from './comparison.js?v=0.2.104';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.104';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.104';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.104';
+import { reportRis } from './report-ris.js?v=0.2.104';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.104';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.104';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.104';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.104';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.104';
+import { withBioAITopic } from './bio-ai.js?v=0.2.104';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.104';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.103';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.104';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -358,6 +358,12 @@ function scopePreview(results) {
   const toggle = `<button class="reader-expand" id="scope-preview-toggle" data-action="scope-preview" aria-expanded="${scopePreviewOpen}" aria-controls="scope-counts">${scopePreviewOpen ? '收起跨库结果' : '查看三库命中数'}</button>`;
   return `${toggle}<div id="scope-counts" aria-live="polite" aria-atomic="true">${scopePreviewOpen ? scopeCounts(results) : ''}</div>`;
 }
+function discoveryDateNote() {
+  const current = snapshotTime(libraryMeta?.fetchedAt);
+  const day = current && beijingDay(current);
+  if (!day || !discovery || discovery.through === day) return '';
+  return `<p class="help" role="status">两库更新日期不同。当前库 ${day}，扩展来源 ${esc(discovery.through)}。速览本次只采用当前库。</p>`;
+}
 function scopeCounts(results) {
   function link(name, action, status, count) {
     if (status === 'failed') return `<button class="button small" data-action="preview-retry">${name}暂不可用 · 重试</button>`;
@@ -370,6 +376,7 @@ function scopeCounts(results) {
   return `<div class="scope-count-links"><strong>当前库 ${results.papers.length} 条</strong>
     ${link('往期', 'preview-earlier', earlierStatus, earlier)}
     ${link('扩展来源', 'preview-discovery', discoveryStatus, extras)}</div>
+    ${discoveryStatus === 'ready' ? discoveryDateNote() : ''}
     <p class="reader-condition-text">往期沿用阅读筛选，排除当前库专属条件。扩展来源仅沿用检索词和所选方向。各库分开计数。</p>`;
 }
 function refreshScopeCounts() {
@@ -701,6 +708,7 @@ function discoveryContent() {
   const alerts = sources.filter(s => s.success < s.planned).map(s => DISCOVERY_SOURCES[s.provider] +
     (s.limited ? ' 限流' : ' 未完整返回') + `（${s.success}/${s.planned}）` + (s.retained ? ` · 沿用 ${items.filter(item => item.provider === s.provider && item.previous).length} 条上次题录` : s.previous ? ` · 保留 ${s.previous} 题录` : ''));
   return `${heading}${warning}
+    ${discoveryDateNote()}
     <p>${through} · ${items.length} 条补充题录，点标题查看来源。预印本请另核对发表状态。</p>
     ${alerts.length ? `<p role="status">${alerts.join('；')}</p>` : ''}
     ${discoveryReturn ? '<p class="help">沿用关键词和研究方向。日期、阅读进度等其他条件仅用于当前库。</p>' : ''}
