@@ -30,7 +30,7 @@ async function poll(previous, response, expectedTag) {
 }
 
 test('仅固定公开文件使用 HTTP 重新验证，其余地址一律禁用缓存', () => {
-  for (const name of ['library', 'translations', 'sample', 'public-reports', 'earlier-papers']) {
+  for (const name of ['library', 'translations', 'sample', 'public-reports', 'earlier-papers', 'discovery']) {
     assert.equal(sharedCacheMode('./' + name + '.json'), 'no-cache');
   }
   for (const url of ['./api/status', './api/library.json', './private.json', './library.json?query=1', 'https://example.org/sample.json']) {

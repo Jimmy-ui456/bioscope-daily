@@ -1,4 +1,6 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.94';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.95';
+
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.95';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
@@ -50,6 +52,7 @@ export function onlineDraftFromReader(search) {
 function text(value, limit) { return typeof value === 'string' ? plainText(value.slice(0, limit)) : ''; }
 export function onlineCitation(value) {
   const provider = value?.provider ?? 'europepmc';
+  if (Object.hasOwn(DISCOVERY_SOURCES, provider)) return discoveryCitation(value);
   if (provider === 'crossref' || provider === 'datacite') {
     const doi = doiValue(value.doi), title = text(value.title, 2000);
     if (!doi || !title) return null;

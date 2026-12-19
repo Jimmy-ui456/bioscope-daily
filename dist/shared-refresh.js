@@ -1,6 +1,6 @@
-import { isValidPaper } from './core.js?v=0.2.94';
-import { sharedLibraryPapers } from './backup.js?v=0.2.94';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.94';
+import { isValidPaper } from './core.js?v=0.2.95';
+import { sharedLibraryPapers } from './backup.js?v=0.2.95';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.95';
 
 // Only a snapshot the reader accepted as its current library can supply the
 // next validator. A discarded response cannot advance a global ETag.
@@ -8,7 +8,7 @@ const validators = new WeakMap();
 
 // Revalidate only these fixed shared files. Status, private imports and any
 // unrecognized URL must never opt in by having a .json suffix alone.
-const publicFiles = new Set(['./library.json', './sample.json', './translations.json', './public-reports.json', './earlier-papers.json']);
+const publicFiles = new Set(['./library.json', './sample.json', './translations.json', './public-reports.json', './earlier-papers.json', './discovery.json']);
 export function sharedCacheMode(url) {
   return publicFiles.has(url) ? 'no-cache' : 'no-store';
 }

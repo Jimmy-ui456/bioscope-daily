@@ -45,7 +45,10 @@ jobs:
           if ! node scripts/roll-library.mjs; then
             echo "::warning title=往期文献未更新::保留上次往期记录，继续发布当前库和公共日报。"
           fi
-          git add dist/library.json dist/public-reports.json dist/feed.xml dist/earlier-papers.json
+          if ! node scripts/refresh-discovery.mjs; then
+            echo "::warning title=扩展来源未更新::保留上次的扩展题录，继续发布当前文献库和日报。"
+          fi
+          git add dist/library.json dist/public-reports.json dist/feed.xml dist/earlier-papers.json dist/discovery.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update research snapshot'
             git fetch origin main

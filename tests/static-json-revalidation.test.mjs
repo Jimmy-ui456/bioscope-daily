@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { server } from '../server.mjs';
 
-const paths = ['/library.json', '/translations.json', '/public-reports.json', '/sample.json', '/earlier-papers.json'];
+const paths = ['/library.json', '/translations.json', '/public-reports.json', '/sample.json', '/earlier-papers.json', '/discovery.json'];
 
 test('指定公开 JSON 支持 GET 与 HEAD 的强弱 ETag 条件请求', async t => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

@@ -1,32 +1,33 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.94';
-import { collectionHealth } from './health.js?v=0.2.94';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.94';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.94';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.94';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.94';
-import { evidenceContext } from './evidence.js?v=0.2.94';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.94';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.94';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.94';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.94';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.94';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.94';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.94';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.94';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.94';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.94';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.94';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.94';
-import { reportRis } from './report-ris.js?v=0.2.94';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.94';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.94';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.94';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.94';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.94';
-import { withBioAITopic } from './bio-ai.js?v=0.2.94';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.94';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.95';
+import { collectionHealth } from './health.js?v=0.2.95';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.95';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.95';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.95';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.95';
+import { evidenceContext } from './evidence.js?v=0.2.95';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.95';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.95';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.95';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.95';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.95';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.95';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.95';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.95';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.95';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.95';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.95';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView } from './discovery.js?v=0.2.95';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.95';
+import { reportRis } from './report-ris.js?v=0.2.95';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.95';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.95';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.95';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.95';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.95';
+import { withBioAITopic } from './bio-ai.js?v=0.2.95';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.95';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.94';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.95';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -79,6 +80,7 @@ let publicArchiveBusy = false;
 function allReports() { return [...publicReports, ...state.reports]; }
 let translations = {};
 let earlierPapers = null, earlierStatus = 'idle', earlierIndex = null;
+const citationSources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES };
 let earlierReturn = null;
 let translationStatus = 'idle', readerReady = false;
 let libraryMeta = null;
@@ -551,7 +553,7 @@ function topicPanel(papers = activePapers()) {
 function aside() { const n = activePapers().filter(p => boundPaperIds('selected').has(p.id)).length; return `<aside class="aside" aria-label="研究概览">${topicPanel()}<section class="side-panel daily-panel"><div class="edition">THE DAILY EDITION / 每日一读</div><h2 class="panel-title">将发现，<br>整理成今天的简报。</h2><p class="panel-copy">${n ? `已有 ${n} 篇人工精选。` : '挑选值得读的论文，'}<br>保留原文摘要与出处，随时导出。</p><button class="button small" data-action="generate-report">生成简报 ${icon('arrow', 12)}</button></section><section class="side-panel"><div class="panel-kicker">CONNECTED TO THE SOURCE</div><h2 class="panel-title">信源状态</h2><div class="source-line"><span><i class="status-dot"></i>Europe PMC</span><small>已接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>bioRxiv 直接接口</span><small>待接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>原平台下载量</span><small>按来源可用性</small></div><div class="panel-foot">更新文献后会显示采集结果。<br>已部署云端任务后，关闭网页仍可采集。</div></section></aside>`; }
 function overview() {
   const results = readerResults();
-  return `${hero()}${metrics()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel()} · ${results.papers.length} 篇</span><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+  return `${hero()}${metrics()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel()} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
 function earlierNotice() {
   const resolve = paperReferenceLookup('bookmarks');
   const missing = state.bookmarks.filter(ref => !resolve(ref)).length;
@@ -600,13 +602,73 @@ function bookmarksPage() {
   const results = readerResults();
   return `<div class="content-grid"><section><div class="section-head"><div class="section-title">留给稍后的阅读 <span class="en">SAVED PAPERS</span></div><span class="minor">保存在当前浏览器</span></div>${earlierNotice()}${tabs(results.base)}${readerTools(results)}<div id="feed-list">${feedList(results)}</div><div id="online-saved">${onlineSavedContent()}</div></section>${aside()}</div>`; }
 
+let discovery = null, discoveryStatus = 'idle';
+const discoveryFilters = { provider: 'all', topic: 'all', query: '', limit: 8 };
+
+async function loadDiscoveries() {
+  if (discoveryStatus === 'loading') return;
+  const retrying = discoveryStatus === 'failed';
+  discoveryStatus = 'loading';
+  const raw = await fetchJson('./discovery.json', retrying);
+  const current = libraryMeta?.papers || state.papers;
+  const supplement = crossrefSupplementView(libraryMeta?.crossrefSupplement)?.directions || [];
+  const result = discoveryView(raw, [...current, ...supplement.flatMap(row => row.records || []), ...(earlierPapers || [])]);
+  discoveryStatus = result ? 'ready' : 'failed';
+  if (result) discovery = result;
+  const panel = $('#discovery-panel');
+  if (panel && !panel.contains(document.activeElement)) panel.innerHTML = discoveryContent();
+  else if (panel) renderReaderControl(document.activeElement.id);
+}
+function discoveryResults() {
+  const { provider, topic, query, limit } = discoveryFilters;
+  const term = query.trim().normalize('NFKC').toLowerCase();
+  const matches = discovery.items.filter(item => (provider === 'all' || provider === item.provider)
+    && (topic === 'all' || item.topics.includes(topic))
+    && (!term || [item.title, item.doi, item.publishedDoi, item.sourceId, item.pmid]
+      .some(value => value && value.normalize('NFKC').toLowerCase().includes(term))));
+  return `<p class="help" role="status">符合条件 ${matches.length} 条 · 显示 ${Math.min(limit, matches.length)} 条</p>
+    ${matches.length ? onlineCitationCards(matches.slice(0, limit)) : '<p>本批题录没有匹配项。可清空筛选，或在在线检索中扩大范围。</p>'}
+    ${matches.length > limit ? '<button type="button" class="button" id="more-discoveries" data-action="more-discoveries">再看 8 条</button>' : ''}`;
+}
+function discoveryContent() {
+  const heading = '<h2>扩展文献</h2>';
+  const warning = discoveryStatus === 'failed' ? `<p role="status">扩展来源暂时无法更新。${discovery ? '保留上次载入的题录。' : ''}<button type="button" class="button small" id="retry-discovery" data-action="retry-discovery">重试</button></p>` : '';
+  if (!discovery) return heading + (warning || '<p role="status">正在读取扩展来源…</p>');
+  const { through, sources, items } = discovery;
+  const { topic, provider, query } = discoveryFilters;
+  const options = entries => entries.map(([id, label, count, selected]) =>
+    `<option value="${id}" ${selected ? 'selected' : ''}>${label} · ${count}</option>`).join('');
+  const providerRows = Object.entries(DISCOVERY_SOURCES).map(([id, label]) =>
+    [id, label, items.filter(item => item.provider === id).length, provider === id]);
+  const topicRows = DISCOVERY_TOPICS.map(id => [id, topicOf(id).name, items.filter(item => item.topics.includes(id)).length, topic === id]);
+  const alerts = sources.filter(s => s.success < s.planned).map(s => DISCOVERY_SOURCES[s.provider] +
+    (s.limited ? ' 限流' : ' 未完整返回') + `（${s.success}/${s.planned}）` + (s.previous ? ` · 保留 ${s.previous} 题录` : ''));
+  return `${heading}${warning}
+    <p>${through} · ${items.length} 条补充题录，点标题查看来源。预印本请另核对发表状态。</p>
+    ${alerts.length ? `<p role="status">${alerts.join('；')}</p>` : ''}
+    <div class="discovery-filters">
+      <label>研究方向<select id="discovery-topic"><option value="all">全部方向</option>${options(topicRows)}</select></label>
+      <label>来源<select id="discovery-provider"><option value="all">全部来源</option>${options(providerRows)}</select></label>
+      <label>在本批题录中查找<input type="search" id="discovery-query" value="${esc(query)}" maxlength="160" placeholder="题名、DOI 或编号"></label>
+      <button type="button" class="button small" data-action="clear-discovery" id="clear-discovery">清空筛选</button>
+    </div>
+    <details><summary>查看覆盖范围</summary><p>OpenAlex 按四个方向查近 30 天标题，bioRxiv 查近期三个分类，arXiv 查定量生物学。预印本按题名或摘要匹配。只取各查询首批，去除已知相同编号和长标题。一篇可属于多个方向，选项数按全批统计。题录不进入主库或简报。</p>
+    ${sources.map(s => `<p>${DISCOVERY_SOURCES[s.provider]} · 请求成功 ${s.success}/${s.planned} · 返回 ${s.received} 条</p>`).join('')}</details>
+    <div id="discovery-results">${discoveryResults()}</div>`;
+}
+function filterDiscoveries() {
+  discoveryFilters.limit = 8;
+  const results = $('#discovery-results');
+  if (results) results.innerHTML = discoveryResults();
+}
 function onlineCitationCards(items) {
   const savedIds = new Set(onlineCitations.map(item => item.id));
   return items.map(item => {
     const saved = savedIds.has(item.id);
     return `<article class="paper-card"><h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
       <p class="paper-meta">${esc([item.authors, item.journal, item.publishedAt || item.year].filter(Boolean).join(' · '))}</p>
-      <p class="reading-availability">${ONLINE_SOURCES[item.provider ?? 'europepmc']} · 题录${item.publicationType ? item.publicationType === 'journal' ? ' · 期刊记录' : ' · 预印本' : ''}${item.doi ? ' · DOI ' + esc(item.doi) : ''}</p>
+      <p class="reading-availability">${citationSources[item.provider ?? 'europepmc']} · 题录${item.version ? ' · v' + item.version : ''}${item.provider === 'arxiv' ? ' · arXiv:' + esc(item.sourceId) : ''}${item.publicationType ? item.publicationType === 'journal' ? ' · 期刊记录' : ' · 预印本' : ''}${item.doi ? ' · DOI ' + esc(item.doi) : ''}</p>
+      ${item.publishedDoi ? `<a class="help" href="https://doi.org/${item.publishedDoi.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener noreferrer">关联期刊 DOI ↗</a>` : ''}
       ${item.recordUrl ? `<a class="help" href="${esc(item.recordUrl)}" target="_blank" rel="noopener noreferrer">查看来源题录 ↗</a>` : ''}
       <button type="button" class="button small" data-online-save="${esc(item.id)}" aria-label="${saved ? '取消在线收藏' : '在线收藏'}：${esc(item.title)}">${saved ? '取消收藏' : '收藏'}</button>
       ${voteButtons(item, true)}</article>`;
@@ -718,7 +780,8 @@ async function submitOnline(fields) {
 function toggleOnlineCitation(id) {
   const savedIndex = onlineCitations.findIndex(item => item.id === id);
   const saved = savedIndex >= 0;
-  const citation = online.items.find(item => item.id === id);
+  const list = state.view === 'sources' ? discovery?.items : online.items;
+  const citation = list?.find(item => item.id === id);
   if (!saved && !citation) return;
   if (protectedStorageKeys.has('onlineCitations')) { toast('在线收藏受保护，请先处理本机数据恢复提示。'); return; }
   if (!saved && onlineCitations.length >= ONLINE_SAVE_LIMIT) { toast('在线收藏已达 200 条，请先取消一条。'); return; }
@@ -946,7 +1009,7 @@ function hotPage() {
 }
 
 function topicsPage() { return `<p class="page-intro">一篇论文可归入多个方向。「生物 + AI」同时匹配人工智能方法和生命科学主题。</p><div class="topic-cards">${TOPICS.map((t, i) => `<article class="topic-card"><div class="topic-icon ${t.color}">${icon(['leaf', 'layers', 'globe', 'network'][i] || 'leaf', 30)}</div><div class="eyebrow">0${i + 1} / RESEARCH FIELD</div><h2>${t.name}</h2><p>${t.en}</p><div class="topic-total">${state.papers.filter(p => p.topics.includes(t.id)).length}<small>篇文献</small></div><button class="button small" data-topic="${t.id}">查看研究 ${icon('arrow', 13)}</button></article>`).join('')}</div><div class="sample-notice" style="margin-top:25px">可在「监控设置」调整长期关注的方向。查看其他方向不会修改关注设置。</div>`; }
-function sourcesPage() { return `<section class="settings-panel"><h2>可靠的起点，清晰的出处</h2><p>查看文献来源、收录范围和最近更新。</p><div class="source-card"><div><h3>Europe PMC</h3><p>已接入官方 REST 接口，按研究方向读取题录与摘要，并对取得的文献去重。</p><p>当前载入：${originLabel()} · ${state.papers.length} 篇；最近载入时间：${state.updatedAt ? esc(new Date(state.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚未采集'}。</p><a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">查看官方接口说明 ${icon('external', 11)}</a></div><span class="source-state">已接入</span></div>${state.papers.some(p => p.collection === 'PubMed') ? '<div class="source-card"><div><h3>PubMed</h3><p>近期出版题录。每篇文献附原文或 PubMed 链接。</p><a href="https://www.ncbi.nlm.nih.gov/About/disclaimer.html" target="_blank" rel="noopener noreferrer">查看来源说明 ↗</a></div><span class="source-state">补充来源</span></div>' : ''}<div class="source-card"><div><h3>bioRxiv / medRxiv</h3><p>部分预印本通过 Europe PMC 收录。</p><a href="https://api.biorxiv.org/" target="_blank" rel="noopener noreferrer">查看官方接口 ${icon('external', 11)}</a></div><span class="source-state off">计划接入</span></div><div class="source-card"><div><h3>原出版平台下载量</h3><p>已接入 PLOS 官方逐篇 PDF 月计数与 Zenodo 原论文记录下载统计；其他出版社可导入有授权的逐篇记录。</p></div><span class="source-state">接口已接入</span></div><div class="settings-buttons"><button class="button dark" data-action="collect" ${state.busy ? 'disabled' : ''}>${icon('refresh', 13)}更新文献</button><button class="button" data-view="settings">设置采集范围</button></div></section><div id="shared-coverage">${sourceCoverageContent()}</div>`; }
+function sourcesPage() { return `<section class="settings-panel" id="discovery-panel">${discoveryContent()}</section><section class="settings-panel"><h2>可靠的起点，清晰的出处</h2><p>查看文献来源、收录范围和最近更新。</p><div class="source-card"><div><h3>Europe PMC</h3><p>已接入官方 REST 接口，按研究方向读取题录与摘要，并对取得的文献去重。</p><p>当前载入：${originLabel()} · ${state.papers.length} 篇；最近载入时间：${state.updatedAt ? esc(new Date(state.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚未采集'}。</p><a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">查看官方接口说明 ${icon('external', 11)}</a></div><span class="source-state">已接入</span></div>${state.papers.some(p => p.collection === 'PubMed') ? '<div class="source-card"><div><h3>PubMed</h3><p>近期出版题录。每篇文献附原文或 PubMed 链接。</p><a href="https://www.ncbi.nlm.nih.gov/About/disclaimer.html" target="_blank" rel="noopener noreferrer">查看来源说明 ↗</a></div><span class="source-state">补充来源</span></div>' : ''}<div class="source-card"><div><h3>bioRxiv / medRxiv</h3><p>部分预印本通过 Europe PMC 收录。</p><a href="https://api.biorxiv.org/" target="_blank" rel="noopener noreferrer">查看官方接口 ${icon('external', 11)}</a></div><span class="source-state off">计划接入</span></div><div class="source-card"><div><h3>原出版平台下载量</h3><p>已接入 PLOS 官方逐篇 PDF 月计数与 Zenodo 原论文记录下载统计；其他出版社可导入有授权的逐篇记录。</p></div><span class="source-state">接口已接入</span></div><div class="settings-buttons"><button class="button dark" data-action="collect" ${state.busy ? 'disabled' : ''}>${icon('refresh', 13)}更新文献</button><button class="button" data-view="settings">设置采集范围</button></div></section><div id="shared-coverage">${sourceCoverageContent()}</div>`; }
 
 function automationPanel() {
   const a = libraryMeta?.automation;
@@ -1218,6 +1281,7 @@ function navigate(view, { reset = true } = {}) {
   if (!views[view]) return;
   if (view !== 'earlier') earlierReturn = null;
   if (view === 'earlier' && !earlierPapers) void loadEarlierPapers(false);
+  if (view === 'sources') void loadDiscoveries();
   if (state.view === 'online' && view !== 'online') {
     cancelOnline();
     readerReturnContext = null;
@@ -1536,6 +1600,20 @@ document.addEventListener('click', async event => {
   if (target.dataset.select) { const paper = state.papers.find(p => p.id === target.dataset.select); if (isRetracted(paper)) { toast('撤稿相关记录不进入人工精选。'); return; } toggleId('selected', target.dataset.select); return; }
   if (target.dataset.bookmark) { toggleId('bookmarks', target.dataset.bookmark); return; }
   switch (target.dataset.action) {
+    case 'search-discovery':
+      Object.assign(discoveryFilters, { provider: 'all', topic: DISCOVERY_TOPICS.includes(state.topic) ? state.topic : 'all', query: '', limit: 8 });
+      navigate('sources'); break;
+    case 'retry-discovery': await loadDiscoveries(); break;
+    case 'more-discoveries': {
+      const first = discoveryFilters.limit;
+      discoveryFilters.limit += 8;
+      $('#discovery-results').innerHTML = discoveryResults();
+      document.querySelectorAll('#discovery-results h3 a')[first]?.focus();
+      break;
+    }
+    case 'clear-discovery':
+      Object.assign(discoveryFilters, { provider: 'all', topic: 'all', query: '', limit: 8 });
+      renderReaderControl('discovery-query'); break;
     case 'load-earlier': await loadEarlierPapers(); break;
     case 'search-earlier': {
       if (state.view !== 'overview') break;
@@ -1554,6 +1632,7 @@ document.addEventListener('click', async event => {
     }
     case 'online-recommendation-vote': {
       const surface = state.view === 'online' && online.status === 'ready' && target.closest('#online-results') ? online.items
+        : state.view === 'sources' && target.closest('#discovery-results') ? discovery?.items
         : state.view === 'bookmarks' && target.closest('#online-saved') ? onlineCitations : null;
       const citation = surface?.find(item => item.id === target.dataset.votePaper);
       const choice = Number(target.dataset.vote);
@@ -1753,6 +1832,10 @@ document.addEventListener('submit', event => {
   toast(`已保存预设「${name}」。`);
 });
 document.addEventListener('input', event => {
+  if (event.target.id === 'discovery-query') {
+    discoveryFilters.query = event.target.value;
+    filterDiscoveries(); return;
+  }
   if (event.target.form?.id === 'local-topic-form') {
     topicDraft[event.target.name] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
     if (event.target.id === 'local-topic-phrases' && !event.isComposing) updateTopicPreview();
@@ -1793,6 +1876,10 @@ for (const type of ['input', 'compositionstart', 'compositionend']) {
   });
 }
 document.addEventListener('change', async event => {
+  if (event.target.id === 'discovery-provider' || event.target.id === 'discovery-topic') {
+    discoveryFilters[event.target.id === 'discovery-topic' ? 'topic' : 'provider'] = event.target.value;
+    filterDiscoveries(); return;
+  }
   if (event.target.id === 'online-provider' && Object.hasOwn(ONLINE_SOURCES, event.target.value)) {
     cancelOnline();
     Object.assign(online, { provider: event.target.value, items: [], hitCount: null, status: 'idle', submittedUrl: null, message: '' });
@@ -1951,6 +2038,7 @@ if (linkedPaper && linkedPaper.status !== 'found') {
 state.view = state.reportId ? 'daily' : linkedPaper ? 'overview' : (views[location.hash.slice(1)] ? location.hash.slice(1) : 'overview');
 readerReady = true;
 if (state.view === 'earlier') void loadEarlierPapers(false);
+if (state.view === 'sources') void loadDiscoveries();
 render({ keepScroll: false });
 if (linkedPaper?.status === 'found') showPaperRecord(linkedPaper.paper, { readOnly: true });
 async function refreshBackendStatus() {
