@@ -71,9 +71,19 @@
 .discovery-filters input,.discovery-filters select{min-width:0;width:100%;height:38px;padding:6px 10px;border:1px solid #b7c5a7;border-radius:6px;color:#193f30;background:#fff;font:inherit}
 .discovery-available{display:inline-flex;gap:8px;align-items:center;min-height:35px;font-size:13px;color:#324f3f;cursor:pointer}
 .discovery-available input{accent-color:#245641;width:16px;height:16px}
-#discovery-panel .discovery-abstract{margin:10px 0;padding:10px 13px;border-left:3px solid #69865d;background:#f4f7f1}
+.shortlist-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;background:#eff5ec;border:1px solid #dbe7d4;border-radius:10px;margin-bottom:18px}
+.shortlist-toggle .button{min-width:max-content;min-height:38px}
+.shortlist-toggle strong{font-size:17px;color:#264631}
+.shortlist-toggle p{margin:5px 0 0;color:#476453;font-size:13px}
+.shortlist-panel summary{cursor:pointer;color:#3a594a;font-size:13px}
+.shortlist-row{overflow-wrap:anywhere;margin-top:25px}
+.shortlist-label{display:flex;gap:9px;align-items:center;font-size:13px;color:#3c6048;font-weight:600;padding:0 0 7px;border-bottom:1px solid #cfdec9}
+.shortlist-label span{font-variant-numeric:tabular-nums;font-size:12px;color:#fff;background:#3a614b;padding:3px 7px;border-radius:4px}
+.shortlist-row .paper-card{padding-top:13px}
+@media(max-width:520px){.shortlist-toggle{flex-wrap:wrap;gap:8px;padding:13px}.shortlist-toggle .button{min-height:42px}}
+:is(#discovery-panel,.shortlist-panel) .discovery-abstract{margin:10px 0;padding:10px 13px;border-left:3px solid #69865d;background:#f4f7f1}
 .discovery-abstract summary{font-weight:600}
-#discovery-results .discovery-full,#discovery-results .discovery-excerpt{color:#273d38;line-height:1.75;font-size:15px;white-space:pre-wrap}
+:is(#discovery-results,.shortlist-panel) .discovery-full,:is(#discovery-results,.shortlist-panel) .discovery-excerpt{color:#273d38;line-height:1.75;font-size:15px;white-space:pre-wrap}
 #discovery-results .discovery-excerpt{margin-top:8px}
 #discovery-results .discovery-abstract .help{margin:12px 0 0;color:#4d6256}
 .discovery-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
