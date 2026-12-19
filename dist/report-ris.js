@@ -1,4 +1,4 @@
-import { cleanDoi, validPublicationDate } from './core.js?v=0.2.102';
+import { cleanDoi, validPublicationDate } from './core.js?v=0.2.103';
 
 const LINE_BREAK = '\r\n';
 
