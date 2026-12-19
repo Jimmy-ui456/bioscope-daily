@@ -1,7 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.104';
-import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.104';
-import { compileReaderQuery } from './reader-query.js?v=0.2.104';
-import { bilingualExpansion } from './search-terms.js?v=0.2.104';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.105';
+import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.105';
+import { compileReaderQuery } from './reader-query.js?v=0.2.105';
+import { bilingualExpansion } from './search-terms.js?v=0.2.105';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -102,13 +102,13 @@ function paperSearchRow(paper, catalog) {
 // A phrase must occur in one title or abstract, never across two fields.
 const inTitleAbstract = (row, term) => row.titleAbstract.some(field => field.includes(term));
 
-export function readingSearchResults(papers, query, catalog = {}, { suggestBilingual = false, locate = false } = {}) {
+export function readingSearchResults(papers, query, catalog = {}, { suggestBilingual = false, locate = false, titleFirst = false } = {}) {
   const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
   if (!raw) return { papers: papers.slice() };
   const id = searchIdentifier(raw);
   if (id) return { papers: papers.filter(matchIdentifier(id)) };
   let needsText = false, invalidField = false;
-  const { test, error, compound } = compileReaderQuery(raw, (value, quoted) => {
+  const matchTerm = (value, quoted) => {
     const field = !quoted && /^(?:TIAB|题名摘要)\s*[:：]\s*(.*)$/isu.exec(value);
     if (field) {
       const term = searchableText(field[1].trim().replace(/^"([^"]+)"$/u, '$1'));
@@ -129,7 +129,8 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
       if (ok && hits) hits.push(term);
       return ok;
     };
-  });
+  };
+  const { test, error, compound } = compileReaderQuery(raw, matchTerm, { traceAlternatives: titleFirst });
   if (error) return { papers: [], error };
   if (invalidField) return { papers: [], error: '请在 TIAB: 后输入完整的题名或摘要词组。' };
   const expansion = suggestBilingual && !compound && bilingualExpansion(raw);
@@ -142,12 +143,23 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
     return false;
   });
   const result = { papers: matches, compound };
-  // Only trace the displayed rows. The main filtering pass needs no per-row
-  // arrays, and a rejected AND branch leaves no words for a successful OR.
-  if (locate && needsText) result.matchedTerms = paper => {
+  // The default date order only needs evidence for the displayed rows.
+  const matchedTerms = paper => {
     const hits = [];
     return test(paper, paperSearchRow(paper, catalog), hits) ? [...new Set(hits)] : [];
   };
+  if (locate && needsText) result.matchedTerms = matchedTerms;
+  if (titleFirst && needsText) {
+    const first = [], rest = [];
+    for (const paper of matches) {
+      const { titleAbstract: fields } = paperSearchRow(paper, catalog);
+      const eligible = fields[1] && !isRetracted(paper) &&
+        matchedTerms(paper).some(term => term && (fields[0].includes(term) || fields[2].includes(term)));
+      (eligible ? first : rest).push(paper);
+    }
+    result.papers = first.concat(rest);
+    result.titleFirstCount = first.length;
+  }
   if (extra) result.expansion = { ...expansion, extra };
   if (suggestBilingual && compound && raw.includes(' OR TIAB:')) {
     const firstTerm = raw.slice(0, raw.indexOf(' OR TIAB:'));

@@ -1,6 +1,6 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.104';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.105';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.104';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.105';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;

@@ -43,7 +43,7 @@ function literal(value, matchTerm) {
   return matchTerm(unquoted, unquoted !== value);
 }
 
-export function compileReaderQuery(raw, matchTerm) {
+export function compileReaderQuery(raw, matchTerm, { traceAlternatives = false } = {}) {
   if (!operator.test(raw) && !(/^[（(]/u.test(raw) && /[）)]$/u.test(raw))) {
     return { test: literal(raw, matchTerm) };
   }
@@ -86,7 +86,14 @@ export function compileReaderQuery(raw, matchTerm) {
     const tests = [conjunction()];
     while (take('OR')) tests.push(conjunction());
     if (!tests.every(Boolean)) return null;
-    return (paper, text, hits) => tests.some(test => test(paper, text, hits));
+    return (paper, text, hits) => {
+      if (!traceAlternatives || !hits) return tests.some(test => test(paper, text, hits));
+      // A second successful OR branch may match the title even if the first
+      // matched only an abstract. Failed conjunctions already roll back hits.
+      let found = false;
+      for (const test of tests) if (test(paper, text, hits)) found = true;
+      return found;
+    };
   }
   const test = disjunction();
   return test && pos === tokens.length ? { test, compound: tokens.length > 1 } : { error: syntax };
