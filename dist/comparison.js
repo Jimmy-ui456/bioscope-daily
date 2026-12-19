@@ -1,0 +1,111 @@
+import { canCompare, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.99';
+
+// Page lifetime only. Neither the picks nor the comparison text are persisted.
+export function createComparison({ papers, reading, source, esc, notify }) {
+  const dialog = document.getElementById('compare-dialog');
+  const bar = document.getElementById('compare-strip');
+  const show = document.getElementById('compare-open');
+  const status = document.getElementById('compare-status');
+  const clear = document.getElementById('compare-clear');
+  let picks = [], active = 0, secondary = false, lastToggle = null, positions = [];
+  const selected = id => picks.some(item => item.id === id);
+  function button(p) {
+    if (!canCompare(p)) return '';
+    return `<button type="button" class="compare-pick" data-compare-id="${esc(p.id)}" aria-label="对读：${esc(p.title)}" aria-pressed="${selected(p.id)}">${selected(p.id) ? '已选对读' : '对读'}</button>`;
+  }
+  function sync() {
+    bar.hidden = !picks.length;
+    document.body.classList.toggle('has-comparison', Boolean(picks.length));
+    status.textContent = picks.length === 1 ? '已选 1 篇，再选 1 篇' : `已选 ${picks.length} / 3 篇`;
+    show.disabled = picks.length < 2;
+    for (const control of document.querySelectorAll('[data-compare-id]')) {
+      const chosen = selected(control.dataset.compareId);
+      control.setAttribute('aria-pressed', String(chosen));
+      control.textContent = chosen ? '已选对读' : '对读';
+    }
+  }
+  function refresh() {
+    if (!picks.length) return;
+    const next = refreshComparison(picks, papers());
+    const changed = next.length !== picks.length;
+    picks = next;
+    if (changed) {
+      if (dialog.open) dialog.close();
+      sync();
+      notify('所选记录有更新，已移除无法核对原版本的论文。');
+    }
+  }
+  function select(control) {
+    const row = papers().find(p => p.id === control.dataset.compareId);
+    const result = toggleComparison(picks, row);
+    if (result.status === 'full') return notify('已选满 3 篇，可先移除一篇。');
+    if (result.status === 'duplicate') return notify('已选同一篇文献或相关版本。');
+    if (result.status === 'invalid') return notify('当前无法核对这篇论文的原文摘要。');
+    lastToggle = control;
+    picks = result.picks;
+    sync();
+  }
+  function paint() {
+    positions = [];
+    const rows = picks.map(paper => ({paper, translation: reading(paper).translation}));
+    const translated = rows.filter(row => row.translation?.abstractZh?.trim()).length;
+    const letters = ['A', 'B', 'C'];
+    const tabs = rows.map(({paper},i) => `<button class="button small" type="button" data-compare-tab="${i}" aria-controls="compare-item-${i}" aria-label="${letters[i]} ${esc(paper.title)}" aria-pressed="${i === active}">论文 ${letters[i]}</button>`).join('');
+    const content = rows.map(({paper,translation}, i) => {
+      const use = secondary && translation?.abstractZh?.trim();
+      const title = use ? translation.titleZh : paper.title;
+      const text = use ? translation.abstractZh : paper.abstract;
+      const info = [source(paper), paper.publishedAt, paper.isPreprint || paper.publicationType === 'preprint' ? '预印本' : '', paper.provider && paper.version ? 'v' + paper.version : ''].filter(Boolean).join(' · ');
+      return `<article class="compare-column ${i === active ? 'is-active' : ''}" id="compare-item-${i}">
+        <div class="compare-head"><span>${letters[i]} · ${esc(info)}</span>
+          <h3>${esc(title)}</h3><a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">核对原文 ↗</a>
+          <button type="button" data-compare-remove="${i}" aria-label="移除论文 ${letters[i]}">移除</button></div>
+        <div class="compare-text"><strong>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
+          ${translation?.sourceNote ? `<p class="source-note">${esc(translation.sourceNote)}</p>` : ''}
+          <p class="compare-abstract">${esc(text)}</p>
+          ${paper.attribution ? `<p class="help">${esc(paper.attribution)} · ${paper.rights === 'cc_by' ? 'CC BY' : 'arXiv 元数据'} · 已整理空白与字符实体</p>` : ''}
+        </div></article>`;
+    }).join('');
+    dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
+      ${translated ? `<button type="button" class="button small" id="compare-language" aria-pressed="${secondary}">${secondary ? '显示原文' : '看辅助译文 · ' + translated + ' 篇'}</button>` : ''}
+      <button type="button" class="button small" id="compare-close" autofocus>关闭</button></div>
+      <div class="compare-tabs" role="group" aria-label="切换论文">${tabs}</div>
+      <div class="compare-columns" tabindex="0" role="region" aria-label="所选摘要" style="--papers:${picks.length}">${content}</div>`;
+  }
+  show.addEventListener('click', () => {
+    refresh();
+    if (picks.length < 2) return;
+    active = 0; secondary = false;
+    paint(); dialog.showModal();
+  });
+  clear.addEventListener('click', () => {
+    picks = [];
+    sync();
+    (lastToggle?.isConnected ? lastToggle : document.getElementById('main'))?.focus({preventScroll:true});
+  });
+  dialog.addEventListener('click', event => {
+    const target = event.target.closest('button');
+    if (!target) return;
+    if (target.id === 'compare-close') return dialog.close();
+    if (target.id === 'compare-language') {
+      secondary = !secondary;
+      paint();
+      dialog.querySelector('#compare-language').focus();
+    } else if (target.hasAttribute('data-compare-tab')) {
+      const columns = dialog.querySelector('.compare-columns');
+      positions[active] = columns.scrollTop;
+      active = Number(target.dataset.compareTab);
+      dialog.querySelectorAll('[data-compare-tab]').forEach((tab,i) => tab.setAttribute('aria-pressed', String(i === active)));
+      dialog.querySelectorAll('.compare-column').forEach((item,i) => item.classList.toggle('is-active', i === active));
+      columns.scrollTop = positions[active] || 0;
+    } else if (target.hasAttribute('data-compare-remove')) {
+      picks.splice(Number(target.dataset.compareRemove), 1);
+      sync();
+      if (picks.length < 2) { dialog.close(); clear.focus(); return; }
+      active = Math.min(active, picks.length - 1);
+      paint();
+      dialog.querySelector('#compare-close').focus();
+    }
+  });
+  return { button, select, refresh };
+}

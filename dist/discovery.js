@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.98';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.99';
 
 export const DISCOVERY_SOURCES = Object.freeze({ openalex: 'OpenAlex', biorxiv: 'bioRxiv', arxiv: 'arXiv' });
 export const DISCOVERY_TOPICS = ['synthetic', 'metabolic', 'microbial', 'bioai'];
