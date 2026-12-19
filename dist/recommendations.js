@@ -1,14 +1,22 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.90';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.91';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
 
 // Filter after ranking so votes, exclusions and explanations stay identical.
-export function recommendationPage(ranked, page, topicsOnly) {
+export function recommendationPage(ranked, page, topicsOnly, reading = null) {
   const matches = ranked.filter(row => row.topicNames.length);
-  const rows = topicsOnly ? matches : ranked;
+  const pool = topicsOnly ? matches : ranked;
+  let rows = pool, counts;
+  if (reading) {
+    const read = [], unread = [];
+    for (const row of pool) (reading.isRead(row.paper) ? read : unread).push(row);
+    counts = { all: pool.length, read: read.length, unread: unread.length };
+    if (reading.progress === 'unread') rows = unread;
+    if (reading.progress === 'read') rows = read;
+  }
   const shown = rows.slice(0, page * RECOMMENDATION_PAGE_SIZE);
-  return { shown, topicCount: matches.length, remaining: rows.length - shown.length };
+  return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}) };
 }
 const stop = new Set('about against among analysis based between during effects from into novel paper study their these this through using were which with without'.split(' '));
 const DAY_MS = 86_400_000;
