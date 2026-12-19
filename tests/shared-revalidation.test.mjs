@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizePaper } from '../dist/core.js';
-import { fetchSharedLibrary, planSharedRefresh } from '../dist/shared-refresh.js';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from '../dist/shared-refresh.js';
 
 const at = '2026-12-10T12:00:00.000Z';
 const snapshot = (abstractText = '') => ({ fetchedAt: at, papers: [normalizePaper({
@@ -24,12 +24,21 @@ async function poll(previous, response, expectedTag) {
   assert.equal(request.url, './library.json');
   assert.equal(request.options.method ?? 'GET', 'GET');
   assert.equal(request.options.body, undefined);
-  assert.equal(request.options.cache, 'no-store');
+  assert.equal(request.options.cache, previous ? 'no-store' : 'no-cache');
   assert.deepEqual([...new Headers(request.options.headers)], expectedTag ? [['if-none-match', expectedTag]] : []);
   return planSharedRefresh(previous, incoming, current, false);
 }
 
-test('首次完整读库，验证器只在内存保存，304 沿用同一个对象且不解析正文', async () => {
+test('仅固定公开文件使用 HTTP 重新验证，其余地址一律禁用缓存', () => {
+  for (const name of ['library', 'translations', 'sample', 'public-reports', 'earlier-papers']) {
+    assert.equal(sharedCacheMode('./' + name + '.json'), 'no-cache');
+  }
+  for (const url of ['./api/status', './api/library.json', './private.json', './library.json?query=1', 'https://example.org/sample.json']) {
+    assert.equal(sharedCacheMode(url), 'no-store');
+  }
+});
+
+test('首次读库重新验证，后续轮询使用已接受的内存验证器，304 不解析正文', async () => {
   const first = await poll(null, payload());
   assert.equal(first.status, 'updated');
   assert.deepEqual(first.library, snapshot());

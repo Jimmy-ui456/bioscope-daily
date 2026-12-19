@@ -1,10 +1,17 @@
-import { isValidPaper } from './core.js?v=0.2.93';
-import { sharedLibraryPapers } from './backup.js?v=0.2.93';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.93';
+import { isValidPaper } from './core.js?v=0.2.94';
+import { sharedLibraryPapers } from './backup.js?v=0.2.94';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.94';
 
 // Only a snapshot the reader accepted as its current library can supply the
 // next validator. A discarded response cannot advance a global ETag.
 const validators = new WeakMap();
+
+// Revalidate only these fixed shared files. Status, private imports and any
+// unrecognized URL must never opt in by having a .json suffix alone.
+const publicFiles = new Set(['./library.json', './sample.json', './translations.json', './public-reports.json', './earlier-papers.json']);
+export function sharedCacheMode(url) {
+  return publicFiles.has(url) ? 'no-cache' : 'no-store';
+}
 const validTag = tag => typeof tag === 'string' && /^(?:W\/)?"[\x21\x23-\x7e]{0,240}"$/.test(tag);
 
 export async function fetchSharedLibrary(previous, fetchImpl = fetch) {
@@ -13,7 +20,9 @@ export async function fetchSharedLibrary(previous, fetchImpl = fetch) {
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetchImpl('./library.json', {
-      cache: 'no-store', signal: controller.signal, headers: tag ? { 'If-None-Match': tag } : {},
+      // On navigation the browser can revalidate an earlier public response.
+      // Live polling still uses only the reader's accepted snapshot and tag.
+      cache: previous ? 'no-store' : sharedCacheMode('./library.json'), signal: controller.signal, headers: tag ? { 'If-None-Match': tag } : {},
     });
     const etag = response.headers.get('ETag');
     if (response.status === 304) {

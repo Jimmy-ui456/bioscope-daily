@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { readJson, runPipeline, modelConfig, configuredModel, PROJECT } from './backend/pipeline.mjs';
 import { startScheduler } from './backend/scheduler.mjs';
+import { sharedCacheMode } from './dist/shared-refresh.js';
 import { assertSchedulerState } from './backend/scheduler-state.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('./dist/', import.meta.url)));
@@ -47,8 +48,9 @@ export const server = createServer(async (req, res) => {
     if (!target) { res.writeHead(403).end(); return; }
     if (!(await stat(target)).isFile()) throw new Error('Not a file');
     const headers = { 'Content-Type': types[path.extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
-    const bytes = req.method !== 'HEAD' || name === '/library.json' ? await readFile(target) : null;
-    if (name === '/library.json') {
+    const revalidatableJson = sharedCacheMode('.' + name) === 'no-cache';
+    const bytes = req.method !== 'HEAD' || revalidatableJson ? await readFile(target) : null;
+    if (revalidatableJson) {
       // Use the served bytes, including any same-time metadata corrections.
       headers.ETag = '"' + createHash('sha256').update(bytes).digest('hex') + '"';
       const tags = req.headers['if-none-match']?.split(',').map(value => value.trim().replace(/^W\//, ''));
