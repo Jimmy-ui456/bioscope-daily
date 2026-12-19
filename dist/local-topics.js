@@ -1,4 +1,5 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.92';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.93';
+import { bilingualExpansion } from './search-terms.js?v=0.2.93';
 
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
@@ -13,7 +14,8 @@ export function localTopicSnapshot(value) {
     if (typeof phrase !== 'string' || !phrase.trim() || phrase.length > 100 || /\p{Cc}/u.test(phrase)) return null;
     if (!unique.has(normal(phrase))) unique.set(normal(phrase), phrase.trim());
   }
-  return { id, name: name.trim(), phrases: [...unique.values()], enabled };
+  return { id, name: name.trim(), phrases: [...unique.values()], enabled,
+    ...(value.bilingual === true ? { bilingual: true } : {}) };
 }
 
 export function restoreLocalTopics(value) {
@@ -29,8 +31,37 @@ export function restoreLocalTopics(value) {
   return { items, skipped: value.length - items.length };
 }
 
+// Keep user-entered phrases separate from the public glossary. An old topic
+// remains literal, and disabling this option never removes the reader's words.
+export function localTopicTerms(topic) {
+  const terms = new Map();
+  function include(term) {
+    const key = normal(term);
+    if (key && !terms.has(key)) terms.set(key, term.trim());
+  }
+  for (const phrase of topic.phrases) include(phrase);
+  if (topic.bilingual === true) {
+    for (const phrase of topic.phrases) {
+      for (const term of bilingualExpansion(phrase)?.terms ?? []) include(term);
+    }
+  }
+  return [...terms.values()];
+}
+
+export function localTopicPreview(papers, phrases, catalog = {}) {
+  const topic = localTopicSnapshot({ id: 'preview', name: 'direct', phrases, enabled: true });
+  if (!topic) return null;
+  const combined = { ...topic, name: 'combined', bilingual: true };
+  const extraTerms = localTopicTerms(combined).slice(topic.phrases.length);
+  if (!extraTerms.length) return null;
+  const matches = localTopicMatches(papers, [topic, combined], catalog);
+  let direct = 0;
+  for (const names of matches.values()) if (names.includes('direct')) direct++;
+  return { direct, total: matches.size, extraTerms };
+}
+
 export function localTopicMatches(papers, topics, catalog = {}) {
-  const compiled = topics.map(topic => ({ name: topic.name, phrases: topic.phrases.map(normal) }));
+  const compiled = topics.map(topic => ({ name: topic.name, phrases: localTopicTerms(topic).map(normal) }));
   const matches = new Map();
   if (!compiled.length) return matches;
   for (const paper of papers) {
