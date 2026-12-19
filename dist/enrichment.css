@@ -65,4 +65,6 @@
 @media(max-width:760px){.checkpoint .button,.checkpoint .paper-action{min-height:36px}.checkpoint-actions{gap:6px}}
 .earlier-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px;margin:12px 0;border:1px solid #dbe6d4;border-radius:8px;background:#f2f7ed;color:#365645;font-size:13px;line-height:1.65}
 .earlier-notice .button{flex-shrink:0;min-height:36px}
+.scope-switch{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.scope-switch .button,#earlier-status .button{min-height:36px;white-space:nowrap}
 .online-search-fields textarea{width:100%;min-width:0;padding:8px;border:1px solid #b7c5a7;border-radius:5px;background:#fff;color:#293b28;resize:vertical}

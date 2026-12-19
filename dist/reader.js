@@ -1,17 +1,23 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.89';
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.89';
-import { compileReaderQuery } from './reader-query.js?v=0.2.89';
-import { bilingualExpansion } from './search-terms.js?v=0.2.89';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.90';
+import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.90';
+import { compileReaderQuery } from './reader-query.js?v=0.2.90';
+import { bilingualExpansion } from './search-terms.js?v=0.2.90';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
   return paper.type === '期刊论文' ? 'article' : 'other';
 }
 export function journalName(paper) { return String(paper.journal || '期刊信息未提供').trim() || '期刊信息未提供'; }
-export function readingBasePapers(papers, { view, topics, bookmarks }) {
-  return view === 'bookmarks'
-    ? papers.filter(paper => bookmarks.includes(paper.id))
-    : papers.filter(paper => paper.topics.some(topic => topics.includes(topic)));
+export function readingBasePapers(papers, { view, topics, bookmarks, earlier = [] }) {
+  if (view === 'bookmarks') {
+    const saved = new Set(bookmarks);
+    return papers.concat(earlier).filter(paper => saved.has(paper.id));
+  }
+  const pool = view === 'earlier' ? earlier : papers;
+  return pool.filter(paper => paper.topics.some(topic => topics.includes(topic)));
+}
+export function bilingualTabCount(papers, topic, catalog) {
+  return papers.filter(p => (topic === 'all' || p.topics.includes(topic)) && readingAvailability(p, catalog).bilingual).length;
 }
 export function papersForDownloadRanking(papers) {
   return papers.filter(paper => !isRetracted(paper));
