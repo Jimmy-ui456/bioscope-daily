@@ -7,15 +7,40 @@
   <meta name="description" content="生研观察 BioScope：发现值得读的生物研究。文献采集、人工精选与可追溯的每日科研简报。">
   <title>生研观察 BioScope · 每日科研简报</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=0.2.87">
-  <link rel="stylesheet" href="./enrichment.css?v=0.2.87">
+  <link rel="stylesheet" href="./styles.css?v=0.2.88">
+  <link rel="stylesheet" href="./enrichment.css?v=0.2.88">
   <link rel="alternate" type="application/rss+xml" title="生研观察 · 公共日报" href="./feed.xml">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <div id="app"><div class="boot"><span class="boot-mark">B.</span><p>正在整理你的科研视野…</p></div></div>
+  <div id="app">
+    <div class="boot">
+      <span class="boot-mark">B.</span>
+      <p id="boot-status" role="status">正在整理你的科研视野…</p>
+      <div id="boot-help" hidden>
+        <button type="button" id="boot-retry">重新加载</button>
+        <a href="./guide.html">使用指南</a>
+      </div>
+      <noscript>请启用 JavaScript 后重新加载，或查看<a href="./guide.html">使用指南</a>。</noscript>
+    </div>
+  </div>
   <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <dialog id="paper-dialog" aria-labelledby="dialog-title"></dialog>
-  <script type="module" src="./app.js?v=0.2.87"></script>
+  <script>
+    (() => {
+      function offerRetry() {
+        const help = document.getElementById('boot-help');
+        if (!help || !help.hidden) return;
+        document.getElementById('boot-status').textContent = '页面尚未载入，请检查网络后重试。';
+        help.hidden = false;
+      }
+      document.getElementById('boot-retry').addEventListener('click', () => location.reload());
+      window.addEventListener('error', event => {
+        if (event.target?.tagName === 'SCRIPT') offerRetry();
+      }, true);
+      setTimeout(offerRetry, 12000);
+    })();
+  </script>
+  <script type="module" src="./app.js?v=0.2.88"></script>
 </body>
 </html>
