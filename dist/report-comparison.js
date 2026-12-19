@@ -1,4 +1,4 @@
-import { cleanDoi, paperPmcid, validPublicationDate } from './core.js?v=0.2.95';
+import { cleanDoi, paperPmcid, validPublicationDate } from './core.js?v=0.2.96';
 
 function canonicalDoi(paper) {
   const value = paper?.doi;

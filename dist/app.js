@@ -1,33 +1,33 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.95';
-import { collectionHealth } from './health.js?v=0.2.95';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.95';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.95';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.95';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.95';
-import { evidenceContext } from './evidence.js?v=0.2.95';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.95';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.95';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.95';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.95';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.95';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.95';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.95';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.95';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.95';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.95';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.95';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView } from './discovery.js?v=0.2.95';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.95';
-import { reportRis } from './report-ris.js?v=0.2.95';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.95';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.95';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.95';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.95';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.95';
-import { withBioAITopic } from './bio-ai.js?v=0.2.95';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.95';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.96';
+import { collectionHealth } from './health.js?v=0.2.96';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.96';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.96';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.96';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.96';
+import { evidenceContext } from './evidence.js?v=0.2.96';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.96';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.96';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.96';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.96';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.96';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.96';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.96';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.96';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.96';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.96';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.96';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.96';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.96';
+import { reportRis } from './report-ris.js?v=0.2.96';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.96';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.96';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.96';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.96';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.96';
+import { withBioAITopic } from './bio-ai.js?v=0.2.96';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.96';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.95';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.96';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -81,7 +81,7 @@ function allReports() { return [...publicReports, ...state.reports]; }
 let translations = {};
 let earlierPapers = null, earlierStatus = 'idle', earlierIndex = null;
 const citationSources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES };
-let earlierReturn = null;
+let earlierReturn = null, discoveryReturn = null;
 let translationStatus = 'idle', readerReady = false;
 let libraryMeta = null;
 let displayMode = localState.displayMode;
@@ -540,9 +540,9 @@ function feedList({ base, papers, suggestion, error, compound, matchedTerms }) {
     const alternative = suggestion ? `<button class="button dark" data-action="search-all-terms" data-query="${esc(suggestion.query)}">同时包含这些词 · ${suggestion.count} 篇</button>` : '';
     return empty(suggestion ? '未找到完整短语' : '没有符合这些条件的文献',
       suggestion ? '保留当前筛选，试试分别匹配每个词。'
-        : canSearchOnline ? '当前文献库没有匹配结果。可保留关键词查找往期记录。' : state.view === 'earlier' ? '往期文献中没有匹配结果。可调整条件或返回当前库。' : '当前载入的文献中没有匹配结果。试试放宽日期或类型，或清除筛选条件。',
+        : canSearchOnline ? '当前文献库没有匹配结果。可沿用关键词查找扩展来源或往期文献。' : state.view === 'earlier' ? '往期文献中没有匹配结果。可调整条件或返回当前库。' : '当前载入的文献中没有匹配结果。试试放宽日期或类型，或清除筛选条件。',
       `<div class="empty-actions">${alternative}<button class="button small" data-action="reset-filters">清除筛选</button>
-      ${canSearchOnline ? `<button class="button small" data-action="search-earlier">在往期文献中查找</button><button class="button small" data-action="online-from-reader" data-compound="${Boolean(compound)}">在线检索</button>` : ''}</div>`);
+      ${canSearchOnline ? `<button class="button small" data-action="search-discovery">在扩展来源查找</button><button class="button small" data-action="search-earlier">在往期文献中查找</button><button class="button small" data-action="online-from-reader" data-compound="${Boolean(compound)}">在线检索</button>` : ''}</div>`);
   }
   return `${papers.slice(0, state.page * 8).map(paper => paperCard(paper, null, matchedTerms?.(paper))).join('')}${papers.length > state.page * 8 ? `<button class="load-more" data-action="more">再看 8 篇研究 ${icon('arrow', 12)} <span>(${Math.min(state.page * 8, papers.length)} / ${papers.length})</span></button>` : `<div class="help" style="text-align:center;padding:20px">已展示 ${papers.length} 篇 · 每个发现，都有出处</div>`}`;
 }
@@ -621,17 +621,23 @@ async function loadDiscoveries() {
 }
 function discoveryResults() {
   const { provider, topic, query, limit } = discoveryFilters;
-  const term = query.trim().normalize('NFKC').toLowerCase();
-  const matches = discovery.items.filter(item => (provider === 'all' || provider === item.provider)
-    && (topic === 'all' || item.topics.includes(topic))
-    && (!term || [item.title, item.doi, item.publishedDoi, item.sourceId, item.pmid]
-      .some(value => value && value.normalize('NFKC').toLowerCase().includes(term))));
+
+  const items = discovery.items.filter(item => (provider === 'all' || provider === item.provider)
+    && (topic === 'all' || item.topics.includes(topic)));
+  const identified = discoveryIdResults(items, query);
+  const result = identified ? { papers: identified } : readingSearchResults(items, query, {}, { suggestBilingual: true, locate: true });
+  if (result.error) return `<p role="status">${esc(result.error)}</p>`;
+  const { papers: matches, expansion, originalTerm } = result;
+  const suggestion = expansion
+    ? `<button type="button" class="reader-expand" data-action="discovery-expand" data-query="${esc(expansion.query)}">题名也查 ${esc(expansion.terms.join('、'))} <strong>多 ${expansion.extra} 条</strong></button>`
+    : originalTerm ? `<button type="button" class="reader-expand" data-action="discovery-expand" data-query="${esc(originalTerm)}">恢复原检索「${esc(originalTerm)}」</button>` : '';
   return `<p class="help" role="status">符合条件 ${matches.length} 条 · 显示 ${Math.min(limit, matches.length)} 条</p>
-    ${matches.length ? onlineCitationCards(matches.slice(0, limit)) : '<p>本批题录没有匹配项。可清空筛选，或在在线检索中扩大范围。</p>'}
+    ${suggestion}
+    ${matches.length ? onlineCitationCards(matches.slice(0, limit), result.matchedTerms) : '<p>本批题录没有匹配项。可清空筛选，或在在线检索中扩大范围。</p>'}
     ${matches.length > limit ? '<button type="button" class="button" id="more-discoveries" data-action="more-discoveries">再看 8 条</button>' : ''}`;
 }
 function discoveryContent() {
-  const heading = '<h2>扩展文献</h2>';
+  const heading = `<div class="discovery-head"><h2>扩展文献</h2>${discoveryReturn ? '<button type="button" class="button small" data-action="discovery-back">返回研究雷达</button>' : ''}</div>`;
   const warning = discoveryStatus === 'failed' ? `<p role="status">扩展来源暂时无法更新。${discovery ? '保留上次载入的题录。' : ''}<button type="button" class="button small" id="retry-discovery" data-action="retry-discovery">重试</button></p>` : '';
   if (!discovery) return heading + (warning || '<p role="status">正在读取扩展来源…</p>');
   const { through, sources, items } = discovery;
@@ -646,12 +652,14 @@ function discoveryContent() {
   return `${heading}${warning}
     <p>${through} · ${items.length} 条补充题录，点标题查看来源。预印本请另核对发表状态。</p>
     ${alerts.length ? `<p role="status">${alerts.join('；')}</p>` : ''}
+    ${discoveryReturn ? '<p class="help">沿用关键词和研究方向。日期、阅读进度等其他条件仅用于当前库。</p>' : ''}
     <div class="discovery-filters">
       <label>研究方向<select id="discovery-topic"><option value="all">全部方向</option>${options(topicRows)}</select></label>
       <label>来源<select id="discovery-provider"><option value="all">全部来源</option>${options(providerRows)}</select></label>
-      <label>在本批题录中查找<input type="search" id="discovery-query" value="${esc(query)}" maxlength="160" placeholder="题名、DOI 或编号"></label>
+      <label>在本批题录中查找<input type="search" id="discovery-query" value="${esc(query)}" maxlength="4096" placeholder="题名、方向、DOI 或编号" aria-describedby="discovery-usage"></label>
       <button type="button" class="button small" data-action="clear-discovery" id="clear-discovery">清空筛选</button>
     </div>
+    <p class="help" id="discovery-usage">支持 AND、OR、NOT 和括号。扩展题录不含摘要，TIAB 只查题名。</p>
     <details><summary>查看覆盖范围</summary><p>OpenAlex 按四个方向查近 30 天标题，bioRxiv 查近期三个分类，arXiv 查定量生物学。预印本按题名或摘要匹配。只取各查询首批，去除已知相同编号和长标题。一篇可属于多个方向，选项数按全批统计。题录不进入主库或简报。</p>
     ${sources.map(s => `<p>${DISCOVERY_SOURCES[s.provider]} · 请求成功 ${s.success}/${s.planned} · 返回 ${s.received} 条</p>`).join('')}</details>
     <div id="discovery-results">${discoveryResults()}</div>`;
@@ -661,12 +669,14 @@ function filterDiscoveries() {
   const results = $('#discovery-results');
   if (results) results.innerHTML = discoveryResults();
 }
-function onlineCitationCards(items) {
+function onlineCitationCards(items, matchedTerms = null) {
   const savedIds = new Set(onlineCitations.map(item => item.id));
   return items.map(item => {
     const saved = savedIds.has(item.id);
-    return `<article class="paper-card"><h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
-      <p class="paper-meta">${esc([item.authors, item.journal, item.publishedAt || item.year].filter(Boolean).join(' · '))}</p>
+    const hit = matchedTerms && readingHit(item, null, matchedTerms(item));
+    const directions = item.topics?.map(id => topicOf(id).name).join('、');
+    return `<article class="paper-card"><h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${matchedText(item.title, 'title', hit)}</a></h3>
+      <p class="paper-meta">${esc([item.authors, item.journal, item.publishedAt || item.year, directions].filter(Boolean).join(' · '))}</p>
       <p class="reading-availability">${citationSources[item.provider ?? 'europepmc']} · 题录${item.version ? ' · v' + item.version : ''}${item.provider === 'arxiv' ? ' · arXiv:' + esc(item.sourceId) : ''}${item.publicationType ? item.publicationType === 'journal' ? ' · 期刊记录' : ' · 预印本' : ''}${item.doi ? ' · DOI ' + esc(item.doi) : ''}</p>
       ${item.publishedDoi ? `<a class="help" href="https://doi.org/${item.publishedDoi.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener noreferrer">关联期刊 DOI ↗</a>` : ''}
       ${item.recordUrl ? `<a class="help" href="${esc(item.recordUrl)}" target="_blank" rel="noopener noreferrer">查看来源题录 ↗</a>` : ''}
@@ -1280,6 +1290,7 @@ function flushReadingRender() {
 function navigate(view, { reset = true } = {}) {
   if (!views[view]) return;
   if (view !== 'earlier') earlierReturn = null;
+  if (view !== 'sources' || reset) discoveryReturn = null;
   if (view === 'earlier' && !earlierPapers) void loadEarlierPapers(false);
   if (view === 'sources') void loadDiscoveries();
   if (state.view === 'online' && view !== 'online') {
@@ -1601,8 +1612,27 @@ document.addEventListener('click', async event => {
   if (target.dataset.bookmark) { toggleId('bookmarks', target.dataset.bookmark); return; }
   switch (target.dataset.action) {
     case 'search-discovery':
-      Object.assign(discoveryFilters, { provider: 'all', topic: DISCOVERY_TOPICS.includes(state.topic) ? state.topic : 'all', query: '', limit: 8 });
-      navigate('sources'); break;
+      if (state.view !== 'overview') break;
+      discoveryReturn = { checkpoint: state.checkpointScope, page: state.page };
+      Object.assign(discoveryFilters, { provider: 'all', topic: DISCOVERY_TOPICS.includes(state.topic) ? state.topic : 'all', query: state.search, limit: 8 });
+      navigate('sources', { reset: false }); break;
+    case 'discovery-back': {
+      if (!discoveryReturn) break;
+      state.checkpointScope = discoveryReturn.checkpoint;
+      const page = discoveryReturn.page;
+      navigate('overview', { reset: false });
+      if (page > 1) { state.page = page; updateFeed(); }
+      $('[data-action="search-discovery"]')?.focus();
+      break;
+    }
+    case 'discovery-expand': {
+      const search = $('#discovery-query');
+      if (!search || !target.dataset.query) break;
+      search.value = discoveryFilters.query = target.dataset.query;
+      filterDiscoveries();
+      $('#discovery-results [data-action="discovery-expand"]')?.focus({ preventScroll: true });
+      break;
+    }
     case 'retry-discovery': await loadDiscoveries(); break;
     case 'more-discoveries': {
       const first = discoveryFilters.limit;

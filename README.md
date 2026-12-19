@@ -1,8 +1,8 @@
-# 生研观察 BioScope · v0.2.95
+# 生研观察 BioScope · v0.2.96
 
 在研究雷达搜索框输入 `酵母 AND 代谢`，可以找到同时包含两个词的论文。用大写 AND 连接关键词，两侧各留一个空格。普通空格保留连续短语，英文双引号内的 AND 按原文查找。
 
-在研究雷达选择“查扩展来源”，或直接打开[扩展文献](https://jimmy-ui456.github.io/bioscope-daily/#sources)。可按研究方向、来源、题名、DOI 或编号筛选，收藏后在“我的收藏”下的在线文献找回。预印本标出版本，OpenAlex 的文章题录不作为同行评议证明。
+在研究雷达选择“查扩展来源”，或直接打开[扩展文献](https://jimmy-ui456.github.io/bioscope-daily/#sources)。可沿用研究雷达的关键词和方向，支持题名与方向检索、中英文联查、AND／OR／NOT、括号以及 DOI、PMID、OpenAlex、arXiv 编号和链接。扩展题录未存摘要，TIAB 只查题名。返回研究雷达可继续原检索，收藏后在“我的收藏”下的在线文献找回。预印本标出版本，OpenAlex 的文章题录不作为同行评议证明。
 
 - [OpenAlex](https://help.openalex.org/api/authentication/) 查询最近 30 天的四组标题词，每组首批最多 50 条，剔除已标记撤稿或撤稿状态不明的记录。
 - [bioRxiv](https://api.biorxiv.org/) 读取合成生物学、系统生物学近 7 天与生物信息学近 2 天的首批预印本。[arXiv](https://info.arxiv.org/help/api/user-manual.html) 读取定量生物学相关分类最新 50 条候选，按首次提交日期限定最近 30 天。

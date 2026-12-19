@@ -1,7 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.95';
-import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.95';
-import { compileReaderQuery } from './reader-query.js?v=0.2.95';
-import { bilingualExpansion } from './search-terms.js?v=0.2.95';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.96';
+import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.96';
+import { compileReaderQuery } from './reader-query.js?v=0.2.96';
+import { bilingualExpansion } from './search-terms.js?v=0.2.96';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -69,7 +69,10 @@ function searchableText(value) {
 function matchIdentifier(identifier) {
   if (identifier.kind === 'doi') return paper => {
     const stored = typeof paper.doi === 'string' ? searchIdentifier(paper.doi.trim()) : null;
-    return stored?.kind === 'doi' && stored.value === identifier.value;
+    if (stored?.kind === 'doi' && stored.value === identifier.value) return true;
+    // A preprint may explicitly link to a journal DOI. Do not replace its own identifier.
+    return (paper.provider === 'arxiv' || paper.provider === 'biorxiv')
+      && typeof paper.publishedDoi === 'string' && canonicalSearchDoi(paper.publishedDoi) === identifier.value;
   };
   if (identifier.kind === 'pmid') return paper => {
     const value = typeof paper.pmid === 'string' ? paper.pmid.trim()
@@ -86,6 +89,9 @@ function paperSearchRow(paper, catalog) {
   }) : [];
   const fields = [paper.title, paper.abstract, translation?.titleZh, translation?.abstractZh,
     paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
+  if (paper.provider === 'arxiv' || paper.provider === 'biorxiv' || paper.provider === 'openalex') {
+    fields.push(paper.sourceId, paper.publishedDoi);
+  }
   const row = searchRows.get(paper);
   if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) return row;
   const normalized = fields.map(searchableText);

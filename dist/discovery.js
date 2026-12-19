@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.95';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.96';
 
 export const DISCOVERY_SOURCES = Object.freeze({ openalex: 'OpenAlex', biorxiv: 'bioRxiv', arxiv: 'arXiv' });
 export const DISCOVERY_TOPICS = ['synthetic', 'metabolic', 'microbial', 'bioai'];
@@ -78,4 +78,25 @@ export function discoveryView(value, known = []) {
     items.push({ ...item, topics: row.topics });
   }
   return { from: value.from, through: value.through, sources: value.sources, items };
+}
+
+export function discoveryIdResults(items, query) {
+  if (!Array.isArray(items) || typeof query !== 'string') return null;
+  const q = query.trim();
+  let provider, sourceId, version = null;
+  let m;
+  const arxivUrl = /^https?:\/\/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})(?:v(\d+))?(?:\.pdf)?\/?$/i;
+  const openalexUrl = /^https:\/\/(?:openalex\.org|api\.openalex\.org\/works)\/(W[1-9]\d{0,18})\/?$/i;
+  if ((m = /^(?:arxiv:)?(\d{4}\.\d{4,5})(?:v(\d+))?$/i.exec(q))) {
+    provider = 'arxiv'; sourceId = m[1]; version = m[2] ? Number(m[2]) : null;
+  } else if ((m = arxivUrl.exec(q))) {
+    provider = 'arxiv'; sourceId = m[1]; version = m[2] ? Number(m[2]) : null;
+  } else if ((m = /^(?:openalex:)?(W[1-9]\d{0,18})$/i.exec(q))) {
+    provider = 'openalex'; sourceId = m[1].toUpperCase();
+  } else if ((m = openalexUrl.exec(q))) {
+    provider = 'openalex'; sourceId = m[1].toUpperCase();
+  } else return null;
+  if (version !== null && (!Number.isSafeInteger(version) || version < 1)) return null;
+  return items.filter(item => item?.provider === provider && item.sourceId === sourceId
+    && (provider !== 'arxiv' || version === null || item.version === version));
 }
