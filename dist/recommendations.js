@@ -1,4 +1,4 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.91';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.92';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;

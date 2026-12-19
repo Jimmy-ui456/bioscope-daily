@@ -1,7 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.91';
-import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.91';
-import { compileReaderQuery } from './reader-query.js?v=0.2.91';
-import { bilingualExpansion } from './search-terms.js?v=0.2.91';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.92';
+import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.92';
+import { compileReaderQuery } from './reader-query.js?v=0.2.92';
+import { bilingualExpansion } from './search-terms.js?v=0.2.92';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -96,7 +96,7 @@ function paperSearchRow(paper, catalog) {
 // A phrase must occur in one title or abstract, never across two fields.
 const inTitleAbstract = (row, term) => row.titleAbstract.some(field => field.includes(term));
 
-export function readingSearchResults(papers, query, catalog = {}, { suggestBilingual = false } = {}) {
+export function readingSearchResults(papers, query, catalog = {}, { suggestBilingual = false, locate = false } = {}) {
   const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
   if (!raw) return { papers: papers.slice() };
   const id = searchIdentifier(raw);
@@ -108,13 +108,21 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
       const term = searchableText(field[1].trim().replace(/^"([^"]+)"$/u, '$1'));
       if (!term || term.includes('"')) invalidField = true;
       needsText = true;
-      return (_, row) => inTitleAbstract(row, term);
+      return (_, row, hits) => {
+        const ok = inTitleAbstract(row, term);
+        if (ok && hits) hits.push(term);
+        return ok;
+      };
     }
     const identifier = searchIdentifier(value);
     if (identifier) return matchIdentifier(identifier);
     needsText = true;
     const term = searchableText(value);
-    return (_, row) => row.text.includes(term);
+    return (_, row, hits) => {
+      const ok = row.text.includes(term);
+      if (ok && hits) hits.push(term);
+      return ok;
+    };
   });
   if (error) return { papers: [], error };
   if (invalidField) return { papers: [], error: '请在 TIAB: 后输入完整的题名或摘要词组。' };
@@ -128,6 +136,12 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
     return false;
   });
   const result = { papers: matches, compound };
+  // Only trace the displayed rows. The main filtering pass needs no per-row
+  // arrays, and a rejected AND branch leaves no words for a successful OR.
+  if (locate && needsText) result.matchedTerms = paper => {
+    const hits = [];
+    return test(paper, paperSearchRow(paper, catalog), hits) ? [...new Set(hits)] : [];
+  };
   if (extra) result.expansion = { ...expansion, extra };
   if (suggestBilingual && compound && raw.includes(' OR TIAB:')) {
     const firstTerm = raw.slice(0, raw.indexOf(' OR TIAB:'));

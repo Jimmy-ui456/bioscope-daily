@@ -1,31 +1,32 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.91';
-import { collectionHealth } from './health.js?v=0.2.91';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.91';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.91';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.91';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.91';
-import { evidenceContext } from './evidence.js?v=0.2.91';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.91';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.91';
-import { fetchSharedLibrary, planSharedRefresh } from './shared-refresh.js?v=0.2.91';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.91';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.91';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.91';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.91';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.91';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.91';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.91';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.91';
-import { reportRis } from './report-ris.js?v=0.2.91';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.91';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.91';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.91';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.91';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.91';
-import { withBioAITopic } from './bio-ai.js?v=0.2.91';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.91';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.92';
+import { collectionHealth } from './health.js?v=0.2.92';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.92';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.92';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.92';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.92';
+import { evidenceContext } from './evidence.js?v=0.2.92';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.92';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.92';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.92';
+import { fetchSharedLibrary, planSharedRefresh } from './shared-refresh.js?v=0.2.92';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.92';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.92';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.92';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.92';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations } from './online-search.js?v=0.2.92';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.92';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches } from './local-topics.js?v=0.2.92';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.92';
+import { reportRis } from './report-ris.js?v=0.2.92';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.92';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.92';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.92';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.92';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.92';
+import { withBioAITopic } from './bio-ai.js?v=0.2.92';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.92';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.91';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.92';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -163,9 +164,16 @@ function localRecoveryMarkup() {
 
 function manualCollectionOnly() { return typeof backendStatus?.modelConfigured !== 'boolean' && libraryMeta?.automation?.collectionSource?.trigger === 'workflow_dispatch' && libraryMeta.automation.modelConfigured === false && libraryMeta.automation.modelRunLimit !== 1; }
 function automaticModelPaused() { return typeof backendStatus?.modelConfigured !== 'boolean' && libraryMeta?.automation?.modelStatus === 'automatic_paused'; }
-function paperHeading(p, reading = readingAvailability(p, translations)) {
+function matchedText(text, field, hit, compact = false) {
+  const context = hit?.source === field && readingHitContext(text, hit, compact);
+  if (!context) return esc(text);
+  const { before, match, after, truncatedBefore, truncatedAfter } = context;
+  return `${truncatedBefore ? '…' : ''}${esc(before)}<mark class="reading-hit">${esc(match)}</mark>${esc(after)}${truncatedAfter ? '…' : ''}`;
+}
+function paperHeading(p, reading = readingAvailability(p, translations), hit) {
   const titleZh = reading.translation?.titleZh.trim();
-  return displayMode === 'bilingual' && titleZh ? '<span class="zh-title" lang="zh-CN">' + esc(titleZh) + '</span><span class="en-title" lang="en">' + esc(p.title) + '</span>' : '<span lang="en">' + esc(p.title) + '</span>';
+  const original = matchedText(p.title, 'title', hit);
+  return displayMode === 'bilingual' && titleZh ? '<span class="zh-title" lang="zh-CN">' + matchedText(titleZh, 'titleZh', hit) + '</span><span class="en-title" lang="en">' + original + '</span>' : '<span lang="en">' + original + '</span>';
 }
 function readMarkButton(paper, detail = false) {
   const mark = readMarkFor(paper);
@@ -174,13 +182,16 @@ function readMarkButton(paper, detail = false) {
   const label = isRead ? '取消已读' : '标为已读';
   return `<button class="${detail ? 'button' : 'paper-action'}${isRead ? ' on' : ''}" data-action="toggle-read" data-read-mark="${esc(JSON.stringify(mark))}" aria-label="${label}：${esc(paper.title)}">${icon('book', 13)}${label}</button>`;
 }
-function paperAbstract(p, reading, compact = false) {
+function paperAbstract(p, reading, compact = false, hit) {
   const t = reading.translation;
   const sourceHint = t?.sourceNote ? '<p class="source-note" lang="zh-CN"><strong>原文来源提示：</strong>' + esc(t.sourceNote) + '</p>' : '';
   if (!reading.hasAbstract) return sourceHint;
-  const original = esc(p.abstract);
-  if (displayMode === 'en' || !reading.bilingual) return sourceHint + '<p class="' + (compact ? 'paper-abstract' : 'original-abstract') + '" lang="en">' + original + '</p>';
-  return sourceHint + '<div class="bilingual-abstract ' + (compact ? 'compact' : '') + '"><section><span class="language-label">中文 · 辅助译文</span><p lang="zh-CN">' + esc(t.abstractZh) + '</p></section><section><span class="language-label">ENGLISH · 原文摘要</span><p lang="en">' + original + '</p></section></div>';
+  const cls = field => compact && hit?.source === field ? 'match-context' : '';
+  const original = matchedText(p.abstract, 'abstract', hit, compact);
+  if (displayMode === 'en' || !reading.bilingual) return sourceHint + '<p class="' + (compact ? 'paper-abstract ' + cls('abstract') : 'original-abstract') + '" lang="en">' + original + '</p>';
+  return sourceHint + `<div class="bilingual-abstract ${compact ? 'compact' : ''}">
+    <section><span class="language-label">中文 · 辅助译文</span><p class="${cls('abstractZh')}" lang="zh-CN">${matchedText(t.abstractZh, 'abstractZh', hit, compact)}</p></section>
+    <section><span class="language-label">ENGLISH · 原文摘要</span><p class="${cls('abstract')}" lang="en">${original}</p></section></div>`;
 }
 function evidenceBlock(paper, claim, expanded = false) {
   const context = evidenceContext(paper, claim);
@@ -253,14 +264,27 @@ function isEarlier(paper) { return earlierIndex?.byId.get(paper.id) === paper; }
 function earlierLabel(paper) {
   return '往期记录 · ' + beijingDay(new Date(paper.lastSeenAt)) + ' 快照';
 }
-function paperCard(p, recommendationReason) {
+function visibleHit(paper, reading, terms) {
+  if (!terms?.length) return null;
+  if (displayMode === 'en') return readingHit(paper, null, terms) || readingHit(paper, reading.translation, terms);
+  return readingHit(paper, reading.translation, terms);
+}
+function locateAction(paper, hit) {
+  if (!hit) return '';
+  if (displayMode === 'en' && hit.source.endsWith('Zh')) return ' · 命中辅助译文，切换中英对照可查看';
+  if (!hit.source.startsWith('abstract')) return '';
+  const source = hit.source === 'abstract' ? '原文摘要' : '辅助译文';
+  return ` <button class="locate-hit" data-action="locate-hit" data-paper-id="${esc(paper.id)}">定位${source}片段 ${icon('arrow', 12)}</button>`;
+}
+function paperCard(p, recommendationReason, terms) {
   const earlier = isEarlier(p);
   const discovered = state.readerFilters.dateBasis === 'discovered' ? discoveryDay(p) : null;
   const reading = readingAvailability(p, translations);
+  const hit = visibleHit(p, reading, terms);
   const linkedAbstract = !earlier && !reading.hasAbstract && companionRecord(p)
     ? `<button class="paper-action pmc-preview" data-action="pmc-preview" data-paper-id="${esc(p.id)}">查看同编号记录的摘要 ${icon('arrow', 12)}</button>` : '';
   const select = earlier ? '' : `<button class="paper-action ${boundPaperIds('selected').has(p.id) ? 'on' : ''}" data-select="${esc(p.id)}" ${isRetracted(p) ? 'disabled' : ''} aria-pressed="${boundPaperIds('selected').has(p.id)}" aria-label="${boundPaperIds('selected').has(p.id) ? '取消精选' : '加入精选'}：${esc(p.title)}">${icon('check', 13)}${boundPaperIds('selected').has(p.id) ? '已精选' : '精选'}</button>`;
-  return `<article class="paper-card"><div class="paper-top"><div class="tags">${p.topics.filter((id, i) => i < 2 || id === state.topic).map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><span class="paper-journal" title="${esc(p.journal)}">${esc(p.journal)}</span></div><button class="paper-title" data-paper="${esc(p.id)}">${paperHeading(p, reading)}</button><p class="reading-availability">${reading.label}${earlier ? ' · ' + earlierLabel(p) : ''}</p>${linkedAbstract}${paperAbstract(p, reading, true)}${typeof recommendationReason === 'string' ? `<p class="reading-availability">${esc(recommendationReason)}</p>` : ''}${earlier ? '' : voteButtons(p)}<div class="paper-bottom"><div class="paper-meta"><span>发表 ${shortDate(p.publishedAt)}</span>${discovered ? `<span class="sep">/</span><span>发现 ${shortDate(discovered)}</span>` : ''}<span class="sep">/</span><span>${paperCollectionLabel(p)}</span></div><div class="paper-actions">${readMarkButton(p)}${select}<button class="paper-action ${boundPaperIds('bookmarks').has(p.id) ? 'on' : ''}" data-bookmark="${esc(p.id)}" aria-pressed="${boundPaperIds('bookmarks').has(p.id)}" aria-label="${boundPaperIds('bookmarks').has(p.id) ? '取消收藏' : '收藏'}：${esc(p.title)}">${icon('bookmark', 13)}</button><button class="paper-action" data-paper="${esc(p.id)}" aria-label="查看论文详情">${icon('arrow', 14)}</button></div></div></article>`;
+  return `<article class="paper-card"><div class="paper-top"><div class="tags">${p.topics.filter((id, i) => i < 2 || id === state.topic).map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><span class="paper-journal" title="${esc(p.journal)}">${esc(p.journal)}</span></div><button class="paper-title" data-paper="${esc(p.id)}">${paperHeading(p, reading, hit)}</button><p class="reading-availability">${reading.label}${earlier ? ' · ' + earlierLabel(p) : ''}${locateAction(p, hit)}</p>${linkedAbstract}${paperAbstract(p, reading, true, hit)}${typeof recommendationReason === 'string' ? `<p class="reading-availability">${esc(recommendationReason)}</p>` : ''}${earlier ? '' : voteButtons(p)}<div class="paper-bottom"><div class="paper-meta"><span>发表 ${shortDate(p.publishedAt)}</span>${discovered ? `<span class="sep">/</span><span>发现 ${shortDate(discovered)}</span>` : ''}<span class="sep">/</span><span>${paperCollectionLabel(p)}</span></div><div class="paper-actions">${readMarkButton(p)}${select}<button class="paper-action ${boundPaperIds('bookmarks').has(p.id) ? 'on' : ''}" data-bookmark="${esc(p.id)}" aria-pressed="${boundPaperIds('bookmarks').has(p.id)}" aria-label="${boundPaperIds('bookmarks').has(p.id) ? '取消收藏' : '收藏'}：${esc(p.title)}">${icon('bookmark', 13)}</button><button class="paper-action" data-paper="${esc(p.id)}" aria-label="查看论文详情">${icon('arrow', 14)}</button></div></div></article>`;
 }
 let indexedPapers = null, indexedEarlier = null, resolvePaperReference;
 const boundReferenceLists = new Map();
@@ -303,7 +327,7 @@ function readerResults() {
   if (state.filter === 'selected') papers = papers.filter(p => boundPaperIds('selected').has(p.id));
   if (state.filter === 'preprint') papers = papers.filter(p => p.isPreprint);
   if (state.filter === 'research') papers = papers.filter(p => p.type === '期刊论文');
-  const results = readingSearchResults(papers, state.search, translations, { suggestBilingual: true });
+  const results = readingSearchResults(papers, state.search, translations, { suggestBilingual: true, locate: true });
   const suggestion = results.papers.length || results.error || results.compound ? null : suggestAndSearch(papers, state.search, translations);
   return { base, ...results, suggestion };
 }
@@ -500,7 +524,7 @@ function readingStatus() {
   const automation = libraryMeta?.automation;
   return `<section class="reading-status" aria-label="当前文献库与译文状态"><div class="reading-status-title"><strong>${translatedCount} / ${papers.length} 篇可中英对照阅读</strong><button class="button small" data-filter="translated" ${translatedCount ? '' : 'disabled'}>只看中英对照 ${icon('arrow', 11)}</button></div><dl class="reader-update-times"><div><dt>${state.containsImported ? '个人合并库更新时间' : state.origin === 'sample' ? '样本采集时间' : '当前库更新时间'}</dt><dd>${formatReaderTime(state.updatedAt)}（北京）</dd></div><div><dt>最近后台完成</dt><dd>${automation?.completedAt ? `${formatReaderTime(automation.completedAt)}（北京）` : '尚无完成记录'}</dd></div></dl></section>`;
 }
-function feedList({ base, papers, suggestion, error, compound }) {
+function feedList({ base, papers, suggestion, error, compound, matchedTerms }) {
   if (error) return empty('检索式需要修改', esc(error),
     '<button class="button small" data-action="edit-query">返回搜索框</button>');
   if (!papers.length) {
@@ -518,7 +542,7 @@ function feedList({ base, papers, suggestion, error, compound }) {
       `<div class="empty-actions">${alternative}<button class="button small" data-action="reset-filters">清除筛选</button>
       ${canSearchOnline ? `<button class="button small" data-action="search-earlier">在往期文献中查找</button><button class="button small" data-action="online-from-reader" data-compound="${Boolean(compound)}">在线检索</button>` : ''}</div>`);
   }
-  return `${papers.slice(0, state.page * 8).map(paperCard).join('')}${papers.length > state.page * 8 ? `<button class="load-more" data-action="more">再看 8 篇研究 ${icon('arrow', 12)} <span>(${Math.min(state.page * 8, papers.length)} / ${papers.length})</span></button>` : `<div class="help" style="text-align:center;padding:20px">已展示 ${papers.length} 篇 · 每个发现，都有出处</div>`}`;
+  return `${papers.slice(0, state.page * 8).map(paper => paperCard(paper, null, matchedTerms?.(paper))).join('')}${papers.length > state.page * 8 ? `<button class="load-more" data-action="more">再看 8 篇研究 ${icon('arrow', 12)} <span>(${Math.min(state.page * 8, papers.length)} / ${papers.length})</span></button>` : `<div class="help" style="text-align:center;padding:20px">已展示 ${papers.length} 篇 · 每个发现，都有出处</div>`}`;
 }
 function sampleNotice() { return state.containsImported ? '<div class="sample-notice">' + icon('info', 12) + ' <strong>含个人导入记录</strong> · 你的导入文献会随个人文献库保留。</div>' : state.origin === 'sample' ? `<div class="sample-notice">${icon('info', 12)} <strong>文献样本</strong> · 采集于 ${shortDate(state.updatedAt?.slice(0, 10))}。点击「更新文献」查找近期论文。</div>` : `<div class="sample-notice">${icon('check', 12)} <strong>${state.papers.some(p => p.collection === 'PubMed') ? 'Europe PMC、PubMed' : 'Europe PMC'}</strong> · 按关键词归入研究方向。</div>`; }
 function topicPanel(papers = activePapers()) {
@@ -1355,7 +1379,9 @@ function displayedPaper(id) {
 function showPaper(id, opener) {
   const p = displayedPaper(id);
   if (!p) return;
-  showPaperRecord(p, { opener });
+  const terms = state.search && ['overview', 'earlier', 'bookmarks'].includes(state.view)
+    ? readingSearchResults([p], state.search, translations, { locate: true }).matchedTerms?.(p) : null;
+  showPaperRecord(p, { opener, terms });
 }
 function paperDialogActions(paper, readOnly) {
   const original = `<a class="button dark" href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">阅读原文 ${icon('external', 13)}</a>`;
@@ -1384,7 +1410,7 @@ function refreshPaperDialogActions() {
   restoreFocus(actions, previousFocus);
   dialog.scrollTop = previousScroll;
 }
-function showPaperRecord(p, { readOnly = false, opener = null } = {}) {
+function showPaperRecord(p, { readOnly = false, opener = null, terms = null } = {}) {
   const dialog = $('#paper-dialog');
   dialogRecommendationOpener = !!opener && !!$('#recommendation-list')?.contains(opener);
   dialogRecommendationIndex = null;
@@ -1398,8 +1424,17 @@ function showPaperRecord(p, { readOnly = false, opener = null } = {}) {
   const abstractCredit = abstractPmid ? ` · <a href="https://europepmc.org/article/MED/${abstractPmid}" target="_blank" rel="noopener noreferrer">摘要来自 Europe PMC</a>` : '';
   const reading = readingAvailability(p, translations);
   const pmcid = paperPmcid(p);
-  dialog.innerHTML = `<div class="dialog-inner"><div class="dialog-header"><div class="tags">${p.topics.map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><button class="icon-button" data-action="close-dialog" aria-label="关闭论文详情">${icon('close', 20)}</button></div><h2 class="dialog-title" id="dialog-title">${paperHeading(p, reading)}</h2>${dialogReadOnly ? '<p class="help">共享文献 · 只读</p>' : ''}${isEarlier(p) ? `<p class="help">${earlierLabel(p)}。最新版本和状态请核对原文。</p>` : ''}<div class="dialog-authors">${esc(p.authors)}</div><dl class="detail-meta"><div><dt>期刊 / 平台</dt><dd>${esc(p.journal)}</dd></div><div><dt>发表日期</dt><dd>${shortDate(p.publishedAt)}</dd></div><div><dt>DOI / 论文标识</dt><dd>${esc(p.doi || '接口未提供 DOI')}${p.pmid ? `<br>PMID ${esc(p.pmid)}` : ''}${pmcid ? `<br>PMCID ${esc(pmcid)}` : ''}</dd></div><div><dt>文献状态 / 阅读范围</dt><dd>${esc(paperStatusLabel(p))}<br>${reading.label}</dd></div></dl>${downloadDetails(p)}${companionDetails(p, preview)}${reading.hasAbstract ? `<section class="detail-section"><h3>${icon('book', 15)}摘要</h3>${paperAbstract(p, reading)}${interpretationBlock(p, reading)}</section>` : paperAbstract(p, reading)}${isRetracted(p) ? '<div class="detail-tip">这篇文献有撤稿相关记录，可打开原文查看公告。</div>' : ''}<div class="dialog-actions">${paperDialogActions(p, dialogReadOnly)}</div><div id="dialog-status" class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="detail-source">${icon('globe', 12)}来源：${paperCollectionLabel(p)}${abstractCredit} · 文献库收录于 ${shortDate(discoveryDay(p))}（北京）</div></div>`;
+  const hit = visibleHit(p, reading, terms);
+  dialog.innerHTML = `<div class="dialog-inner"><div class="dialog-header"><div class="tags">${p.topics.map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><button class="icon-button" data-action="close-dialog" aria-label="关闭论文详情">${icon('close', 20)}</button></div><h2 class="dialog-title" id="dialog-title">${paperHeading(p, reading, hit)}</h2>${dialogReadOnly ? '<p class="help">共享文献 · 只读</p>' : ''}${isEarlier(p) ? `<p class="help">${earlierLabel(p)}。最新版本和状态请核对原文。</p>` : ''}<div class="dialog-authors">${esc(p.authors)}</div><dl class="detail-meta"><div><dt>期刊 / 平台</dt><dd>${esc(p.journal)}</dd></div><div><dt>发表日期</dt><dd>${shortDate(p.publishedAt)}</dd></div><div><dt>DOI / 论文标识</dt><dd>${esc(p.doi || '接口未提供 DOI')}${p.pmid ? `<br>PMID ${esc(p.pmid)}` : ''}${pmcid ? `<br>PMCID ${esc(pmcid)}` : ''}</dd></div><div><dt>文献状态 / 阅读范围</dt><dd>${esc(paperStatusLabel(p))}<br>${reading.label}</dd></div></dl>${downloadDetails(p)}${companionDetails(p, preview)}${reading.hasAbstract ? `<section class="detail-section"><h3>${icon('book', 15)}摘要</h3>${paperAbstract(p, reading, false, hit)}${interpretationBlock(p, reading)}</section>` : paperAbstract(p, reading, false, hit)}${isRetracted(p) ? '<div class="detail-tip">这篇文献有撤稿相关记录，可打开原文查看公告。</div>' : ''}<div class="dialog-actions">${paperDialogActions(p, dialogReadOnly)}</div><div id="dialog-status" class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="detail-source">${icon('globe', 12)}来源：${paperCollectionLabel(p)}${abstractCredit} · 文献库收录于 ${shortDate(discoveryDay(p))}（北京）</div></div>`;
   dialog.showModal();
+  if (opener?.dataset.action === 'locate-hit') {
+    const match = $('mark.reading-hit', dialog);
+    if (match) {
+      match.tabIndex = -1;
+      match.focus({ preventScroll: true });
+      match.scrollIntoView({ block: 'center' });
+    }
+  }
   if (preview) $('.pmc-companion summary', dialog)?.focus();
 }
 function generateReport() {
@@ -1618,7 +1653,7 @@ document.addEventListener('click', async event => {
     case 'delete-reader-preset': deleteReaderPreset(); break;
     case 'menu': setMenuOpen(true); break;
     case 'close-menu': setMenuOpen(false); break;
-    case 'pmc-preview': showPaper(target.dataset.paperId, target); break;
+    case 'locate-hit': case 'pmc-preview': showPaper(target.dataset.paperId, target); break;
     case 'close-dialog': $('#paper-dialog').close(); break;
     case 'export-report': { const report = allReports().find(r => r.id === target.dataset.report); if (report) { download(reportMarkdown(report, translations, state.papers), `生研日报-${report.date}.md`, 'text/markdown;charset=utf-8'); toast('已导出 Markdown 简报。'); } break; }
     case 'export-report-ris': {

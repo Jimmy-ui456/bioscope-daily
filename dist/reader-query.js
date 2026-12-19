@@ -59,6 +59,7 @@ export function compileReaderQuery(raw, matchTerm) {
   function factor() {
     if (take('NOT')) {
       const child = factor();
+      // An exclusion must never produce positive highlighting.
       return child && ((paper, text) => !child(paper, text));
     }
     if (take('(')) {
@@ -74,13 +75,18 @@ export function compileReaderQuery(raw, matchTerm) {
     // "A NOT B" is shorthand for "A AND NOT B".
     while (take('AND') || tokens[pos] === 'NOT') tests.push(factor());
     if (!tests.every(Boolean)) return null;
-    return (paper, text) => tests.every(test => test(paper, text));
+    return (paper, text, hits) => {
+      const start = hits?.length;
+      const ok = tests.every(test => test(paper, text, hits));
+      if (!ok && hits) hits.length = start;
+      return ok;
+    };
   }
   function disjunction() {
     const tests = [conjunction()];
     while (take('OR')) tests.push(conjunction());
     if (!tests.every(Boolean)) return null;
-    return (paper, text) => tests.some(test => test(paper, text));
+    return (paper, text, hits) => tests.some(test => test(paper, text, hits));
   }
   const test = disjunction();
   return test && pos === tokens.length ? { test, compound: tokens.length > 1 } : { error: syntax };
