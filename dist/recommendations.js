@@ -1,4 +1,4 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.100';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.101';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
@@ -6,7 +6,9 @@ export const RECOMMENDATION_PAGE_SIZE = 8;
 // Filter after ranking so votes, exclusions and explanations stay identical.
 export function recommendationPage(ranked, page, topicsOnly, reading = null) {
   const matches = ranked.filter(row => row.topicNames.length);
-  const pool = topicsOnly ? matches : ranked;
+  let pool = topicsOnly ? matches : ranked;
+  const bilingual = reading?.isBilingual ? pool.filter(row => reading.isBilingual(row.paper)) : null;
+  if (bilingual && reading.bilingualOnly) pool = bilingual;
   let rows = pool, counts;
   if (reading) {
     const read = [], unread = [];
@@ -16,7 +18,8 @@ export function recommendationPage(ranked, page, topicsOnly, reading = null) {
     if (reading.progress === 'read') rows = read;
   }
   const shown = rows.slice(0, page * RECOMMENDATION_PAGE_SIZE);
-  return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}) };
+  return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}),
+    ...(bilingual ? { bilingualCount: bilingual.length } : {}) };
 }
 const stop = new Set('about against among analysis based between during effects from into novel paper study their these this through using were which with without'.split(' '));
 const DAY_MS = 86_400_000;
