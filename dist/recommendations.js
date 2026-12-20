@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.121';
-import { withSearchFeedback } from './search-interests.js?v=0.2.121';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.122';
+import { withSearchFeedback } from './search-interests.js?v=0.2.122';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
@@ -39,6 +39,10 @@ export function firstPageImpact(shown, alternative) {
   return { size: current.length, entered, higher };
 }
 
+// Search is only applied to rows without a stronger signal.
+const originalDay = row => row.search ? row.date + Math.min(6, 3 * row.topicNames.length) : row.rankDay;
+const withoutSearch = (a, b) => originalDay(b) - originalDay(a) || b.date - a.date || a.index - b.index;
+
 // Fill each page from two stable orders. Keep at least 5–7 of the next
 // ordinary results, then let recent searches fill the remaining 1–3 slots.
 // Recompute after filters so reading a paper doesn't erase the diversity cap.
@@ -46,10 +50,11 @@ export function mixSearchResults(rows, page) {
   const size = RECOMMENDATION_PAGE_SIZE;
   const count = page * size;
   const slots = rows.find(row => row.search)?.search.slots;
-  if (!slots || rows.length <= size) return rows.slice(0, count);
-  const originalDay = row => row.search ? row.date + Math.min(6, 3 * row.topicNames.length) : row.rankDay;
-  const ordinary = rows.slice().sort((a, b) => Number(!!b.topicPriority) - Number(!!a.topicPriority) ||
-    originalDay(b) - originalDay(a) || b.date - a.date || a.index - b.index);
+  const hasPositions = rows[0]?.ordinaryIndex !== undefined;
+  if (!slots && !hasPositions) return rows.slice(0, count);
+  if (slots && rows.length <= size) return rows.slice(0, count);
+  const ordinary = rows.slice().sort(hasPositions ? (a, b) => a.ordinaryIndex - b.ordinaryIndex : withoutSearch);
+  if (!slots) return ordinary.slice(0, count);
   const positions = new Map(rows.map((row, index) => [row, index]));
   const used = new Set(), shown = [];
   let normal = 0, weighted = 0;
@@ -238,5 +243,13 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(),
       ...(pickBoost ? { pickDays: pickBoost } : {}), ...(search ? { search } : {}),
       matched: [...matched].slice(0, 4), topicNames };
   }).sort((a, b) => (b.rankDay - a.rankDay) || (b.date - a.date) || a.index - b.index);
-  return topicMatches.size ? surfaceTopicMatches(ranked, votes, isRead) : ranked;
+  if (!topicMatches.size) return ranked;
+  const promoted = surfaceTopicMatches(ranked, votes, isRead);
+  if (!ranked.some(row => row.search)) return promoted;
+  // A search can change which two topics are already in the first eight.
+  // Preserve the exact no-search order before read/language filters run.
+  const ordinary = surfaceTopicMatches(ranked.slice().sort(withoutSearch), votes, isRead);
+  const positions = new Map(ordinary.map((row, index) => [row.index, index]));
+  for (const row of promoted) row.ordinaryIndex = positions.get(row.index);
+  return promoted;
 }

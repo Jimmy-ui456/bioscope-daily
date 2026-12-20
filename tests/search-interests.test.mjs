@@ -211,6 +211,28 @@ test('the impact preview compares the visible first page to the complete alterna
   assert.deepEqual(firstPageImpact([], []), { size: 0, entered: 0, higher: [] });
 });
 
+test('topic promotion cannot spend extra search slots after the read and language filters', () => {
+  const dates = [18, 15, 18, 17, 14, 18, 14, 14, 17, 16, 20, 15, 20, 15, 15, 19, 16, 17, 14, 20, 17];
+  const matches = new Map([1, 4, 6, 10, 18, 20].map(i => [String(i), ['Local']]));
+  const hits = new Set([0, 2, 4, 6, 7, 14, 15, 17, 18]);
+  const pool = dates.map((date, i) => ({ ...paper(String(i), hits.has(i) ? 'Proteomics' : 'Minerals'), publishedAt: '2026-12-' + date }));
+  const hidden = new Set(['0', '2', '9', '14', '20']);
+  const isRead = p => hidden.has(p.id);
+  for (const bilingualOnly of [false, true]) {
+    const reading = { progress: bilingualOnly ? 'all' : 'unread', isRead, bilingualOnly, isBilingual: p => !isRead(p) };
+    const run = (searches, page) => ids(recommendationPage(
+      rankRecommendations(pool, [], matches, { searches, isRead }), page, false, reading).shown);
+    const baseline = run(new Map(), Infinity);
+    for (const weight of [1, 2, 3]) {
+      const searches = searchScores(pool, pref('proteomics', weight), {}, now);
+      const first = run(searches, 1), all = run(searches, Infinity);
+      assert.ok(first.filter(id => !baseline.slice(0, 8).includes(id)).length <= weight);
+      assert.deepEqual(all.slice(0, 8), first);
+      assert.deepEqual([...all].sort(), [...baseline].sort());
+    }
+  }
+});
+
 test('after filtering each page keeps its ordinary share, and loading more is stable and complete', () => {
   const pool = Array.from({ length: 49 }, (_, i) => paper('p' + i, i < 24 ? 'Minerals' : 'Proteomics'));
   const hidden = new Set(['p1', 'p3', 'p25', 'p39']);
