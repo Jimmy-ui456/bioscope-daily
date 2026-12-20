@@ -66,6 +66,8 @@ jobs:
             dist/public-reports.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Prepare the public reading update
+        run: node scripts/reader-publication.mjs --stage
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

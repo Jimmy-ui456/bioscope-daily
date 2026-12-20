@@ -1,6 +1,6 @@
-import { requestedPublicReport } from './report-navigation.js?v=0.2.107';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.107';
-import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.107';
+import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.108';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.108';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.108';
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;
@@ -80,7 +80,7 @@ export function sharedPaperLocation(paper, index, href) {
   const originalKeys = sharedRecordIdentity(original);
   if (keys.doi !== originalKeys.doi || keys.pmid !== originalKeys.pmid) return null;
   let url;
-  try { url = new URL(href); } catch { return null; }
+  try { url = new URL(publicShareBase(href)); } catch { return null; }
   if (!['https:', 'http:'].includes(url.protocol)) return null;
   url.username = ''; url.password = '';
   url.search = '';

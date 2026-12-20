@@ -9,3 +9,5 @@ europepmc-probe.json
 .data/
 .openai/
 .DS_Store
+dist/reader-update.json
+dist/reader-code-*.json
