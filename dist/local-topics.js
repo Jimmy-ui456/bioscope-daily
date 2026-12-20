@@ -1,5 +1,6 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.113';
-import { bilingualExpansion } from './search-terms.js?v=0.2.113';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.114';
+import { phraseOffset } from './reading-hit.js?v=0.2.114';
+import { bilingualExpansion } from './search-terms.js?v=0.2.114';
 
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
@@ -15,7 +16,8 @@ export function localTopicSnapshot(value) {
     if (!unique.has(normal(phrase))) unique.set(normal(phrase), phrase.trim());
   }
   return { id, name: name.trim(), phrases: [...unique.values()], enabled,
-    ...(value.bilingual === true ? { bilingual: true } : {}) };
+    ...(value.bilingual === true ? { bilingual: true } : {}),
+    ...(value.wholeWords === true ? { wholeWords: true } : {}) };
 }
 
 export function restoreLocalTopics(value) {
@@ -48,6 +50,11 @@ export function localTopicTerms(topic) {
   return [...terms.values()];
 }
 
+export function localTopicHighlights(topic) {
+  const terms = localTopicTerms(topic);
+  return topic.wholeWords === true ? terms.map(text => ({ text, wholeWords: true })) : terms;
+}
+
 // Build editable drafts only. Commas in a single phrase must stay literal.
 // Never silently drop phrases that exceed the online form's group limit.
 export function localTopicOnlineChoices(topic) {
@@ -61,28 +68,37 @@ export function localTopicOnlineChoices(topic) {
   return choices;
 }
 
-export function localTopicPreview(papers, phrases, catalog = {}) {
-  const topic = localTopicSnapshot({ id: 'preview', name: 'direct', phrases, enabled: true });
+export function localTopicPreview(papers, phrases, catalog = {}, options = null) {
+  const topic = localTopicSnapshot({ id: 'preview', name: 'direct', phrases, enabled: true, wholeWords: options?.wholeWords });
   if (!topic) return null;
   const combined = { ...topic, name: 'combined', bilingual: true };
   const extraTerms = localTopicTerms(combined).slice(topic.phrases.length);
-  if (!extraTerms.length) return null;
-  const matches = localTopicMatches(papers, [topic, combined], catalog);
-  let direct = 0;
-  for (const names of matches.values()) if (names.includes('direct')) direct++;
-  return { direct, total: matches.size, extraTerms };
+  if (!extraTerms.length && !options) return null;
+  const variants = [topic, combined];
+  if (options) variants.push({ ...(options.bilingual ? combined : topic), name: 'alternative', wholeWords: !topic.wholeWords });
+  const matches = localTopicMatches(papers, variants, catalog);
+  let direct = 0, total = 0, alternative = 0;
+  for (const names of matches.values()) {
+    if (names.includes('direct')) direct++;
+    if (names.includes('combined')) total++;
+    if (names.includes('alternative')) alternative++;
+  }
+  if (!options) return { direct, total, extraTerms };
+  const selected = options.bilingual ? total : direct;
+  return { direct, total, extraTerms, partial: topic.wholeWords ? alternative : selected, whole: topic.wholeWords ? selected : alternative };
 }
 
 export function localTopicMatches(papers, topics, catalog = {}) {
-  const compiled = topics.map(topic => ({ name: topic.name, phrases: localTopicTerms(topic).map(normal) }));
+  const compiled = topics.map(topic => ({ name: topic.name, whole: topic.wholeWords === true, phrases: localTopicTerms(topic).map(normal) }));
   const matches = new Map();
   if (!compiled.length) return matches;
   for (const paper of papers) {
     const title = normal(paper.title || ''), abstract = normal(paper.abstract || '');
     const translated = translationOf(attachEnrichment(paper, catalog));
     const titleZh = normal(translated?.titleZh || ''), abstractZh = normal(translated?.abstractZh || '');
+    const fields = [title, abstract, titleZh, abstractZh];
     const names = compiled.filter(topic => topic.phrases.some(phrase =>
-      title.includes(phrase) || abstract.includes(phrase) || titleZh.includes(phrase) || abstractZh.includes(phrase)
+      fields.some(text => phraseOffset(text, phrase, topic.whole) >= 0)
     )).map(topic => topic.name);
     if (names.length) matches.set(paper.id, names);
   }

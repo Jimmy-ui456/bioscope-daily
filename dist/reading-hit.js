@@ -3,9 +3,27 @@
 const fold = text => text.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
 let segmenter, sentences;
 
+const wordPart = char => Boolean(char) && /[a-z0-9_]/i.test(char);
+
+// Both strings have already been normalized by the caller. Only require
+// boundaries at English word edges, so Chinese text can sit next to an acronym.
+export function phraseOffset(text, phrase, wholeWords = false) {
+  if (!phrase) return -1;
+  let offset = text.indexOf(phrase);
+  if (!wholeWords) return offset;
+  const left = wordPart(phrase[0]), right = wordPart(phrase.at(-1));
+  while (offset >= 0) {
+    if ((!left || !wordPart(text[offset - 1])) && (!right || !wordPart(text[offset + phrase.length]))) return offset;
+    offset = text.indexOf(phrase, offset + 1);
+  }
+  return -1;
+}
+
+
 function originalRange(text, needle, offset) {
-  const start = text.toLowerCase().indexOf(needle);
-  if (start >= 0 && fold(text.slice(start, start + needle.length)) === needle) {
+  const start = offset;
+  if (fold(text.slice(start, start + needle.length)) === needle &&
+      fold(text.slice(0, start + needle.length)).length === start + needle.length) {
     return { start, end: start + needle.length };
   }
   if (typeof Intl.Segmenter !== 'function') return null;
@@ -30,14 +48,23 @@ function originalRange(text, needle, offset) {
 }
 
 export function readingHit(paper, translation, terms = []) {
-  const needles = [...new Set(terms.filter(t => typeof t === 'string').map(fold).filter(t => t && t.length <= 180))];
-  if (!needles.length) return null;
+  const needles = new Map();
+  for (const term of terms) {
+    const wholeWords = term?.wholeWords === true;
+    const text = wholeWords ? term.text : term;
+    if (typeof text !== 'string') continue;
+    const needle = fold(text);
+    if (needle && needle.length <= 180) {
+      needles.set(Number(wholeWords) + needle, { needle, wholeWords });
+    }
+  }
+  if (!needles.size) return null;
   for (const [source, text] of [['title', paper.title], ['titleZh', translation?.titleZh?.trim()],
     ['abstract', paper.abstract], ['abstractZh', translation?.abstractZh]]) {
     if (typeof text !== 'string' || !text) continue;
     const folded = fold(text);
-    for (const needle of needles) {
-      const offset = folded.indexOf(needle);
+    for (const { needle, wholeWords } of needles.values()) {
+      const offset = phraseOffset(folded, needle, wholeWords);
       if (offset < 0) continue;
       const range = originalRange(text, needle, offset);
       if (range) return { source, ...range, match: text.slice(range.start, range.end) };
