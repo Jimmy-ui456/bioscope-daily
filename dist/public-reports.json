@@ -2,6 +2,346 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-20",
+      "kind": "public_daily",
+      "date": "2026-12-20",
+      "windowStart": "2026-12-14",
+      "createdAt": "2026-12-20T01:56:51.183Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1002/anie.6104899",
+          "title": "Orthogonal Enzyme-Light Control of Synthetic Nucleic Acid Functions Enables Programmable OFF-ON-OFF Gene Silencing in Living Cells.",
+          "abstract": "Precise, orthogonally controlled regulation of RNA activity is essential for dissecting gene networks and advancing RNA-targeted therapeutics. We present a dual-responsive nucleic acid framework that integrates orthogonal biochemical and photochemical triggers to achieve bidirectional (OFF-ON-OFF) control of RNA cleavage in living mammalian cells. The design couples enzyme-mediated activation with light-triggered deactivation, linking endogenous biochemical recognition with user-defined optical termination to enable spatiotemporally resolved RNA regulation. This concept was first validated using an RNA-cleaving DNAzyme (APE1-DZ-PC) targeting survivin mRNA, where cleavage by the DNA repair enzyme apurinic/apyrimidinic endonuclease 1 (APE1)-overexpressed in many cancer cells-unlocks catalytic activity and subsequent UV irradiation of an embedded photocleavable linker terminates mRNA cleavage. The same logic was extended to an antisense oligonucleotide (APE1-A/PC-ASO) system targeting Bcl-2 mRNA, in which APE1-mediated activation enables RNase H-dependent RNA degradation, while light-induced photolysis disrupts the ASO/mRNA duplex and halts RNA cleavage. We further integrated APE1-DZ-PC with upconversion nanoparticles, enabling near-infrared-triggered photodeactivation for improved physiological applicability. Together, these results establish a chemically modular, genetically minimal strategy for programmable RNA regulation, providing a blueprint for next-generation nucleic acid therapeutics and synthetic biology tools that achieve cancer-selective, bidirectional modulation of RNA function in living cells.",
+          "authors": "Zhang N, Sheng C, Qi L, Li Y, Li M.",
+          "journal": "Angewandte Chemie (International ed. in English)",
+          "doi": "10.1002/anie.6104899",
+          "pmid": "43207107",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43207107",
+          "url": "https://doi.org/10.1002/anie.6104899",
+          "publishedAt": "2026-12-17",
+          "discoveredAt": "2026-12-19T02:13:44.607Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.64898/2026.12.15.774374",
+          "title": "EasyGuide 4: A Multimodal CRISPR System for Saccharomyces cerevisiae via In Vivo gRNA and Donor Assembly",
+          "abstract": "CRISPR/Cas9 technologies have transformed synthetic biology in Saccharomyces cerevisiae, yet many genome-editing workflows remain constrained by the need to pre-clone functional components in Escherichia coli. Here, we present EasyGuide 4, a next-generation vector platform that unifies diverse CRISPR applications via in vivo assembly of gRNA and DNA donor cassettes from PCR amplicons in yeast. The streamlined pEasyG4 series offers a range of selectable markers (nat, hph, zeo, kan, URA3) and replication origins (2micron and CEN/ARS), enabling standardized PCR amplification and modular multi-gRNA assembly, with the potential to express up to six gRNAs across independently selectable episomes. Combined with the EasyOligo strategy, it condenses donor generation, gRNA vector assembly, and strain transformation into a single-day workflow without in vitro ligation or bacterial propagation. For genomic deletions, pEasyG4 vectors achieved efficiencies of up to 100% for single-gene knockouts, 63-80% for double knockouts, and over 80% for simultaneous triple-gene deletion driven by a tripartite donor. We further demonstrate that pEasyG4 enables straightforward in vivo assembly of multi-gRNA vectors for CRISPRi, CRISPRa, and cytidine base editing. Complementary to gRNA cloning, EasyAssembler and EasyFusion facilitate the construction of multipart DNA donors and expression cassettes. To demonstrate its applicability to pooled phenotypic screening, we competed 31 CRISPR-modified strains alongside four controls under industrial stresses (acetic acid, furfural, and lignocellulosic hydrolysate), tracking strain dynamics by sequencing 20-nt gRNA spacers as intrinsic barcodes. Altogether, EasyGuide 4 provides a robust, flexible, and cost-effective platform for streamlining genome engineering and accelerating yeast cell factory development.",
+          "authors": "Barreto JA, de Bem LS, de Souza SFD, Jacobus AP, Gross J.",
+          "journal": "预印本平台",
+          "doi": "10.64898/2026.12.15.774374",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1397182",
+          "url": "https://doi.org/10.64898/2026.12.15.774374",
+          "publishedAt": "2026-12-17",
+          "discoveredAt": "2026-12-19T02:13:44.608Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.64898/2026.12.16.774481",
+          "title": "Structural and functional insight into how the RNA aptamer Nap1 activates transcription of NagR-controlled gene expression",
+          "abstract": "RNA aptamers targeting bacterial repressor proteins are promising tools in synthetic biology by adding a new layer to established protein-based gene regulation. In the present study, we selected an RNA aptamer binding the transcriptional repressor and GntR/HutC family member NagR from Bacillus subtilis by a combination of in vitro selection and in vivo screening. A detailed structural and functional characterization revealed that the aptamer Nap1 prevents operator binding, thereby activating NagR-controlled gene expression. We determined the crystal structure of Nap1 in complex with the DNA-binding domain of NagR at 1.6 A resolution. The aptamer folds into a helix that presents a 19-nucleotide-binding region characterised by numerous non-canonical base pairs. Nuclear magnetic resonance spectroscopy and single-molecule force spectroscopy reveal that the binding region of the free RNA is largely unstructured and adopts its tertiary fold only in the presence of the protein. A comparison with a recently described RNA aptamer that binds to the related repressor DasR reveals no structural similarities, even though both aptamers bind to identical sites of the corresponding proteins. Overall, this work establishes Nap1 as a precise molecular tool for orthogonal gene regulation and opens a wide range of applications.",
+          "authors": "Maurer L, Makarova MO, Wang T, Muller Y, Suess B, Schweden J, Weiler S, Egerer-Sieber C, Duchardt-Ferner E, Wohnert J, Rief M, Walbrun A, Urbanek A, Massola M, Hamm A, Reichardt L, Vockenhuber M.",
+          "journal": "预印本平台",
+          "doi": "10.64898/2026.12.16.774481",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1397247",
+          "url": "https://doi.org/10.64898/2026.12.16.774481",
+          "publishedAt": "2026-12-17",
+          "discoveredAt": "2026-12-19T02:13:44.608Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109131",
+          "title": "Unusual lipids of heterotrophic microorganisms: Biochemistry and biotechnological potential.",
+          "abstract": "The current review paper deals with the biochemistry and biotechnology of unusual microbial lipids, including neutral and polar glycerolipids of exceptional structure (e.g., those containing polyunsaturated fatty acids, conjugated fatty acids, hydroxy fatty acids, cyclopropane fatty acids, odd chain fatty acids), polyhydroxyalkanoates, ladderane lipids (containing two or more fused cyclobutane rings), lipid derivatives (such as terpenoids), wax esters and oxylipins. The pathways used in lipid biosynthesis are categorized here into three groups, namely the biosynthesis of the lipid building blocks (fatty acids and isoprenoid units), membrane lipids and storage lipids, with emphasis on the most prevalent classes, namely, wax esters, triacylglycerols, polyhydroxyalkanoates and steryl esters. Distinct sections are dedicated to the lipids of anaerobic bacteria and the lipids of endophytic microorganisms due to their infrequent presentation in the literature, despite their high biotechnological interest. Biotechnological applications, as well as future prospects, of unusual lipids in the chemical, pharmaceutical, nutraceutical and cosmetic industries are discussed. One of the main issues in the production and utilization of microbial lipids on an industrial scale is the transition from laboratory-scale experiments to commercial production. This issue is currently being addressed using metabolic engineering strategies focused on enhancing lipid biosynthesis and accumulation and, more recently, using adaptive laboratory evolution strategies, which can improve the physiological and metabolic characteristics of a strain due to environmental stressors applied to modify the expression of multiple genes.",
+          "authors": "Lascu I, Corbu VM, Dritsas P, Tanase AM, Niculescu AG, Grumezescu AM, Aggelis G.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109131",
+          "pmid": "43211748",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43211748",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109131",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-20T01:56:52.812Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.tplants.2026.12.001",
+          "title": "Programming plant cell factories with light.",
+          "abstract": "Plant cell factories offer a distinctive platform for producing valuable natural products and engineering traits that depend on the plant chassis. However, production must be coordinated with growth, development, resource allocation, and product burden. Microbial studies have shown that optogenetic regulation can dynamically separate growth from production and redirect metabolic flux. Similar control could benefit plant metabolic engineering, but plants pose a particular challenge because light is both a control signal and a major regulator of photosynthesis and development. We argue that overcoming this optical control paradox could enable programmable plant production through transcriptional, post-translational, enzymatic, and signaling-level regulation. Coupling these systems with metabolic and physiological sensing may ultimately support adaptive production while maintaining long-term plant performance.",
+          "authors": "Sun L, Huang S, Hedrich R, Zhao Q.",
+          "journal": "Trends in plant science",
+          "doi": "10.1016/j.tplants.2026.12.001",
+          "pmid": "43212222",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43212222",
+          "url": "https://doi.org/10.1016/j.tplants.2026.12.001",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-20T01:56:52.810Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.jbiosc.2026.11.010",
+          "title": "Metabolic shift on deletion of creA associated with enhanced pentose phosphate pathway activity, improving growth, enzyme production, and reducing ethanol formation in Aspergillusoryzae.",
+          "abstract": "Aspergillus oryzae is an important host for industrial enzyme production. However, carbon catabolite repression (CCR) mediated by the transcription factor CreA often limits productivity under glucose-rich conditions. To investigate the role of CreA in enzyme production, a creA deletion strain (ΔcreA) and derivative strains expressing PamyB-creA or a truncated creA114 were constructed. The ΔcreA strain exhibited up to a 4-fold higher α-amylase production and a 40% increased mycelial biomass compared to RIB40 strains, indicating a derepression effect and enhanced cell growth. Paradoxically, the glucose uptake rate in the ΔcreA strain was reduced by approximately 2.3-fold. Constitutive expression of either PamyB-creA or creA114 restored glucose assimilation and exhibited phenotypes similar to RIB40, supporting a role for CreA in central glucose metabolism beyond CCR. Comparative LC-MS/MS metabolomic profiling and qPCR gene expression analysis indicated that loss of CreA was associated with a metabolic shift away from the EMP pathway and increased activity of pentose phosphate pathway. Furthermore, overexpression of a recombinant isoprimeverose-producing enzyme (IpeA) in the ΔcreA background increased both IpeA activity and biomass accumulation. Under glucose-rich conditions, the ΔcreA-IpeA strain consumed glucose steadily while producing less ethanol than the WT-IpeA and PamyB-creA-IpeA strains, indicating improved carbon-to-product conversion efficiency and reduced fermentative overflow metabolism. These findings reveal that CreA-mediated CCR regulates both glucose assimilation and biosynthetic capacity in A. oryzae, and that CreA deletion represents a highly effective metabolic engineering strategy to simultaneously improve recombinant protein production and metabolic efficiency.",
+          "authors": "Baihaqqi F, Wakai S, Nusantara Putra FJ, Suzuki T, Kahar P, Mori Y, Ogino C.",
+          "journal": "Journal of bioscience and bioengineering",
+          "doi": "10.1016/j.jbiosc.2026.11.010",
+          "pmid": "43206201",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43206201",
+          "url": "https://doi.org/10.1016/j.jbiosc.2026.11.010",
+          "publishedAt": "2026-12-17",
+          "discoveredAt": "2026-12-19T02:13:22.290Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.mimet.2026.107824",
+          "title": "Label-free high-throughput flow cytometric detection and sorting of lycopene-producing Saccharomyces cerevisiae strains.",
+          "abstract": "Lycopene is a potent antioxidant carotenoid with broad applications in functional foods and pharmaceuticals. Current analytical methods for lycopene-producing microbial strains, such as spectrophotometry, HPLC, and plate colorimetry, require cell disruption and organic solvent extraction, severely limiting screening throughput in metabolic engineering and directed evolution campaigns. We report here an extraction-free, high-throughput flow cytometric method for direct detection and sorting of lycopene-producing Saccharomyces cerevisiae cells. Using a MoFlo XDP flow cytometer equipped with a 355 nm ultraviolet laser, we systematically screened emission channels and identified the optimal parameter set at excitation 355 nm and emission 575 nm, which produced maximal fluorescence separation between a non-producing control strain and a lycopene-producing strain (signal-to-noise ratio ≈ 7.6:1). Simulated mixed libraries containing the producing strain at low initial abundances were sorted under low- and high-threshold gating strategies. A single high-threshold sorting round enriched the target population from below 0.04% to 29.4%, corresponding to a 735-fold enrichment, at a throughput exceeding 1 × 103 cells per second. HPLC analysis confirmed the accumulation of lycopene in the sorted red and pink colonies, whereas none was detected in the control. This method eliminates cell disruption and organic extraction, enables live-cell sorting, and provides a transformative tool for ultra-high-throughput screening of carotenoid-producing strains in microbial cell factory development.",
+          "authors": "Tu R, Zheng H, Wang L, Wang L, Guo L.",
+          "journal": "Journal of microbiological methods",
+          "doi": "10.1016/j.mimet.2026.107824",
+          "pmid": "43211810",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43211810",
+          "url": "https://doi.org/10.1016/j.mimet.2026.107824",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-20T01:56:52.812Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1128/msystems.01411-26",
+          "title": "Predicting metabolomic profiles from microbial abundance profiles using a phylogeny-informed deep learning framework.",
+          "abstract": "Metabolomic profiles capture alterations in microbial activity associated with gut microbiome dysbiosis, providing insights into the link between microbial perturbations and disease. The growing accumulation of microbiome data has enabled the computational prediction of metabolomic profiles. However, existing methods remain limited in predictive accuracy, cross-cohort generalizability, and the incorporation of phylogenetic information. To address these challenges, we propose PCMDM2, a dual-branch deep learning framework that integrates phylogeny-aware and global microbial representations. The phylogeny feature branch captures potential metabolic associations among microbes with proximal or distant phylogenetic relationships, whereas the abundance branch learns global patterns from microbial abundance profiles. PCMDM2 jointly models phylogenetic structure and global abundance information to improve metabolomic profile prediction. Experimental results show that our method achieves competitive performance against seven representative methods across five public data sets and predicts more well-predicted metabolites than the baseline method in cross-cohort validation. Our method provides an effective computational tool for investigating functional links between the microbiome and host metabolism.IMPORTANCEExisting methods for inferring metabolomic profiles often overlook phylogenetic relationships among microbes, leading to incomplete interpretations of complex microbiome data. Our method establishes a unified deep learning framework that incorporates evolutionary relationships into metabolomic profile prediction. The framework reorders microbial abundance profiles according to phylogenetic tree structure and feeds the reordered profiles into a convolutional neural network to capture potential metabolic associations among microbes, thereby improving the accuracy and robustness of metabolomic profile prediction. PCMDM2 provides a scalable computational tool for exploring microbe-metabolite-host relationships.",
+          "authors": "Shi K, Huang Q, Ji Q, Wang S, Xu Y, Chen H, Chen H, Lu Q, Wang Y.",
+          "journal": "mSystems",
+          "doi": "10.1128/msystems.01411-26",
+          "pmid": "43209820",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43209820",
+          "url": "https://doi.org/10.1128/msystems.01411-26",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-19T02:13:50.726Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/ijgo.71579",
+          "title": "Safety of non-hormonal neurokinin receptor antagonists for the treatment of menopausal vasomotor symptoms: A real-world study based on the FAERS database.",
+          "abstract": "Neurokinin receptor antagonists represent an important emerging class of nonhormonal therapies for menopausal vasomotor symptoms; however, their postmarketing safety profiles remain insufficiently characterized. This study aimed to systematically evaluate adverse event signals associated with marketed neurokinin receptor antagonists using the Food and Drug Administration Adverse Event Reporting System (FAERS). Quarterly FAERS data covering April 1, 2023, to June 30, 2026, were retrieved and deduplicated. Analyses were restricted to female reports involving the currently marketed neurokinin receptor antagonists fezolinetant or elinzanetant. Adverse events were coded using MedDRA Preferred Terms (PTs) and System Organ Classes (SOCs). Disproportionality was assessed using the reporting odds ratio, proportional reporting ratio, Bayesian confidence propagation neural network, and empirical Bayes geometric mean; only signals meeting all four predefined criteria were considered positive. Time-to-onset (TTO) distributions were summarized and evaluated using Weibull modeling. Age subgroup and physician-reported sensitivity analyses were also performed. A total of 2314 fezolinetant and 256 elinzanetant reports were included. Twenty-six positive PT signals were identified for fezolinetant, predominantly involving hepatic and liver-related laboratory abnormalities, including increased alanine aminotransferase, hepatic enzymes, aspartate aminotransferase, and abnormal liver function tests. Additional signals included insomnia, nightmare, abnormal dreams, decreased glomerular filtration rate, postmenopausal hemorrhage, and phyllodes tumor. Six positive PT signals were detected for elinzanetant, led by somnolence, dizziness, vertigo, seizure, hepatic enzyme increased, and hepatic function abnormal. The median TTO was 19.5 days for fezolinetant and 0.5 days for elinzanetant. Weibull shape parameters were <1 for both drugs, indicating an early failure pattern. Sensitivity analyses generally preserved the predominant hepatic profile of fezolinetant and neurological profile of elinzanetant. Fezolinetant and elinzanetant showed partially overlapping but distinct postmarketing safety patterns, with hepatic abnormalities predominating for fezolinetant and neurological events for elinzanetant. These findings support drug-specific safety monitoring, particularly during early treatment, and warrant validation in longitudinal real-world datasets.",
+          "authors": "Wu Y, Yi H, Pan L, Xiang H, Wang X, Yan X.",
+          "journal": "International journal of gynaecology and obstetrics: the official organ of the International Federation of Gynaecology and Obstetrics",
+          "doi": "10.1002/ijgo.71579",
+          "pmid": "43212680",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43212680",
+          "url": "https://doi.org/10.1002/ijgo.71579",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-20T01:56:53.402Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/med.70145",
+          "title": "Drug Design and Discovery Targeting the Surface Binding Pockets of the KRAS Protein.",
+          "abstract": "Kirsten rat sarcoma viral oncogene homolog (KRAS) is a major oncogenic driver in human cancers, with constitutive activation of RAS/MAPK and PI3K/AKT signaling promoting tumor initiation and progression. Long regarded as \"undruggable,\" KRAS was transformed by the discovery of the Switch-II pocket (S-IIP). This review examines the structural basis and dynamic mechanisms of KRAS surface binding pockets, including the P-loop, Switch I, S-IIP, Switch I/II composite pocket, and distal allosteric sites. Based on pocket physicochemical properties and scaffold-pocket fit, we categorize existing strategies into six classes: covalent acrylamides, noncovalent macrocycles, noncovalent pan-KRAS inhibitors, effector-interface blockers, SOS1 allosteric modulators, and molecular glues/tri-complex inhibitors. For each class, we present chemical evolution, structure-activity relationships, and clinical progress. A three-dimensional comparison across structural, pharmacological, and clinical dimensions reveals a consistent trade-off: among mutant coverage, wild-type selectivity, and resistance barrier, current strategies often prioritize two dimensions at the expense of the third. We also discuss approaches targeting the KRAS interaction network, including the SOS1 exchange interface, RAF/PI3K/RALGDS effector interfaces, and membrane localization/dimerization. To address allelic restriction, adaptive rewiring, and pocket instability, we propose an integrative framework combining AI-assisted screening and conformational prediction with emerging modalities such as PROTACs, molecular glues, stapled peptides, and nucleic acid therapeutics. This framework provides a roadmap for overcoming current therapeutic bottlenecks and advancing toward broad-spectrum, durable KRAS inhibition.",
+          "authors": "Wang W, Cong JY, Li HM, Tang AX, Liu YY, Tang YJ.",
+          "journal": "Medicinal research reviews",
+          "doi": "10.1002/med.70145",
+          "pmid": "43210965",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43210965",
+          "url": "https://doi.org/10.1002/med.70145",
+          "publishedAt": "2026-12-18",
+          "discoveredAt": "2026-12-20T01:56:53.403Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1002/anie.6104899",
+            "doi:10.64898/2026.12.15.774374",
+            "doi:10.64898/2026.12.16.774481"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1016/j.biotechadv.2026.109131",
+            "doi:10.1016/j.tplants.2026.12.001",
+            "doi:10.1016/j.jbiosc.2026.11.010"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1016/j.mimet.2026.107824",
+            "doi:10.1128/msystems.01411-26"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.1002/ijgo.71579",
+            "doi:10.1002/med.70145"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-20T01:56:58.873Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/50567568754"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 250,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-19",
       "kind": "public_daily",
       "date": "2026-12-19",
@@ -3753,340 +4093,6 @@
         "inputCount": 500,
         "uniqueCount": 500,
         "candidateCount": 53,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-12-06",
-      "kind": "public_daily",
-      "date": "2026-12-06",
-      "windowStart": "2026-11-30",
-      "createdAt": "2026-12-06T03:57:32.291Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1016/j.jbiosc.2026.11.003",
-          "title": "Converting low-affinity modules into affinity-enhanced binders through rapamycin-induced FRB-FKBP oligomerization.",
-          "abstract": "On-demand control of molecular recognition is crucial for synthetic biology, yet conventional methods often require complex, multi-component genetic tagging. Here, we developed a target-unmodified chemically inducible system that converts low-affinity molecular modules into affinity-enhanced binders through rapamycin-induced FRB-FKBP oligomerization. By fusing low-affinity interaction modules, including histidine residues, a ubiquitin-associated (UBA) domain, and plasma membrane-binding domains, to the FRB-FKBP scaffold, we leveraged oligomerization-induced avidity to significantly enhance the overall binding affinity. Kinetic analyses indicated that this enhancement was primarily driven by a substantial decrease in apparent dissociation rates. This platform enabled the regulation of metal ion recognition, polyubiquitin chain capture, and plasma membrane translocation, as well as the chemical induction of necroptosis-like cell death. In summary, this target-unmodified system provides an effective method for basic biological research and synthetic cellular engineering.",
-          "authors": "Yamagishi M, Isobe M, Inobe T.",
-          "journal": "Journal of bioscience and bioengineering",
-          "doi": "10.1016/j.jbiosc.2026.11.003",
-          "pmid": "43139761",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43139761",
-          "url": "https://doi.org/10.1016/j.jbiosc.2026.11.003",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-06T03:57:33.783Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1038/s41565-026-02336-5",
-          "title": "Programmable extension of β-barrel nanopores enhances analyte retention and resolution.",
-          "abstract": "β-Barrel nanopores underpin single-molecule sensing, yet functional advantages of their length remain largely unexplored. Here we systematically extend the 14-stranded, 5.2-nm β-barrel of staphylococcal α-haemolysin by inserting rationally designed peptide repeats into the extramembrane domain. The elongated variants assemble into extended β-barrel nanopores with estimated barrel lengths of up to 14.2 nm. Structural and functional integrity is confirmed by measurements of single-channel conductance, alternating side-chain orientation, analyte binding and electron microscopy. Barrel extension markedly increases the dwell times of non-translocating analytes, thereby resolving previously indistinguishable analytes. For example, the β-cyclodextrin dwell time increases by ~70-fold with a ~9-nm extension, and event durations for peptides of various lengths increase by up to ~4,000-fold with a ~3-nm extension, thereby enabling detection of peptide modifications. These findings establish nanopore length as a powerful and orthogonal design parameter for controlling molecular transport and interactions. Programmable β-barrel elongation therefore expands the nanopore engineering toolbox for high-resolution sensing, sequencing and synthetic biology applications.",
-          "authors": "He H, Tett JRN, Green FF, Yuan Y, Di L, Sou RC, Bayley H, Thorneywork AL, Qing Y.",
-          "journal": "Nature nanotechnology",
-          "doi": "10.1038/s41565-026-02336-5",
-          "pmid": "43139828",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43139828",
-          "url": "https://doi.org/10.1038/s41565-026-02336-5",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-06T03:57:33.781Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/advs.79104",
-          "title": "The Promise and the Paradox of Agricultural Microbial Biotechnology: Three Decades of Failure Modes, a Convergence Roadmap, and the Path to Lasting Field Success.",
-          "abstract": "Microbial technologies for sustainable agriculture frequently fail to translate laboratory success into field reliability. This review examines three decades of evidence across single strains, synthetic communities (SynComs), and engineered biofactories, identifying four mechanistically distinct failure modes such as priority effects, functional silencing, the stress paradox, and genetic instability. Contrary to prevailing assumptions, SynComs do not inherently outperform single strains, their advantages depend on ecologically informed design and field validation. Abiotic stresses, including drought, salinity, and heat, simultaneously impair crop performance and microbial survival, creating a distinct challenge for stress-mitigation products. To address these limitations, we propose a convergence framework integrating microbial ecology, synthetic biology, and artificial intelligence-driven prediction. Three paradigm shifts are essential. First, ecological realism must guide product development, with field validation embedded from the outset. Second, regulatory frameworks should move beyond binary genetically modified organism (GMO) classification toward risk-proportionate, tiered systems. Third, end-users must become active partners in innovation rather than passive recipients. Without these systemic changes, microbial technologies risk perpetuating decades of high expectations and inconsistent delivery. Progress requires shifting from discovery to delivery, treating failure as actionable data, designing for ecosystem complexity, and prioritizing reliable field performance as the ultimate measure of technological success.",
-          "authors": "Imran M, Alghabban IAM, Ijaz B, Zhang G, Qi Y, Feng X, Ali H, Aldayel MF, Sun Z, Abo-Elyousr KAM, Li C.",
-          "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
-          "doi": "10.1002/advs.79104",
-          "pmid": "43128245",
-          "pmcid": "PMC13831328",
-          "source": "MED",
-          "sourceId": "43128245",
-          "url": "https://doi.org/10.1002/advs.79104",
-          "publishedAt": "2026-12-03",
-          "discoveredAt": "2026-12-04T11:33:09.591Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by",
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109124",
-          "title": "Yeast mitochondrial engineering for biomanufacturing: Pathway compatibility, physiological constraints, and design principles.",
-          "abstract": "Organelle engineering offers a strategic approach to spatially organize metabolic pathways for improved biosynthesis efficiency in yeast. Among intracellular compartments, mitochondria harbor central metabolic pathways and cofactor pools, making them attractive platforms for synthetic biology. However, their central roles in energy metabolism and cellular homeostasis impose important constraints on pathway integration. This review synthesizes recent progress in yeast mitochondrial engineering, encompassing the development of mitochondrial targeting sequences, metabolic applications, and emerging strategies for manipulating mitochondria. The efficacy of mitochondrial engineering depends on the compatibility between pathway configuration and the mitochondrial environment. Pathway-induced physiological burdens and incompletely characterized metabolite transport remain major barriers to robust application. Improved computational tools, systematic quantitative evaluation of engineering outcomes, alongside deeper mechanistic understanding of mitochondrial biology may help address these gaps, guiding selective localization of metabolic modules. Future efforts should evaluate biosynthetic performance together with mitochondrial functional fitness to facilitate more reliable deployment of mitochondria in yeast biomanufacturing.",
-          "authors": "Fan C, Yang H, Xia Y, Shen W, Zhou L, Chen X.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109124",
-          "pmid": "43132174",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43132174",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109124",
-          "publishedAt": "2026-12-03",
-          "discoveredAt": "2026-12-05T04:23:31.758Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.tibtech.2026.11.008",
-          "title": "Customizing functional feed through low-carbon biomanufacturing to promote animal health and growth.",
-          "abstract": "Rising demand for sustainable and functional feed is outpacing the capacity of conventional agriculture, which is constrained by resource inputs and productivity. We report a CO2-to-nutraceutical-rich microbial feed platform coupling electrocatalytic CO2 reduction with microbial biomanufacturing. A two-step electrocatalytic process using nanostructured copper catalysts produced acetate from CO2 at 55% Faradaic efficiency and 600 mA cm-2. We reprogrammed the generally recognized as safe yeast Yarrowia lipolytica via multidimensional metabolic engineering to produce resveratrol from acetate, generating strains with tunable resveratrol-to-biomass ratios and uncovering genetic determinants governing heterologous resveratrol biosynthesis. The optimized strain reached 11.68 g/l resveratrol and 117.80 g/l biomass, with 359- to 106-fold higher spatiotemporal productivities than traditional agriculture. Multilevel organoid-mouse-poultry tests demonstrated the practical applicability of resveratrol-rich microbial feed in maintaining health and promoting growth. These results highlight synthetic microorganisms' potential to deliver customized nutrition, offering a sustainable pathway toward next-generation feed systems and a circular bioeconomy.",
-          "authors": "Shi Z, Cui K, Wu D, Xu X, He H, Rong W, Yang Y, Yuan Q, Zhou H, Yao Y, Zhang Z, Yu H, Zhou X, Huang Y, Zhang Z, Li S, Wang H, Yin Y, Zeng J, Wang G.",
-          "journal": "Trends in biotechnology",
-          "doi": "10.1016/j.tibtech.2026.11.008",
-          "pmid": "43139702",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43139702",
-          "url": "https://doi.org/10.1016/j.tibtech.2026.11.008",
-          "publishedAt": "2026-12-05",
-          "discoveredAt": "2026-12-06T03:57:41.359Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s11538-026-01796-z",
-          "title": "Synergy and Complementarity: The Generative Basis of Chemical Organizations.",
-          "abstract": "Identifying structural features ensuring the persistence of a reaction network is fundamental for understanding the evolution and complexification of biological entities, from origins of life to metabolic engineering. By defining organizations as subsets of species that are closed and self-maintaining, Chemical Organization Theory (COT) shows that organizations enable filtering out the regions of the phase space where attractors can exist. This result and several variants of it open a promising path to study the constitutive, developmental, and adaptive aspects of metabolic and other kinds of complex reaction networks where traditional dynamical systems methods are intractable. Despite various theoretical explorations, current methods to compute the organizations are in general limited to dozens of species/reactions due to unclear combinatorial challenges. In this article we study the problem of generating organizations as non-redundant combinations of smaller components. We first analyze the combinatorial challenges leading to redundant combinations. Second, we identify the minimal building components for non-redundant combinations, called Elementary Reaction Closures (ERC), and characterize them as a hierarchy. Third, we show that all non-redundant generative processes of organizations can be made aggregating ERCs that hold either a synergetic or complementarity relationship. These two notions are novel and open very interesting routes to understand the internal composition of complex metabolisms. We next show that synergies and complementarities scale far more slowly than the structures used in previous combinatorial approaches. By computing these relationships for 438 biological reaction networks from the BioModels and BiGG databases, we obtain that ERCs grow sublinearly with reaction count while the proportion of synergies and complementarities shrinks as networks grow, confirming that larger biological networks achieve persistence through a progressively smaller set of irreducible generative relationships. We do not prescribe algorithms to compute organizations, but discuss how algorithms based on our results could make COT applicable to reaction networks containing thousands of reactions using regular desktop computers.",
-          "authors": "Veloz T, Bassi A.",
-          "journal": "Bulletin of mathematical biology",
-          "doi": "10.1007/s11538-026-01796-z",
-          "pmid": "43137829",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43137829",
-          "url": "https://doi.org/10.1007/s11538-026-01796-z",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-06T03:57:41.371Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "epmc:PMC:PMC13832091",
-          "title": "Metabolic Engineering of Yarrowia lipolytica to Enhance Erythritol Biosynthesis",
-          "abstract": "",
-          "authors": "Sun X, Li Z, Ye Q, Ding C, Rong L, Wang Y, Cao L, Liu C, Zhang C, Wei A, Zhao C, Meng G, Mao J, Yu A.",
-          "journal": "ACS omega",
-          "doi": null,
-          "pmid": null,
-          "pmcid": "PMC13832091",
-          "source": "PMC",
-          "sourceId": "PMC13832091",
-          "url": "https://europepmc.org/article/PMC/PMC13832091",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-05T04:23:44.183Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅题录",
-          "license": "cc by-nc-nd",
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.jbiotec.2026.11.012",
-          "title": "Altered cell-surface properties and squalene recovery without cell disruption in a squalene-overproducing strain of Saccharomyces cerevisiae.",
-          "abstract": "Squalene, a triterpene hydrocarbon synthesized in the sterol biosynthetic pathway, is widely used in cosmetics, vaccine adjuvants, and other applications. Since the current supply largely depends on biological resources such as deep-sea sharks and olives, microbial production platforms are desirable for sustainable squalene production. Although various metabolic engineering strategies using the yeast Saccharomyces cerevisiae have been developed to increase squalene production, the physiology of squalene-overproducing yeast cells remains poorly understood. In this study, we constructed a squalene-overproducing strain (UHSQ) by increasing HMG1 expression and reducing ERG1 expression and investigated the associated cellular changes. Under squalene-accumulating conditions, UHSQ showed increased Congo red sensitivity and an approximately 20% reduction in the cell wall cross-sectional area ratio, as determined by electron microscopy. RNA-seq analysis revealed significant induction of genes normally expressed under anaerobic conditions, including DAN1, PAU2, PAU9, and PAU24. However, DAN1 was not required for the reduction in the cell wall area ratio associated with high-level squalene accumulation. We further showed that a portion of cellular squalene was recovered in the cell-surface fraction and that the amount recovered was increased by disruption of FKS1. We also showed that squalene could be extracted with acetone without prior cell disruption. These findings indicate that squalene-overproducing conditions are accompanied by changes in cell-surface properties and suggest a potential basis for developing simplified methods for squalene recovery from yeast.",
-          "authors": "Joho A, Kagiwada S.",
-          "journal": "Journal of biotechnology",
-          "doi": "10.1016/j.jbiotec.2026.11.012",
-          "pmid": "43139278",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43139278",
-          "url": "https://doi.org/10.1016/j.jbiotec.2026.11.012",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-06T03:57:41.359Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.tibtech.2026.11.005",
-          "title": "Multimodal AI for scalable precision fermentation of alternative proteins.",
-          "abstract": "Alternative protein adoption is constrained by disparities in taste, texture, functionality, and cost relative to animal-derived products. Precision fermentation (PF) enables animal protein production, but economically viable scale-up is hindered by metabolic heterogeneity, strain instability, protein degradation, and reactive process control. This review examines AI/ machine learning (ML) integration across protein and strain engineering, bioprocess monitoring, and data generation to meet the distinctive requirements of PF for food. In related biomanufacturing systems, ML-guided engineering has improved protein expression and stability and identified stress-tolerance gene targets. We explain how multimodal sensing, digital twins, and physics-informed models can link process conditions to cellular stress, yield, and protein quality. Implementation requires overcoming PF- and food-specific data scarcity, limited standardization and interoperability, and insufficient cross-scale validation.",
-          "authors": "Sengupta P, Selle K, Shirwaiker RA.",
-          "journal": "Trends in biotechnology",
-          "doi": "10.1016/j.tibtech.2026.11.005",
-          "pmid": "43132721",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43132721",
-          "url": "https://doi.org/10.1016/j.tibtech.2026.11.005",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-05T04:23:43.311Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1080/19420862.2026.2769709",
-          "title": "Fragmentation of a bispecific antibody: mechanistic investigation and mitigation strategies for industrial formulation development.",
-          "abstract": "Recombinant protein therapeutics commonly suffer from proteolytic fragmentation, which severely compromises product quality and shelf-life. Bispecific antibodies (bsAbs) are particularly prone to such cleavage events due to their intrinsic structural flexibility. In this work, we systematically characterized a reproducible fragmentation phenomenon observed in a recombinant bsAb under thermal stress testing. Orthogonal analytical techniques collectively revealed substantial monomer loss and progressive accumulation of fragmented species upon thermal stress. Notably, this degradative pathway was unaffected by formulation excipients, agitation stress, or freeze-thaw cycling. Mass spectrometric mapping pinpointed two conserved cleavage sites located within the Fc CH2 domain. Combined results from selective protease inhibitor screening, mass spectrometry-based host cell protein proteomics, and cathepsin D spiking study unambiguously identified cathepsin D, an aspartyl protease, as the primary enzyme responsible for bsAb breakdown. Given the technical limitations of completely eliminating trace residual HCP proteases during industrial biomanufacturing, we validated several practical mitigation approaches: elevated formulation pH, reduced protein concentration, and lyophilization all effectively attenuated proteolytic fragmentation. Moreover, co-formulation with hyaluronidase enables low-concentration subcutaneous injection without exacerbating cleavage, addressing delivery hurdles of high-dose autoimmune bsAbs. Collectively, this study outlines a systematic workflow for identifying the proteolytic cause of antibody fragmentation and evaluates formulation-side mitigation strategies that may be useful for teams encountering similar challenges in early-stage bsAb development.",
-          "authors": "Liu F, Jia S, Zhang Q, Yin Y, Zhang X, Lyu C, Wang G, Shao Z, Wang S, Li H, Song W, Qu Y, Lu Y, Zheng S, Lu S, Yu R, Liu B, Zhang J.",
-          "journal": "mAbs",
-          "doi": "10.1080/19420862.2026.2769709",
-          "pmid": "43136181",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43136181",
-          "url": "https://doi.org/10.1080/19420862.2026.2769709",
-          "publishedAt": "2026-12-04",
-          "discoveredAt": "2026-12-05T04:23:43.311Z",
-          "topics": [
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1016/j.jbiosc.2026.11.003",
-            "doi:10.1038/s41565-026-02336-5",
-            "doi:10.1002/advs.79104",
-            "doi:10.1016/j.biotechadv.2026.109124"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1016/j.tibtech.2026.11.008",
-            "doi:10.1007/s11538-026-01796-z",
-            "epmc:PMC:PMC13832091"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1016/j.jbiotec.2026.11.012",
-            "doi:10.1016/j.tibtech.2026.11.005",
-            "doi:10.1080/19420862.2026.2769709"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-12-06T03:58:00.428Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/47605795072"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
-      },
-      "metrics": {
-        "inputCount": 499,
-        "uniqueCount": 499,
-        "candidateCount": 55,
         "selectedCount": 10,
         "sectionCount": 3
       }
