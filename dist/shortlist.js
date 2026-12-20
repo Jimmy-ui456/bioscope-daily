@@ -1,6 +1,6 @@
-import { isRetracted, validPublicationDate } from './core.js?v=0.2.112';
-import { discoveryKeys } from './discovery.js?v=0.2.112';
-import { rankRecommendations, recommendationId } from './recommendations.js?v=0.2.112';
+import { isRetracted, validPublicationDate } from './core.js?v=0.2.113';
+import { discoveryKeys } from './discovery.js?v=0.2.113';
+import { rankRecommendations, recommendationId } from './recommendations.js?v=0.2.113';
 
 export const SHORTLIST_LIMIT = 12;
 export const SHORTLIST_DAYS = 14;

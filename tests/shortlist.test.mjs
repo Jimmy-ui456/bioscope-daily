@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readingShortlist } from '../dist/shortlist.js';
+import { readMarkFor, indexReadMarks, filterByReadProgress, matchingReadMarks, restoreReadMarks } from '../dist/read-progress.js';
 
 const day = '2026-12-19';
 function paper(n, extra = {}) {
@@ -8,6 +9,24 @@ function paper(n, extra = {}) {
     publishedAt:day, topics:['alpha'], provider:`source-${n}`, ...extra };
 }
 const run = (papers, options = {}) => readingShortlist({ papers, topics:['alpha','beta'], day, ...options });
+
+test('a saved read mark removes an exact supplemental abstract and permits revised versions', () => {
+  for (const provider of ['arxiv', 'biorxiv']) {
+    const original = paper(1, { provider, version: 2, id: provider + ':record', doi: provider === 'biorxiv' ? '10.1101/example' : null });
+    const newer = { ...original, version: 3 };
+    const edited = { ...original, abstract: original.abstract + ' Revised.' };
+    const saved = JSON.stringify(readMarkFor(original));
+    assert.ok(!saved.includes(original.abstract));
+    const restored = restoreReadMarks([JSON.parse(saved)]);
+    assert.equal(restored.skipped, 0);
+    const index = indexReadMarks(restored.marks);
+    const isRead = p => matchingReadMarks(index, readMarkFor(p)).size > 0;
+    assert.deepEqual(run([], { extras: [original], isRead }), []);
+    for (const revised of [newer, edited]) assert.equal(run([], { extras: [revised], isRead })[0].paper, revised);
+    assert.deepEqual(filterByReadProgress([original,newer,edited], 'read', index), [original]);
+    assert.deepEqual(filterByReadProgress([original,newer,edited], 'unread', index), [newer, edited]);
+  }
+});
 
 test('balances directions and never exceeds twelve', () => {
   const papers = Array.from({length:18}, (_,i) => paper(i, { topics:[i % 2 ? 'beta':'alpha'] }));
