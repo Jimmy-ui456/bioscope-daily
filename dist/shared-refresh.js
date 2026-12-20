@@ -1,6 +1,6 @@
-import { isValidPaper } from './core.js?v=0.2.114';
-import { sharedLibraryPapers } from './backup.js?v=0.2.114';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.114';
+import { isValidPaper } from './core.js?v=0.2.115';
+import { sharedLibraryPapers } from './backup.js?v=0.2.115';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.115';
 
 // Only a snapshot the reader accepted as its current library can supply the
 // next validator. A discarded response cannot advance a global ETag.
@@ -38,7 +38,7 @@ export async function fetchSharedLibrary(previous, fetchImpl = fetch) {
   finally { clearTimeout(timer); }
 }
 
-function readableSharedLibrary(data) {
+export function readableSharedLibrary(data) {
   return Array.isArray(data?.papers) && data.papers.length <= 500 && data.papers.every(isValidPaper);
 }
 

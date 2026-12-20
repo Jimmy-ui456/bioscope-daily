@@ -1,39 +1,40 @@
-import { createTopicSearch } from './topic-results.js?v=0.2.114';
-import { startWebUpdates } from './web-updates.js?v=0.2.114';
-import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.114';
-import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.114';
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.114';
-import { collectionHealth } from './health.js?v=0.2.114';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.114';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.114';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.114';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.114';
-import { evidenceContext } from './evidence.js?v=0.2.114';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.114';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.114';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.114';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.114';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.114';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.114';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.114';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.114';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.114';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.114';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.114';
-import { createComparison } from './comparison.js?v=0.2.114';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.114';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.114';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.114';
-import { reportRis } from './report-ris.js?v=0.2.114';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.114';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.114';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.114';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.114';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.114';
-import { withBioAITopic } from './bio-ai.js?v=0.2.114';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.114';
+import { createTopicSearch } from './topic-results.js?v=0.2.115';
+import { retainPublicLibrary } from './public-fallback.js?v=0.2.115';
+import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.115';
+import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.115';
+import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.115';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.115';
+import { collectionHealth } from './health.js?v=0.2.115';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.115';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.115';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.115';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.115';
+import { evidenceContext } from './evidence.js?v=0.2.115';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.115';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.115';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.115';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.115';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.115';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.115';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.115';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.115';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.115';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.115';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.115';
+import { createComparison } from './comparison.js?v=0.2.115';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.115';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.115';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.115';
+import { reportRis } from './report-ris.js?v=0.2.115';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.115';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.115';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.115';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.115';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.115';
+import { withBioAITopic } from './bio-ai.js?v=0.2.115';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.115';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.114';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.115';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -103,6 +104,17 @@ let backendStatus = null;
 let sharedAvailable = false;
 let sharedSnapshotStatus = 'unavailable';
 let sharedRefreshBusy = false;
+const publishedWeb = window.top === window && !document.querySelector('meta[name="bioscope-share-base"]') && isPublishedReader(location.href);
+let publicCopySaved = false;
+async function getSharedSnapshot(previous) {
+  const incoming = await fetchSharedLibrary(previous);
+  if (!publishedWeb || (previous && (!incoming || incoming === previous))) return { library: incoming };
+  let storage;
+  try { storage = window.indexedDB; } catch {}
+  const result = await retainPublicLibrary(incoming, storage);
+  publicCopySaved = result.stored;
+  return result;
+}
 let samplePinned = false;
 let runtimeRefreshBusy = false;
 // Cache source markup; DOM serialization normalizes SVG tags and would repeat live announcements.
@@ -463,16 +475,22 @@ function formatReaderTime(value) {
 }
 function collectionStatusMarkup() {
   const health = collectionHealth({ library: libraryMeta, backend: backendStatus, sharedAvailable, sharedSnapshotStatus });
+  const usingLocalCopy = publishedWeb && !sharedAvailable && publicCopySaved && libraryMeta && !samplePinned && !state.containsImported;
+  const healthMessage = usingLocalCopy && sharedSnapshotStatus === 'unavailable'
+    ? '正在阅读上次保存的公开主库。联网后会自动重试。' : health.message;
   const time = health.snapshotAt ? '<time datetime="' + esc(health.snapshotAt) + '">文献更新于 ' + esc(formatReaderTime(health.snapshotAt)) + '（北京）</time>' : '';
   const source = libraryMeta?.automation?.collectionSource;
   const runUrl = validWorkflowRunUrl(source?.runUrl) ? source.runUrl : null;
   const link = runUrl || 'https://github.com/Jimmy-ui456/bioscope-daily/actions/workflows/pages.yml';
   const diagnostics = downloadRefreshSummaryLabel(libraryMeta?.automation?.downloadRefresh);
+  const copyNote = !publishedWeb ? '' : publicCopySaved
+    ? '<p>已在此浏览器保留一份公开主库，文献下载失败时可继续阅读。</p>'
+    : '<p>此浏览器暂未保存公开主库副本，重新打开时需要联网。</p>';
   const modelHistory = health.analysisFailures ? '<p>历史翻译请求中，' + health.analysisFailures + ' 次未成功或结果待确认。</p>' : '';
-  return '<section class="collection-health ' + health.level + '" aria-label="后台采集状态"><div class="collection-health-title">' + icon(health.level === 'running' ? 'refresh' : health.level === 'ok' ? 'check' : 'info', 14, health.level === 'running' ? 'spin' : '') + '<strong>' + esc(health.label) + (libraryMeta?.stats?.some?.(row => row?.fallback === 'PubMed') ? ' · 含 PubMed 补充题录' : '') + '</strong>' + time + '</div>' + (health.message ? '<p>' + esc(health.message) + '</p>' : '')
+  return '<section class="collection-health ' + health.level + '" aria-label="后台采集状态"><div class="collection-health-title">' + icon(health.level === 'running' ? 'refresh' : health.level === 'ok' ? 'check' : 'info', 14, health.level === 'running' ? 'spin' : '') + '<strong>' + esc(health.label) + (libraryMeta?.stats?.some?.(row => row?.fallback === 'PubMed') ? ' · 含 PubMed 补充题录' : '') + '</strong>' + time + '</div>' + (healthMessage ? '<p>' + esc(healthMessage) + '</p>' : '')
     + '<p class="help">' + (source ? esc(collectionSourceLabel(source)) + ' · ' : '') + '<a id="collection-health-history" href="' + esc(link)
     + '" target="_blank" rel="noopener noreferrer">查看更新记录 ↗</a></p>'
-    + '<details id="collection-health-details" class="help"><summary id="collection-health-summary">更新详情</summary><p>' + esc(diagnostics) + '</p>' + modelHistory + '</details></section>';
+    + '<details id="collection-health-details" class="help"><summary id="collection-health-summary">更新详情</summary><p>' + esc(diagnostics) + '</p>' + copyNote + modelHistory + '</details></section>';
 }
 function updateHealthDisplay() {
   const node = $('#collection-health');
@@ -2630,13 +2648,17 @@ async function refreshPublicArchive() {
   finally { publicArchiveBusy = false; }
 }
 const initialTranslations = loadTranslations();
-const [sampleData, sharedData, statusData, publicData] = await Promise.all([fetchJson('./sample.json'), fetchSharedLibrary(null), fetchJson('./api/status'), fetchJson('./public-reports.json')]);
+const [sampleData, sharedResult, statusData, publicData] = await Promise.all([fetchJson('./sample.json'), getSharedSnapshot(null), fetchJson('./api/status'), fetchJson('./public-reports.json')]);
 acceptPublicArchive(publicData);
 sample = Array.isArray(sampleData?.papers) ? { ...sampleData, papers: sampleData.papers.map(withBioAITopic) } : null;
-const initialRefresh = planSharedRefresh(null, sharedData, cacheValue(), false);
-sharedSnapshotStatus = initialRefresh.status;
+// A saved public copy may rescue a failed download, but it must never
+// displace private imports or a newer library saved by the reader.
+const keepLocal = sharedResult.fallback && (cache?.containsImported ||
+  (cache?.origin === 'live' && Date.parse(cache.updatedAt) >= Date.parse(sharedResult.library?.fetchedAt)));
+const initialRefresh = planSharedRefresh(null, keepLocal ? null : sharedResult.library, cacheValue(), false);
+sharedSnapshotStatus = sharedResult.fallback || initialRefresh.status;
 libraryMeta = initialRefresh.library;
-sharedAvailable = initialRefresh.status === 'updated';
+sharedAvailable = sharedSnapshotStatus === 'updated';
 backendStatus = statusData?.available === true ? statusData : null;
 if (initialRefresh.patch) Object.assign(state, initialRefresh.patch);
 else if (!cache && sample) { state.papers = sample.papers; state.updatedAt = sample.fetchedAt; }
@@ -2675,33 +2697,46 @@ async function refreshSharedData() {
   if (sharedRefreshBusy || document.hidden || $('#paper-dialog').open || $('#compare-dialog').open) return;
   sharedRefreshBusy = true;
   try {
-    const latest = await fetchSharedLibrary(libraryMeta);
+    const response = await getSharedSnapshot(libraryMeta);
     if (document.hidden || $('#paper-dialog').open || $('#compare-dialog').open) return;
-    const next = planSharedRefresh(libraryMeta, latest, cacheValue(), samplePinned);
+    const next = planSharedRefresh(libraryMeta, response.library, cacheValue(), samplePinned);
+    const wasAvailable = sharedAvailable;
     libraryMeta = next.library;
-    sharedSnapshotStatus = next.status;
-    sharedAvailable = next.status === 'same' || next.status === 'updated';
+    sharedSnapshotStatus = response.fallback || next.status;
+    sharedAvailable = sharedSnapshotStatus === 'same' || sharedSnapshotStatus === 'updated';
+    if (!wasAvailable && sharedAvailable) pendingReadingRender = true;
     refreshPaperLinkNotice();
     if (next.patch) {
       Object.assign(state, next.patch);
       if (state.error === INITIAL_LIBRARY_ERROR) state.error = '';
-      cacheActive();
+      if (!publishedWeb || !publicCopySaved || state.containsImported) cacheActive();
       pendingReadingRender = true;
       flushReadingRender();
-      toast('后台文献库已更新。');
+      toast(sharedAvailable ? '后台文献库已更新。' : '已恢复上次保存的公开主库。');
     }
     // Retry archive reads independently of the shared library.
     if ((next.status === 'updated' || publicArchive.status !== 'ok') && await refreshPublicArchive()) pendingReadingRender = true;
     flushReadingRender();
     updateHealthDisplay();
+    if (publishedWeb && sharedAvailable) signalReady();
   } finally { sharedRefreshBusy = false; }
 }
 setInterval(refreshSharedData, 60000);
+if (publishedWeb) {
+  const retryPublic = () => { if (!sharedAvailable && !document.hidden) void refreshSharedData(); };
+  window.addEventListener('online', retryPublic);
+  document.addEventListener('visibilitychange', retryPublic);
+}
 paintWebRelease = startWebUpdates(APP_VERSION, () => state.view, () => libraryMeta?.fetchedAt);
 paintWebRelease();
 
 // Hosts can wait for the first usable render before switching readers.
-if (sharedAvailable && libraryMeta?.fetchedAt && $('#main')) {
-  document.documentElement.dataset.bioscopeLibrary = libraryMeta.fetchedAt;
-  document.documentElement.dataset.bioscopeReady = APP_VERSION;
+function signalReady() {
+  const marker = document.documentElement.dataset;
+  if (sharedAvailable && libraryMeta?.fetchedAt && $('#main')) {
+    delete marker.bioscopeFallback;
+    marker.bioscopeLibrary = libraryMeta.fetchedAt;
+    marker.bioscopeReady = APP_VERSION;
+  } else if (publishedWeb) marker.bioscopeFallback = '1';
 }
+signalReady();

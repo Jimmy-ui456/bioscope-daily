@@ -75,7 +75,7 @@ export async function tryWebUpgrade(version, view, previousAt, browser = window)
           if (!isPublishedReader(href)) return resolve('failed');
           const doc = tab.document;
           if (trialReady(doc, version, previousAt)) return resolve('opened');
-          if (doc?.readyState === 'complete' && (doc.documentElement.dataset.bioscopeReady ||
+          if (doc?.readyState === 'complete' && (doc.documentElement.dataset.bioscopeReady || doc.documentElement.dataset.bioscopeFallback ||
               doc.querySelector('#boot-help:not([hidden])') || !doc.querySelector('#app'))) return fail();
         }
       } catch { return fail(); }
