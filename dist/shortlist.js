@@ -1,6 +1,6 @@
-import { isRetracted, validPublicationDate } from './core.js?v=0.2.111';
-import { discoveryKeys } from './discovery.js?v=0.2.111';
-import { rankRecommendations, recommendationId } from './recommendations.js?v=0.2.111';
+import { isRetracted, validPublicationDate } from './core.js?v=0.2.112';
+import { discoveryKeys } from './discovery.js?v=0.2.112';
+import { rankRecommendations, recommendationId } from './recommendations.js?v=0.2.112';
 
 export const SHORTLIST_LIMIT = 12;
 export const SHORTLIST_DAYS = 14;
@@ -8,11 +8,14 @@ export const SHORTLIST_DAYS = 14;
 // Keep the ordinary recommendation order within each direction. A short list
 // is a separate reading choice; it never changes stored votes or preferences.
 export function readingShortlist({ papers, topics, day, extras = [], votes = [], bookmarks = [],
-  matches = new Map(), isRead = () => false, knownPapers = [] }) {
+  matches = new Map(), isRead = () => false, knownPapers = [], changes = null }) {
   if (!validPublicationDate(day) || !topics.length) return [];
   const since = new Date(Date.parse(day) - (SHORTLIST_DAYS - 1) * 86400000).toISOString().slice(0, 10);
   const active = new Set(topics);
-  const pool = papers.concat(extras);
+  // A checkpoint only describes the main library. Publication may predate
+  // the last visit when an article arrived late or its abstract was filled in.
+  const pool = changes ? papers : papers.concat(extras);
+  const changeFor = paper => changes?.added.has(paper.id) ? 'added' : changes?.restored.has(paper.id) ? 'restored' : null;
   const denied = new Set(votes.filter(item => item.choice === -1).map(item => item.id));
   const identity = paper => ['id:' + paper.id, ...discoveryKeys(paper)];
   const seen = new Set();
@@ -25,7 +28,8 @@ export function readingShortlist({ papers, topics, day, extras = [], votes = [],
     }
   }
   const eligible = pool.filter(paper => typeof paper.abstract === 'string' && paper.abstract.trim()
-    && validPublicationDate(paper.publishedAt) && paper.publishedAt >= since && paper.publishedAt <= day
+    && validPublicationDate(paper.publishedAt) && paper.publishedAt <= day
+    && (changes ? changeFor(paper) : paper.publishedAt >= since)
     && paper.topics.some(topic => active.has(topic)));
   const ranked = rankRecommendations(eligible, votes, matches, { bookmarks, knownPapers: pool.concat(knownPapers), isRead });
   const rows = [];
@@ -33,7 +37,7 @@ export function readingShortlist({ papers, topics, day, extras = [], votes = [],
     const keys = identity(row.paper);
     if (keys.some(key => seen.has(key))) continue;
     for (const key of keys) seen.add(key);
-    rows.push({ ...row, directions: row.paper.topics.filter(topic => active.has(topic)) });
+    rows.push({ ...row, ...(changes ? { change: changeFor(row.paper) } : {}), directions: row.paper.topics.filter(topic => active.has(topic)) });
   }
 
   const counts = new Map(topics.map(topic => [topic, 0]));
@@ -50,6 +54,13 @@ export function readingShortlist({ papers, topics, day, extras = [], votes = [],
   // Reserve at most two early places for explicit local interests. Each
   // multi-topic paper occupies one place even if it matches several directions.
   for (const row of rows.filter(r => r.topicNames.length).slice(0, 2)) add(row);
+  if (changes) {
+    // Give a backfill and a late arrival a place even in a busy week.
+    for (const match of [row => row.change === 'restored', row => row.paper.publishedAt < since]) {
+      const row = rows.find(match);
+      if (row && !used.has(row)) add(row);
+    }
+  }
   for (const row of rows) {
     if (picked.length >= SHORTLIST_LIMIT) break;
     if (!used.has(row) && row.directions.some(topic => !count(topic))) add(row);

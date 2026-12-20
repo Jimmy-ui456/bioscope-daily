@@ -51,3 +51,32 @@ test('returns only available candidates and does not mutate inputs', () => {
   assert.equal(picked.length,2);
   assert.deepEqual(papers,snapshot);
 });
+
+test('checkpoint selection admits late and restored abstracts without broadening the two-week list', () => {
+  const papers = [paper(1,{publishedAt:'2026-09-10'}),paper(2),paper(3,{publishedAt:'2025-07-01'})];
+  const options = { extras:[paper(4)], changes:{ added:new Set(['paper-1','paper-4']), restored:new Set(['paper-3']) } };
+  assert.deepEqual(run(papers).map(r=>r.paper.id),['paper-2']);
+  const rows = run(papers,options);
+  assert.deepEqual(Object.fromEntries(rows.map(r=>[r.paper.id,r.change])),{'paper-1':'added','paper-3':'restored'});
+  assert.deepEqual(run(papers,{changes:{added:new Set(),restored:new Set()}}),[]);
+});
+
+test('even a changed item must pass date, direction, abstract, negative-feedback and version checks', () => {
+  const papers = [paper(1,{publishedAt:'2026-12-20'}),paper(2,{publishedAt:null}),paper(3,{abstract:' '}),
+    paper(4,{topics:['outside']}),paper(5,{isRetraction:true}),paper(6),paper(7),paper(8)];
+  const changes = {added:new Set(papers.map(p=>p.id)),restored:new Set()};
+  const rows = run(papers,{changes,isRead:p=>p.id==='paper-6',votes:[{id:'id:paper-7',choice:-1}]});
+  assert.deepEqual(rows.map(r=>r.paper.id),['paper-8']);
+});
+
+test('busy change lists keep late papers, backfills and local interests without duplicate slots', () => {
+  const papers = Array.from({length:30},(_,i)=>paper(i));
+  papers[28].publishedAt='2026-07-02';
+  papers[29].publishedAt='2026-12-18';
+  const changes={added:new Set(papers.slice(0,29).map(p=>p.id)),restored:new Set(['paper-29'])};
+  const rows=run(papers,{changes,matches:new Map([['paper-27',['local']]])});
+  assert.equal(rows[0].paper.id,'paper-27');
+  assert.equal(new Set(rows.map(r=>r.paper.id)).size,12);
+  assert.ok(rows.some(r=>r.paper.id==='paper-28'));
+  assert.ok(rows.some(r=>r.change==='restored'));
+});
