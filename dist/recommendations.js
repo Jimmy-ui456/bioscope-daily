@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.120';
-import { withSearchFeedback } from './search-interests.js?v=0.2.120';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.121';
+import { withSearchFeedback } from './search-interests.js?v=0.2.121';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
@@ -22,6 +22,23 @@ export function recommendationPage(ranked, page, topicsOnly, reading = null) {
   return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}),
     ...(bilingual ? { bilingualCount: bilingual.length } : {}) };
 }
+// Both lists must use identical filters. Compare the first page with the
+// full alternative order so a paper that came from page four keeps its rank.
+export function firstPageImpact(shown, alternative) {
+  const current = shown.slice(0, RECOMMENDATION_PAGE_SIZE);
+  const prior = new Map(alternative.map(({ paper }, index) => [paper.id, index + 1]));
+  if (prior.size !== alternative.length || new Set(current.map(row => row.paper.id)).size !== current.length) return null;
+  const higher = [];
+  let entered = 0;
+  for (const [index, { paper }] of current.entries()) {
+    const from = prior.get(paper.id);
+    if (!from) return null;
+    if (from > current.length) entered++;
+    if (from > index + 1) higher.push({ paper, from, to: index + 1 });
+  }
+  return { size: current.length, entered, higher };
+}
+
 // Fill each page from two stable orders. Keep at least 5–7 of the next
 // ordinary results, then let recent searches fill the remaining 1–3 slots.
 // Recompute after filters so reading a paper doesn't erase the diversity cap.

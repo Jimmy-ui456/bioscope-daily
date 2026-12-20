@@ -54,6 +54,19 @@
 .interest-options select{padding:7px 12px;background:white;border:1px solid #b8cbb3;border-radius:6px;color:#244b40;font:inherit}
 .interest-options input[type=checkbox]{width:17px;height:17px;accent-color:#1e483c;margin:0}
 .interest-terms .button{max-width:calc(100% - 8px);white-space:normal;overflow-wrap:anywhere;text-align:left}
+.interest-preview{margin:14px 0 10px;padding:12px 0;border-block:1px solid #dce4d5;color:#244b40;font-size:14px}
+.interest-preview label{font-weight:600;margin-right:12px}
+.interest-preview select{font:inherit;color:inherit;background:white;border:1px solid #b8cbb3;border-radius:6px;max-width:100%;padding:7px 10px;min-height:40px}
+.interest-preview .help,#interest-controls .interest-guide p{font-size:13px;color:#465f52;line-height:1.65;margin:7px 0}
+#interest-controls .interest-guide{margin:8px 0}
+#interest-controls .interest-guide summary{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#impact-result [role=status]:not(:empty){margin-top:12px;font-weight:600}
+.interest-moves{list-style:none;margin:0;padding:0}
+.interest-moves li{display:grid;grid-template-columns:6em minmax(0,1fr);align-items:baseline;gap:6px;border-top:1px solid #e3e9de}
+.interest-moves li span{white-space:nowrap;font-variant-numeric:tabular-nums}
+#interest-controls .interest-moves button{margin:0;padding:9px 0;border:0;background:none;color:#174e42;cursor:pointer;font:inherit;line-height:1.55;text-align:left;overflow-wrap:anywhere}
+.interest-moves button:hover,.interest-moves button:focus-visible{text-decoration:underline}
+@media(max-width:580px){.interest-preview select{display:block;width:100%;margin-top:6px}.interest-moves li{grid-template-columns:5.3em minmax(0,1fr)}}
 @media(max-width:580px){.interest-options label,.interest-options select,.interest-terms .button{min-height:40px}}
 .reader-summary>div{min-width:0}
 .reader-expand{display:block;max-width:100%;margin-top:7px;padding:6px 10px;border:1px solid #c8d8b7;background:#f3f7ec;border-radius:6px;color:#37512a;text-align:left;font-size:12px;line-height:1.6;overflow-wrap:anywhere;cursor:pointer}

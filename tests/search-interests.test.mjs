@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { confirmedTerms, onlineTerms, searchPreferences, searchScores } from '../dist/search-interests.js';
 import { readingSearchResults } from '../dist/reader.js';
-import { rankRecommendations, recommendationId, recommendationPage } from '../dist/recommendations.js';
+import { rankRecommendations, recommendationId, recommendationPage, firstPageImpact } from '../dist/recommendations.js';
 import { readingShortlist } from '../dist/shortlist.js';
 
 const day = '2026-12-20', now = Date.parse(day), DAY = 86400000;
@@ -187,6 +187,28 @@ test('an available abstract outside the candidate list supports a search without
   assert.deepEqual(match({ bookmarks: [archived] }, [{ ...vote, choice: -1 }]), original);
   assert.equal(match({ bookmarks: [archived], searches: new Map() }), undefined);
   assert.equal(Object.hasOwn(vote, 'abstract'), false);
+});
+
+test('the impact preview compares the visible first page to the complete alternative, preserving filters and order', () => {
+  const pool = Array.from({ length: 42 }, (_, i) => paper('m' + i, i === 40 ? 'Proteomics' : 'Minerals'));
+  const terms = searchScores(pool, pref('proteomics'), {}, now);
+  const base = rankRecommendations(pool, []);
+  const weighted = rankRecommendations(pool, [], new Map(), { searches: terms });
+  const reading = { progress: 'unread', isRead: p => p.id === 'm0', bilingualOnly: true, isBilingual: p => p.id !== 'm1' };
+  const before = recommendationPage(base, Infinity, false, reading).shown;
+  const after = recommendationPage(weighted, 2, false, reading).shown;
+  const idsBefore = ids(before), idsAfter = ids(after);
+  assert.deepEqual(firstPageImpact(after, before), {
+    size: 8, entered: 1, higher: [{ paper: pool[40], from: 39, to: 1 }]
+  });
+  assert.deepEqual(firstPageImpact(before, before), { size: 8, entered: 0, higher: [] });
+  assert.deepEqual(ids(before), idsBefore);
+  assert.deepEqual(ids(after), idsAfter);
+  assert.equal(firstPageImpact(after, before.slice(0, 8)), null);
+  assert.equal(firstPageImpact(after, before.concat(before[0])), null);
+  const pair = before.slice(0, 2);
+  assert.deepEqual(firstPageImpact(pair.slice().reverse(), pair), { size: 2, entered: 0, higher: [{ paper: pair[1].paper, from: 2, to: 1 }] });
+  assert.deepEqual(firstPageImpact([], []), { size: 0, entered: 0, higher: [] });
 });
 
 test('after filtering each page keeps its ordinary share, and loading more is stable and complete', () => {
