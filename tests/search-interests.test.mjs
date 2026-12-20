@@ -128,7 +128,7 @@ test('shortlist uses the same weights while preserving read, dislike, date and c
   const get = overrides => ids(readingShortlist({ papers: list, topics: ['synthetic'], day, searches, ...overrides }));
   assert.deepEqual(get({}), ['target', 'abstract', 'other']);
   assert.deepEqual(get({ isRead: p => p === title }), ['abstract', 'other']);
-  assert.deepEqual(get({ votes: [{ id: recommendationId(title), choice: -1, title: title.title }] }), ['other', 'abstract']);
+  assert.deepEqual(get({ votes: [{ id: recommendationId(title), choice: -1, title: title.title }] }), ['abstract', 'other']);
   assert.deepEqual(get({ changes: { added: new Set(['other']), restored: new Set() } }), ['other']);
   assert.deepEqual(get({ day: '2026-12-19' }), []);
 });
@@ -147,10 +147,46 @@ test('a useful paper strengthens related keyword matches, not itself; undo, disl
   assert.ok(original.days < saved.days && saved.days < picked.days && picked.days < liked.days);
   assert.equal(liked.days, original.days * 2);
   assert.equal(match(rank({ picks: [title] }), title).days, searches.get(title.id).days);
-  assert.equal(match(rank({ picks: [title] }, choice(-1))), undefined);
+  assert.deepEqual(match(rank({ picks: [title] }, choice(-1))), original);
+  assert.equal(match(rank({ picks: [title] }, choice(-1)), title), undefined);
   assert.deepEqual(match(rank({ knownPapers: [{ ...title, isRetraction: true }] }, choice(1))), original);
   assert.deepEqual(match(rank({})), original);
   assert.equal(match(rank({}, [{ id: 'id:online', title: '蛋白质组学', choice: 1 }])).source, '喜欢');
+});
+
+test('negative feedback affects the paper and similar titles without vetoing a search across unrelated titles', () => {
+  const otherSubject = paper('elsewhere', 'Flow measurement', 'Proteomics is discussed.');
+  const similar = paper('similar', 'Food systems across countries', 'New work in proteomics.');
+  const pool = [title, otherSubject, similar];
+  const searches = searchScores(pool, pref('proteomics'), {}, now);
+  const vote = { id: recommendationId(title), title: title.title, choice: -1 };
+  const ranked = rankRecommendations(pool, [vote], new Map(), { searches, bookmarks: [title] });
+  const get = id => ranked.find(r => r.paper.id === id);
+  assert.equal(get(title.id).search, undefined);
+  assert.ok(get(similar.id).score < 0);
+  assert.equal(get(similar.id).search, undefined);
+  assert.deepEqual(get(otherSubject.id).search, searches.get(otherSubject.id));
+  assert.equal(rankRecommendations(pool, [vote]).some(r => r.search), false);
+  assert.equal(rankRecommendations(pool, [], new Map(), { searches }).filter(r => r.search).length, 3);
+});
+
+test('an available abstract outside the candidate list supports a search without storing a second copy of feedback', () => {
+  const archived = paper('past', 'A historical overview', 'Methods in proteomics.');
+  const searches = searchScores(list, pref('proteomics'), {}, now);
+  const vote = Object.freeze({ id: recommendationId(archived), title: archived.title, choice: 1 });
+  const match = (options, votes = []) => rankRecommendations(list, votes, new Map(), { searches, ...options })
+    .find(r => r.paper === text).search;
+  const original = match({});
+  assert.equal(match({ bookmarks: [archived] }).days, original.days * 1.25);
+  assert.equal(match({ picks: [archived] }).days, original.days * 1.6);
+  assert.equal(match({ knownPapers: [archived] }, [vote]).days, original.days * 2);
+  assert.deepEqual(match({ knownPapers: [archived] }), original);
+  assert.deepEqual(match({}, [vote]), original);
+  assert.deepEqual(match({ bookmarks: [{ ...archived, abstract: 'Not about proteomicsXYZ.' }] }), original);
+  assert.deepEqual(match({ bookmarks: [archived], knownPapers: [{ ...archived, isRetraction: true }] }), original);
+  assert.deepEqual(match({ bookmarks: [archived] }, [{ ...vote, choice: -1 }]), original);
+  assert.equal(match({ bookmarks: [archived], searches: new Map() }), undefined);
+  assert.equal(Object.hasOwn(vote, 'abstract'), false);
 });
 
 test('after filtering each page keeps its ordinary share, and loading more is stable and complete', () => {

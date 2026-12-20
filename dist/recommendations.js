@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.119';
-import { withSearchFeedback } from './search-interests.js?v=0.2.119';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.120';
+import { withSearchFeedback } from './search-interests.js?v=0.2.120';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
@@ -146,8 +146,24 @@ function surfaceTopicMatches(ranked, votes, isRead) {
   return [...page, ...extra.map(row => ({ ...row, topicPriority: true })), ...ranked.filter(row => !selected.has(row))];
 }
 
+// Resolve existing records only for the current render. No new library of
+// search histories or copies of abstracts is written to browser storage.
+function feedbackPapers(signals, sources) {
+  const wanted = new Set();
+  for (const signal of signals.values()) if (signal.choice >= 0) wanted.add(signal.id);
+  const found = new Map();
+  for (const source of sources) for (const paper of source) {
+    if (!wanted.size) return found;
+    const id = recommendationId(paper);
+    if (!wanted.has(id)) continue;
+    found.set(id, paper);
+    if (paper.abstract) wanted.delete(id);
+  }
+  return found;
+}
+
 export function rankRecommendations(papers, votes, topicMatches = new Map(),
-  { bookmarks = [], picks = [], searches = new Map(), knownPapers = [], isRead = () => false } = {}) {
+  { bookmarks = [], picks = [], searches = new Map(), catalog = {}, knownPapers = [], isRead = () => false } = {}) {
   const excluded = new Set();
   const disliked = new Set(votes.filter(vote => vote.choice < 0).map(vote => vote.id));
   for (const source of [papers, knownPapers, bookmarks, picks]) {
@@ -166,7 +182,9 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(),
     if (bookmarks.length || picks.length) for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
     candidates.push({ paper, id, terms });
   }
-  const weightedSearches = withSearchFeedback(searches, candidates, feedback);
+  const weightedSearches = searches.size && feedback.size
+    ? withSearchFeedback(searches, candidates, feedback, feedbackPapers(feedback, [picks, bookmarks, papers, knownPapers]), catalog)
+    : searches;
   const rareLimit = Math.max(2, candidates.length / 40);
   const ranked = candidates.map(({ paper, id, terms }, index) => {
     const overlaps = new Map();

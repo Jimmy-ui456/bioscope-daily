@@ -1,7 +1,7 @@
-import { isRetracted } from './core.js?v=0.2.119';
-import { phraseOffset } from './reading-hit.js?v=0.2.119';
-import { titleAbstractFields } from './reader.js?v=0.2.119';
-import { bilingualExpansion } from './search-terms.js?v=0.2.119';
+import { isRetracted } from './core.js?v=0.2.120';
+import { phraseOffset } from './reading-hit.js?v=0.2.120';
+import { titleAbstractFields } from './reader.js?v=0.2.120';
+import { bilingualExpansion } from './search-terms.js?v=0.2.120';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
@@ -132,7 +132,7 @@ export function searchScores(papers, prefs, catalog = {}, now = Date.now()) {
 
 // Derive support from current feedback, not a second permanent copy of it.
 // An online citation may have a title but no locally available abstract.
-export function withSearchFeedback(searches, candidates, signals) {
+export function withSearchFeedback(searches, candidates, signals, references = new Map(), catalog = {}) {
   if (!searches.size || !signals.size) return searches;
   const evidence = new Map();
   for (const { term } of searches.values()) {
@@ -140,11 +140,15 @@ export function withSearchFeedback(searches, candidates, signals) {
   }
   const local = new Map(candidates.map(({ id, paper }) => [id, searches.get(paper.id)?.term]));
   for (const { id, choice, picked, title } of signals.values()) {
-    const normalized = (title || '').normalize('NFKC').replace(/\s+/gu, ' ').toLowerCase();
+    // A dislike already suppresses this paper and similar titles in ranking.
+    // It does not revoke an explicit interest for every other subject.
+    if (choice < 0) continue;
+    const reference = references.get(id);
+    const fields = reference ? [...titleAbstractFields(reference, catalog)] : [];
+    if (title && title !== reference?.title) fields.push(title.normalize('NFKC').replace(/\s+/gu, ' ').toLowerCase());
     for (const [term, group] of evidence) {
-      if (local.get(id) !== term && !group.phrases.some(p => contains(normalized, p))) continue;
-      if (choice < 0) group.blocked = true;
-      else group.positive.push({ id, factor: choice > 0 ? 2 : picked ? 1.6 : 1.25,
+      if (local.get(id) !== term && !group.phrases.some(p => fields.some(field => contains(field, p)))) continue;
+      group.positive.push({ id, factor: choice > 0 ? 2 : picked ? 1.6 : 1.25,
         source: choice > 0 ? '喜欢' : picked ? '精选' : '收藏' });
     }
   }
@@ -153,8 +157,7 @@ export function withSearchFeedback(searches, candidates, signals) {
   for (const { id, paper } of candidates) {
     const match = searches.get(paper.id);
     if (!match) continue;
-    const { blocked, positive } = evidence.get(match.term);
-    if (blocked) continue;
+    const { positive } = evidence.get(match.term);
     const link = positive.find(item => item.id !== id);
     adjusted.set(paper.id, link ? { ...match, source: link.source, days: match.days * link.factor } : match);
   }

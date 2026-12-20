@@ -1,4 +1,4 @@
-import { canCompare, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.119';
+import { canCompare, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.120';
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
 export function createComparison({ papers, reading, source, esc, notify }) {
