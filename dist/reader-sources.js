@@ -2,6 +2,23 @@ export const SOURCE_LIMIT = 30;
 const clean = (value, max) => typeof value === 'string' && value.trim() && value.length <= max && !/[\p{Cc}\p{Cf}]/u.test(value);
 const normalize = value => value.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu, ' ');
 
+// The snapshot has display names, not verified ISSN or abbreviation aliases.
+// Match whole names so a parent title never absorbs a different journal.
+export function journalIndex(papers) {
+  const groups = new Map();
+  for (const paper of papers) {
+    const name = paper?.journal;
+    if (paper?.isPreprint || !clean(name, 160) || name.trim() === '预印本平台') continue;
+    const key = normalize(name);
+    if (!groups.has(key)) groups.set(key, { name: name.trim(), rows: [] });
+    groups.get(key).rows.push(paper);
+  }
+  return {
+    names: [...groups.values()].map(group => group.name).sort((a, b) => a.localeCompare(b)),
+    papersFor: name => groups.get(normalize(name))?.rows || [],
+  };
+}
+
 export function readerSource(value) {
   if (!clean(value?.name, 160)) throw new Error('请填写期刊或网站名称，最多 160 字。');
   const name = value.name.trim();

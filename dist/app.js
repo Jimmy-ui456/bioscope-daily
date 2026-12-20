@@ -1,39 +1,39 @@
-import { createTopicSearch } from './topic-results.js?v=0.2.110';
-import { startWebUpdates } from './web-updates.js?v=0.2.110';
-import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.110';
-import { appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.110';
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.110';
-import { collectionHealth } from './health.js?v=0.2.110';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.110';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.110';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.110';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.110';
-import { evidenceContext } from './evidence.js?v=0.2.110';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.110';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.110';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.110';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.110';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.110';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.110';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.110';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.110';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.110';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.110';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.110';
-import { createComparison } from './comparison.js?v=0.2.110';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.110';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.110';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.110';
-import { reportRis } from './report-ris.js?v=0.2.110';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.110';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.110';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.110';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.110';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.110';
-import { withBioAITopic } from './bio-ai.js?v=0.2.110';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.110';
+import { createTopicSearch } from './topic-results.js?v=0.2.111';
+import { startWebUpdates } from './web-updates.js?v=0.2.111';
+import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.111';
+import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.111';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.111';
+import { collectionHealth } from './health.js?v=0.2.111';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.111';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.111';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.111';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.111';
+import { evidenceContext } from './evidence.js?v=0.2.111';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.111';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.111';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.111';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.111';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.111';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.111';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.111';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.111';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.111';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.111';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.111';
+import { createComparison } from './comparison.js?v=0.2.111';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.111';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.111';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.111';
+import { reportRis } from './report-ris.js?v=0.2.111';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.111';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.111';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.111';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.111';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.111';
+import { withBioAITopic } from './bio-ai.js?v=0.2.111';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.111';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.110';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.111';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -649,6 +649,12 @@ async function loadEarlierPapers(paint = true) {
   if (papers) earlierPapers = papers.map(withBioAITopic);
   earlierStatus = papers ? 'ready' : 'failed';
   refreshScopeCounts();
+  if (state.view === 'sources' && journalReading) {
+    const switchView = journalReading.loading && document.activeElement === $('#journal-earlier');
+    if (switchView && papers) { journalReading.earlier = true; journalReading.limit = 8; }
+    journalReading.loading = false;
+    updateJournal(switchView ? 'journal-earlier' : null);
+  }
   if (!['bookmarks', 'earlier'].includes(state.view)) return;
   const focus = document.activeElement === document.body;
   pendingReadingRender = true;
@@ -1275,37 +1281,87 @@ function catalogTools() {
 }
 function readerSourcePanel() {
   const { items, blocked } = readerSources;
+  const current = journalIndex(state.papers);
   const journalTerms = [...new Set(localTopics.flatMap(topic => topic.phrases))];
   return `<section class="settings-panel reader-sources" id="my-sources">
     <div class="personal-head"><h2>我的信源${items.length ? ` · ${items.length}` : ''}</h2>
       <button class="button small" data-view="online">在线检索</button></div>
-    <p>保存常读期刊或网站，仅此浏览器可见。期刊可带入在线检索，网站仅保存链接。均不加入公共定时采集。</p>
+    <p>保存常读期刊或网站，仅此浏览器可见。站内阅读按完整刊名查找。检索本刊会预填 Europe PMC，提交后才联网。网站只保存链接，不加入公共采集。</p>
     ${blocked ? '<p role="alert">无法读取本机信源，已保留原数据。请检查浏览器存储。</p>' :
       `<details class="source-tools" id="new-source"><summary>＋ 添加信源</summary>
         <form id="reader-source-form">
           <div class="online-search-fields">
             <label><span>类型</span><select id="source-kind" name="kind"><option value="journal">期刊</option><option value="site">网站链接</option></select></label>
-            <label><span id="source-name-label">期刊全名或标准缩写</span><input name="name" id="source-name" maxlength="160" placeholder="例如 Nature Methods" required></label>
+            <label><span id="source-name-label">期刊全名或标准缩写</span><input name="name" id="source-name" list="journal-names" maxlength="160" placeholder="例如 Nature Methods" required></label>
+            <datalist id="journal-names">${current.names.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist>
             <label id="source-url-label" hidden><span>公开网址（请勿粘贴私密链接）</span><input type="url" name="url" maxlength="1500" id="source-url" placeholder="https://…" disabled></label>
           </div><div class="settings-buttons"><button class="button dark small" type="submit">保存信源</button></div>
         </form></details>`}
     ${items.some(item => item.kind === 'journal') && journalTerms.length ? `<div class="personal-online">
-      <label for="source-topic">检索本刊时带入</label><select id="source-topic"><option value="">全部文章</option>
-      ${journalTerms.map(term => `<option value="${esc(term)}">${esc(term)}</option>`).join('')}</select></div>` : ''}
-    <div id="reader-source-list">${items.map((item, index) => {
-      const site = item.kind === 'site';
-      const action = site
-        ? `<a class="button small" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">打开网站 ↗</a>`
-        : `<button class="button small" data-action="search-journal" data-source-index="${index}">检索本刊</button>`;
-      return `<div class="reader-source-row"><div><strong>${esc(item.name)}</strong>
-        <small>${site ? esc(new URL(item.url).host) : '期刊 · Europe PMC'}</small></div>
-        <div class="reader-source-actions">${action}<button class="button small" data-action="remove-reader-source" data-source-index="${index}" aria-label="移除信源 ${esc(item.name)}">移除</button></div></div>`;
-    }).join('')}</div>${catalogTools()}</section>`;
+      <label for="source-topic">在本刊中筛选</label><select id="source-topic"><option value="">全部文章</option>
+      ${journalTerms.map(term => `<option value="${esc(term)}" ${sourceTerm === term ? 'selected' : ''}>${esc(term)}</option>`).join('')}</select></div>` : ''}
+    ${journalList(items, current)}${catalogTools()}</section>`;
+}
+let journalReading = null, sourceTerm = '';
+function journalShelf(current = journalIndex(state.papers)) {
+  const { name, earlier, limit } = journalReading;
+  paperReferenceLookup('bookmarks');
+  const filter = rows => {
+    if (!sourceTerm) return rows;
+    const matches = localTopicMatches(rows, [{ name: '期刊', phrases: [sourceTerm] }], translations);
+    return rows.filter(paper => matches.has(paper.id));
+  };
+  const live = filter(current.papersFor(name));
+  const archive = earlierStatus === 'ready' && earlierIndex ? filter(journalIndex(earlierIndex.papers).papersFor(name)) : null;
+  const rows = earlier && archive ? archive : live;
+  const shown = rows.slice(0, limit);
+  const older = archive
+    ? `<button class="button small" id="journal-earlier" data-action="journal-earlier" aria-pressed="${earlier}">往期 ${archive.length}</button>`
+    : earlierStatus === 'loading' ? '<span class="help">正在读取往期…</span>'
+    : `<button class="button small" id="journal-earlier" data-action="journal-load">${earlierStatus === 'failed' ? '往期暂不可用 · 重试' : '查往期'}</button>`;
+  const hint = sourceTerm ? `题名或摘要含「${esc(sourceTerm)}」。<button class="button small" data-action="journal-clear">看本刊全部</button>` : '按完整刊名匹配，缩写可用「检索本刊」在线查找。';
+  return `<p class="help">${hint}</p>
+
+
+    <div class="journal-actions" aria-live="polite"><button class="button small" id="journal-current" data-action="journal-current" aria-pressed="${!earlier}">当前库 ${live.length}</button>${older}</div>
+    <div id="journal-articles">${shown.map(p => paperCard(p, null, sourceTerm ? [sourceTerm] : [])).join('') ||
+      '<p role="status">此范围暂未找到匹配文献。可切换范围或使用在线检索。</p>'}</div>
+    ${shown.length < rows.length ? '<button class="load-more" data-action="journal-more">再看 8 篇</button>' : ''}
+    <button class="button small" data-action="close-journal">收起并返回信源</button>`;
+}
+function updateJournal(focus) {
+  const panel = $('#journal-shelf');
+  if (!panel || !journalReading) return;
+  panel.innerHTML = journalShelf();
+  if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
+}
+function toggleJournal(index) {
+  const item = readerSources.items[index];
+  if (item?.kind !== 'journal') return;
+  const opening = journalReading?.name !== item.name;
+  journalReading = opening ? { name: item.name, earlier: false, limit: 8 } : null;
+  $('#reader-source-list').outerHTML = journalList(readerSources.items, journalIndex(state.papers));
+  document.getElementById(opening ? 'journal-title' : 'open-journal-' + index)?.focus();
+}
+function journalList(items, current) {
+  return `<div id="reader-source-list">${items.map((item, index) => {
+    const site = item.kind === 'site';
+    const open = !site && journalReading?.name === item.name;
+    const action = site
+      ? `<a class="button small" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">打开网站 ↗</a>`
+      : `<button class="button small" data-action="open-journal" id="open-journal-${index}" data-source-index="${index}" aria-expanded="${open}">${open ? '收起文章' : '站内阅读'}</button>
+         <button class="button small" data-action="search-journal" data-source-index="${index}">检索本刊</button>`;
+    return `<div class="reader-source-row"><div><strong${open ? ' id="journal-title" tabindex="-1"' : ''}>${esc(item.name)}</strong>
+      <small>${site ? esc(new URL(item.url).host) : '期刊 · 当前库 ' + current.papersFor(item.name).length + ' 篇'}</small></div>
+      <div class="reader-source-actions">${action}<button class="button small" data-action="remove-reader-source" data-source-index="${index}" aria-label="移除信源 ${esc(item.name)}">移除</button></div></div>
+      ${open ? `<section id="journal-shelf" aria-labelledby="journal-title">${journalShelf(current)}</section>` : ''}`;
+  }).join('')}</div>`;
 }
 function updateReaderSources(value, index) {
   try {
     const items = value ? appendReaderSource(readerSources.items, value) : readerSources.items.filter((_, i) => i !== index);
     readerSources = saveReaderSources(browserStorage, storageKey + 'readerSources', readerSources, items);
+    if (journalReading && !items.some(row => row.kind === 'journal' && row.name === journalReading.name)) journalReading = null;
     $('#my-sources').outerHTML = readerSourcePanel();
     $('#new-source summary')?.focus();
     toast(value ? '已保存到我的信源。' : '已移除本机信源。');
@@ -1602,6 +1658,7 @@ function flushReadingRender() {
 }
 function navigate(view, { reset = true, fromScopePreview = false, personal = 'manage' } = {}) {
   if (!views[view]) return;
+  if (view !== 'sources') { journalReading = null; sourceTerm = ''; }
   if (view !== 'earlier') earlierReturn = null;
   if (view !== 'sources' || reset) discoveryReturn = null;
   if (view === 'earlier' && !earlierPapers) void loadEarlierPapers(false);
@@ -1799,7 +1856,8 @@ function focusAfterResultChange(previousIndex) {
   }
 }
 function displayedPaper(id) {
-  return state.papers.find(p => p.id === id) ?? (['bookmarks', 'earlier'].includes(state.view) || inPersonalScope('earlier') ? earlierIndex?.byId.get(id) : null);
+  return state.papers.find(p => p.id === id) ?? (['bookmarks', 'earlier'].includes(state.view) || inPersonalScope('earlier') ||
+    (state.view === 'sources' && journalReading?.earlier) ? earlierIndex?.byId.get(id) : null);
 }
 function showPaper(id, opener) {
   const p = displayedPaper(id);
@@ -2051,6 +2109,37 @@ document.addEventListener('click', async event => {
       break;
     }
     case 'prepare-personal-search': preparePersonalSearch(); break;
+    case 'open-journal': toggleJournal(Number(target.dataset.sourceIndex)); break;
+    case 'close-journal': toggleJournal(readerSources.items.findIndex(item => item.kind === 'journal' && item.name === journalReading?.name)); break;
+    case 'journal-load':
+      if (journalReading && earlierStatus !== 'loading') {
+        journalReading.loading = true;
+        target.textContent = '正在读取往期…';
+        target.setAttribute('aria-disabled', 'true');
+        target.focus({ preventScroll: true });
+        void loadEarlierPapers(false);
+      }
+      break;
+    case 'journal-earlier': case 'journal-current':
+      if (journalReading) {
+        journalReading.earlier = target.dataset.action === 'journal-earlier';
+        journalReading.limit = 8;
+        updateJournal(target.id);
+      }
+      break;
+    case 'journal-more': {
+      const count = $('#journal-articles').querySelectorAll('.paper-card').length;
+      journalReading.limit += 8;
+      updateJournal();
+      focusNewResults($('#journal-articles'), count);
+      break;
+    }
+    case 'journal-clear':
+      sourceTerm = '';
+      $('#source-topic').value = '';
+      journalReading.limit = 8;
+      updateJournal('journal-title');
+      break;
     case 'search-journal': prepareJournalSearch(Number(target.dataset.sourceIndex)); break;
     case 'remove-reader-source': {
       const index = Number(target.dataset.sourceIndex);
@@ -2319,11 +2408,18 @@ document.addEventListener('change', async event => {
     discoveryFilters[event.target.id === 'discovery-topic' ? 'topic' : 'provider'] = event.target.value;
     filterDiscoveries(); return;
   }
+  if (event.target.id === 'source-topic') {
+    sourceTerm = event.target.value;
+    if (journalReading) { journalReading.limit = 8; updateJournal(); }
+    return;
+  }
   if (event.target.id === 'source-kind') {
     const site = event.target.value === 'site';
     $('#source-url-label').hidden = !site;
     $('#source-url').disabled = !site;
     $('#source-url').required = site;
+    if (site) $('#source-name').removeAttribute('list');
+    else $('#source-name').setAttribute('list', 'journal-names');
     $('#source-name-label').textContent = site ? '网站名称' : '期刊全名或标准缩写';
     $('#source-name').placeholder = site ? '例如 学会期刊主页' : '例如 Nature Methods';
     return;

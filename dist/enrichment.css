@@ -177,4 +177,11 @@
 #personal-scopes{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
 #personal-scopes [aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
 @media(max-width:580px){#personal-scopes .button{min-height:40px;padding-inline:10px}}
+#journal-shelf{padding-block:6px 14px}
+.reader-source-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.journal-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+
+
+.journal-actions [aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+@media(max-width:580px){#journal-shelf .button{min-height:40px}.reader-source-actions .button{padding-inline:10px}}
 @media(max-width:580px){.web-release span{flex-basis:100%}.web-release .button{min-height:40px}}

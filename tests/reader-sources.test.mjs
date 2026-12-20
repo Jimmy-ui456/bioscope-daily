@@ -1,8 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readerSource, loadReaderSources, saveReaderSources, appendReaderSource } from '../dist/reader-sources.js';
+import { journalIndex, readerSource, loadReaderSources, saveReaderSources, appendReaderSource } from '../dist/reader-sources.js';
 
 const journal = { kind: 'journal', name: 'Nature Methods' };
+
+test('the local journal index matches complete names and keeps similar publications separate', () => {
+  const rows = ['Nature', 'Nature methods', 'Nature Communications', 'ＮＡＴＵＲＥ  methods', 'Synthetic biology (Oxford, England)']
+    .map((journal, id) => ({ journal, id }));
+  const index = journalIndex(rows);
+  assert.deepEqual(index.papersFor('  nature '), [rows[0]]);
+  assert.deepEqual(index.papersFor('Nature Methods'), [rows[1], rows[3]]);
+  assert.deepEqual(index.papersFor('Nat Methods'), []);
+  assert.deepEqual(index.papersFor('Synthetic biology'), []);
+  assert.equal(index.names.length, 4);
+  assert.ok(index.names.includes('Nature methods'));
+  assert.equal(rows.length, 5);
+});
+
+test('journal suggestions exclude placeholders, preprints and invalid names', () => {
+  const index = journalIndex([{ journal: 'Nature', isPreprint: true }, { journal: '预印本平台' },
+    { journal: '' }, { journal: 'Bad\nname' }, { journal: 'x'.repeat(161) }, {}, null]);
+  assert.deepEqual(index.names, []);
+  assert.deepEqual(index.papersFor('Nature'), []);
+});
 const site = { kind: 'site', name: 'Nature', url: 'https://www.nature.com/' };
 test('journal and site are separate, canonical and bounded', () => {
   assert.deepEqual(readerSource({ ...journal, url: 'not retained' }), journal);
