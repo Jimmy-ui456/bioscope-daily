@@ -1,7 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.105';
-import { attachEnrichment, translationOf, readingAvailability } from './enrichment.js?v=0.2.105';
-import { compileReaderQuery } from './reader-query.js?v=0.2.105';
-import { bilingualExpansion } from './search-terms.js?v=0.2.105';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.106';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.106';
+import { compileReaderQuery } from './reader-query.js?v=0.2.106';
+import { bilingualExpansion } from './search-terms.js?v=0.2.106';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -81,21 +81,35 @@ function matchIdentifier(identifier) {
   };
   return paper => paperPmcid(paper) === identifier.value;
 }
+// Search only needs the first valid title and abstract. Do not copy a full
+// paper or its analysis on each keystroke. Always recheck the actual record
+// because a catalog or embedded translation can change in place.
+function searchTranslation(paper, catalog, keys) {
+  if (validEnrichment(paper, paper.enrichment)) return paper.enrichment;
+  for (const key of keys) {
+    const item = catalog[key];
+    if (validEnrichment(paper, item)) return item;
+  }
+}
 function paperSearchRow(paper, catalog) {
-  const translation = translationOf(attachEnrichment(paper, catalog));
-  const topics = Array.isArray(paper.topics) ? paper.topics.flatMap(id => {
-    const topic = TOPICS.find(item => item.id === id);
-    return [id, topic?.name, topic?.en];
-  }) : [];
-  const fields = [paper.title, paper.abstract, translation?.titleZh, translation?.abstractZh,
-    paper.authors, paper.journal, paper.doi, paper.pmid, ...topics];
+  const saved = searchRows.get(paper);
+  const { id, title, abstract, doi, pmid } = paper;
+  const sameSource = saved && saved.id === id && saved.title === title && saved.abstract === abstract &&
+    saved.doi === doi && saved.pmid === pmid;
+  const keys = sameSource ? saved.keys : translationLookupKeys(paper);
+  const translation = searchTranslation(paper, catalog, keys);
+  const fields = [title, abstract, translation?.titleZh, translation?.abstractZh,
+    paper.authors, paper.journal, doi, pmid];
+  if (Array.isArray(paper.topics)) for (const key of paper.topics) {
+    const topic = TOPICS.find(item => item.id === key);
+    fields.push(key, topic?.name, topic?.en);
+  }
   if (paper.provider === 'arxiv' || paper.provider === 'biorxiv' || paper.provider === 'openalex') {
     fields.push(paper.sourceId, paper.publishedDoi);
   }
-  const row = searchRows.get(paper);
-  if (row && row.fields.length === fields.length && fields.every((v, i) => v === row.fields[i])) return row;
+  if (sameSource && saved.fields.length === fields.length && fields.every((v, i) => v === saved.fields[i])) return saved;
   const normalized = fields.map(searchableText);
-  const next = { fields, text: normalized.join(' '), titleAbstract: normalized.slice(0, 4) };
+  const next = { id, title, abstract, doi, pmid, keys, fields, text: normalized.join(' '), titleAbstract: normalized.slice(0, 4) };
   searchRows.set(paper, next);
   return next;
 }
@@ -136,12 +150,20 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
   const expansion = suggestBilingual && !compound && bilingualExpansion(raw);
   const terms = expansion && expansion.terms.map(searchableText);
   let extra = 0;
-  const matches = papers.filter(paper => {
+  const matches = [], priority = [];
+  const trace = titleFirst && needsText ? [] : null;
+  for (const paper of papers) {
     const row = needsText ? paperSearchRow(paper, catalog) : null;
-    if (test(paper, row)) return true;
-    if (terms && terms.some(term => inTitleAbstract(row, term))) extra++;
-    return false;
-  });
+    if (trace) trace.length = 0;
+    if (!test(paper, row, trace)) {
+      if (terms && terms.some(term => inTitleAbstract(row, term))) extra++;
+      continue;
+    }
+    const fields = row?.titleAbstract;
+    const promote = trace && fields[1] && !isRetracted(paper) &&
+      trace.some(term => term && (fields[0].includes(term) || fields[2].includes(term)));
+    (promote ? priority : matches).push(paper);
+  }
   const result = { papers: matches, compound };
   // The default date order only needs evidence for the displayed rows.
   const matchedTerms = paper => {
@@ -149,16 +171,9 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
     return test(paper, paperSearchRow(paper, catalog), hits) ? [...new Set(hits)] : [];
   };
   if (locate && needsText) result.matchedTerms = matchedTerms;
-  if (titleFirst && needsText) {
-    const first = [], rest = [];
-    for (const paper of matches) {
-      const { titleAbstract: fields } = paperSearchRow(paper, catalog);
-      const eligible = fields[1] && !isRetracted(paper) &&
-        matchedTerms(paper).some(term => term && (fields[0].includes(term) || fields[2].includes(term)));
-      (eligible ? first : rest).push(paper);
-    }
-    result.papers = first.concat(rest);
-    result.titleFirstCount = first.length;
+  if (trace) {
+    result.papers = priority.concat(matches);
+    result.titleFirstCount = priority.length;
   }
   if (extra) result.expansion = { ...expansion, extra };
   if (suggestBilingual && compound && raw.includes(' OR TIAB:')) {

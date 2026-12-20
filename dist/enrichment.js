@@ -1,4 +1,4 @@
-import { checkEvidenceClaim } from './evidence.js?v=0.2.105';
+import { checkEvidenceClaim } from './evidence.js?v=0.2.106';
 
 // Shared by the static reader and the unattended collection job. No credentials here.
 // An empty catalog is a successful read. A failed request or a malformed
@@ -33,9 +33,12 @@ export function validEnrichment(paper, item) {
     && (item.sourceAbstract === undefined || item.sourceAbstract === (paper.abstract || ''))
     && typeof item.titleZh === 'string' && item.titleZh.length > 0 && typeof item.abstractZh === 'string' && item.titleZh.length < 1000 && item.abstractZh.length < 30000;
 }
-export function attachEnrichment(paper, catalog = {}) {
+export function translationLookupKeys(paper) {
   const ids = [...new Set([paper.id, typeof paper.doi === 'string' && `doi:${paper.doi.toLowerCase()}`, paper.pmid && `pmid:${paper.pmid}`].filter(Boolean))];
-  const candidates = [paper.enrichment, ...ids.flatMap(id => [catalog[id], catalog[translationVersionKey(paper, id)]])];
+  return ids.flatMap(id => [id, translationVersionKey(paper, id)]);
+}
+export function attachEnrichment(paper, catalog = {}) {
+  const candidates = [paper.enrichment, ...translationLookupKeys(paper).map(key => catalog[key])];
   const valid = candidates.filter(item => validEnrichment(paper, item));
   const candidate = valid[0];
   if (candidate) {
