@@ -1,44 +1,49 @@
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.106';
-import { collectionHealth } from './health.js?v=0.2.106';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.106';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.106';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.106';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.106';
-import { evidenceContext } from './evidence.js?v=0.2.106';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.106';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.106';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.106';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.106';
-import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.106';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.106';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.106';
-import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.106';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.106';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.106';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview } from './local-topics.js?v=0.2.106';
-import { createComparison } from './comparison.js?v=0.2.106';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.106';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.106';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.106';
-import { reportRis } from './report-ris.js?v=0.2.106';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.106';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.106';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.106';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.106';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.106';
-import { withBioAITopic } from './bio-ai.js?v=0.2.106';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.106';
+import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.107';
+import { appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.107';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.107';
+import { collectionHealth } from './health.js?v=0.2.107';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.107';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.107';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.107';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.107';
+import { evidenceContext } from './evidence.js?v=0.2.107';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.107';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.107';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.107';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.107';
+import { compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.107';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.107';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.107';
+import { indexEarlierPapers, parseEarlierPapers } from './earlier-papers.js?v=0.2.107';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.107';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.107';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.107';
+import { createComparison } from './comparison.js?v=0.2.107';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.107';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.107';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.107';
+import { reportRis } from './report-ris.js?v=0.2.107';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.107';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.107';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.107';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.107';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.107';
+import { withBioAITopic } from './bio-ai.js?v=0.2.107';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.107';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.106';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.107';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const storageKey = 'bioscope.v1.';
 function read(key, fallback) { try { return JSON.parse(localStorage.getItem(storageKey + key)) ?? fallback; } catch { return fallback; } }
+
+
 const localState = readLocalReaderState({ getItem: key => localStorage.getItem(key) }, storageKey);
 const protectedStorageKeys = new Set(localState.protectedKeys);
 const paperReferenceRaw = { bookmarks: localState.rawRecords.bookmarks ?? null, selected: localState.rawRecords.selected ?? null };
 const browserStorage = { getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value), removeItem: key => localStorage.removeItem(key) };
+let readerSources = loadReaderSources(browserStorage, storageKey + 'readerSources');
 let checkpoint = readCheckpoint(browserStorage), checkpointUndo, changeCache;
 let readerPresets = localState.readerPresets;
 let readerPresetRaw = localState.rawRecords.readerPresets ?? null;
@@ -61,7 +66,7 @@ let recommendationProgress = 'unread';
 let recommendationVotesRaw = localState.rawRecords.recommendationVotes ?? null;
 let localTopics = localState.localTopics, localTopicsRaw = localState.rawRecords.localTopics ?? null;
 let topicDraft = { id: null, name: '', phrases: '' };
-let viewedLocalTopic = null, localTopicPage = 1;
+let viewedLocalTopic = null, localTopicPage = 1, personalTopicMode = 'manage';
 const online = { fields: {}, provider: 'europepmc', items: [], hitCount: null, status: 'idle', message: '', request: null, submittedUrl: null };
 const lastOnlineRequestAt = new Map();
 const onlineFields = [['terms', '关键词'], ['title', '题名'], ['author', '作者'], ['journal', '期刊'], ['doi', '完整 DOI'],
@@ -221,7 +226,7 @@ function interpretationBlock(p, reading, { report = false } = {}) {
 
 const views = {
   recommendations: { name: '为你推荐', en: 'FOR YOU', subtitle: '按题名中的相似词和你的阅读偏好排序。' },
-  online: { name: '在线检索', en: 'ONLINE SEARCH', subtitle: '按关键词、题名或 DOI 检索多个学术来源。' },
+  online: { name: '在线检索', en: 'ONLINE SEARCH', subtitle: '选择 Europe PMC、PubMed、PLOS、OpenAIRE、Crossref 或 DataCite 检索题录。' },
   overview: { name: '研究雷达', en: 'YOUR RESEARCH, IN FOCUS', subtitle: '从海量文献里，发现与你的研究有关的新线索。' },
   earlier: { name: '往期文献', en: 'EARLIER PAPERS', subtitle: '查阅已移出当前库的公开记录。每篇都标明最后一次收录它的快照日期。' },
   hot: { name: '文献下载量', en: 'PUBLISHER DOWNLOADS', subtitle: '按原出版平台的真实下载量，观察文献的使用情况。' },
@@ -247,12 +252,26 @@ function updateBookmarkNav() {
   badge.hidden = !count;
 }
 function navItem(view, name, symbol, count, label) { return `<button class="nav-link ${state.view === view ? 'active' : ''}" data-view="${view}" ${label ? `aria-label="${label}"` : ''} ${state.view === view ? 'aria-current="page"' : ''}>${icon(symbol, 17)}<span>${name}</span>${count != null ? `<span class="nav-count"${count === 0 ? ' hidden' : ''}>${count || ''}</span>` : ''}</button>`; }
+function personalTopicsNav() {
+  const items = localTopics.map(topic => {
+    const current = personalTopicMode === 'results' && topic.id === viewedLocalTopic;
+    return `<button type="button" class="personal-link" data-action="open-personal-topic" data-local-topic="${esc(topic.id)}"
+      aria-current="${current ? 'page' : 'false'}" title="${esc(topic.name)}"><span aria-hidden="true" class="personal-dot"></span>
+      <span class="personal-name">${esc(topic.name)}</span>${topic.enabled ? '' : '<small>已停用</small>'}</button>`;
+  }).join('');
+  return `<section class="personal-nav" aria-label="我的主题">
+    <button type="button" class="personal-create" data-action="new-personal-topic"><span aria-hidden="true">＋</span>自定义主题</button>
+    ${items ? `<div class="personal-links">${items}</div>` : ''}
+  </section>`;
+}
 function sidebar() {
   const savedCount = bookmarkCount();
-  return `<div class="mobile-shade" data-action="close-menu" aria-hidden="true"></div><aside id="primary-navigation" class="sidebar" aria-label="主要导航"><button class="icon-button sidebar-close" data-action="close-menu" aria-label="关闭导航">${icon('close', 20)}</button><a href="./#overview" class="brand" data-view="overview" aria-label="生研观察首页"><img src="./icon.svg" alt=""><div><div class="brand-name">生研观察</div><div class="brand-sub">BIOSCOPE DAILY</div></div></a><div class="sidebar-label">DISCOVER / 发现</div><nav>${navItem('overview', '研究雷达', 'grid')}${navItem('recommendations', '为你推荐', 'layers')}${navItem('online', '在线检索', 'search')}${navItem('hot', '文献下载量', 'download')}${navItem('daily', '每日简报', 'file', allReports().length || undefined)}${navItem('bookmarks', '我的收藏', 'bookmark', savedCount, bookmarkNavLabel(savedCount))}</nav><div class="sidebar-label">RESEARCH / 研究方向</div><div class="sidebar-topics">${TOPICS.map(t => `<button class="topic-nav" data-topic="${t.id}" aria-current="${state.view === 'overview' && state.topic === t.id}"><span class="dot ${t.color}"></span>${t.name}</button>`).join('')}</div><div class="sidebar-label">WORKSPACE / 工作台</div><nav>${navItem('topics', '研究主题', 'layers')}${navItem('sources', '信源管理', 'globe')}${navItem('settings', '监控设置', 'settings')}</nav><div class="sidebar-bottom"><div class="local-note"><strong>${icon('leaf', 13)} 为好奇心留一点时间</strong><p>记录证据，保留疑问。<br>让每天的阅读，都更接近研究本身。</p></div><div class="user-row"><span class="user-avatar">研</span><div>个人科研工作台</div><span>V${APP_VERSION}</span></div></div></aside>`;
+  return `<div class="mobile-shade" data-action="close-menu" aria-hidden="true"></div><aside id="primary-navigation" class="sidebar" aria-label="主要导航"><button class="icon-button sidebar-close" data-action="close-menu" aria-label="关闭导航">${icon('close', 20)}</button><a href="./#overview" class="brand" data-view="overview" aria-label="生研观察首页"><img src="./icon.svg" alt=""><div><div class="brand-name">生研观察</div><div class="brand-sub">BIOSCOPE DAILY</div></div></a><div class="sidebar-label">DISCOVER / 发现</div><nav>${navItem('overview', '研究雷达', 'grid')}${navItem('recommendations', '为你推荐', 'layers')}${navItem('online', '在线检索', 'search')}${navItem('hot', '文献下载量', 'download')}${navItem('daily', '每日简报', 'file', allReports().length || undefined)}${navItem('bookmarks', '我的收藏', 'bookmark', savedCount, bookmarkNavLabel(savedCount))}</nav><div class="sidebar-label">RESEARCH / 研究方向</div><div class="sidebar-topics">${TOPICS.map(t => `<button class="topic-nav" data-topic="${t.id}" aria-current="${state.view === 'overview' && state.topic === t.id}"><span class="dot ${t.color}"></span>${t.name}</button>`).join('')}</div>${personalTopicsNav()}<div class="sidebar-label">WORKSPACE / 工作台</div><nav>${navItem('topics', '研究主题', 'layers')}${navItem('sources', '信源管理', 'globe')}${navItem('settings', '监控设置', 'settings')}</nav><div class="sidebar-bottom"><div class="local-note"><strong>${icon('leaf', 13)} 为好奇心留一点时间</strong><p>记录证据，保留疑问。<br>让每天的阅读，都更接近研究本身。</p></div><div class="user-row"><span class="user-avatar">研</span><div>个人科研工作台</div><span>V${APP_VERSION}</span></div></div></aside>`;
 }
 function masthead() {
-  const v = views[state.view];
+  const v = personalTopicMode === 'results' ? { name: '我的主题', en: 'MY TOPICS', subtitle: '按你保存的关键词查找文献。' }
+    : personalTopicMode === 'editor' ? { name: topicDraft.id ? '编辑主题' : '自定义主题', en: 'MY TOPICS', subtitle: '主题只保存在当前浏览器，不改变公共研究方向。' }
+    : views[state.view];
   const today = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
   const week = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', weekday: 'long' }).format(new Date());
   return `<header class="masthead"><div><div class="eyebrow"><span class="line"></span>${v.en}</div><h1>${v.name}${state.view === 'overview' ? '<span style="color:#a9b69b;font-weight:400">.</span>' : ''}</h1><p>${v.subtitle}</p></div><div class="masthead-date"><strong>${today}</strong><span>${week} <i>·</i> ${state.view === 'earlier' ? '往期公开记录' : originLabel()}</span></div></header>`;
@@ -777,9 +796,14 @@ function onlineResults() {
 }
 function onlinePage() {
   const fields = online.provider === 'datacite' ? onlineFields.filter(([id]) => ['title', 'doi'].includes(id))
+    : online.provider === 'pubmed' ? onlineFields.filter(([id]) => !['from', 'to'].includes(id))
+    : ['plos', 'openaire'].includes(online.provider) ? onlineFields.filter(([id]) => ['terms', 'title', 'doi'].includes(id))
     : online.provider === 'europepmc' ? [...onlineFields, ['anyPhrases', '任一词组'], ['excludePhrases', '排除词组']] : onlineFields;
   const singleDoi = online.provider !== 'europepmc' && online.fields.doi?.trim();
   const hint = online.provider === 'crossref' ? '列表检索限期刊论文。关键词和题名合并检索题录字段。'
+    : online.provider === 'pubmed' ? '按关键词、题名、作者、期刊或 DOI 查询 PubMed，返回前 20 条题录。'
+    : online.provider === 'plos' ? '检索 PLOS 出版的文章，显示带 DOI 的题录。'
+    : online.provider === 'openaire' ? '按 OpenAIRE 收录的接受日期降序查看前 20 条出版物。只显示有唯一 DOI 的题录，年份取接受日期。'
     : online.provider === 'datacite' ? '支持题名或完整 DOI，限来源标注的期刊论文或预印本。'
       : '任一词组和排除词组可选，每组用逗号分隔，最多 5 个。排除词组须搭配正向条件。';
   return `<section class="settings-panel"><h2>检索来源</h2><p>提交后只会向所选来源发送检索条件。结果提供题录和来源链接。</p>
@@ -791,7 +815,7 @@ function onlinePage() {
       <div class="settings-buttons"><button id="online-submit" class="button dark" type="submit">检索</button><button id="online-cancel" type="button" class="button" data-action="cancel-online" ${online.request ? '' : 'hidden'}>取消</button>${readerReturnContext ? '<button type="button" class="button" data-action="return-to-reader">返回研究雷达</button>' : ''}</div></form>
     <p id="online-status" role="status" aria-live="polite"><span id="online-status-message">${esc(onlineResults())}</span><span id="online-conditions-note"></span></p>
     <button id="online-choose-source" class="button small" type="button" data-action="choose-online-source" ${canChooseOnlineSource() ? '' : 'hidden'}>选择其他来源</button>
-    <div id="online-results">${onlineCitationCards(online.items)}</div></section>`;
+    ${catalogTools()}<div id="online-results">${onlineCitationCards(online.items)}</div></section>`;
 }
 function canChooseOnlineSource() {
   return online.status === 'error' || (online.status === 'ready' && online.items.length === 0);
@@ -1042,6 +1066,54 @@ function updateTopicPreview() {
   const preview = $('#local-topic-preview');
   if (preview) preview.textContent = topicPreviewText();
 }
+function personalResults(topic) {
+  const hits = localTopicMatches(state.papers, [topic], translations);
+  const pool = state.papers.filter(paper => hits.has(paper.id));
+  const results = readingSearchResults(pool, state.search, translations, { locate: true });
+  const visible = results.papers.slice(0, localTopicPage * 8);
+  const terms = localTopicTerms(topic);
+  const emptyMessage = results.error || (pool.length ? '这个主题内没有符合二次检索的文献。' : '当前库暂无匹配。可调整关键词，或去在线检索查找库外文献。');
+  return `<h2 id="local-topic-results-title" tabindex="-1" role="status">匹配文献 · ${results.papers.length} 篇</h2>
+    ${state.search.trim() ? `<p class="help">在本主题 ${pool.length} 篇内检索 · <button class="button small" data-action="clear-personal-query">清除检索</button></p>` : ''}
+    <div id="local-topic-results">${visible.map(paper => paperCard(paper, null, [...(results.matchedTerms?.(paper) || []), ...terms])).join('') ||
+       `<p role="status">${esc(emptyMessage)}</p>`}</div>
+    ${visible.length < results.papers.length ? '<button class="load-more" data-action="local-topic-more">再看 8 篇</button>' : ''}`;
+}
+function personalTopicPage() {
+  if (personalTopicMode === 'editor') return localTopicsContent();
+  const topic = personalTopicMode === 'results' && localTopics.find(t => t.id === viewedLocalTopic);
+  if (!topic) return topicsPage() + localTopicsContent();
+  const choices = localTopicOnlineChoices(topic);
+  const expanded = localTopicTerms(topic);
+  return `<section class="settings-panel personal-workspace" aria-label="我的主题">
+    <div class="personal-head"><div><h2>${esc(topic.name)}</h2><p>${topic.enabled ? '参与本机推荐' : '已停用推荐，仍可检索'} · ${topic.bilingual ? '中英联查' : '原词匹配'}</p></div>
+      <div class="settings-buttons"><button class="button small" data-action="edit-personal-topic">编辑主题</button>
+      <button class="button small" data-view="topics">管理主题</button></div></div>
+    <div class="personal-phrases">${expanded.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <p class="help">在当前库全部 ${state.papers.length} 篇的题名和摘要中匹配任一词组。用顶部搜索框可继续筛选。</p>
+    <div class="personal-online"><label for="personal-online-terms">库外检索</label>
+      <select id="personal-online-terms">${choices.map((item,i) => `<option value="${i}">${esc(item.label)}</option>`).join('')}</select>
+      <button class="button small dark" data-action="prepare-personal-search">去在线检索</button></div>
+    <p class="help">${choices.length > 1 && !choices[0].fields.anyPhrases ? '本主题需逐词检索，请先选一项。' : ''}仅预填词组，点击在线检索页的「检索」后才发送给所选来源。</p>
+  </section><section id="personal-feed">${personalResults(topic)}</section>`;
+}
+function openPersonalTopic(id) {
+  if (!localTopics.some(topic => topic.id === id)) return;
+  viewedLocalTopic = id; localTopicPage = 1;
+  navigate('topics', { personal: 'results' });
+}
+function preparePersonalSearch() {
+  const topic = localTopics.find(t => t.id === viewedLocalTopic);
+  if (!topic || personalTopicMode !== 'results') return;
+  const choice = localTopicOnlineChoices(topic)[$('#personal-online-terms')?.selectedIndex];
+  if (!choice) return;
+  cancelOnline();
+  readerReturnContext = null;
+  Object.assign(online, { provider: 'europepmc', fields: { ...choice.fields }, items: [], hitCount: null,
+    status: 'idle', submittedUrl: null, message: '已从我的主题预填，尚未发送。请确认检索条件。' });
+  navigate('online');
+  $(choice.fields.anyPhrases ? '#online-anyPhrases' : '#online-terms')?.focus();
+}
 function localTopicsContent() {
   const matches = localTopicMatches(state.papers, localTopics, translations);
   const selected = localTopics.find(topic => topic.id === viewedLocalTopic);
@@ -1091,7 +1163,8 @@ function submitLocalTopic() {
   if (restoreLocalTopics(next).skipped) { toast('已有同名主题。'); return; }
   if (!saveLocalTopicItems(next)) return;
   topicDraft = { id: null, name: '', phrases: '' };
-  renderReaderControl('local-topic-name');
+  if (personalTopicMode === 'editor') openPersonalTopic(id);
+  else renderReaderControl('local-topic-name');
   toast('已保存本机关注主题。');
 }
 function changeLocalTopic(action, id) {
@@ -1144,7 +1217,72 @@ function hotPage() {
 }
 
 function topicsPage() { return `<p class="page-intro">一篇论文可归入多个方向。「生物 + AI」同时匹配人工智能方法和生命科学主题。</p><div class="topic-cards">${TOPICS.map((t, i) => `<article class="topic-card"><div class="topic-icon ${t.color}">${icon(['leaf', 'layers', 'globe', 'network'][i] || 'leaf', 30)}</div><div class="eyebrow">0${i + 1} / RESEARCH FIELD</div><h2>${t.name}</h2><p>${t.en}</p><div class="topic-total">${state.papers.filter(p => p.topics.includes(t.id)).length}<small>篇文献</small></div><button class="button small" data-topic="${t.id}">查看研究 ${icon('arrow', 13)}</button></article>`).join('')}</div><div class="sample-notice" style="margin-top:25px">可在「监控设置」调整长期关注的方向。查看其他方向不会修改关注设置。</div>`; }
-function sourcesPage() { return `<section class="settings-panel" id="discovery-panel">${discoveryContent()}</section><section class="settings-panel"><h2>可靠的起点，清晰的出处</h2><p>查看文献来源、收录范围和最近更新。</p><div class="source-card"><div><h3>Europe PMC</h3><p>已接入官方 REST 接口，按研究方向读取题录与摘要，并对取得的文献去重。</p><p>当前载入：${originLabel()} · ${state.papers.length} 篇；最近载入时间：${state.updatedAt ? esc(new Date(state.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚未采集'}。</p><a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">查看官方接口说明 ${icon('external', 11)}</a></div><span class="source-state">已接入</span></div>${state.papers.some(p => p.collection === 'PubMed') ? '<div class="source-card"><div><h3>PubMed</h3><p>近期出版题录。每篇文献附原文或 PubMed 链接。</p><a href="https://www.ncbi.nlm.nih.gov/About/disclaimer.html" target="_blank" rel="noopener noreferrer">查看来源说明 ↗</a></div><span class="source-state">补充来源</span></div>' : ''}<div class="source-card"><div><h3>bioRxiv / medRxiv</h3><p>部分预印本通过 Europe PMC 收录。</p><a href="https://api.biorxiv.org/" target="_blank" rel="noopener noreferrer">查看官方接口 ${icon('external', 11)}</a></div><span class="source-state off">计划接入</span></div><div class="source-card"><div><h3>原出版平台下载量</h3><p>已接入 PLOS 官方逐篇 PDF 月计数与 Zenodo 原论文记录下载统计；其他出版社可导入有授权的逐篇记录。</p></div><span class="source-state">接口已接入</span></div><div class="settings-buttons"><button class="button dark" data-action="collect" ${state.busy ? 'disabled' : ''}>${icon('refresh', 13)}更新文献</button><button class="button" data-view="settings">设置采集范围</button></div></section><div id="shared-coverage">${sourceCoverageContent()}</div>`; }
+function catalogTools() {
+  const query = state.view === 'online' ? online.fields.terms || online.fields.title || online.fields.doi || '' : '';
+  return `<details class="source-tools catalog-tools"><summary>到其他学术网站检索 · ${Object.keys(CATALOGS).length} 个来源</summary>
+    <p>输入检索词，点选一家网站后在新标签页查看原站结果。只向所选网站发送这个输入框里的内容。</p>
+    <div class="personal-online"><label for="catalog-query">检索词</label>
+    <input id="catalog-query" maxlength="160" placeholder="例如 proteomics" value="${esc(query)}"></div>
+    <div class="settings-buttons">${Object.entries(CATALOGS).map(([id, label]) =>
+      `<button type="button" class="button small" data-action="open-catalog" data-catalog="${id}">${esc(label)} ↗</button>`).join('')}</div></details>`;
+}
+function readerSourcePanel() {
+  const { items, blocked } = readerSources;
+  const journalTerms = [...new Set(localTopics.flatMap(topic => topic.phrases))];
+  return `<section class="settings-panel reader-sources" id="my-sources">
+    <div class="personal-head"><h2>我的信源${items.length ? ` · ${items.length}` : ''}</h2>
+      <button class="button small" data-view="online">在线检索</button></div>
+    <p>保存常读期刊或网站，仅此浏览器可见。期刊可带入在线检索，网站仅保存链接。均不加入公共定时采集。</p>
+    ${blocked ? '<p role="alert">无法读取本机信源，已保留原数据。请检查浏览器存储。</p>' :
+      `<details class="source-tools" id="new-source"><summary>＋ 添加信源</summary>
+        <form id="reader-source-form">
+          <div class="online-search-fields">
+            <label><span>类型</span><select id="source-kind" name="kind"><option value="journal">期刊</option><option value="site">网站链接</option></select></label>
+            <label><span id="source-name-label">期刊全名或标准缩写</span><input name="name" id="source-name" maxlength="160" placeholder="例如 Nature Methods" required></label>
+            <label id="source-url-label" hidden><span>公开网址（请勿粘贴私密链接）</span><input type="url" name="url" maxlength="1500" id="source-url" placeholder="https://…" disabled></label>
+          </div><div class="settings-buttons"><button class="button dark small" type="submit">保存信源</button></div>
+        </form></details>`}
+    ${items.some(item => item.kind === 'journal') && journalTerms.length ? `<div class="personal-online">
+      <label for="source-topic">检索本刊时带入</label><select id="source-topic"><option value="">全部文章</option>
+      ${journalTerms.map(term => `<option value="${esc(term)}">${esc(term)}</option>`).join('')}</select></div>` : ''}
+    <div id="reader-source-list">${items.map((item, index) => {
+      const site = item.kind === 'site';
+      const action = site
+        ? `<a class="button small" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">打开网站 ↗</a>`
+        : `<button class="button small" data-action="search-journal" data-source-index="${index}">检索本刊</button>`;
+      return `<div class="reader-source-row"><div><strong>${esc(item.name)}</strong>
+        <small>${site ? esc(new URL(item.url).host) : '期刊 · Europe PMC'}</small></div>
+        <div class="reader-source-actions">${action}<button class="button small" data-action="remove-reader-source" data-source-index="${index}" aria-label="移除信源 ${esc(item.name)}">移除</button></div></div>`;
+    }).join('')}</div>${catalogTools()}</section>`;
+}
+function updateReaderSources(value, index) {
+  try {
+    const items = value ? appendReaderSource(readerSources.items, value) : readerSources.items.filter((_, i) => i !== index);
+    readerSources = saveReaderSources(browserStorage, storageKey + 'readerSources', readerSources, items);
+    $('#my-sources').outerHTML = readerSourcePanel();
+    $('#new-source summary')?.focus();
+    toast(value ? '已保存到我的信源。' : '已移除本机信源。');
+  } catch (error) { toast(error.message); }
+}
+function prepareJournalSearch(index) {
+  const item = readerSources.items[index];
+  if (item?.kind !== 'journal') return;
+  cancelOnline();
+  readerReturnContext = null;
+  Object.assign(online, { provider: 'europepmc', fields: { journal: item.name, terms: $('#source-topic')?.value || '' }, items: [], hitCount: null,
+    status: 'idle', submittedUrl: null, message: '已预填期刊名。可补充关键词，确认后点击检索。' });
+  navigate('online');
+  $('#online-terms')?.focus();
+}
+function openCatalog(key) {
+  const input = $('#catalog-query');
+  if (!input) return;
+  try {
+    const href = catalogSearchUrl(key, input.value);
+    window.open(href, '_blank', 'noopener,noreferrer');
+  } catch { input.focus(); toast('请填写 1 至 160 字的有效检索词。'); }
+}
+function sourcesPage() { return `${readerSourcePanel()}<section class="settings-panel" id="discovery-panel">${discoveryContent()}</section><section class="settings-panel"><h2>可靠的起点，清晰的出处</h2><p>查看文献来源、收录范围和最近更新。</p><div class="source-card"><div><h3>Europe PMC</h3><p>已接入官方 REST 接口，按研究方向读取题录与摘要，并对取得的文献去重。</p><p>当前载入：${originLabel()} · ${state.papers.length} 篇；最近载入时间：${state.updatedAt ? esc(new Date(state.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚未采集'}。</p><a href="https://europepmc.org/RestfulWebService" target="_blank" rel="noopener noreferrer">查看官方接口说明 ${icon('external', 11)}</a></div><span class="source-state">已接入</span></div>${state.papers.some(p => p.collection === 'PubMed') ? '<div class="source-card"><div><h3>PubMed</h3><p>近期出版题录。每篇文献附原文或 PubMed 链接。</p><a href="https://www.ncbi.nlm.nih.gov/About/disclaimer.html" target="_blank" rel="noopener noreferrer">查看来源说明 ↗</a></div><span class="source-state">补充来源</span></div>' : ''}<div class="source-card"><div><h3>bioRxiv / medRxiv</h3><p>扩展文献直接收录部分 bioRxiv 题录。部分 medRxiv 预印本由 Europe PMC 收录。</p><a href="https://api.biorxiv.org/" target="_blank" rel="noopener noreferrer">查看官方接口 ${icon('external', 11)}</a></div><span class="source-state">部分接入</span></div><div class="source-card"><div><h3>原出版平台下载量</h3><p>已接入 PLOS 官方逐篇 PDF 月计数与 Zenodo 原论文记录下载统计；其他出版社可导入有授权的逐篇记录。</p></div><span class="source-state">接口已接入</span></div><div class="settings-buttons"><button class="button dark" data-action="collect" ${state.busy ? 'disabled' : ''}>${icon('refresh', 13)}更新文献</button><button class="button" data-view="settings">设置采集范围</button></div></section><div id="shared-coverage">${sourceCoverageContent()}</div>`; }
 
 function automationPanel() {
   const a = libraryMeta?.automation;
@@ -1152,7 +1290,7 @@ function automationPanel() {
   return '<section class="settings-panel"><h2>后台采集与自动中文解读</h2><p>GitHub 云端任务每天北京时间 07:17 计划执行，平台可能排队延迟。云端运行后，关闭浏览器也会继续采集；本地使用时需保持服务或 worker 运行。</p><div class="automation-grid"><div><span class="help">最近后台运行</span><p>' + (a?.completedAt ? esc(new Date(a.completedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })) : '尚无后台运行记录') + '</p></div><div><span class="help">模型服务</span><p>' + (automaticModelPaused() ? '自动模型已暂停 · 文献采集继续' : manualCollectionOnly() ? '本次更新保留原文' : configured ? '已配置 · 可查看运行记录' : '本次未启用或尚待配置') + '</p></div><div><span class="help">中英对照</span><p>' + activePapers().filter(p => readingAvailability(p, translations).bilingual).length + ' / ' + activePapers().length + ' 篇</p></div></div><p class="help">每次最多解读 10 篇、每天最多 20 次模型请求。未变化的原文复用已有译文。请求结果不确定时停止自动重试，避免重复计费。</p><a class="button dark" href="./setup.html" target="_blank" rel="noopener">打开模型与部署配置说明</a></section>';
 }
 
-function settingsPage() { return `${automationPanel()}<form id="settings-form"><section class="settings-panel"><h2>你的研究坐标</h2><p>下列为当前浏览器的阅读和手动采集偏好。云端后台按仓库 config/monitor.json 运行；模型配置位于服务器环境或 GitHub Secrets。</p><div class="field"><label>关注研究方向</label>${TOPICS.map(t => `<label class="check-row"><input id="setting-topic-${t.id}" type="checkbox" name="topics" value="${t.id}" ${state.settings.topics.includes(t.id) ? 'checked' : ''}>${t.name}<span class="help">${t.en}</span></label>`).join('')}</div><div class="field"><label for="days">采集发表时间范围</label><select id="days" name="days">${[7, 14, 30, 90].map(d => `<option value="${d}" ${state.settings.days === d ? 'selected' : ''}>最近 ${d} 天</option>`).join('')}</select><p class="help">按论文发表日期检索，每主题最多读取 50 条。切换范围后点击更新文献生效。</p></div><div class="field"><label for="reportDays">简报覆盖范围</label><select id="reportDays" name="reportDays">${[[1, '今天（按北京日期）'], [7, '最近 7 天（适合初期试用）'], [30, '最近 30 天']].map(([d, name]) => `<option value="${d}" ${state.settings.reportDays === d ? 'selected' : ''}>${name}</option>`).join('')}</select><p class="help">仅收录范围内、由你手动精选的文献，按最新发表日期取前 10 篇。未提供精确时间的记录按日期筛选。</p></div><button id="settings-save" class="button dark" type="submit">${icon('check', 14)}保存设置</button></section></form><section class="settings-panel"><h2>数据与运行方式</h2><p>个人备份包含当前文献库、站内收藏、精选、个人简报和监控设置。在线收藏、推荐偏好和自定义主题仅保存在当前浏览器。</p><div class="settings-buttons"><button class="button" data-action="load-sample">载入文献样本</button><button class="button" data-action="restore-live">恢复最近保存的文献库</button><button class="button" data-action="export-library">${icon('download', 13)}备份个人数据</button><button class="button" data-action="import-library">导入个人数据</button></div><input type="file" id="backup-file" accept=".json,application/json" hidden></section>`; }
+function settingsPage() { return `${automationPanel()}<form id="settings-form"><section class="settings-panel"><h2>你的研究坐标</h2><p>下列为当前浏览器的阅读和手动采集偏好。云端后台按仓库 config/monitor.json 运行；模型配置位于服务器环境或 GitHub Secrets。</p><div class="field"><label>关注研究方向</label>${TOPICS.map(t => `<label class="check-row"><input id="setting-topic-${t.id}" type="checkbox" name="topics" value="${t.id}" ${state.settings.topics.includes(t.id) ? 'checked' : ''}>${t.name}<span class="help">${t.en}</span></label>`).join('')}</div><div class="field"><label for="days">采集发表时间范围</label><select id="days" name="days">${[7, 14, 30, 90].map(d => `<option value="${d}" ${state.settings.days === d ? 'selected' : ''}>最近 ${d} 天</option>`).join('')}</select><p class="help">按论文发表日期检索，每主题最多读取 50 条。切换范围后点击更新文献生效。</p></div><div class="field"><label for="reportDays">简报覆盖范围</label><select id="reportDays" name="reportDays">${[[1, '今天（按北京日期）'], [7, '最近 7 天（适合初期试用）'], [30, '最近 30 天']].map(([d, name]) => `<option value="${d}" ${state.settings.reportDays === d ? 'selected' : ''}>${name}</option>`).join('')}</select><p class="help">仅收录范围内、由你手动精选的文献，按最新发表日期取前 10 篇。未提供精确时间的记录按日期筛选。</p></div><button id="settings-save" class="button dark" type="submit">${icon('check', 14)}保存设置</button></section></form><section class="settings-panel"><h2>数据与运行方式</h2><p>个人备份包含当前文献库、站内收藏、精选、个人简报和监控设置。在线收藏、推荐偏好、自定义主题和我的信源仅保存在当前浏览器。</p><div class="settings-buttons"><button class="button" data-action="load-sample">载入文献样本</button><button class="button" data-action="restore-live">恢复最近保存的文献库</button><button class="button" data-action="export-library">${icon('download', 13)}备份个人数据</button><button class="button" data-action="import-library">导入个人数据</button></div><input type="file" id="backup-file" accept=".json,application/json" hidden></section>`; }
 const readerTransferGroups = [['readerPresets', '搜索预设'], ['readMarks', '已读标记']];
 const readerTransferStale = '其他页面已更改阅读数据。请刷新后重新选择文件并预览。';
 function readerTransferPreviewContent() {
@@ -1393,7 +1531,7 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const healthMarkup = collectionStatusMarkup();
   const detailsOpen = $('#collection-health-details')?.open;
   const votesOpen = state.view === 'recommendations' && $('#recommendation-votes')?.open;
-  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="论文、关键词、DOI / PMID / PMCID" aria-label="搜索已载入文献的题名、关键词、DOI、PMID或PMCID" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: () => topicsPage() + localTopicsContent(), sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
+  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="${personalTopicMode === 'results' ? '在本主题内继续检索' : '论文、关键词、DOI / PMID / PMCID'}" aria-label="${personalTopicMode === 'results' ? '在本主题内继续检索' : '搜索已载入文献的题名、关键词、DOI、PMID或PMCID'}" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: personalTopicPage, sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   updateOnlineConditionsNote();
   if (detailsOpen) $('#collection-health-details').open = true;
   const votes = $('#recommendation-votes');
@@ -1413,7 +1551,7 @@ function flushReadingRender() {
   if ((composingPresetName && active === 'reader-preset-name') || (composingSearch && active === 'search')) return;
   render();
 }
-function navigate(view, { reset = true, fromScopePreview = false } = {}) {
+function navigate(view, { reset = true, fromScopePreview = false, personal = 'manage' } = {}) {
   if (!views[view]) return;
   if (view !== 'earlier') earlierReturn = null;
   if (view !== 'sources' || reset) discoveryReturn = null;
@@ -1430,6 +1568,7 @@ function navigate(view, { reset = true, fromScopePreview = false } = {}) {
     readerTransferMessage = '';
   }
   state.view = view; state.page = 1;
+  personalTopicMode = view === 'topics' ? personal : 'manage';
   if (reset || view !== 'overview') state.checkpointScope = '';
   recommendationTopicsOnly = false;
   recommendationBilingual = false;
@@ -1442,6 +1581,14 @@ function navigate(view, { reset = true, fromScopePreview = false } = {}) {
   $('#main')?.focus({ preventScroll: true });
 }
 function updateFeed() {
+  if (state.view === 'topics' && personalTopicMode === 'results') {
+    const topic = localTopics.find(t => t.id === viewedLocalTopic);
+    if (topic && $('#personal-feed')) {
+      localTopicPage = 1;
+      $('#personal-feed').innerHTML = personalResults(topic);
+      return;
+    }
+  }
   if (state.view === 'earlier' && !earlierIndex) return;
   if (!['overview', 'bookmarks', 'earlier'].includes(state.view)) {
     navigate('overview', { reset: false });
@@ -1611,7 +1758,11 @@ function showPaper(id, opener) {
   let terms;
   if (state.view === 'topics') {
     const topic = localTopics.find(t => t.id === viewedLocalTopic);
-    if (topic) terms = localTopicTerms(topic);
+    if (topic) {
+      const extra = personalTopicMode === 'results' && state.search
+        ? readingSearchResults([p], state.search, translations, { locate: true }).matchedTerms?.(p) : [];
+      terms = [...(extra || []), ...localTopicTerms(topic)];
+    }
   } else if (state.view === 'recommendations') {
     terms = localTopics.filter(t => t.enabled).flatMap(localTopicTerms);
   } else if (state.search && ['overview', 'earlier', 'bookmarks'].includes(state.view)) {
@@ -1827,6 +1978,27 @@ document.addEventListener('click', async event => {
       if (id && [-1, 1].includes(choice)) updateRecommendationVote(id, choice, citation);
       break;
     }
+    case 'open-personal-topic': openPersonalTopic(target.dataset.localTopic); break;
+    case 'new-personal-topic':
+    case 'edit-personal-topic': {
+      const item = target.dataset.action === 'edit-personal-topic' && localTopics.find(t => t.id === viewedLocalTopic);
+      if (item) topicDraft = { id: item.id, name: item.name, phrases: item.phrases.join('\n'), bilingual: item.bilingual === true };
+      else if (topicDraft.id) topicDraft = { id: null, name: '', phrases: '' };
+      viewedLocalTopic = null;
+      navigate('topics', { personal: 'editor' });
+      $('#local-topic-name')?.focus();
+      break;
+    }
+    case 'prepare-personal-search': preparePersonalSearch(); break;
+    case 'search-journal': prepareJournalSearch(Number(target.dataset.sourceIndex)); break;
+    case 'remove-reader-source': {
+      const index = Number(target.dataset.sourceIndex);
+      if (readerSources.items[index]) updateReaderSources(null, index);
+      break;
+    }
+    case 'open-catalog': openCatalog(target.dataset.catalog); break;
+    case 'clear-personal-query':
+      state.search = ''; $('#search').value = ''; updateFeed(); $('#search').focus(); break;
     case 'view-local-topic': case 'edit-local-topic': case 'toggle-local-topic': case 'remove-local-topic':
       changeLocalTopic(target.dataset.action, target.dataset.localTopic); break;
     case 'cancel-local-topic': topicDraft = { id: null, name: '', phrases: '' }; renderReaderControl('local-topic-name'); break;
@@ -2001,6 +2173,11 @@ const searchInput = createSearchInputController(value => {
   state.search = value; state.page = 1; updateFeed();
 });
 document.addEventListener('submit', event => {
+  if (event.target.id === 'reader-source-form') {
+    event.preventDefault();
+    updateReaderSources(Object.fromEntries(new FormData(event.target)));
+    return;
+  }
   if (event.target.id === 'local-topic-form') {
     event.preventDefault();
     const data = new FormData(event.target);
@@ -2080,6 +2257,15 @@ document.addEventListener('change', async event => {
   if (event.target.id === 'discovery-provider' || event.target.id === 'discovery-topic') {
     discoveryFilters[event.target.id === 'discovery-topic' ? 'topic' : 'provider'] = event.target.value;
     filterDiscoveries(); return;
+  }
+  if (event.target.id === 'source-kind') {
+    const site = event.target.value === 'site';
+    $('#source-url-label').hidden = !site;
+    $('#source-url').disabled = !site;
+    $('#source-url').required = site;
+    $('#source-name-label').textContent = site ? '网站名称' : '期刊全名或标准缩写';
+    $('#source-name').placeholder = site ? '例如 学会期刊主页' : '例如 Nature Methods';
+    return;
   }
   if (event.target.id === 'online-provider' && Object.hasOwn(ONLINE_SOURCES, event.target.value)) {
     cancelOnline();

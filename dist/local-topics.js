@@ -1,5 +1,5 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.106';
-import { bilingualExpansion } from './search-terms.js?v=0.2.106';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.107';
+import { bilingualExpansion } from './search-terms.js?v=0.2.107';
 
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
@@ -46,6 +46,19 @@ export function localTopicTerms(topic) {
     }
   }
   return [...terms.values()];
+}
+
+// Build editable drafts only. Commas in a single phrase must stay literal.
+// Never silently drop phrases that exceed the online form's group limit.
+export function localTopicOnlineChoices(topic) {
+  const terms = localTopicTerms(topic);
+  const choices = terms.map(term => ({ label: term, fields: { terms: term } }));
+  const group = terms.join(', ');
+  if (terms.length > 1 && terms.length <= 5 && group.length <= 160 &&
+      terms.every(term => !/[,，\p{Cc}\p{Cf}]/u.test(term))) {
+    choices.unshift({ label: `任一词组（${terms.length} 个）`, fields: { anyPhrases: group } });
+  }
+  return choices;
 }
 
 export function localTopicPreview(papers, phrases, catalog = {}) {

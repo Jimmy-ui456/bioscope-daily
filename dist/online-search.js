@@ -1,11 +1,14 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.106';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.107';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.106';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.107';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.107';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.107';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
 export const ONLINE_TEXT_LIMIT = 160;
-export const ONLINE_SOURCES = { europepmc: 'Europe PMC', crossref: 'Crossref', datacite: 'DataCite' };
+let pubmedRequestTail = Promise.resolve();
+export const ONLINE_SOURCES = { europepmc: 'Europe PMC', crossref: 'Crossref', datacite: 'DataCite', pubmed: 'PubMed', plos: 'PLOS', openaire: 'OpenAIRE' };
 const fields = { terms: '', title: 'TITLE:', author: 'AUTH:', journal: 'JOURNAL:' };
 function phrase(value) { return '"' + value.replace(/["\\]/g, '\\$&') + '"'; }
 function doiValue(value) { return typeof value === 'string' && value.length <= 400 && !/[\p{Cc}\p{Cf}]/u.test(value) ? cleanDoi(value) : null; }
@@ -53,6 +56,20 @@ function text(value, limit) { return typeof value === 'string' ? plainText(value
 export function onlineCitation(value) {
   const provider = value?.provider ?? 'europepmc';
   if (Object.hasOwn(DISCOVERY_SOURCES, provider)) return discoveryCitation(value);
+  if (provider === 'plos') return plosCitation(value);
+  if (provider === 'openaire') return openaireCitation(value);
+  if (provider === 'pubmed') {
+    const pmid = String(value?.pmid ?? value?.id ?? '');
+    if (!/^\d{1,12}$/.test(pmid)) return null;
+    const title = text(value.title, 2000);
+    if (!title) return null;
+    const doi = doiValue(value.doi);
+    const authors = text(value.authors, 2000), journal = text(value.journal, 500);
+    const publishedAt = validPublicationDate(value.publishedAt) ? value.publishedAt : null;
+    const year = typeof value.year === 'string' && /^\d{4}$/.test(value.year) ? value.year : null;
+    return { provider, id: doi ? `doi:${doi}` : `pubmed:${pmid}`, pmid, title, doi, authors, journal, publishedAt, year,
+      url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` };
+  }
   if (provider === 'crossref' || provider === 'datacite') {
     const doi = doiValue(value.doi), title = text(value.title, 2000);
     if (!doi || !title) return null;
@@ -97,11 +114,14 @@ export function restoreOnlineCitations(value) {
 
 export async function fetchOnlineCitations(input, { signal, fetchImpl = fetch } = {}) {
   const { url, doi, provider, singleton } = onlineRequest(input);
+  if (provider === 'pubmed') return fetchPubmed(url, doi, signal, fetchImpl);
   const response = await fetchImpl(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' });
   if (response.status === 429) throw Object.assign(new Error('来源暂时限制检索频率，请稍后重试。'), { rateLimited: true });
   if (singleton && response.status === 404) return { hitCount: 0, items: [] };
   if (!response.ok) throw new Error('暂时无法返回检索结果。');
   const data = await response.json();
+  if (provider === 'plos') return plosResults(data, doi);
+  if (provider === 'openaire') return openaireResults(data, doi);
   if (provider === 'crossref') {
     if (data?.status !== 'ok' || !data.message || typeof data.message !== 'object') throw new Error('结果格式无效。');
     return providerResult(singleton ? [data.message] : data.message.items,
@@ -119,6 +139,31 @@ export function onlineRequest(input) {
   const provider = input.provider || 'europepmc';
   if (provider !== 'europepmc' && (input.anyPhrases || input.excludePhrases)) throw new Error('任一词组及排除词组仅适用于 Europe PMC。');
   const active = Object.fromEntries(Object.entries(input).filter(([key]) => key !== 'provider'));
+  if (['pubmed', 'plos', 'openaire'].includes(provider)) {
+    const { doi } = onlineQuery(active);
+    if (active.from || active.to) throw new Error('这个来源不支持按日期检索。');
+    if (doi) active.doi = doi;
+    if (provider !== 'pubmed') {
+      if (active.author || active.journal) throw new Error('这个来源支持关键词、题名或完整 DOI。');
+      if (doi && (active.title || active.terms)) throw new Error('完整 DOI 查询仅使用 DOI，请清空其他条件。');
+      const url = provider === 'plos' ? plosRequest(active) : openaireRequest(active);
+      return { provider, url, doi, singleton: false };
+    }
+  }
+  if (provider === 'pubmed') {
+    const clauses = [];
+    for (const [key, field] of Object.entries({ terms: '[All Fields]', title: '[Title]', author: '[Author]', journal: '[Journal]', doi: '[DOI]' })) {
+      const raw = active[key] ?? '';
+      if (typeof raw !== 'string') throw new Error('检索字段格式无效。');
+      const value = raw.trim();
+      if (key !== 'doi' && value.length > ONLINE_TEXT_LIMIT || /[\p{Cc}\p{Cf}]/u.test(value)) throw new Error('每个检索字段最多 160 字，请检查输入。');
+      if (value) clauses.push(`${phrase(value)}${field}`);
+    }
+    if (!clauses.length) throw new Error('请输入至少一个检索条件。');
+    const url = new URL('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi');
+    url.search = new URLSearchParams({ db: 'pubmed', term: clauses.join(' AND '), retmax: String(ONLINE_LIMIT), retmode: 'json', sort: 'relevance' }).toString();
+    return { provider, url, doi: doiValue(active.doi?.trim()), singleton: false };
+  }
   if (provider === 'datacite' && ['terms', 'author', 'journal', 'from', 'to'].some(key => active[key])) throw new Error('DataCite 在线检索支持题名或完整 DOI。');
   const { query, doi } = onlineQuery(active);
   if (provider === 'europepmc') {
@@ -146,6 +191,45 @@ export function onlineRequest(input) {
     url.searchParams.set('page[size]', String(ONLINE_LIMIT));
   }
   return { provider, url, doi, singleton: Boolean(doi) };
+}
+
+async function fetchPubmed(url, doi, signal, fetchImpl) {
+  const request = async address => {
+    const waitForSlot = pubmedRequestTail;
+    let release;
+    pubmedRequestTail = new Promise(resolve => { release = resolve; });
+    await waitForSlot;
+    const now = Date.now();
+    const wait = Math.max(0, (fetchPubmed.lastRequestAt ?? 0) + 350 - now);
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    fetchPubmed.lastRequestAt = Date.now();
+    release();
+    const response = await fetchImpl(address, { signal, credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' });
+    if (response.status === 429) throw Object.assign(new Error('PubMed 暂时限制检索频率，请稍后重试。'), { rateLimited: true });
+    if (!response.ok) throw new Error('PubMed 分页请求失败，请稍后重试。');
+    const body = await response.json();
+    if (body?.error || body?.errors?.length) throw new Error('PubMed 返回了无法读取的结果。');
+    return body;
+  };
+  const search = await request(url);
+  const ids = search?.esearchresult?.idlist;
+  const countText = search?.esearchresult?.count;
+  if (!Array.isArray(ids) || ids.length > ONLINE_LIMIT || ids.some(id => !/^\d{1,12}$/.test(id)) || !/^\d+$/.test(String(countText ?? ''))) throw new Error('PubMed 返回了无法读取的结果。');
+  if (!ids.length) return { hitCount: Number(countText), items: [] };
+  const summaryUrl = new URL('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi');
+  summaryUrl.search = new URLSearchParams({ db: 'pubmed', id: ids.join(','), retmode: 'json' }).toString();
+  const summary = await request(summaryUrl);
+  const result = summary?.result;
+  if (!result || !Array.isArray(result.uids) || ids.some(id => !result.uids.includes(id))) throw new Error('PubMed 题录分页不完整，请重试。');
+  const items = ids.map(id => {
+    const row = result[id];
+    if (!row || String(row.uid) !== id) throw new Error('PubMed 题录分页不完整，请重试。');
+    const authors = Array.isArray(row.authors) ? row.authors.slice(0, 30).map(person => person?.name).filter(name => typeof name === 'string').join(', ') : '';
+    const year = String(row.pubdate ?? '').match(/\b(?:19|20|21)\d{2}\b/)?.[0] ?? null;
+    const doi = Array.isArray(row.articleids) ? row.articleids.find(item => item?.idtype === 'doi')?.value : null;
+    return onlineCitation({ provider: 'pubmed', pmid: id, title: row.title, authors, journal: row.fulljournalname || row.source, doi, year });
+  }).filter(row => row && (!doi || row.doi === doi));
+  return { hitCount: Number(countText), items: [...new Map(items.map(row => [row.id, row])).values()] };
 }
 
 function providerResult(rows, count, normalize, doi, singleton) {
