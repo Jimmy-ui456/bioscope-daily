@@ -32,6 +32,15 @@ test('only successful positive title and abstract terms are remembered, never au
   assert.deepEqual(find([paper('p', 'AI-assisted classification')], 'ＡＩ'), ['ai']);
 });
 
+test('extra sources learn only positive evidence from eligible records, with cross-library retractions excluded', () => {
+  const hits = readingSearchResults([title, text], 'TIAB:food OR architecture NOT missing', {}, { locate: true });
+  assert.deepEqual(confirmedTerms(hits, {}, p => p.id === title.id), ['architecture']);
+  assert.deepEqual(confirmedTerms(hits, {}, () => true), []);
+  const inJournal = { papers: [text], matchedTerms: () => ['architecture', 'architect', 'unmatched'] };
+  assert.deepEqual(confirmedTerms(inJournal), ['architecture']);
+  assert.deepEqual(confirmedTerms({ papers: [text] }), []); // identifier-only search
+});
+
 test('online search uses returned text and only positive fields', () => {
   const fields = { terms: 'proteomics', title: 'food systems', anyPhrases: 'insights,absent', excludePhrases: 'cell', journal: 'architecture', author: 'short' };
   assert.deepEqual(onlineTerms(fields, [title, text]), ['proteomics', 'food systems', 'insights']);

@@ -1,7 +1,7 @@
-import { isRetracted } from './core.js?v=0.2.118';
-import { phraseOffset } from './reading-hit.js?v=0.2.118';
-import { titleAbstractFields } from './reader.js?v=0.2.118';
-import { bilingualExpansion } from './search-terms.js?v=0.2.118';
+import { isRetracted } from './core.js?v=0.2.119';
+import { phraseOffset } from './reading-hit.js?v=0.2.119';
+import { titleAbstractFields } from './reader.js?v=0.2.119';
+import { bilingualExpansion } from './search-terms.js?v=0.2.119';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
@@ -25,7 +25,7 @@ const variants = term => [term, ...(bilingualExpansion(term)?.terms || [])];
 const sameConcept = (term, other) => term === other || variants(term).includes(other);
 const contains = (text, term) => phraseOffset(text, term, true) >= 0;
 
-export function confirmedTerms(result, catalog = {}) {
+export function confirmedTerms(result, catalog = {}, excluded = null) {
   if (!result?.matchedTerms || result.error) return [];
   const terms = [];
   for (const paper of result.papers) {
@@ -34,6 +34,7 @@ export function confirmedTerms(result, catalog = {}) {
     for (const value of result.matchedTerms(paper)) {
       const term = normalize(value);
       if (!term || terms.some(t => sameConcept(t, term)) || !fields.some(text => contains(text, term))) continue;
+      if (excluded?.(paper)) break;
       terms.push(term);
       if (terms.length === 4) return terms;
     }
