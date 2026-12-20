@@ -1,12 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizePaper } from '../dist/core.js';
-import { parseEarlierPapers, indexEarlierPapers } from '../dist/earlier-papers.js';
+import { parseEarlierPapers, indexEarlierPapers, savedPaperSignals } from '../dist/earlier-papers.js';
 import { togglePaperReference } from '../dist/paper-references.js';
 import { readingBasePapers, bilingualTabCount } from '../dist/reader.js';
 import { sourceFingerprint } from '../dist/enrichment.js';
 
 const fetchedAt = '2026-12-19T00:00:00.000Z';
+
+test('shelf signals resolve after rollover, deduplicate aliases, and leave the library untouched', () => {
+  const live = paper({ id: 'now', pmid: '777' });
+  const old = paper({ id: 'old', doi: '10.1234/old', pmid: '333' });
+  const references = ['pmid:333', 'doi:10.1234/old', 'now'];
+  const start = savedPaperSignals([old, live], null, references, [old.id]);
+  assert.deepEqual(start.bookmarks, [old, live]);
+  assert.equal(start.missing, 0);
+  const before = savedPaperSignals([live], null, references, [old.id]);
+  assert.deepEqual(before.bookmarks, [live]);
+  assert.equal(before.missing, 3);
+  const earlier = indexEarlierPapers([live], [old]);
+  const after = savedPaperSignals([live], earlier, references, [old.id]);
+  assert.deepEqual(after, { bookmarks: [live, old], picks: [old], missing: 0, pastBookmarks: 1, pastPicks: 1 });
+  assert.deepEqual(savedPaperSignals([live], earlier, [], []).bookmarks, []);
+  assert.deepEqual(earlier.papers, [old]);
+  assert.deepEqual(references, ['pmid:333', 'doi:10.1234/old', 'now']);
+});
+
+test('ambiguous archive identifiers do not generate a preference, and replacement records win', () => {
+  const a = paper({ id: 'a', pmid: '777' }), b = paper({ id: 'b', pmid: '777' });
+  const unresolved = savedPaperSignals([], indexEarlierPapers([], [a, b]), ['pmid:777'], ['pmid:777']);
+  assert.equal(unresolved.missing, 1);
+  assert.deepEqual(unresolved.picks, []);
+  assert.deepEqual(unresolved.bookmarks, []);
+  const newest = savedPaperSignals([b], indexEarlierPapers([b], [a]), ['pmid:777'], []);
+  assert.deepEqual(newest.bookmarks, [b]);
+  assert.equal(newest.pastBookmarks, 0);
+});
 function paper({ id, doi, pmid, pmcid } = {}) {
   const p = normalizePaper({ source: pmid ? 'MED' : 'EXT', id: pmid || id || 'fixture', doi,
     pmcid, title: 'Machine learning in biology | Fixture', abstractText: 'Virtual abstract',
