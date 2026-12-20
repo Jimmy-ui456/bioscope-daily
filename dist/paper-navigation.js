@@ -1,6 +1,6 @@
-import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.108';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.108';
-import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.108';
+import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.109';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.109';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.109';
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;

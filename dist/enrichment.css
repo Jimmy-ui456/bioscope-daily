@@ -171,3 +171,7 @@
 .reader-source-row .button{white-space:nowrap}
 @media(max-width:580px){.source-tools .button,.reader-source-row .button,.source-tools summary{min-height:40px}.source-tools summary{line-height:1.7;padding-block:6px}}
 @media(max-width:580px){.personal-create,.personal-link{min-height:42px}.personal-online select{flex:1 1 140px}.personal-online .button{min-height:40px}.personal-head .settings-buttons{gap:8px}}
+.web-release:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#eff4e9;border:1px solid #dce7d4;border-radius:9px;margin-bottom:16px;padding:12px 15px;font-size:12px;color:var(--green);line-height:1.7}
+.web-release span{flex:1 1 230px;overflow-wrap:anywhere}
+.web-release [hidden]{display:none}
+@media(max-width:580px){.web-release span{flex-basis:100%}.web-release .button{min-height:40px}}

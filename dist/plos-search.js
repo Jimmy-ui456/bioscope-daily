@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.108';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.109';
 
 export const PLOS_LIMIT = 20;
 const ENDPOINT = 'https://api.plos.org/search';
