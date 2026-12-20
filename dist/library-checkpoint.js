@@ -1,5 +1,5 @@
-import { cleanDoi } from './core.js?v=0.2.117';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.117';
+import { cleanDoi, isRetracted } from './core.js?v=0.2.118';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.118';
 
 const key = 'bioscope.v1.libraryCheckpoint';
 const validId = id => typeof id === 'string' && id.trim() && id.length <= 1024 && !/[\p{Cc}\p{Cf}]/u.test(id);
@@ -61,6 +61,38 @@ export function compareCheckpoint(checkpoint, library, visiblePapers = library?.
     else if (record.hasAbstract && visible.hasAbstract && matches.every(item => !item.hasAbstract)) restored.add(paper.id);
   }
   return { added, restored };
+}
+
+// A paper absent from both endpoints can still have been observed between
+// them. Use public snapshot times, not publication date or the user's clock.
+export function archivedSinceCheckpoint(checkpoint, library, earlier) {
+  const current = makeCheckpoint(library);
+  if (!current || !valid(checkpoint) || !Array.isArray(earlier)) return null;
+  const start = Date.parse(checkpoint.fetchedAt), end = Date.parse(current.fetchedAt);
+  if (end < start) return null;
+  const seen = new Set();
+  function keys(item) {
+    const ids = [item.id];
+    const doi = cleanDoi(item.doi) || (item.id.startsWith('doi:') && cleanDoi(item.id.slice(4)));
+    if (doi) ids.push('doi:' + doi);
+    if (validPmid(item.pmid)) ids.push('pmid:' + item.pmid);
+    if (/^epmc:MED:[1-9]\d{0,19}$/.test(item.id)) ids.push('pmid:' + item.id.slice(9));
+    return ids;
+  }
+  for (const item of [...checkpoint.entries, ...current.entries, ...earlier.filter(isRetracted)]) {
+    if (validId(item?.id)) for (const id of keys(item)) seen.add(id);
+  }
+  const papers = [];
+  for (const paper of earlier) {
+    if (!validId(paper?.id) || !snapshotTime(paper.lastSeenAt)) continue;
+    const time = Date.parse(paper.lastSeenAt);
+    if (time <= start || time > end) continue;
+    const ids = keys(paper);
+    if (ids.some(id => seen.has(id))) continue;
+    for (const id of ids) seen.add(id);
+    papers.push(paper);
+  }
+  return papers;
 }
 
 export function readCheckpoint(storage) {

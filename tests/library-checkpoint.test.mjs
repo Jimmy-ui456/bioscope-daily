@@ -1,10 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeCheckpoint, compareCheckpoint, readCheckpoint, saveCheckpoint } from '../dist/library-checkpoint.js';
+import { archivedSinceCheckpoint, makeCheckpoint, compareCheckpoint, readCheckpoint, saveCheckpoint } from '../dist/library-checkpoint.js';
 
 const now = new Date('2026-12-18T12:00:00Z');
 const paper = (id, extra = {}) => ({ id, title: `Synthetic geography record ${id}`, abstract: '', doi: null, pmid: null, publishedAt: '1900-01-01T00:00:00Z', discoveredAt: '2026-12-18T11:00:00Z', ...extra });
 const lib = (papers, fetchedAt = '2026-12-18T11:30:00Z') => ({ papers, fetchedAt });
+
+test('archive catch-up uses the interval between snapshots and leaves the checkpoint and inputs alone', () => {
+  const base = makeCheckpoint(lib([paper('one')]), new Date('2026-12-20T00:00:00Z'));
+  const current = lib([paper('two')], '2026-12-20T11:30:00Z');
+  const seen = (id, time) => paper(id, { lastSeenAt: time });
+  const first = seen('between', '2026-12-19T06:00:00Z');
+  const last = seen('boundary', current.fetchedAt);
+  const earlier = [seen('one', first.lastSeenAt), first, last, seen('two', first.lastSeenAt),
+    seen('known', base.fetchedAt), seen('future', '2026-12-21T02:00:00Z'), seen('bad', 'junk')];
+  const snapshot = JSON.stringify([base, current, earlier]);
+  assert.deepEqual(archivedSinceCheckpoint(base, current, earlier), [first, last]);
+  assert.equal(JSON.stringify([base, current, earlier]), snapshot);
+  assert.deepEqual(archivedSinceCheckpoint(base, lib([paper('one')]), earlier), []);
+  assert.equal(archivedSinceCheckpoint(base, lib([paper('one')], '2026-12-16T01:00:00Z'), earlier), null);
+  assert.equal(archivedSinceCheckpoint(null, current, earlier), null);
+  assert.equal(archivedSinceCheckpoint(base, current, null), null);
+});
+
+test('archive catch-up rejects endpoint aliases, known withdrawals and duplicates without discarding versioned DOIs', () => {
+  const base = makeCheckpoint(lib([paper('epmc:MED:1234'), paper('doi:10.1000/prev')]), now);
+  const current = lib([paper('two', { pmid: '777' })], '2026-12-20T11:30:00Z');
+  const old = (id, data) => paper(id, { lastSeenAt: '2026-12-19T11:30:00Z', ...data });
+  const version = old('valid', { doi: '10.1000/prev/v2' });
+  const earlier = [old('same', { doi: '10.1000/PREV' }), old('source2', { pmid: '1234' }), old('pmid:777'),
+    old('copy', { doi: '10.1234/withdrawn' }), old('flag', { doi: '10.1234/withdrawn', isRetraction: true }),
+    version, old('v2', { doi: version.doi })];
+  assert.deepEqual(archivedSinceCheckpoint(base, current, earlier), [version]);
+});
+
+test('the archive can exceed the rolling main library size', () => {
+  const base = makeCheckpoint(lib([paper('one')]), now);
+  const current = lib([paper('two')], '2026-12-20T11:30:00Z');
+  const earlier = Array.from({ length: 700 }, (_, i) => paper('old-' + i, { lastSeenAt: '2026-12-19T06:00:00Z' }));
+  assert.equal(archivedSinceCheckpoint(base, current, earlier).length, 700);
+});
 
 test('checkpoint rejects empty, oversized, and invalid-time libraries', () => {
   assert.equal(makeCheckpoint(lib([]), now), null);
