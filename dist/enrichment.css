@@ -174,4 +174,7 @@
 .web-release:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#eff4e9;border:1px solid #dce7d4;border-radius:9px;margin-bottom:16px;padding:12px 15px;font-size:12px;color:var(--green);line-height:1.7}
 .web-release span{flex:1 1 230px;overflow-wrap:anywhere}
 .web-release [hidden]{display:none}
+#personal-scopes{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+#personal-scopes [aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+@media(max-width:580px){#personal-scopes .button{min-height:40px;padding-inline:10px}}
 @media(max-width:580px){.web-release span{flex-basis:100%}.web-release .button{min-height:40px}}

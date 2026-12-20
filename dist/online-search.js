@@ -1,8 +1,8 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.109';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.110';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.109';
-import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.109';
-import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.109';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.110';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.110';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.110';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
