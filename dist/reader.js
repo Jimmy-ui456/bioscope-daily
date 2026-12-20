@@ -1,7 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.115';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.115';
-import { compileReaderQuery } from './reader-query.js?v=0.2.115';
-import { bilingualExpansion } from './search-terms.js?v=0.2.115';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.116';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.116';
+import { compileReaderQuery } from './reader-query.js?v=0.2.116';
+import { bilingualExpansion } from './search-terms.js?v=0.2.116';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -112,6 +112,9 @@ function paperSearchRow(paper, catalog) {
   const next = { id, title, abstract, doi, pmid, keys, fields, text: normalized.join(' '), titleAbstract: normalized.slice(0, 4) };
   searchRows.set(paper, next);
   return next;
+}
+export function titleAbstractFields(paper, catalog = {}) {
+  return paperSearchRow(paper, catalog).titleAbstract;
 }
 // A phrase must occur in one title or abstract, never across two fields.
 const inTitleAbstract = (row, term) => row.titleAbstract.some(field => field.includes(term));

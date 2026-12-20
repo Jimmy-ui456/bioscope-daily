@@ -1,0 +1,161 @@
+import { isRetracted } from './core.js?v=0.2.116';
+import { phraseOffset } from './reading-hit.js?v=0.2.116';
+import { titleAbstractFields } from './reader.js?v=0.2.116';
+import { bilingualExpansion } from './search-terms.js?v=0.2.116';
+
+const DAY = 86_400_000;
+const RETENTION = 14 * DAY;
+const LIMIT = 12;
+const WEIGHTS = [0, 0.4, 0.9, 1.5];
+const skip = new Set('or and not in of on an as at by to the is are for from with this that study studies research analysis results novel using based article paper review 研究 分析 影响 论文 综述 文献'.split(' '));
+
+// Keep only short phrases attested in a result's title or abstract. Never keep
+// the query string, fields, account, source URL, paper history or identifiers.
+function normalize(value) {
+  if (typeof value !== 'string' || value.length > 160) return null;
+  const term = value.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
+  if (term.length < 2 || term.length > 60 || skip.has(term) || term.split(' ').length > 6 ||
+      !/^\p{L}[\p{L}\p{M}\d -]*$/u.test(term) || !/\p{L}.*\p{L}/u.test(term) ||
+      /^(?:pmc|pmid|pmcid|doi|https?|www|orcid)[ -]?\d*\b/u.test(term) ||
+      /\b(?:and|or|not)\b/u.test(term) || /\d{6}/u.test(term)) return null;
+  return term;
+}
+
+const variants = term => [term, ...(bilingualExpansion(term)?.terms || [])];
+const sameConcept = (term, other) => term === other || variants(term).includes(other);
+const contains = (text, term) => phraseOffset(text, term, true) >= 0;
+
+export function confirmedTerms(result, catalog = {}) {
+  if (!result?.matchedTerms || result.error) return [];
+  const terms = [];
+  for (const paper of result.papers) {
+    if (isRetracted(paper)) continue;
+    const fields = titleAbstractFields(paper, catalog);
+    for (const value of result.matchedTerms(paper)) {
+      const term = normalize(value);
+      if (!term || terms.some(t => sameConcept(t, term)) || !fields.some(text => contains(text, term))) continue;
+      terms.push(term);
+      if (terms.length === 4) return terms;
+    }
+  }
+  return terms;
+}
+
+export function onlineTerms(fields, papers) {
+  if (fields.doi?.trim() || !papers?.length) return [];
+  const terms = [fields.terms, fields.title, ...(fields.anyPhrases || '').split(/[,，]/u)].filter(Boolean);
+  return confirmedTerms({ papers, matchedTerms: () => terms });
+}
+
+function defaults() {
+  return { version: 1, weight: 2, picks: true, items: [] };
+}
+function active(items, now) {
+  return items.filter(item => item.at <= now && now - item.at < RETENTION);
+}
+
+// Each mutation reads the current settings again. An old tab must not
+// re-enable learning or bring back words cleared in another tab.
+export function searchPreferences(storage, key) {
+  function read(now = Date.now()) {
+    try {
+      const raw = storage.getItem(key);
+      if (raw === null) return defaults();
+      if (raw.length <= 6000) {
+        const value = JSON.parse(raw);
+        if (value?.version === 1 && WEIGHTS[value.weight] !== undefined && Number.isInteger(value.weight) &&
+            typeof value.picks === 'boolean' && Array.isArray(value.items) && value.items.length <= LIMIT &&
+            value.items.every(item => item && item.term && normalize(item.term) === item.term &&
+              Number.isSafeInteger(item.at) && item.at > 0)) {
+          const items = value.weight ? active(value.items, now) : [];
+          const state = { version: 1, weight: value.weight, picks: value.picks, items };
+          if (items.length !== value.items.length && storage.getItem(key) === raw) {
+            try { storage.setItem(key, JSON.stringify(state)); } catch { /* Expired terms still cannot rank. */ }
+          }
+          return state;
+        }
+      }
+      return { ...defaults(), weight: 0, unavailable: true };
+    } catch { return { ...defaults(), weight: 0, unavailable: true }; }
+  }
+  function update(change, now = Date.now()) {
+    const current = read(now);
+    if (current.unavailable && !change.reset) return false;
+    const next = change.reset ? defaults() : current;
+    if (change.weight !== undefined) {
+      if (!Number.isInteger(change.weight) || WEIGHTS[change.weight] === undefined) return false;
+      next.weight = change.weight;
+    }
+    if (typeof change.picks === 'boolean') next.picks = change.picks;
+    if (change.clear || !next.weight) next.items = [];
+    else if (change.remove) next.items = next.items.filter(item => item.term !== change.remove);
+    else if (change.terms) {
+      const terms = [...new Set(change.terms.map(normalize).filter(Boolean))];
+      if (!terms.length) return false;
+      for (const term of terms.reverse()) {
+        next.items = next.items.filter(item => !sameConcept(item.term, term));
+        next.items.unshift({ term, at: now });
+        next.items.length = Math.min(next.items.length, LIMIT);
+      }
+    }
+    try { storage.setItem(key, JSON.stringify(next)); return true; }
+    catch { return false; }
+  }
+  return { read, update };
+}
+
+// Time-equivalent tie breaker. Keep the strongest match per paper, even
+// when a query is repeated, a bilingual synonym matches, or several terms overlap.
+export function searchScores(papers, prefs, catalog = {}, now = Date.now()) {
+  const scores = new Map();
+  const weight = WEIGHTS[prefs.weight];
+  if (!weight || !prefs.items.length) return scores;
+  const recent = active(prefs.items, now).map(({ term, at }) => ({
+    term, phrases: variants(term), boost: weight * (1 - Math.floor((now - at) / DAY) / 14),
+  }));
+  for (const paper of papers) {
+    if (isRetracted(paper)) continue;
+    const [title, abstract, zhTitle, zhAbstract] = titleAbstractFields(paper, catalog);
+    let best;
+    for (const { term, phrases, boost } of recent) {
+      if (best && best.days >= boost) continue;
+      const inTitle = phrases.some(p => contains(title, p) || contains(zhTitle, p));
+      if (!inTitle && !phrases.some(p => contains(abstract, p) || contains(zhAbstract, p))) continue;
+      const days = inTitle ? boost : boost / 2;
+      if (!best || best.days < days) best = { term, inTitle, days, slots: prefs.weight };
+    }
+    if (best) scores.set(paper.id, best);
+  }
+  return scores;
+}
+
+// Derive support from current feedback, not a second permanent copy of it.
+// An online citation may have a title but no locally available abstract.
+export function withSearchFeedback(searches, candidates, signals) {
+  if (!searches.size || !signals.size) return searches;
+  const evidence = new Map();
+  for (const { term } of searches.values()) {
+    if (!evidence.has(term)) evidence.set(term, { phrases: variants(term), positive: [] });
+  }
+  const local = new Map(candidates.map(({ id, paper }) => [id, searches.get(paper.id)?.term]));
+  for (const { id, choice, picked, title } of signals.values()) {
+    const normalized = (title || '').normalize('NFKC').replace(/\s+/gu, ' ').toLowerCase();
+    for (const [term, group] of evidence) {
+      if (local.get(id) !== term && !group.phrases.some(p => contains(normalized, p))) continue;
+      if (choice < 0) group.blocked = true;
+      else group.positive.push({ id, factor: choice > 0 ? 2 : picked ? 1.6 : 1.25,
+        source: choice > 0 ? '喜欢' : picked ? '精选' : '收藏' });
+    }
+  }
+  for (const group of evidence.values()) group.positive.sort((a, b) => b.factor - a.factor);
+  const adjusted = new Map();
+  for (const { id, paper } of candidates) {
+    const match = searches.get(paper.id);
+    if (!match) continue;
+    const { blocked, positive } = evidence.get(match.term);
+    if (blocked) continue;
+    const link = positive.find(item => item.id !== id);
+    adjusted.set(paper.id, link ? { ...match, source: link.source, days: match.days * link.factor } : match);
+  }
+  return adjusted;
+}

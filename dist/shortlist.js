@@ -1,6 +1,6 @@
-import { isRetracted, validPublicationDate } from './core.js?v=0.2.115';
-import { discoveryKeys } from './discovery.js?v=0.2.115';
-import { rankRecommendations, recommendationId } from './recommendations.js?v=0.2.115';
+import { isRetracted, validPublicationDate } from './core.js?v=0.2.116';
+import { discoveryKeys } from './discovery.js?v=0.2.116';
+import { mixSearchResults, rankRecommendations, recommendationId } from './recommendations.js?v=0.2.116';
 
 export const SHORTLIST_LIMIT = 12;
 export const SHORTLIST_DAYS = 14;
@@ -8,7 +8,7 @@ export const SHORTLIST_DAYS = 14;
 // Keep the ordinary recommendation order within each direction. A short list
 // is a separate reading choice; it never changes stored votes or preferences.
 export function readingShortlist({ papers, topics, day, extras = [], votes = [], bookmarks = [],
-  matches = new Map(), isRead = () => false, knownPapers = [], changes = null }) {
+  matches = new Map(), isRead = () => false, knownPapers = [], changes = null, picks = [], searches = new Map() }) {
   if (!validPublicationDate(day) || !topics.length) return [];
   const since = new Date(Date.parse(day) - (SHORTLIST_DAYS - 1) * 86400000).toISOString().slice(0, 10);
   const active = new Set(topics);
@@ -31,9 +31,9 @@ export function readingShortlist({ papers, topics, day, extras = [], votes = [],
     && validPublicationDate(paper.publishedAt) && paper.publishedAt <= day
     && (changes ? changeFor(paper) : paper.publishedAt >= since)
     && paper.topics.some(topic => active.has(topic)));
-  const ranked = rankRecommendations(eligible, votes, matches, { bookmarks, knownPapers: pool.concat(knownPapers), isRead });
+  const ranked = rankRecommendations(eligible, votes, matches, { bookmarks, picks, searches, knownPapers: pool.concat(knownPapers), isRead });
   const rows = [];
-  for (const row of ranked) {
+  for (const row of mixSearchResults(ranked, Infinity)) {
     const keys = identity(row.paper);
     if (keys.some(key => seen.has(key))) continue;
     for (const key of keys) seen.add(key);

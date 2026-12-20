@@ -1,4 +1,5 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.115';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.116';
+import { withSearchFeedback } from './search-interests.js?v=0.2.116';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
@@ -17,9 +18,34 @@ export function recommendationPage(ranked, page, topicsOnly, reading = null) {
     if (reading.progress === 'unread') rows = unread;
     if (reading.progress === 'read') rows = read;
   }
-  const shown = rows.slice(0, page * RECOMMENDATION_PAGE_SIZE);
+  const shown = mixSearchResults(rows, page);
   return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}),
     ...(bilingual ? { bilingualCount: bilingual.length } : {}) };
+}
+// Fill each page from two stable orders. Keep at least 5–7 of the next
+// ordinary results, then let recent searches fill the remaining 1–3 slots.
+// Recompute after filters so reading a paper doesn't erase the diversity cap.
+export function mixSearchResults(rows, page) {
+  const size = RECOMMENDATION_PAGE_SIZE;
+  const count = page * size;
+  const slots = rows.find(row => row.search)?.search.slots;
+  if (!slots || rows.length <= size) return rows.slice(0, count);
+  const originalDay = row => row.search ? row.date + Math.min(6, 3 * row.topicNames.length) : row.rankDay;
+  const ordinary = rows.slice().sort((a, b) => Number(!!b.topicPriority) - Number(!!a.topicPriority) ||
+    originalDay(b) - originalDay(a) || b.date - a.date || a.index - b.index);
+  const positions = new Map(rows.map((row, index) => [row, index]));
+  const used = new Set(), shown = [];
+  let normal = 0, weighted = 0;
+  while (shown.length < Math.min(count, rows.length)) {
+    const group = [];
+    const add = row => {
+      if (!used.has(row)) { used.add(row); group.push(row); }
+    };
+    while (group.length < size - slots && normal < rows.length) add(ordinary[normal++]);
+    while (group.length < size && weighted < rows.length) add(rows[weighted++]);
+    shown.push(...group.sort((a, b) => positions.get(a) - positions.get(b)));
+  }
+  return shown;
 }
 const stop = new Set('about against among analysis based between during effects from into novel paper study their these this through using were which with without'.split(' '));
 const DAY_MS = 86_400_000;
@@ -69,12 +95,14 @@ export function restoreRecommendationVotes(value) {
 
 // A saved citation may also be in the main library or have an explicit vote.
 // Resolve it on each ranking pass so undo never leaves a hidden preference.
-function signalsByTerm(votes, bookmarks, excluded) {
+function signalsByTerm(votes, picks, bookmarks, excluded) {
   const signals = new Map();
   for (const vote of votes) if (!excluded.has(vote.id)) signals.set(vote.id, vote);
-  for (const paper of bookmarks) {
-    const id = recommendationId(paper);
-    if (id && !excluded.has(id) && !signals.has(id)) signals.set(id, { id, title: paper.title, choice: 0 });
+  for (const [items, picked] of [[picks, true], [bookmarks, false]]) {
+    for (const paper of items) {
+      const id = recommendationId(paper);
+      if (id && !excluded.has(id) && !signals.has(id)) signals.set(id, { id, title: paper.title, picked, choice: 0 });
+    }
   }
   const index = new Map();
   for (const signal of signals.values()) {
@@ -83,7 +111,7 @@ function signalsByTerm(votes, bookmarks, excluded) {
       index.get(term).push(signal);
     }
   }
-  return index;
+  return { index, signals };
 }
 
 // An exact local match can otherwise sit hundreds of results below the fold
@@ -118,24 +146,27 @@ function surfaceTopicMatches(ranked, votes, isRead) {
   return [...page, ...extra.map(row => ({ ...row, topicPriority: true })), ...ranked.filter(row => !selected.has(row))];
 }
 
-export function rankRecommendations(papers, votes, topicMatches = new Map(), { bookmarks = [], knownPapers = [], isRead = () => false } = {}) {
+export function rankRecommendations(papers, votes, topicMatches = new Map(),
+  { bookmarks = [], picks = [], searches = new Map(), knownPapers = [], isRead = () => false } = {}) {
   const excluded = new Set();
-  for (const source of [papers, knownPapers, bookmarks]) {
+  const disliked = new Set(votes.filter(vote => vote.choice < 0).map(vote => vote.id));
+  for (const source of [papers, knownPapers, bookmarks, picks]) {
     for (const paper of source) if (isRetracted(paper)) {
       const id = recommendationId(paper);
       if (id) excluded.add(id);
     }
   }
-  const signals = signalsByTerm(votes, bookmarks, excluded);
+  const { index: signals, signals: feedback } = signalsByTerm(votes, picks, bookmarks, excluded);
   const frequencies = new Map();
   const candidates = [];
   for (const paper of papers) {
     const id = recommendationId(paper);
     if (excluded.has(id) || (!id && isRetracted(paper))) continue;
     const terms = signals.size ? recommendationTerms(paper.title).filter(term => signals.has(term)) : [];
-    if (bookmarks.length) for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
+    if (bookmarks.length || picks.length) for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
     candidates.push({ paper, id, terms });
   }
+  const weightedSearches = withSearchFeedback(searches, candidates, feedback);
   const rareLimit = Math.max(2, candidates.length / 40);
   const ranked = candidates.map(({ paper, id, terms }, index) => {
     const overlaps = new Map();
@@ -144,24 +175,32 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(), { b
       if (!overlaps.has(signal)) overlaps.set(signal, []);
       overlaps.get(signal).push(term);
     }
-    let score = 0, savedDays = 0;
-    const positive = new Set(), negative = new Set(), saved = new Set();
+    let score = 0, savedDays = 0, pickDays = 0;
+    const positive = new Set(), negative = new Set(), saved = new Set(), picked = new Set();
     for (const [signal, common] of overlaps) {
       if (signal.choice) {
         score += signal.choice * Math.min(common.length, 3);
         for (const term of common) (signal.choice > 0 ? positive : negative).add(term);
       } else if (common.length >= 2 || frequencies.get(common[0]) <= rareLimit) {
         // A single frequent word is too broad to infer interest from saving.
-        savedDays = Math.min(3, savedDays + common.length);
-        for (const term of common) saved.add(term);
+        if (signal.picked) pickDays = Math.min(4.5, pickDays + 1.5 * common.length);
+        else savedDays = Math.min(3, savedDays + common.length);
+        for (const term of common) (signal.picked ? picked : saved).add(term);
       }
     }
     const date = validPublicationDate(paper.publishedAt) ? Date.parse(paper.publishedAt) / DAY_MS : -Infinity;
     const bounded = Math.max(-8, Math.min(8, score));
     const topicNames = topicMatches.get(paper.id) || [];
-    const bookmarkDays = score ? 0 : savedDays;
-    const matched = score > 0 ? positive : score < 0 ? negative : saved;
-    return { paper, index, score: bounded, bookmarkDays, date, rankDay: date + 2 * bounded + bookmarkDays + Math.min(6, 3 * topicNames.length),
+    // Explicit feedback takes precedence over picks and bookmarks, which
+    // take precedence over searches. No duplicate boost for the same paper.
+    const weak = !score && !negative.size && !disliked.has(id);
+    const pickBoost = weak && pickDays >= savedDays ? pickDays : 0;
+    const bookmarkDays = weak && !pickBoost ? savedDays : 0;
+    const search = weak && !pickBoost && !bookmarkDays ? weightedSearches.get(paper.id) : null;
+    const matched = score > 0 ? positive : score < 0 ? negative : pickBoost ? picked : saved;
+    const rankDay = date + 2 * bounded + bookmarkDays + pickBoost + (search?.days || 0) + Math.min(6, 3 * topicNames.length);
+    return { paper, index, score: bounded, bookmarkDays, date, rankDay,
+      ...(pickBoost ? { pickDays: pickBoost } : {}), ...(search ? { search } : {}),
       matched: [...matched].slice(0, 4), topicNames };
   }).sort((a, b) => (b.rankDay - a.rankDay) || (b.date - a.date) || a.index - b.index);
   return topicMatches.size ? surfaceTopicMatches(ranked, votes, isRead) : ranked;

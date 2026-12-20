@@ -1,0 +1,163 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { confirmedTerms, onlineTerms, searchPreferences, searchScores } from '../dist/search-interests.js';
+import { readingSearchResults } from '../dist/reader.js';
+import { rankRecommendations, recommendationId, recommendationPage } from '../dist/recommendations.js';
+import { readingShortlist } from '../dist/shortlist.js';
+
+const day = '2026-12-20', now = Date.parse(day), DAY = 86400000;
+const paper = (id, title, abstract = 'A short abstract.') => ({ id, title, abstract, publishedAt: day, topics: ['synthetic'] });
+const unrelated = paper('other', 'Transport across membranes');
+const title = paper('target', 'Proteomics of food systems');
+const text = paper('abstract', 'Cell architecture', 'Insights from proteomics.');
+const list = [unrelated, text, title];
+const pref = (term, weight = 2) => ({ items: [{ term, at: now }], weight });
+const find = (papers, query) => confirmedTerms(readingSearchResults(papers, query, {}, { locate: true }));
+const ids = rows => rows.map(row => row.paper.id);
+function memory() {
+  const map = new Map();
+  return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
+}
+
+test('only successful positive title and abstract terms are remembered, never authors, identifiers or excluded terms', () => {
+  const records = [{ ...title, authors: 'Sample Author', journal: 'Flying Journal', pmid: '1234567', doi: '10.1010/test' }, text];
+  for (const query of ['Sample Author', 'Flying Journal', '10.1010/test', '1234567', 'TIAB:', 'NOT inactive', 'none-found', '(proteomics', 'proteomics AND nonexistent']) {
+    assert.deepEqual(find(records, query), [], query);
+  }
+  assert.deepEqual(find(records, '(proteomics AND food) NOT architecture'), ['proteomics', 'food']);
+  assert.deepEqual(find(records, '(proteomics AND missing) OR architecture'), ['architecture']);
+  assert.deepEqual(find(records, 'TIAB:"food systems"'), ['food systems']);
+  assert.deepEqual(find([{...title, isRetraction: true}], 'proteomics'), []);
+  assert.deepEqual(find([paper('p', 'Chain length')], 'AI'), []);
+  assert.deepEqual(find([paper('p', 'AI-assisted classification')], 'ＡＩ'), ['ai']);
+});
+
+test('online search uses returned text and only positive fields', () => {
+  const fields = { terms: 'proteomics', title: 'food systems', anyPhrases: 'insights,absent', excludePhrases: 'cell', journal: 'architecture', author: 'short' };
+  assert.deepEqual(onlineTerms(fields, [title, text]), ['proteomics', 'food systems', 'insights']);
+  assert.deepEqual(onlineTerms({ ...fields, doi: '10.1010/test' }, [title]), []);
+  assert.deepEqual(onlineTerms(fields, []), []);
+  assert.deepEqual(onlineTerms({ terms: 'cell NOT architecture' }, [text]), []);
+});
+
+test('a local interest expires, can be removed, and equivalent bilingual queries refresh one slot', () => {
+  const storage = memory(), a = searchPreferences(storage, 'key'), b = searchPreferences(storage, 'key');
+  assert.equal(a.update({ terms: ['Proteomics', 'ＤＮＡ'] }, now), true);
+  assert.equal(b.update({ terms: ['蛋白质组学'] }, now + DAY), true);
+  assert.deepEqual(a.read(now + DAY).items.map(x => x.term), ['蛋白质组学', 'dna']);
+  a.update({ remove: 'dna' }, now + DAY);
+  assert.equal(b.read(now + DAY).items.length, 1);
+  assert.equal(a.read(now + 15 * DAY).items.length, 0);
+  assert.ok(!storage.getItem('key').includes('蛋白质组学'));
+  for (let i = 0; i < 15; i++) a.update({ terms: ['term' + i] }, now);
+  assert.equal(b.read(now).items.length, 12);
+  b.update({ clear: true }, now);
+  assert.equal(a.read(now).items.length, 0);
+  a.update({ weight: 0 }, now);
+  b.update({ terms: ['proteomics'] }, now);
+  assert.equal(b.read(now).weight, 0);
+  assert.deepEqual(b.read(now).items, []);
+  b.update({ picks: false, weight: 3 }, now);
+  assert.equal(a.read(now).picks, false);
+  assert.deepEqual(a.read(now).items, []);
+});
+
+test('malformed data and blocked storage neither break reading nor silently overwrite unknown data', () => {
+  const storage = memory(), local = searchPreferences(storage, 'key');
+  storage.setItem('key', '{"version":2}');
+  assert.ok(local.read().unavailable);
+  assert.equal(local.update({ terms: ['proteomics'] }), false);
+  assert.equal(storage.getItem('key'), '{"version":2}');
+  assert.ok(local.update({ reset: true }));
+  assert.deepEqual(local.read().items, []);
+  const denied = searchPreferences({ getItem() { throw Error(); } }, 'key');
+  assert.equal(denied.read().weight, 0);
+  assert.equal(denied.update({ terms: ['proteomics'] }), false);
+  const locked = searchPreferences({ getItem: () => null, setItem() { throw Error(); } }, 'key');
+  assert.equal(locked.update({ terms: ['proteomics'] }), false);
+});
+
+test('title outranks abstract, strength decays, whole words and bilingual equivalents work, terms never stack', () => {
+  const prefs = pref('蛋白质组学');
+  const score = (p, at = now) => searchScores(list, p, {}, at);
+  const searches = score(prefs);
+  assert.deepEqual(ids(rankRecommendations(list, [], new Map(), { searches })), ['target', 'abstract', 'other']);
+  assert.equal(searches.get('target').days, 2 * searches.get('abstract').days);
+  assert.equal(searches.get('target').term, '蛋白质组学');
+  assert.equal(score(pref('proteomics', 1)).get('target').days < searches.get('target').days, true);
+  assert.equal(score(pref('proteomics', 3)).get('target').days > searches.get('target').days, true);
+  assert.equal(score(prefs, now + 7 * DAY).get('target').days, searches.get('target').days / 2);
+  assert.equal(score(prefs, now + 14 * DAY).size, 0);
+  assert.equal(score(pref('proteomics', 0)).size, 0);
+  assert.deepEqual(score({ ...prefs, items: [...prefs.items, ...pref('food').items] }), searches);
+  const result = searchScores([paper('n', 'Chain assembly'), paper('y', 'AI-based design')], pref('ai'), {}, now);
+  assert.deepEqual([...result.keys()], ['y']);
+});
+
+test('votes override selection, bookmarks and searches, including direct dislikes and shared identities', () => {
+  const seed = { ...paper('seed', 'Proteomics'), doi: '10.1234/abc' };
+  const searches = searchScores(list, pref('proteomics'), {}, now);
+  const rank = (options, votes = []) => rankRecommendations(list, votes, new Map(), options).find(row => row.paper === title);
+  const both = { searches, picks: [seed], bookmarks: [{ ...seed, id: 'online' }] };
+  assert.equal(rank(both).pickDays, 1.5);
+  assert.equal(rank(both).bookmarkDays, 0);
+  assert.equal(rank(both).search, undefined);
+  assert.equal(rank({ searches, bookmarks: [seed] }).bookmarkDays, 1);
+  const vote = choice => [{ id: recommendationId(seed), title: seed.title, choice }];
+  const up = rank(both, vote(1)), down = rank(both, vote(-1));
+  assert.equal(up.rankDay, up.date + 2);
+  assert.equal(down.rankDay, down.date - 2);
+  assert.equal(down.search, undefined);
+  assert.equal(rank(both, [{ id: recommendationId(title), title: title.title, choice: -1 }]).rankDay, down.date);
+  assert.equal(rank({ picks: [{ ...seed, isRetraction: true }] }).pickDays, undefined);
+  assert.equal(rank({ searches }).search.term, 'proteomics');
+  assert.deepEqual(ids(rankRecommendations(list, [])), ['other', 'abstract', 'target']);
+});
+
+test('shortlist uses the same weights while preserving read, dislike, date and checkpoint boundaries', () => {
+  const searches = searchScores(list, pref('proteomics'), {}, now);
+  const get = overrides => ids(readingShortlist({ papers: list, topics: ['synthetic'], day, searches, ...overrides }));
+  assert.deepEqual(get({}), ['target', 'abstract', 'other']);
+  assert.deepEqual(get({ isRead: p => p === title }), ['abstract', 'other']);
+  assert.deepEqual(get({ votes: [{ id: recommendationId(title), choice: -1, title: title.title }] }), ['other', 'abstract']);
+  assert.deepEqual(get({ changes: { added: new Set(['other']), restored: new Set() } }), ['other']);
+  assert.deepEqual(get({ day: '2026-12-19' }), []);
+});
+
+test('a useful paper strengthens related keyword matches, not itself; undo, dislike and retraction remove that inference', () => {
+  const searches = searchScores(list, pref('proteomics'), {}, now);
+  const rank = (options, votes = []) => rankRecommendations(list, votes, new Map(), { ...options, searches });
+  const match = (rows, p = text) => rows.find(r => r.paper === p).search;
+  const original = match(rank({}));
+  const source = { id: recommendationId(title), title: title.title };
+  const choice = value => [{ ...source, choice: value }];
+  const saved = match(rank({ bookmarks: [title] }));
+  const picked = match(rank({ bookmarks: [title], picks: [title] }));
+  const liked = match(rank({ bookmarks: [title], picks: [title] }, choice(1)));
+  assert.deepEqual([saved.source, picked.source, liked.source], ['收藏', '精选', '喜欢']);
+  assert.ok(original.days < saved.days && saved.days < picked.days && picked.days < liked.days);
+  assert.equal(liked.days, original.days * 2);
+  assert.equal(match(rank({ picks: [title] }), title).days, searches.get(title.id).days);
+  assert.equal(match(rank({ picks: [title] }, choice(-1))), undefined);
+  assert.deepEqual(match(rank({ knownPapers: [{ ...title, isRetraction: true }] }, choice(1))), original);
+  assert.deepEqual(match(rank({})), original);
+  assert.equal(match(rank({}, [{ id: 'id:online', title: '蛋白质组学', choice: 1 }])).source, '喜欢');
+});
+
+test('after filtering each page keeps its ordinary share, and loading more is stable and complete', () => {
+  const pool = Array.from({ length: 49 }, (_, i) => paper('p' + i, i < 24 ? 'Minerals' : 'Proteomics'));
+  const hidden = new Set(['p1', 'p3', 'p25', 'p39']);
+  const reading = { progress: 'unread', isRead: p => hidden.has(p.id) };
+  for (const weight of [1, 2, 3]) {
+    const searches = searchScores(pool, pref('proteomics', weight), {}, now);
+    const ranked = rankRecommendations(pool, [], new Map(), { searches });
+    const page = n => recommendationPage(ranked, n, false, reading);
+    const first = page(1), all = page(10);
+    assert.equal(first.shown.filter(row => row.search).length, weight);
+    assert.equal(first.remaining, 37);
+    assert.deepEqual(ids(first.shown), ids(all.shown).slice(0, 8));
+    assert.deepEqual(ids(page(2).shown), ids(all.shown).slice(0, 16));
+    assert.equal(page(2).shown.filter(row => row.search).length, weight * 2);
+    assert.deepEqual(ids(all.shown).sort(), pool.map(p => p.id).filter(id => !hidden.has(id)).sort());
+  }
+});

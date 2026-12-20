@@ -45,6 +45,16 @@
 .vote-controls .thumb-down{transform:rotate(180deg)}
 .recommendation-page details{margin-bottom:15px}
 .recommendation-page details button{margin:4px}
+#interest-controls{border:1px solid #dce4d5;border-radius:10px;padding:11px 14px;background:#fafbf7}
+.interest-hint{display:inline-block;margin-inline-start:9px;font-size:12px;color:#5a705e}
+#interest-controls summary{cursor:pointer;color:#264f42;font-size:14px;font-weight:600}
+.interest-options,.interest-options label,.interest-terms{display:flex;align-items:center;flex-wrap:wrap}
+.interest-options{gap:12px 24px;margin:13px 0 8px;font-size:14px}
+.interest-options label{gap:8px}
+.interest-options select{padding:7px 12px;background:white;border:1px solid #b8cbb3;border-radius:6px;color:#244b40;font:inherit}
+.interest-options input[type=checkbox]{width:17px;height:17px;accent-color:#1e483c;margin:0}
+.interest-terms .button{max-width:calc(100% - 8px);white-space:normal;overflow-wrap:anywhere;text-align:left}
+@media(max-width:580px){.interest-options label,.interest-options select,.interest-terms .button{min-height:40px}}
 .reader-summary>div{min-width:0}
 .reader-expand{display:block;max-width:100%;margin-top:7px;padding:6px 10px;border:1px solid #c8d8b7;background:#f3f7ec;border-radius:6px;color:#37512a;text-align:left;font-size:12px;line-height:1.6;overflow-wrap:anywhere;cursor:pointer}
 .reader-expand strong{display:inline-block;margin-left:3px;color:#294a19}
