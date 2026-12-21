@@ -1,4 +1,4 @@
-import { cleanDoi } from './core.js?v=0.2.131';
+import { cleanDoi } from './core.js?v=0.2.132';
 
 function doiAlias(value) {
   const doi = typeof value === 'string' && !/[\p{Cc}\p{Cf}]/u.test(value) ? cleanDoi(value) : null;

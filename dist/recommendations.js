@@ -1,11 +1,31 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.131';
-import { withSearchFeedback } from './search-interests.js?v=0.2.131';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.132';
+import { withSearchFeedback } from './search-interests.js?v=0.2.132';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
 
+// Compare the same candidates, filters and negative signals. Saved or liked
+// papers are still known for retraction and identity checks in both orders.
+export function recommendationFeed(papers, votes, matches, options, page, topicsOnly, reading) {
+  const ranked = rankRecommendations(papers, votes, matches, options);
+  const positive = votes.some(v => v.choice > 0) || options.picks?.length || options.bookmarks?.length;
+  const reference = () => {
+    const negative = votes.filter(v => v.choice < 0);
+    const denied = new Set(negative.map(v => v.id));
+    const priority = row => row.topicNames.length && row.score >= 0 && !options.isRead?.(row.paper)
+      && !denied.has(recommendationId(row.paper));
+    const prior = rankRecommendations(papers, negative, matches, {
+      ...options, bookmarks: [], picks: [],
+      knownPapers: (options.knownPapers || []).concat(options.bookmarks || [], options.picks || []),
+    });
+    return { prior, priority };
+  };
+  const result = recommendationPage(ranked, page, topicsOnly, reading, positive ? reference : null);
+  return { ...result, candidateCount: ranked.length };
+}
+
 // Filter after ranking so votes, exclusions and explanations stay identical.
-export function recommendationPage(ranked, page, topicsOnly, reading = null) {
+export function recommendationPage(ranked, page, topicsOnly, reading = null, reference = null) {
   const matches = ranked.filter(row => row.topicNames.length);
   let pool = topicsOnly ? matches : ranked;
   const bilingual = reading?.isBilingual ? pool.filter(row => reading.isBilingual(row.paper)) : null;
@@ -18,7 +38,8 @@ export function recommendationPage(ranked, page, topicsOnly, reading = null) {
     if (reading.progress === 'unread') rows = unread;
     if (reading.progress === 'read') rows = read;
   }
-  const shown = mixSearchResults(rows, page);
+  const shown = reference && rows.length > RECOMMENDATION_PAGE_SIZE && page > 0
+    ? balancedPage(rows, page, reference) : mixSearchResults(rows, page);
   return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}),
     ...(bilingual ? { bilingualCount: bilingual.length } : {}) };
 }
@@ -41,22 +62,85 @@ export function firstPageImpact(shown, alternative) {
 
 // Search is only applied to rows without a stronger signal.
 const originalDay = row => row.search ? row.date + Math.min(6, 3 * row.topicNames.length) : row.rankDay;
-const withoutSearch = (a, b) => originalDay(b) - originalDay(a) || b.date - a.date || a.index - b.index;
+const breakTie = (a, b) => b.date - a.date || Number(!!a.broad) - Number(!!b.broad) || a.index - b.index;
+const withoutSearch = (a, b) => originalDay(b) - originalDay(a) || breakTie(a, b);
 
-// Fill each page from two stable orders. Keep at least 5–7 of the next
-// ordinary results, then let recent searches fill the remaining 1–3 slots.
-// Recompute after filters so reading a paper doesn't erase the diversity cap.
+function searchSlots(rows) {
+  return rows.find(row => row.search)?.search.slots || 0;
+}
+
+function ordinaryOrder(rows) {
+  if (rows[0]?.ordinaryIndex !== undefined) return rows.slice().sort((a, b) => a.ordinaryIndex - b.ordinaryIndex);
+  return searchSlots(rows) ? rows.slice().sort(withoutSearch) : rows;
+}
+
+// Give promoted local topics room in the protected half. The same four
+// papers must be available before and after any positive feedback.
+function protectedHalf(prior, priority, ordinary = null, slots = 0) {
+  const half = RECOMMENDATION_PAGE_SIZE / 2;
+  const topics = prior.filter(priority).slice(0, 2);
+  const preferred = [...new Set(topics.concat(prior).map(row => row.paper))];
+  if (!ordinary) return new Set(preferred.slice(0, half));
+  const common = preferred.filter(paper => ordinary.has(paper)).slice(0, half - slots);
+  const keep = new Set(common);
+  for (const paper of preferred) {
+    if (keep.size === half) break;
+    keep.add(paper);
+  }
+  return keep;
+}
+
+// Start from the order with positive feedback removed, but keep dislikes,
+// topic preferences, keyword weights and the exact same filtered pool.
+function balancedPage(rows, page, reference) {
+  const size = RECOMMENDATION_PAGE_SIZE;
+  const visible = new Set(rows.map(row => row.paper));
+  const { prior: all, priority } = reference();
+  const prior = all.filter(row => visible.has(row.paper));
+  if (prior.length !== rows.length || visible.size !== rows.length) return mixSearchResults(rows, page);
+  const neutral = ordinaryOrder(prior).slice(0, size);
+  const fixed = protectedHalf(neutral, priority);
+  const ordinary = ordinaryOrder(rows);
+  const first = new Set(fixed);
+  for (const row of ordinary) {
+    if (first.size === size) break;
+    first.add(row.paper);
+  }
+  const regular = ordinary.filter(row => first.has(row.paper)).concat(ordinary.filter(row => !first.has(row.paper)));
+  const slots = Math.max(searchSlots(rows), searchSlots(prior));
+  if (!slots) return regular.slice(0, size * page);
+
+  // No more than 'slots' protected papers can change because of a query.
+  // Fill the rest from the same non-search order used when keywords are off.
+  const keep = protectedHalf(mixSearchResults(prior, 1), priority, fixed, slots);
+  const preferred = mixSearchResults(rows, 1).concat(rows);
+  const outside = [...keep].filter(paper => !first.has(paper)).length;
+  for (const row of preferred) {
+    if (keep.size >= size - slots + outside) break;
+    if (first.has(row.paper)) keep.add(row.paper);
+  }
+  for (const row of preferred) {
+    if (keep.size === size) break;
+    keep.add(row.paper);
+  }
+  return blend(rows, page, regular, slots, rows.filter(row => keep.has(row.paper)));
+}
+
 export function mixSearchResults(rows, page) {
+  const slots = searchSlots(rows);
+  if (!slots) return ordinaryOrder(rows).slice(0, page * RECOMMENDATION_PAGE_SIZE);
+  if (rows.length <= RECOMMENDATION_PAGE_SIZE) return rows.slice(0, page * RECOMMENDATION_PAGE_SIZE);
+  return blend(rows, page, ordinaryOrder(rows), slots, []);
+}
+
+// Fill each page from the next unused papers in the two orders. Every
+// extension starts from the same first page, including after a filter change.
+function blend(rows, page, ordinary, slots, shown) {
   const size = RECOMMENDATION_PAGE_SIZE;
   const count = page * size;
-  const slots = rows.find(row => row.search)?.search.slots;
-  const hasPositions = rows[0]?.ordinaryIndex !== undefined;
-  if (!slots && !hasPositions) return rows.slice(0, count);
-  if (slots && rows.length <= size) return rows.slice(0, count);
-  const ordinary = rows.slice().sort(hasPositions ? (a, b) => a.ordinaryIndex - b.ordinaryIndex : withoutSearch);
-  if (!slots) return ordinary.slice(0, count);
+  if (shown.length >= count) return shown;
   const positions = new Map(rows.map((row, index) => [row, index]));
-  const used = new Set(), shown = [];
+  const used = new Set(shown);
   let normal = 0, weighted = 0;
   while (shown.length < Math.min(count, rows.length)) {
     const group = [];
@@ -201,7 +285,7 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(),
     const id = recommendationId(paper);
     if (excluded.has(id) || (!id && isRetracted(paper))) continue;
     const terms = signals.size ? recommendationTerms(paper.title).filter(term => signals.has(term)) : [];
-    if (bookmarks.length || picks.length) for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
+    for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
     candidates.push({ paper, id, terms });
   }
   const weightedSearches = searches.size && feedback.size
@@ -239,10 +323,12 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(),
     const search = weak && !pickBoost && !bookmarkDays ? weightedSearches.get(paper.id) : null;
     const matched = score > 0 ? positive : score < 0 ? negative : pickBoost ? picked : saved;
     const rankDay = date + 2 * bounded + bookmarkDays + pickBoost + (search?.days || 0) + Math.min(6, 3 * topicNames.length);
-    return { paper, index, score: bounded, bookmarkDays, date, rankDay,
+    // Within an exact date and score tie, prefer more specific evidence.
+    const broad = score > 0 && positive.size === 1 && frequencies.get(positive.values().next().value) > rareLimit;
+    return { paper, index, score: bounded, bookmarkDays, date, rankDay, ...(broad ? { broad } : {}),
       ...(pickBoost ? { pickDays: pickBoost } : {}), ...(search ? { search } : {}),
       matched: [...matched].slice(0, 4), topicNames };
-  }).sort((a, b) => (b.rankDay - a.rankDay) || (b.date - a.date) || a.index - b.index);
+  }).sort((a, b) => (b.rankDay - a.rankDay) || breakTie(a, b));
   if (!topicMatches.size) return ranked;
   const promoted = surfaceTopicMatches(ranked, votes, isRead);
   if (!ranked.some(row => row.search)) return promoted;

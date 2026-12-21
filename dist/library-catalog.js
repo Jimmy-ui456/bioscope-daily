@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.131';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.131';
-import { compileReaderQuery } from './reader-query.js?v=0.2.131';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.131';
-import { onlineCitation } from './online-search.js?v=0.2.131';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.131';
-import { phraseOffset } from './reading-hit.js?v=0.2.131';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.132';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.132';
+import { compileReaderQuery } from './reader-query.js?v=0.2.132';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.132';
+import { onlineCitation } from './online-search.js?v=0.2.132';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.132';
+import { phraseOffset } from './reading-hit.js?v=0.2.132';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
