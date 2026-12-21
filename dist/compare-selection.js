@@ -1,5 +1,5 @@
-import { isRetracted, cleanDoi } from './core.js?v=0.2.128';
-import { discoveryKeys } from './discovery.js?v=0.2.128';
+import { isRetracted, cleanDoi } from './core.js?v=0.2.129';
+import { discoveryKeys } from './discovery.js?v=0.2.129';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
 export function canCompare(paper) {
   if (!paper || typeof paper !== 'object' || ['id','title','abstract'].some(k => typeof paper[k] !== 'string' || !paper[k].trim()) || isRetracted(paper)) return false;

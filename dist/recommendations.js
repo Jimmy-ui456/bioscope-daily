@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.128';
-import { withSearchFeedback } from './search-interests.js?v=0.2.128';
+import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.129';
+import { withSearchFeedback } from './search-interests.js?v=0.2.129';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;

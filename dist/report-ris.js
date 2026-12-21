@@ -1,14 +1,14 @@
-import { cleanDoi, validPublicationDate } from './core.js?v=0.2.128';
+import { cleanDoi, validPublicationDate } from './core.js?v=0.2.129';
 
 const LINE_BREAK = '\r\n';
 
-function fieldText(value, limit) {
+export function fieldText(value, limit) {
   if (typeof value !== 'string') return '';
   const flat = value.replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/gu, ' ').trim();
   return flat.slice(0, limit).replace(/[\uD800-\uDBFF]$/, '').trimEnd();
 }
 
-function authorsOf(paper) {
+export function authorsOf(paper) {
   const text = fieldText(paper.authors, 32000);
   if (!text || text === '作者信息未提供') return [];
   const fromEuropePmc = paper.collection === 'Europe PMC';
@@ -21,13 +21,13 @@ function authorsOf(paper) {
   }).filter(Boolean);
 }
 
-function originalDoi(value) {
+export function originalDoi(value) {
   if (typeof value !== 'string' || value.length > 2048 || /[\p{Cc}\p{Cf}]/u.test(value)) return '';
   const doi = value.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
   return cleanDoi(doi) ? doi : '';
 }
 
-function originalUrl(value) {
+export function originalUrl(value) {
   if (typeof value !== 'string' || !/^https?:\/\//i.test(value) || value.length > 4096 || /[\s\p{Cc}\p{Cf}]/u.test(value)) return '';
   try {
     const url = new URL(value);
@@ -51,6 +51,10 @@ function paperRis(paper) {
     ['N1', preprint ? 'Preprint' : ''],
     ['N1', typeof paper.pmid === 'string' && /^\d{1,20}$/.test(paper.pmid) ? `PMID: ${paper.pmid}` : ''],
   ];
+  return risRecord(fields);
+}
+
+export function risRecord(fields) {
   return [...fields.filter(([, value]) => value).map(([tag, value]) => `${tag}  - ${value}`), 'ER  - ', ''].join(LINE_BREAK);
 }
 

@@ -233,6 +233,16 @@
 #catalog-advanced .catalog-metadata{grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) repeat(2,minmax(84px,.65fr));margin:8px 0}
 #catalog-advanced .button{margin-top:10px}.catalog-byline{margin:6px 0 14px}.catalog-byline p{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 @media(max-width:890px){#catalog-advanced .catalog-metadata{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#catalog-advanced .catalog-metadata label:nth-child(-n+2){grid-column:1/-1}}
+.catalog-download{margin:10px 0 18px;padding:8px 14px;border:1px solid #d8e4c9;background:#fafcf7;border-radius:9px;color:#36562a}
+.catalog-download summary{cursor:pointer;font-weight:600;font-size:13px;line-height:28px}
+.catalog-download summary span{color:#617456;font-weight:400;font-size:12px;margin-left:6px}
+.catalog-download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin:10px 0;font-size:13px}
+.catalog-download-actions label{display:flex;align-items:center;gap:8px;min-width:0}
+.catalog-download-actions select{border:1px solid #bdcfaf;border-radius:6px;min-height:36px;padding:5px 8px;color:#233d20;background:#fff;min-width:0}
+.catalog-download [hidden]{display:none}.catalog-export-authors{display:flex;gap:6px;align-items:center;font-size:12px;line-height:1.6;min-height:32px}
+.catalog-export-authors input{accent-color:#496c32}.catalog-download p,.catalog-download [role=status]{color:#577048;font-size:12px;line-height:1.7;margin:4px 0}
+.catalog-download [role=status]:not(:empty){color:#274c23;font-weight:600;margin-top:8px}
+@media(max-width:600px){.catalog-download-actions label{flex-basis:100%}.catalog-download-actions select{flex:1;min-height:42px;font-size:15px}.catalog-download summary{line-height:38px}}
 .catalog-incomplete{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:12px 14px;margin:4px 0 16px;background:#fff6dc;color:#725321;font-size:13px;line-height:1.7;border:1px solid #e9d4a8;border-radius:8px}
 #catalog-total[data-complete=false],#catalog-result[data-complete=false] strong{color:#73521b}
 .catalog-abstract:empty{display:none}.catalog-abstract .button{background:#f3f7eb;border-color:#cadaba;color:#36562a}

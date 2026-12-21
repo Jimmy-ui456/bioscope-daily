@@ -31,7 +31,7 @@ function clean(s) {
 function candidate(o, kind) {
   if (kind === 'europepmc') return [o.source, o.id, o.doi, o.title, clean(o.authorString)];
   if (kind === 'crossref') return ['', '', o.DOI, o.title?.[0],
-    (o.author || []).map(a => clean(a.name || [a.family, a.given].filter(Boolean).join(' '))).filter(Boolean).join('; ')];
+    (o.author || []).map(a => clean(a.name || [a.family, a.given].map(part => part?.trim()).filter(Boolean).join(', '))).filter(Boolean).join('; ')];
   if (kind === 'openalex') return ['', o.id?.split('/').pop(), o.doi, o.title,
     (o.authorships || []).map(a => clean(a.author?.display_name || a.raw_author_name)).filter(Boolean).join('; ')];
   if (kind === 'doaj') return ['', o.id, o.bibjson?.identifier?.find(x => x.type === 'doi')?.id, o.bibjson?.title,

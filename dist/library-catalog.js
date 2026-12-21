@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.128';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.128';
-import { compileReaderQuery } from './reader-query.js?v=0.2.128';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.128';
-import { onlineCitation } from './online-search.js?v=0.2.128';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.128';
-import { phraseOffset } from './reading-hit.js?v=0.2.128';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.129';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.129';
+import { compileReaderQuery } from './reader-query.js?v=0.2.129';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.129';
+import { onlineCitation } from './online-search.js?v=0.2.129';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.129';
+import { phraseOffset } from './reading-hit.js?v=0.2.129';
 
 export const CATALOG_SIZE = 50_000;
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
@@ -40,15 +40,22 @@ export function workKeys(p) {
   return keys;
 }
 
+// A few sources repeatedly encode inline emphasis. Strip only the known
+// formatting wrappers so the displayed, indexed and exported titles agree.
+function citationTitle(title) {
+  if (!title?.includes('&')) return title;
+  return title.replace(/&(?:amp;){0,10}lt;\/?(?:em|strong|i|b|sub|sup)&(?:amp;){0,10}gt;/giu, '').replace(/\s+/gu, ' ').trim();
+}
+
 export function titleKey(title) {
-  const key = normalize(title).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const key = normalize(citationTitle(title)).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   return key;
 }
 
 // Tuple format is data only. Never take a URL from a downloaded row.
 export function unpackRow(row, authors = '') {
   const [title, doi, pmid, pmcid, publishedAt, journal, kind, source, key] = row;
-  return { title, doi: doi || null, pmid: pmid || null, pmcid: pmcid || null, publishedAt,
+  return { title: citationTitle(title), doi: doi || null, pmid: pmid || null, pmcid: pmcid || null, publishedAt,
     year: publishedAt.slice(0, 4), journal, authors: typeof authors === 'string' ? authors : '', provider: CATALOG_PROVIDERS[kind], source: source || undefined,
     sourceId: key || pmid || pmcid, abstract: '' };
 }
@@ -167,7 +174,8 @@ function metadataMatch(isAuthor, value) {
   return p => {
     const raw = isAuthor ? p.authors : p.journal;
     if (!raw || ['作者信息未提供', '期刊信息未提供', '预印本平台'].includes(raw)) return false;
-    const text = foldName(raw);
+    const value = foldName(raw);
+    const text = isAuthor && p.provider === 'crossref' && !term.includes(',') ? value.replace(/,\s+/gu, ' ') : value;
     return alias ? journalKey.get(text) === alias : phraseOffset(text, term, true) >= 0;
   };
 }
