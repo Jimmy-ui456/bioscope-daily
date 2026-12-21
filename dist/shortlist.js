@@ -1,6 +1,6 @@
-import { holdFromRecommendations, validPublicationDate } from './core.js?v=0.2.139';
-import { discoveryKeys } from './discovery.js?v=0.2.139';
-import { mixSearchResults, rankRecommendations, recommendationId } from './recommendations.js?v=0.2.139';
+import { holdFromRecommendations, validPublicationDate } from './core.js?v=0.2.140';
+import { discoveryKeys } from './discovery.js?v=0.2.140';
+import { mixSearchResults, rankRecommendations, recommendationId } from './recommendations.js?v=0.2.140';
 
 export const SHORTLIST_LIMIT = 12;
 export const SHORTLIST_DAYS = 14;

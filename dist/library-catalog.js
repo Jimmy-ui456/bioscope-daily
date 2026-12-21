@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.139';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.139';
-import { compileReaderQuery } from './reader-query.js?v=0.2.139';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.139';
-import { onlineCitation } from './online-search.js?v=0.2.139';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.139';
-import { phraseOffset } from './reading-hit.js?v=0.2.139';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.140';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.140';
+import { compileReaderQuery } from './reader-query.js?v=0.2.140';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.140';
+import { onlineCitation } from './online-search.js?v=0.2.140';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.140';
+import { phraseOffset } from './reading-hit.js?v=0.2.140';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
