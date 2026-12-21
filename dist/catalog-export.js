@@ -1,8 +1,9 @@
-import { isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.135';
-import { catalogCitation } from './library-catalog.js?v=0.2.135';
-import { ONLINE_SOURCES } from './online-search.js?v=0.2.135';
-import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.135';
-import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.135';
+import { isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.136';
+import { catalogCitation } from './library-catalog.js?v=0.2.136';
+import { versionFor } from './catalog-versions.js?v=0.2.136';
+import { ONLINE_SOURCES } from './online-search.js?v=0.2.136';
+import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.136';
+import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.136';
 
 const sources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
 const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录' };
@@ -47,9 +48,10 @@ export function exportCitation({ paper, section, archivePosition }, bylines, ski
   const authors = raw === '作者信息未提供' ? '' : fieldText(raw, 32000);
   const journal = ['期刊信息未提供', '预印本平台'].includes(paper.journal) ? '' : fieldText(paper.journal, 1000);
   const pmid = typeof paper.pmid === 'string' && /^[1-9]\d{0,11}$/u.test(paper.pmid) ? paper.pmid : '';
+  const link = versionFor(paper);
   const version = Number.isSafeInteger(paper.version) && paper.version > 0 ? 'v' + paper.version : '';
   return { title, journal, authors, source, scope: sections[section], date: published(paper), kind: publicationKind(paper),
-    url, doi: originalDoi(paper.doi), recordId: recordId(paper), pmid, pmcid: paperPmcid(paper) || '', version, publishedDoi: originalDoi(paper.publishedDoi) };
+    url, doi: originalDoi(paper.doi), recordId: recordId(paper), pmid, pmcid: paperPmcid(paper) || '', version, publishedDoi: originalDoi(paper.publishedDoi || (link?.isPreprint ? link.other : '')) };
 }
 
 function citationRis(p) {

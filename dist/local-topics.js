@@ -1,6 +1,6 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.135';
-import { phraseOffset } from './reading-hit.js?v=0.2.135';
-import { bilingualExpansion } from './search-terms.js?v=0.2.135';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.136';
+import { phraseOffset } from './reading-hit.js?v=0.2.136';
+import { bilingualExpansion } from './search-terms.js?v=0.2.136';
 
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();

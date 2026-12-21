@@ -1,5 +1,5 @@
-import { readableSharedLibrary } from './shared-refresh.js?v=0.2.135';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.135';
+import { readableSharedLibrary } from './shared-refresh.js?v=0.2.136';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.136';
 
 function usable(data) {
   return Boolean(data?.papers?.length && snapshotTime(data.fetchedAt) && readableSharedLibrary(data)
