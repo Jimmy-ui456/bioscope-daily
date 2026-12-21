@@ -75,6 +75,8 @@ test('all fifty thousand compressed citations have validated source URLs and ind
     const title = titleKey(paper.title);
     if (!title || titles.has(title)) assert.fail('Repeated title ' + title);
     assert.doesNotMatch(paper.title, /^(?:issue (?:editorial masthead|publication information)|(?:outside |inside )?(?:front |back )?cover image|thank you|publisher correction|author correction)\b/i);
+    assert.doesNotMatch(paper.doi ?? '', /^10\.1371\/(?:image|issue)\./i);
+    assert.doesNotMatch(paper.title, /^plos\b.{0,100}\bissue image\b/i);
     if (paper.source === 'PMC') assert.equal(paper.sourceId, paper.pmcid);
     if (paper.source === 'MED') assert.equal(paper.sourceId, paper.pmid);
     titles.add(title);

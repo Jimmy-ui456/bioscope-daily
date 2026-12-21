@@ -1,0 +1,165 @@
+import { API_URL, cleanDoi, isRetracted, plainText } from './core.js?v=0.2.125';
+
+const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
+  AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
+const validId = (source, id) => Object.hasOwn(ids, source) && typeof id === 'string' && ids[source].test(id);
+const validDoi = doi => typeof doi === 'string' && doi.length <= 350 && /^10\.\d{4,9}\/[a-z0-9+._;()/\-:]+$/i.test(doi);
+const keyForTitle = text => String(text || '').normalize('NFC').replace(/\s+/gu, ' ').trim()
+  .replace(/ ?[‐‑‒–—-] ?/gu, '-').replace(/ +([.,:;!?])/gu, '$1').replace(/\.$/u, '').toLowerCase();
+
+// Only public identifiers from the selected archived citation belong in
+// an external request. No typed query, title, filters or reader state.
+export function abstractQuery(item) {
+  if (!item || isRetracted(item)) return null;
+  const doi = cleanDoi(item.doi);
+  if (item.doi && !validDoi(doi)) return null;
+  if (item.source) {
+    if (!validId(item.source, item.sourceId)) return null;
+    if (item.source === 'MED' && item.pmid && item.sourceId !== item.pmid) return null;
+    if (item.source === 'PMC' && item.pmcid && item.sourceId !== item.pmcid) return null;
+    return 'SRC:' + item.source + ' AND EXT_ID:' + item.sourceId;
+  }
+  if (item.pmid) return validId('MED', item.pmid) ? 'SRC:MED AND EXT_ID:' + item.pmid : null;
+  return validDoi(doi) ? 'DOI:"' + doi + '"' : null;
+}
+
+function matchesId(item, row) {
+  if (!validId(row?.source, row?.id)) return false;
+  if (item.source && (item.source !== row.source || item.sourceId !== row.id)) return false;
+  if (item.pmid && (row.source !== 'MED' || row.pmid !== item.pmid || row.id !== item.pmid)) return false;
+  if (item.pmcid && row.pmcid && row.pmcid !== item.pmcid) return false;
+  if (item.doi && cleanDoi(row.doi) !== cleanDoi(item.doi)) return false;
+  return true;
+}
+
+function flagged(row) {
+  const types = row.pubTypeList?.pubType ?? [];
+  return isRetracted(row) || [row.retracted, row.isRetracted, row.isRetraction].some(v => v === true || v === 'Y') ||
+    !Array.isArray(types) || types.some(type => isRetracted({ type }) || /(?:withdrawn|expression of concern|published erratum|corrigendum|correction|retraction)/i.test(type)) ||
+    /^(?:retracted|retraction|withdrawn|correction|corrigendum|erratum|expression of concern)\b/i.test(plainText(row.title));
+}
+
+export function verifyCatalogAbstract(item, data) {
+  const rows = data?.resultList?.result;
+  if (!abstractQuery(item) || data?.errCode || !Array.isArray(rows) || rows.length > 3 ||
+      String(data.hitCount) !== String(rows.length)) return { status: 'unverified' };
+  if (!rows.length) return { status: 'missing' };
+  const matching = rows.filter(row => matchesId(item, row));
+  if (matching.some(flagged)) return { status: 'warning' };
+  if (matching.length !== 1) return { status: 'unverified' };
+  const row = matching[0];
+  if (typeof row.title !== 'string' || !item.title?.trim() || keyForTitle(plainText(row.title)) !== keyForTitle(item.title)) {
+    return { status: 'unverified' };
+  }
+  if (row.abstractText == null || row.abstractText === '') return { status: 'missing' };
+  if (typeof row.abstractText !== 'string' || row.abstractText.length > 100000 ||
+      /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(row.abstractText)) return { status: 'unverified' };
+  const abstract = plainText(row.abstractText);
+  if (!abstract) return { status: 'missing' };
+  const authors = typeof row.authorString === 'string' ? plainText(row.authorString) : '';
+  return { status: 'ready', abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
+    source: row.source, id: row.id, url: 'https://europepmc.org/article/' + row.source + '/' + row.id };
+}
+
+const maxBytes = 2_000_000;
+async function boundedJson(response) {
+  if (!response.ok || !response.body || Number(response.headers.get('content-length')) > maxBytes) throw new Error('response');
+  const reader = response.body.getReader(), decoder = new TextDecoder('utf-8', { fatal: true });
+  let bytes = 0, text = '';
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > maxBytes) throw new Error('response size');
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } finally { await reader.cancel().catch(() => {}); }
+}
+
+export async function requestCatalogAbstract(item, { signal, fetchImpl = fetch } = {}) {
+  const query = abstractQuery(item);
+  if (!query) return { status: 'unverified' };
+  const url = API_URL + '?' + new URLSearchParams({ query, format: 'json', resultType: 'core', pageSize: '3' });
+  try {
+    const response = await fetchImpl(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+      redirect: 'error', cache: 'no-store' });
+    if (response.status === 429) return { status: 'limited' };
+    return verifyCatalogAbstract(item, await boundedJson(response));
+  } catch {
+    return { status: 'failed' };
+  }
+}
+
+const messages = {
+  missing: '来源未提供可核对的摘要，请查看原文。',
+  unverified: '编号、题名或来源记录无法唯一核对，未展示摘要。',
+  warning: '来源含撤稿、更正或其他警示，请先核对原文与公告。',
+  limited: '来源暂时限流，请稍后重试。',
+  failed: '未能读取在线摘要，可重试或打开原文。',
+  loading: '正在向 Europe PMC 请求这篇文献…',
+};
+const identity = item => JSON.stringify([item.id, item.doi, item.pmid, item.pmcid, item.source, item.sourceId, item.title]);
+
+// The cache never leaves this tab and stays separate from the local search
+// index, backups, user profiles, the online shelf and translation inputs.
+export function createAbstractReader({ esc, repaint, notify, fetchImpl, timeout = 16000 }) {
+  const open = new Set(), pending = new Map(), results = new Map();
+  function markup(item) {
+    if (!abstractQuery(item)) return '';
+    const key = identity(item), active = open.has(key), result = results.get(key);
+    const status = pending.has(key) ? 'loading' : result?.status;
+    const button = (action, text) => '<button type="button" class="button small" data-action="catalog-abstract" data-operation="' +
+      action + '" data-citation="' + esc(item.id) + '" aria-expanded="' + active + '">' + text + '</button>';
+    if (!active) return button('open', result?.status === 'ready' ? '展开在线摘要' : '在线摘要');
+    const close = button('close', status === 'loading' ? '取消读取' : '收起在线摘要');
+    if (status !== 'ready') return close + '<span class="preview-note" role="status">' + messages[status] + '</span>' +
+      (['failed', 'limited'].includes(status) ? button('retry', '重试') : '');
+    return close + '<div class="catalog-abstract-body"><p class="preview-note" role="status">原文摘要 · <a href="' +
+      esc(result.url) + '" target="_blank" rel="noopener noreferrer">Europe PMC · ' + esc(result.source + ' ' + result.id) +
+      ' ↗</a></p>' + (result.authors ? '<p class="paper-meta">' + esc(result.authors) + '</p>' : '') +
+      '<p class="original-abstract" dir="auto">' + esc(result.abstract) + '</p></div>';
+  }
+  async function activate(item, action) {
+    if (!abstractQuery(item)) return;
+    const key = identity(item);
+    if (action === 'close') {
+      open.delete(key);
+      pending.get(key)?.abort();
+      pending.delete(key);
+      repaint(item, true);
+      return;
+    }
+    if (pending.has(key)) return;
+    if (action === 'open' && results.has(key)) {
+      open.add(key);
+      repaint(item, true);
+      return;
+    }
+    if (pending.size >= 3) { notify('已有 3 篇在读取，请稍后再试。'); return; }
+    open.add(key);
+    const controller = new AbortController();
+    pending.set(key, controller);
+    repaint(item, true);
+    const timer = setTimeout(() => controller.abort(), timeout);
+    const result = await requestCatalogAbstract(item, { signal: controller.signal, fetchImpl });
+    clearTimeout(timer);
+    if (controller !== pending.get(key)) return;
+    pending.delete(key);
+    results.delete(key);
+    results.set(key, result);
+    while (results.size > 40) {
+      const stale = [...results.keys()].find(k => !open.has(k));
+      if (!stale) break;
+      results.delete(stale);
+    }
+    repaint(item);
+  }
+  function reset() {
+    for (const controller of pending.values()) controller.abort();
+    pending.clear();
+    open.clear();
+  }
+  return { markup, activate, reset };
+}

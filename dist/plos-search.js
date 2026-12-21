@@ -1,4 +1,4 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.124';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.125';
 
 export const PLOS_LIMIT = 20;
 const ENDPOINT = 'https://api.plos.org/search';
@@ -55,11 +55,18 @@ export function plosCitation(value) {
   };
 }
 
+// The PLOS API includes issue artwork among doc_type:full results.
+// Apply this to new search results and imports. Existing saved links survive.
+export function isPlosIssueImage(doi, title, type) {
+  return /^10\.1371\/(?:image|issue)\./i.test(cleanDoi(doi) || '') ||
+    /^plos\b.{0,100}\bissue image\b/i.test(title || '') || /^(?:issue image|cover image)$/i.test(type || '');
+}
+
 export function plosResults(json, doi) {
   const response = json?.response;
   if (!response || !Array.isArray(response.docs) || !Number.isSafeInteger(response.numFound) || response.numFound < 0) throw new Error('PLOS 返回了无法读取的结果。');
   const wanted = doi ? plosDoi(doi) : null;
   if (doi && !wanted) throw new Error('请输入有效的 PLOS DOI。');
-  const items = response.docs.slice(0, PLOS_LIMIT).map(plosCitation).filter(item => item && (!wanted || item.doi === wanted));
+  const items = response.docs.slice(0, PLOS_LIMIT).map(plosCitation).filter(item => item && !isPlosIssueImage(item.doi, item.title, item.articleType) && (!wanted || item.doi === wanted));
   return { hitCount: response.numFound, items: [...new Map(items.map(item => [item.id, item])).values()] };
 }

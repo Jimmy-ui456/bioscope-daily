@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { cleanDoi, canonicalPmcid, plainText, validPublicationDate } from '../dist/core.js';
+import { isPlosIssueImage } from '../dist/plos-search.js';
 import { CATALOG_SIZE, catalogCitation, titleKey, workKeys, unpackRow } from '../dist/library-catalog.js';
 
 const [primary, secondary, dest] = process.argv.slice(2);
@@ -46,7 +47,7 @@ function convert(o, provider) {
     doi = o.id; title = o.title; journal = o.journal; date = o.publication_date?.slice(0, 10);
   }
   title = clean(title);
-  if (frontMatter.test(title) || !titleKey(title)) return;
+  if (isPlosIssueImage(doi, title) || frontMatter.test(title) || !titleKey(title)) return;
   if (title.length < 18 || title.length > 1250 || /^(?:retracted|retraction|withdrawn|correction|corrigendum|erratum|editorial|contents|addendum|expression of concern)\b/i.test(title)) return;
   if (!date || !/^(?:20[012]\d)(?:-\d\d(?:-\d\d)?)?$/.test(date) || date > '2026-12-21') return;
   if (!validPublicationDate(date)) date = date.slice(0, 4);

@@ -36,6 +36,15 @@ test('PLOS 题录从受信 DOI 重建链接，清理文本并去重过滤', () =
   assert.throws(() => plosResults({ response: { numFound: '2', docs: [] } }), /无法读取/);
 });
 
+test('issue artwork is excluded from fresh results, but its saved identifier remains readable', () => {
+  const image = { ...row, id: '10.1371/image.pcbi.v22.i10', title: 'PLoS Computational Biology Issue Image | Vol. 22(10)' };
+  const other = { ...row, id: '10.1371/journal.pcbi.1234567', article_type: 'Cover Image' };
+  const response = { numFound: 3, docs: [image, other, row] };
+  assert.deepEqual(plosResults({ response }).items.map(p => p.doi), [row.id]);
+  assert.equal(plosResults({ response }, image.id).items.length, 0);
+  assert.equal(plosCitation(image).doi, image.id);
+});
+
 test('PLOS DOI input is normalized and saved records restore without trusting the stored URL', async () => {
   const result = await fetchOnlineCitations({ provider: 'plos', doi: 'https://doi.org/' + doi }, {
     fetchImpl: async (url, options) => {

@@ -1,9 +1,9 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.124';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.124';
-import { compileReaderQuery } from './reader-query.js?v=0.2.124';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.124';
-import { onlineCitation } from './online-search.js?v=0.2.124';
-import { bilingualExpansion } from './search-terms.js?v=0.2.124';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.125';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.125';
+import { compileReaderQuery } from './reader-query.js?v=0.2.125';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.125';
+import { onlineCitation } from './online-search.js?v=0.2.125';
+import { bilingualExpansion } from './search-terms.js?v=0.2.125';
 
 export const CATALOG_SIZE = 50_000;
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
