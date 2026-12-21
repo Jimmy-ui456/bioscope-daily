@@ -1,4 +1,5 @@
 import { beijingDay, dayBefore, plainText } from '../dist/core.js';
+import { rollCatalogHistory } from './catalog-history.mjs';
 import { matchesBioAI } from '../dist/bio-ai.js';
 import { DISCOVERY_SOURCES, discoveryCitation, discoveryKeys, discoveryView, discoveryAbstract } from '../dist/discovery.js';
 import { parseArxiv, parseBioRxiv, parseOpenAlex } from './discovery-parsers.mjs';
@@ -91,7 +92,7 @@ async function readPages(provider, urls, fetchImpl, wait) {
   return { meta, rows, observed, withdrawn };
 }
 
-export async function collectDiscoveries({ at = new Date(), known, previous, fetchImpl = fetch, wait = delay }) {
+export async function collectDiscoveries({ at = new Date(), known, previous, previousCrossref, fetchImpl = fetch, wait = delay }) {
   const from = dayBefore(29, at), through = beijingDay(at);
   const plan = discoveryRequests(at);
   const batches = await Promise.all(Object.keys(DISCOVERY_SOURCES).map(id => readPages(id, plan[id], fetchImpl, wait)));
@@ -138,5 +139,8 @@ export async function collectDiscoveries({ at = new Date(), known, previous, fet
   items.sort((a,b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title, 'en'));
   const snapshot = { version: 1, from, through, sources, items, abstracts };
   if (discoveryView(snapshot)?.items.length !== items.length) throw new Error('Invalid source snapshot');
+  if (previous || previousCrossref) {
+    snapshot.catalogHistory = rollCatalogHistory({ snapshot, previous, previousCrossref, seen });
+  }
   return snapshot;
 }

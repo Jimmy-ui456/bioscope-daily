@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.132';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.132';
-import { compileReaderQuery } from './reader-query.js?v=0.2.132';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.132';
-import { onlineCitation } from './online-search.js?v=0.2.132';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.132';
-import { phraseOffset } from './reading-hit.js?v=0.2.132';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.133';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.133';
+import { compileReaderQuery } from './reader-query.js?v=0.2.133';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.133';
+import { onlineCitation } from './online-search.js?v=0.2.133';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.133';
+import { phraseOffset } from './reading-hit.js?v=0.2.133';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -118,7 +118,7 @@ export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
   return rows;
 }
 
-export function catalogIndex({ current = [], earlier = [], extras = [], rows = [], translations = {}, bylines = [] }) {
+export function catalogIndex({ current = [], earlier = [], extras = [], supplements = [], rows = [], translations = {}, bylines = [] }) {
   const records = [], seen = new Set(), titles = new Set();
   const recent = current.concat(earlier);
   // PMCID alone cannot settle contradictory local journal records.
@@ -126,9 +126,11 @@ export function catalogIndex({ current = [], earlier = [], extras = [], rows = [
   const blocked = new Set(recent.filter(isRetracted).flatMap(workKeys));
   function add(paper, section, fields, archivePosition) {
     const keys = workKeys(paper);
+    const published = cleanDoi(paper.publishedDoi);
+    if (published) keys.push('d:' + published);
     const title = titleKey(paper.title);
     if (!keys.length || keys.some(k => blocked.has(k) || (seen.has(k) && (section === 'archive' || !k.startsWith('c:'))))) return;
-    if (section === 'archive' && title && titles.has(title)) return;
+    if ((section === 'archive' || section === 'extra') && title && titles.has(title)) return;
     for (const key of keys) seen.add(key);
     if (title) titles.add(title);
     const titleText = normalize(paper.title);
@@ -141,6 +143,9 @@ export function catalogIndex({ current = [], earlier = [], extras = [], rows = [
   for (const p of extras) if (!isRetracted(p)) add(p, 'extra');
   const recentCount = records.length;
   for (const [i, row] of rows.entries()) add(unpackRow(row, bylines[i]), 'archive', undefined, i);
+  // Keep the richer author and journal metadata when an older supplemental
+  // record also occurs in the archive. Do not count it as a new arrival.
+  for (const p of supplements) if (!isRetracted(p)) add(p, 'extra');
   records.sort((a, b) => b.date.localeCompare(a.date));
   return { records, recentCount };
 }

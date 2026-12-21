@@ -1,7 +1,7 @@
-import { isRetracted } from './core.js?v=0.2.132';
-import { phraseOffset } from './reading-hit.js?v=0.2.132';
-import { titleAbstractFields } from './reader.js?v=0.2.132';
-import { bilingualExpansion } from './search-terms.js?v=0.2.132';
+import { isRetracted } from './core.js?v=0.2.133';
+import { phraseOffset } from './reading-hit.js?v=0.2.133';
+import { titleAbstractFields } from './reader.js?v=0.2.133';
+import { bilingualExpansion } from './search-terms.js?v=0.2.133';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
