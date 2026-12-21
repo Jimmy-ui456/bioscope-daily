@@ -1,10 +1,12 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.141';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.141';
-import { compileReaderQuery } from './reader-query.js?v=0.2.141';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.141';
-import { onlineCitation } from './online-search.js?v=0.2.141';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.141';
-import { phraseOffset } from './reading-hit.js?v=0.2.141';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.142';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.142';
+import { compileReaderQuery } from './reader-query.js?v=0.2.142';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.142';
+import { onlineCitation } from './online-search.js?v=0.2.142';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.142';
+import { phraseOffset } from './reading-hit.js?v=0.2.142';
+import { localTopicPredicate } from './local-topics.js?v=0.2.142';
+import journalNames from './catalog-journals.js?v=0.2.142';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -214,6 +216,7 @@ const journalPairs = [
   ['Bioresour Technol', 'Bioresource Technology'],                 // 0960-8524
 ];
 const foldName = s => normalize(s).normalize('NFD').replace(/\p{M}+/gu, '').replace(/\.|(?<=l)·(?=l)/gu, '').trim();
+export { foldName as journalNameKey };
 const journalKey = new Map();
 for (const [short, full] of journalPairs) {
   journalKey.set(foldName(short), full);
@@ -238,10 +241,39 @@ function authorField(p, raw) {
   return previous.text;
 }
 
-function metadataMatch(isAuthor, value) {
+// Build the journal dictionary only if a reader actually filters by venue.
+// The original pairs also cover publisher spellings that differ from NLM.
+let journalAliases;
+function journalCode(term) {
+  if (!journalAliases) {
+    journalAliases = new Map(journalKey);
+    for (const [short, full, id] of journalNames) {
+      const a = foldName(short), b = foldName(full);
+      const code = journalKey.get(a) || journalKey.get(b) || id;
+      journalAliases.set(a, code);
+      journalAliases.set(b, code);
+    }
+  }
+  return journalAliases.get(term);
+}
+
+export function personalCatalogScope(records, { topic, journal, term }, titleOnly = false) {
+  if (!topic && !journal) return [];
+  const selected = topic || (term && { phrases: [term] });
+  const test = selected && localTopicPredicate(selected);
+  const venue = journal && metadataMatch(false, journal, true);
+  if (journal && !venue) return [];
+  return records.filter(({ paper, texts }) => {
+    if (venue && (paper.isPreprint || paper.source === 'PPR' || paper.publicationType === 'preprint' || !venue(paper))) return false;
+    return !test || test(texts, titleOnly, paper.title);
+  });
+}
+
+function metadataMatch(isAuthor, value, exact = false) {
   const term = foldName(value);
   if (!term || term.length > (isAuthor ? 100 : 160) || !/[\p{L}\p{N}]/u.test(term) || term.includes('"')) return null;
-  const alias = !isAuthor && journalKey.get(term);
+  const alias = !isAuthor && journalCode(term);
+  const strict = exact || journalKey.has(term);
   // Crossref lists family and given names with a comma. Removing it affects
   // a match only if the query crosses that space, not a single surname.
   const joinNames = term.includes(' ') && !term.includes(',');
@@ -254,7 +286,8 @@ function metadataMatch(isAuthor, value) {
       let result = venues.get(raw);
       if (result === undefined) {
         const title = foldName(raw);
-        result = alias ? journalKey.get(title) === alias : phraseOffset(title, term, true) >= 0;
+        result = title === term || Boolean(alias && journalCode(title) === alias)
+          || (!strict && phraseOffset(title, term, true) >= 0);
         if (venues.size < 4096) venues.set(raw, result);
       }
       return result;

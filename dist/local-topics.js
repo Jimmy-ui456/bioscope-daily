@@ -1,6 +1,9 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.141';
-import { phraseOffset } from './reading-hit.js?v=0.2.141';
-import { bilingualExpansion } from './search-terms.js?v=0.2.141';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.142';
+import { phraseOffset } from './reading-hit.js?v=0.2.142';
+import { bilingualExpansion } from './search-terms.js?v=0.2.142';
+import { coliAlias } from './reader.js?v=0.2.142';
+
+const coliNames = ['大肠杆菌', '大肠埃希菌', '大肠埃希氏菌', 'Escherichia coli', 'E. coli', 'E.coli', 'E coli', 'Ecoli'];
 
 export const LOCAL_TOPIC_LIMIT = 20;
 const normal = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim();
@@ -44,7 +47,8 @@ export function localTopicTerms(topic) {
   for (const phrase of topic.phrases) include(phrase);
   if (topic.bilingual === true) {
     for (const phrase of topic.phrases) {
-      for (const term of bilingualExpansion(phrase)?.terms ?? []) include(term);
+      const equivalents = coliAlias.test(normal(phrase)) ? coliNames : bilingualExpansion(phrase)?.terms;
+      for (const term of equivalents || []) include(term);
     }
   }
   return [...terms.values()];
@@ -52,7 +56,8 @@ export function localTopicTerms(topic) {
 
 export function localTopicHighlights(topic) {
   const terms = localTopicTerms(topic);
-  return topic.wholeWords === true ? terms.map(text => ({ text, wholeWords: true })) : terms;
+  return terms.map(text => topic.wholeWords === true || (topic.bilingual === true && coliAlias.test(normal(text)))
+    ? { text, wholeWords: true } : text);
 }
 
 // Build editable drafts only. Commas in a single phrase must stay literal.
@@ -88,8 +93,23 @@ export function localTopicPreview(papers, phrases, catalog = {}, options = null)
   return { direct, total, extraTerms, partial: topic.wholeWords ? alternative : selected, whole: topic.wholeWords ? selected : alternative };
 }
 
+// The caller supplies separate normalized title and abstract fields, so
+// phrases, punctuation and English word boundaries retain the topic's rules.
+export function localTopicPredicate(topic) {
+  const terms = localTopicHighlights(topic).map(entry => typeof entry === 'string'
+    ? { text: normal(entry), wholeWords: false }
+    : { text: normal(entry.text), wholeWords: true });
+  return (fields, titleOnly = false, originalTitle = '') => {
+    // The catalog folds dash variants in historical titles for free-text
+    // search. Saved topic phrases preserve them as entered.
+    if (/[‐‑‒–—]/u.test(originalTitle)) fields = [normal(originalTitle), ...fields.slice(1)];
+    return terms.some(term => fields.some((text, i) =>
+      (!titleOnly || i % 2 === 0) && text && phraseOffset(text, term.text, term.wholeWords) >= 0));
+  };
+}
+
 export function localTopicMatches(papers, topics, catalog = {}) {
-  const compiled = topics.map(topic => ({ name: topic.name, whole: topic.wholeWords === true, phrases: localTopicTerms(topic).map(normal) }));
+  const compiled = topics.map(topic => ({ name: topic.name, test: localTopicPredicate(topic) }));
   const matches = new Map();
   if (!compiled.length) return matches;
   for (const paper of papers) {
@@ -97,9 +117,7 @@ export function localTopicMatches(papers, topics, catalog = {}) {
     const translated = translationOf(attachEnrichment(paper, catalog));
     const titleZh = normal(translated?.titleZh || ''), abstractZh = normal(translated?.abstractZh || '');
     const fields = [title, abstract, titleZh, abstractZh];
-    const names = compiled.filter(topic => topic.phrases.some(phrase =>
-      fields.some(text => phraseOffset(text, phrase, topic.whole) >= 0)
-    )).map(topic => topic.name);
+    const names = compiled.filter(topic => topic.test(fields)).map(topic => topic.name);
     if (names.length) matches.set(paper.id, names);
   }
   return matches;
