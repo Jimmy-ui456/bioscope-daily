@@ -1,6 +1,6 @@
-import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.133';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.133';
-import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.133';
+import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.134';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.134';
+import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.134';
 
 export const TOPICS = [
   { id: 'synthetic', name: '合成生物学', en: 'Synthetic biology', query: 'TITLE_ABS:"synthetic biology"', words: ['synthetic biology', 'synthetic circuit', 'synthetic gene', 'genome engineering'], color: 'green' },
@@ -9,7 +9,7 @@ export const TOPICS = [
   BIO_AI_TOPIC,
 ];
 export const API_URL = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-export const APP_VERSION = '0.2.133';
+export const APP_VERSION = '0.2.134';
 
 export function plainText(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -30,9 +30,15 @@ export function paperCollectionLabel(paper) {
 }
 export function verifiedAbstractPmid(paper) {
   const source = paper.abstractSource;
-  if (source?.provider !== 'Europe PMC' || paper.collection !== 'PubMed' || paper.source !== 'MED'
+  const pubmed = paper.collection === 'PubMed' && paper.source === 'MED' && paper.sourceId === paper.pmid;
+  const pmc = paper.collection === 'Europe PMC' && paper.source === 'PMC' && source?.pmcid
+    && paper.license === 'cc by' && !paper.isPreprint && !isRetracted(paper)
+    && source.pmcid === canonicalPmcid(paper.pmcid) && source.pmcid === paper.sourceId
+    && source.license === 'cc by' && validPublicationDate(source.publishedAt)
+    && typeof source.authors === 'string' && !!source.authors.trim() && source.authors.length <= 6000;
+  if (source?.provider !== 'Europe PMC' || !(pubmed || pmc)
     || typeof paper.pmid !== 'string' || !/^[1-9]\d{0,19}$/.test(paper.pmid)
-    || paper.pmid !== paper.sourceId || paper.pmid !== source.pmid
+    || paper.pmid !== source.pmid
     || !source.doi || source.doi !== cleanDoi(paper.doi) || !paper.abstract
     || source.sourceFingerprint !== sourceFingerprint(paper)) return null;
   return paper.pmid;
@@ -88,11 +94,18 @@ export function mergePapers(existing, incoming) {
   return mergePapersWithIdMap(existing, incoming).papers;
 }
 function combineRecords(previous, incoming) {
-  return { ...previous, ...incoming, id: previous.id,
+  const merged = { ...previous, ...incoming, id: previous.id,
     doi: incoming.doi || previous.doi, pmid: incoming.pmid || previous.pmid,
     abstract: incoming.abstract || previous.abstract,
     discoveredAt: previous.discoveredAt < incoming.discoveredAt ? previous.discoveredAt : incoming.discoveredAt,
     topics: [...new Set([...previous.topics, ...incoming.topics])] };
+  // A refresh may change the source, title, rights or publication status.
+  // Never transfer a recovered abstract when that binding no longer holds.
+  if (previous.abstractSource?.pmcid && !incoming.abstractSource && !verifiedAbstractPmid(merged)) {
+    if (!incoming.abstract) merged.abstract = '';
+    delete merged.abstractSource;
+  }
+  return merged;
 }
 
 // Only the currently retained IDs are lookup keys. Historical IDs are needed

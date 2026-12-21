@@ -1,6 +1,6 @@
-import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.133';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.133';
-import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.133';
+import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.134';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.134';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.134';
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;
@@ -42,13 +42,21 @@ export function pendingSharedPaper(request, index, snapshotStatus) {
 const exactFields = ['title', 'abstract', 'authors', 'journal', 'publishedAt', 'source', 'sourceId', 'collection',
   'url', 'version', 'type', 'status', 'isPreprint', 'isRetraction'];
 
-function comparableTitle(value) {
+export function comparableTitle(value) {
   if (typeof value !== 'string') return '';
   return value.normalize('NFC').trim().replace(/\s+/gu, ' ').replace(/ ?[‐‑‒–—-] ?/gu, '-').replace(/ ?\.$/u, '');
 }
 function samePaperShape(a, b) {
   return a?.id === b?.id && exactFields.every(field => a[field] === b[field])
     && a.pmcid === b.pmcid && a.doi === b.doi && a.pmid === b.pmid;
+}
+// This exact pair is the PMC and MED spelling for ISSN 2198-3844.
+// Never strip a parenthetical subtitle from an arbitrary journal name.
+export function samePmcJournal(pmc, med) {
+  if (!pmc.journal) return false;
+  if (pmc.journal === med.journal) return true;
+  return pmc.journal === 'Advanced Science' && med.journal === 'Advanced science (Weinheim, Baden-Wurttemberg, Germany)'
+    && !!pmc.authors && pmc.authors === med.authors && !!pmc.publishedAt && pmc.publishedAt === med.publishedAt;
 }
 export function pmcCompanion(paper, index) {
   if (!paper || !index?.pmcGroups) return null;
@@ -62,7 +70,7 @@ export function pmcCompanion(paper, index) {
   if (!pmc || !med || pmc.id === med.id || pmc.sourceId !== pmcid || pmc.abstract.trim() || !med.abstract.trim()
     || typeof med.pmid !== 'string' || !/^[1-9]\d{0,19}$/.test(med.pmid) || med.pmid !== med.sourceId
     || !cleanDoi(med.doi) || (pmc.doi && cleanDoi(pmc.doi) !== cleanDoi(med.doi)) || (pmc.pmid && pmc.pmid !== med.pmid)
-    || !pmc.journal || pmc.journal !== med.journal || pmc.version !== med.version || !pmc.type || pmc.type !== med.type) return null;
+    || !samePmcJournal(pmc, med) || pmc.version !== med.version || !pmc.type || pmc.type !== med.type) return null;
   const title = comparableTitle(pmc.title);
   if (!title || title !== comparableTitle(med.title)) return null;
   // A cache merge creates new objects. Never choose a side by object identity.

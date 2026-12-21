@@ -13,6 +13,7 @@ import { createDailyRss } from './feeds.mjs';
 import { publicCollectionSource } from '../dist/collection-source.js';
 import { collectCrossrefSupplement } from './crossref-supplement.mjs';
 import { crossrefSupplementView } from '../dist/crossref-supplement.js';
+import { recoverPmcCitations } from './pmc-recovery.mjs';
 import { recoverPubmedAbstracts } from './abstract-recovery.mjs';
 
 export const PROJECT = fileURLToPath(new URL('../', import.meta.url));
@@ -99,6 +100,12 @@ export async function runPipeline({ root = PROJECT, collect = collectTopic, coll
       if (recovery.failed) log('备用题录摘要核对暂不可用，保留现有内容。');
       else if (recovery.requested) log(`核对 PubMed 备用题录 ${recovery.requested} 条，补回原文摘要 ${recovery.recovered} 条。`);
       papers = recovery.papers;
+      if (sourceEnv.GITHUB_EVENT_NAME === 'schedule') {
+        const pmc = await recoverPmcCitations(papers);
+        if (pmc.failed) log('PMC 编号核对暂不可用，保留原记录。');
+        else if (pmc.requested) log(`核对 PMC 题录 ${pmc.requested} 条，补回摘要 ${pmc.recovered} 条，同文关联 ${pmc.paired} 对。`);
+        papers = pmc.papers;
+      }
     }
     papers = papers.map(p => attachEnrichment(p, catalog));
     const publisherRecords = (await readJson(path.join(root, 'config/download-metrics.json'), { records: [] })).records;

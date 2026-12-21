@@ -2227,11 +2227,11 @@
     {
       "id": "epmc:PMC:PMC13874840",
       "title": "Identification of gut microbiota-associated molecular signatures in sepsis-associated acute respiratory distress syndrome through integrative transcriptomics and machine learning",
-      "abstract": "",
+      "abstract": "Sepsis-associated Acute Respiratory Distress Syndrome (ARDS) is characterized by profound immune and metabolic disturbances, yet the molecular connections between microbial metabolites and host responses remain poorly defined. This study sought to identify microbiota-associated host signatures associated with sepsis-associated ARDS and to examine their reproducibility across independent datasets and through RT-qPCR verification. Day-0 whole-blood expression profiles from GSE32707 were analyzed as the discovery dataset, whereas GSE66890 served as an external validation cohort. Differential expression analysis was integrated with predicted human targets of gut microbiota-related metabolites, followed by functional enrichment, protein-protein interaction analysis, and complementary feature selection using LASSO, Boruta, and SVM-RFE. Candidate microbiota-metabolite-target relationships were subsequently reconstructed, and the L-leucine-SLC7A5 interaction was evaluated by molecular docking, alongside in silico pharmacological profiling of selected metabolites. The expression patterns of the prioritized genes were further verified by RT-qPCR in an independent cohort comprising 15 patients with sepsis-associated ARDS and 15 patients with sepsis without ARDS. The integrative analysis identified 102 exploratory differentially expressed genes, of which 11 overlapped with predicted metabolite-associated host targets. PABPC1, PRF1, and SLC7A5 were consistently retained by all three feature-selection methods and showed concordant expression patterns in the independent transcriptomic cohort. RT-qPCR verification confirmed consistent expression trends, with lower PABPC1 and PRF1 expression and higher SLC7A5 expression in sepsis-associated ARDS. Network reconstruction connected the three genes with 12 microbial taxa and 11 metabolites, particularly short-chain fatty acids, tryptophan-related compounds, and amino acid-associated metabolites. Molecular docking supported a structurally plausible interaction between L-leucine and SLC7A5, whereas the remaining predicted metabolite-target associations were not considered evidence of direct molecular binding. These findings identify PABPC1, PRF1, and SLC7A5 as reproducible microbiota-associated host molecular signatures in sepsis-associated ARDS, supported by independent transcriptomic analysis and RT-qPCR verification, and highlight their potential involvement in immunometabolic dysregulation.",
       "authors": "Wu W, Luo N, Lin X, Zeng R, Li J, Lai F.",
       "journal": "Frontiers in microbiology",
-      "doi": null,
-      "pmid": null,
+      "doi": "10.3389/fmicb.2026.2013619",
+      "pmid": "43201634",
       "pmcid": "PMC13874840",
       "source": "PMC",
       "sourceId": "PMC13874840",
@@ -2245,19 +2245,29 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": "cc by",
       "version": null,
-      "collection": "Europe PMC"
+      "collection": "Europe PMC",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43201634",
+        "pmcid": "PMC13874840",
+        "doi": "10.3389/fmicb.2026.2013619",
+        "authors": "Wu W, Luo N, Lin X, Zeng R, Li J, Lai F.",
+        "publishedAt": "2026-12-02",
+        "license": "cc by",
+        "sourceFingerprint": "cf351b4d-2644"
+      }
     },
     {
       "id": "epmc:PMC:PMC13874293",
       "title": "Integrated single-cell and machine-learning analyses identify a metastasis-associated stemness program and a candidate BHLHE40–SNAI1 regulatory connection in pancreatic ductal adenocarcinoma",
-      "abstract": "",
+      "abstract": "Background Stem-like tumor-cell states are associated with metastatic progression in pancreatic ductal adenocarcinoma (PDAC), but their heterogeneity, prognostic relevance, and transcriptional regulation in liver metastases remain incompletely defined. Methods Single-cell RNA sequencing data from 18 primary PDAC and nine liver metastasis samples were analysed using copy-number inference, stemness scoring and pathway analysis. A machine learning-derived stemness signature (MLSS) was developed in The Cancer Genome Atlas pancreatic adenocarcinoma cohort and evaluated retrospectively in four Gene Expression Omnibus datasets. BHLHE40 function was investigated using cell-based assays and an experimental hepatic colonization model. SNAI1 regulation and functional mediation were examined using RNA sequencing, chromatin immunoprecipitation-PCR, promoter-reporter assays with binding-site mutations, and reciprocal loss-of-function and rescue experiments. Results Malignant epithelial cluster 2 constituted a larger fraction of pooled tumour cells in liver metastases than in primary tumours (20.3% versus 15.0%) and exhibited higher stemness- and epithelial-mesenchymal transition-associated scores. High MLSS was associated with poorer survival and differences in immune-related expression and metabolic programs. BHLHE40 positively regulated stemness-associated marker expression and promoted invasion and migration without detectably affecting proliferation. BHLHE40 knockdown reduced hepatic metastatic burden in vivo . Mechanistically, BHLHE40 activated SNAI1 transcription through two promoter regulatory elements. SNAI1 depletion abolished BHLHE40-induced increases in invasion and migration, whereas SNAI1 re-expression restored these phenotypes in BHLHE40-depleted cells. Conclusion This study links a liver-metastasis-associated stemness transcriptional state to an exploratory prognostic signature and supports a BHLHE40-SNAI1 transcriptional axis that promotes PDAC cell invasion and migration.",
       "authors": "Zhang J, Shi T, Li C, Du Y, Mao F.",
       "journal": "Frontiers in cell and developmental biology",
-      "doi": null,
-      "pmid": null,
+      "doi": "10.3389/fcell.2026.1995688",
+      "pmid": "43201374",
       "pmcid": "PMC13874293",
       "source": "PMC",
       "sourceId": "PMC13874293",
@@ -2271,19 +2281,29 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": "cc by",
       "version": null,
-      "collection": "Europe PMC"
+      "collection": "Europe PMC",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43201374",
+        "pmcid": "PMC13874293",
+        "doi": "10.3389/fcell.2026.1995688",
+        "authors": "Zhang J, Shi T, Li C, Du Y, Mao F.",
+        "publishedAt": "2026-12-02",
+        "license": "cc by",
+        "sourceFingerprint": "e5e69487-2200"
+      }
     },
     {
       "id": "epmc:PMC:PMC13873736",
       "title": "Integrative single-cell, spatial and machine-learning analyses of CANX, GRN and immune heterogeneity in hepatocellular carcinoma",
-      "abstract": "",
+      "abstract": "Background The heterogeneous immune microenvironment of hepatocellular carcinoma (HCC) complicates the identification of reliable prognostic biomarkers. This study aimed to characterize the cellular distribution and prognostic relevance of CANX and GRN through integrated transcriptomic analyses. Methods Single-cell RNA sequencing (GSE149614), bulk transcriptomic and clinical data (TCGA-LIHC), and spatial transcriptomics (GSE238264) were integrated to characterize immune-cell heterogeneity, identify prognostic candidates, and investigate their spatial distribution. The expression of CANX, GRN, and SPP1 was further examined by quantitative real-time PCR (qRT-PCR) in THLE-2, Huh7, and Hep3B cells. Results Analysis of 71,915 single cells identified distinct tumor-associated macrophage populations, including SPP1 + and TREM2 + subsets, and revealed GRN-associated transcriptional changes along an inferred myeloid trajectory. Integration of single-cell and bulk transcriptomic data identified 358 overlapping candidate genes. A five-gene prognostic signature comprising AKR1C3, CANX, CTTN, FUS, and GRN significantly stratified overall survival (log-rank P = 0.0003), with time-dependent areas under the curve of 0.697, 0.613, and 0.612 at 1, 3, and 5 years, respectively. In a joint five-gene Cox model, CANX (HR = 1.32, P = 0.034) and GRN (HR = 1.28, P = 0.041) remained associated with overall survival. Single-cell and spatial analyses revealed distinct cellular expression patterns and regional heterogeneity of CANX, GRN, and immune-related signatures. qRT-PCR confirmed elevated CANX and GRN mRNA expression in both HCC cell lines, whereas SPP1 was significantly upregulated in Huh7 but not Hep3B cells. Conclusions Integrated transcriptomic analyses highlight CANX and GRN as potential prognostic biomarkers associated with distinct cellular contexts in HCC. Although the five-gene signature demonstrated significant survival stratification, its modest long-term discrimination and lack of external validation limit immediate clinical applicability.",
       "authors": "Zhang Y, Yao W.",
       "journal": "Frontiers in medicine",
-      "doi": null,
-      "pmid": null,
+      "doi": "10.3389/fmed.2026.2035693",
+      "pmid": "43201021",
       "pmcid": "PMC13873736",
       "source": "PMC",
       "sourceId": "PMC13873736",
@@ -2297,10 +2317,20 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": "cc by",
       "version": null,
-      "collection": "Europe PMC"
+      "collection": "Europe PMC",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43201021",
+        "pmcid": "PMC13873736",
+        "doi": "10.3389/fmed.2026.2035693",
+        "authors": "Zhang Y, Yao W.",
+        "publishedAt": "2026-12-02",
+        "license": "cc by",
+        "sourceFingerprint": "9faec91c-2193"
+      }
     },
     {
       "id": "doi:10.64898/2026.12.15.774442",
@@ -2331,11 +2361,11 @@
     {
       "id": "epmc:PMC:PMC13873731",
       "title": "Key metabolites identification and molecular targets prediction of pediatric chalazion based on untargeted metabolomics and machine learning",
-      "abstract": "",
+      "abstract": "Purpose The metabolic characteristics and candidate molecular targets of pediatric chalazion remain incompletely understood. This study aimed to characterize associated metabolic alterations and identify candidate metabolites and molecular targets. Methods Untargeted liquid chromatography-mass spectrometry (LC-MS) was performed on chalazion contents (n = 28), affected-eyelid meibum (n = 22), and contralateral-eyelid meibum (n = 11) from 28 children with chalazion, as well as meibum from 21 controls. Following quality control-based normalization and preprocessing, 1,628 metabolic features were retained. Differential screening, least absolute shrinkage and selection operator (LASSO) regression, and random forest analysis were used to prioritize metabolites. Pathway enrichment, network analysis, molecular docking, and preliminary Western blot validation were subsequently performed. Sensitivity analyses evaluated the effects of age and sex adjustment. Results 21 candidate metabolites were prioritized. Exploratory pathway analysis suggested associations between elevated candidate metabolites and purine metabolism and glycine, serine, and threonine metabolism; however, no pathway remained significant after false discovery rate correction. Network analysis identified candidate targets, including PIK3CA, PTGER4, MTOR, TNF, HMGCR, TYMS, EPHX2, and ACE. Age- and sex-adjusted estimates were highly consistent with unadjusted results, with Spearman correlations of 0.9918-0.9988 and directional concordance rates of 96.87%-98.83%. Western blot analysis showed higher mean PIK3CA and TNFα expression in chalazion contents than in cyst-wall samples, although the paired comparison was not statistically significant. Conclusion Pediatric chalazion-associated samples exhibited candidate metabolic alterations involving lipid- and amino acid-related processes. Because chalazion contents differ from meibum in sample matrix, comparisons involving chalazion contents may reflect both compositional differences and disease-associated changes. These exploratory findings require validation in larger cohorts using comparable sample types and targeted metabolomic and functional approaches.",
       "authors": "Yuan J, Weng S, Tang B, Li Y, Liu B, Chen W, Yu Y, Zhao Z, Chen J, Shen Q, Liang Y, Wu L, Guo M, Xiang D, Zhu J.",
       "journal": "Frontiers in molecular biosciences",
-      "doi": null,
-      "pmid": null,
+      "doi": "10.3389/fmolb.2026.1981524",
+      "pmid": "43201014",
       "pmcid": "PMC13873731",
       "source": "PMC",
       "sourceId": "PMC13873731",
@@ -2349,10 +2379,20 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": "cc by",
       "version": null,
-      "collection": "Europe PMC"
+      "collection": "Europe PMC",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43201014",
+        "pmcid": "PMC13873731",
+        "doi": "10.3389/fmolb.2026.1981524",
+        "authors": "Yuan J, Weng S, Tang B, Li Y, Liu B, Chen W, Yu Y, Zhao Z, Chen J, Shen Q, Liang Y, Wu L, Guo M, Xiang D, Zhu J.",
+        "publishedAt": "2026-12-02",
+        "license": "cc by",
+        "sourceFingerprint": "a295d04f-2334"
+      }
     },
     {
       "id": "doi:10.1016/j.jgar.2026.12.009",
@@ -4883,11 +4923,11 @@
     {
       "id": "epmc:PMC:PMC13864535",
       "title": "Foundation-model-guided single-cell mapping reveals inflammatory remodeling in MASLD progression",
-      "abstract": "",
+      "abstract": "Introduction Metabolic dysfunction-associated steatotic liver disease (MASLD) progression involves coordinated transcriptional remodeling across hepatic and immune cell populations. However, the molecular regulators that drive transitions between healthy, MASLD, and metabolic dysfunction-associated steatohepatitis (MASH) states remain poorly defined. Methods We integrated eight human liver single-cell and single-nucleus RNA-sequencing datasets comprising 509,539 cells from 87 donors into liver-cell- and immune-cell-enriched panels. Using Geneformer, we performed cell-type-resolved in silico perturbation (ISP) across six directed transitions among healthy, MASLD, and MASH reference states. Simulated gene-token deletion and overexpression prioritized candidate regulators whose perturbation shifted cell embeddings toward the centroid of the target state. Selected transitions were evaluated in independent datasets. We also assessed sensitivity to expression, dataset, donor, and effect-size thresholds. Results Perturbation responses differed by transition direction, perturbation mode, and cell type. Recurrent candidate regulators included ACTB, UBA52, PTMA, FTH1, EEF1A1, and EIF1, representing genes associated with cytoskeletal, translational, proteostatic, mitochondrial, iron-handling, and inflammatory stress pathways. Sensitivity analyses identified the conditions under which perturbation signals were most robust, while also revealing variability across donors, datasets, and effect-size thresholds. Independent validation analyze supported 13 candidates, including PTMA, ACTB, and EEF1A1 from liver-panel analyses. In the immune panel, no Healthy-to-MASLD results were validated, and only ACTB and RPS29 were validated in MASLD-to-Healthy experiments. Discussion Foundation-model-based in silico perturbation identified cell-type- and transition-specific regulators of MASLD progression and provides a scalable framework for prioritizing mechanisms for further investigation. However, variable support across sensitivity analyses highlights the need for independent validation before causal interpretation.",
       "authors": "Ray A, Muhundan M, Barua E, Bordoloi P, Ghosh S, Bhat M.",
       "journal": "Frontiers in immunology",
-      "doi": null,
-      "pmid": null,
+      "doi": "10.3389/fimmu.2026.1951568",
+      "pmid": "43189314",
       "pmcid": "PMC13864535",
       "source": "PMC",
       "sourceId": "PMC13864535",
@@ -4901,10 +4941,20 @@
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
-      "readingScope": "仅题录",
+      "readingScope": "仅摘要",
       "license": "cc by",
       "version": null,
-      "collection": "Europe PMC"
+      "collection": "Europe PMC",
+      "abstractSource": {
+        "provider": "Europe PMC",
+        "pmid": "43189314",
+        "pmcid": "PMC13864535",
+        "doi": "10.3389/fimmu.2026.1951568",
+        "authors": "Ray A, Muhundan M, Barua E, Bordoloi P, Ghosh S, Bhat M.",
+        "publishedAt": "2026-11-30",
+        "license": "cc by",
+        "sourceFingerprint": "e197df81-2225"
+      }
     },
     {
       "id": "doi:10.21203/rs.3.rs-12089599/v1",

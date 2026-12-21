@@ -18,6 +18,10 @@ function publishedCopy(paper, lastSeenAt) {
   if (verifiedAbstractPmid(paper)) {
     const { provider, pmid, doi, sourceFingerprint } = paper.abstractSource;
     copy.abstractSource = { provider, pmid, doi, sourceFingerprint };
+    if (paper.source === 'PMC') {
+      const { pmcid, authors, license, publishedAt } = paper.abstractSource;
+      Object.assign(copy.abstractSource, { pmcid, authors, license, publishedAt });
+    }
   }
   return copy;
 }
