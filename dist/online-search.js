@@ -1,8 +1,8 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.122';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.123';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.122';
-import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.122';
-import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.122';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.123';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.123';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.123';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
@@ -58,6 +58,14 @@ export function onlineCitation(value) {
   if (Object.hasOwn(DISCOVERY_SOURCES, provider)) return discoveryCitation(value);
   if (provider === 'plos') return plosCitation(value);
   if (provider === 'openaire') return openaireCitation(value);
+  if (provider === 'doaj') {
+    const sourceId = value.sourceId, doi = doiValue(value.doi);
+    const title = text(value.title, 1600), year = String(value.year || '');
+    if (typeof sourceId !== 'string' || !/^[a-f0-9]{32}$/.test(sourceId) || !doi ||
+        !title || !/^\d{4}$/.test(year) || doi.split('/').some(p => !p || p === '.' || p === '..')) return null;
+    return { provider, sourceId, doi, title, year, id: 'doaj:' + sourceId, journal: text(value.journal, 500),
+      url: 'https://doaj.org/article/' + sourceId };
+  }
   if (provider === 'pubmed') {
     const pmid = String(value?.pmid ?? value?.id ?? '');
     if (!/^\d{1,12}$/.test(pmid)) return null;

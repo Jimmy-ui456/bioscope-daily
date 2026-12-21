@@ -2,7 +2,7 @@
   "topics": ["synthetic", "metabolic", "microbial", "bioai"],
   "days": 30,
   "maxPages": 2,
-  "pageSize": 25,
+  "pageSize": 50,
   "maxPapers": 500,
   "crossrefSupplement": true,
   "maxAnalysesPerRun": 10,

@@ -213,3 +213,17 @@
 .journal-actions [aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
 @media(max-width:580px){#journal-shelf .button{min-height:40px}.reader-source-actions .button{padding-inline:10px}}
 @media(max-width:580px){.web-release span{flex-basis:100%}.web-release .button{min-height:40px}}
+.topbar .global-search[hidden]{display:none}
+.catalog-entry,.catalog-head,.catalog-options,.catalog-scopes,.catalog-pager{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.catalog-entry{width:100%;border:1px solid #d8e4c9;border-radius:9px;background:#f2f6eb;text-align:left;font-size:12px;line-height:1.7;margin:0 0 24px;padding:13px 18px;color:#405e2d}
+.catalog-entry strong{font-size:14px}.catalog-entry svg{margin-left:auto}.catalog-entry:hover{background:#e9f1df}
+.catalog{max-width:1020px}.catalog-head{justify-content:space-between;color:#58714b;font-size:12px;line-height:1.65;margin-bottom:13px;scroll-margin-top:92px}.catalog-head strong{font-size:16px;color:#304c25}
+#catalog-form{background:#f2f6eb;border:1px solid #d8e4c9;border-radius:12px;padding:21px 23px;margin:16px 0 20px;color:#3d5b31}
+.catalog-fields{display:grid;align-items:end;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:14px}
+.catalog-fields label,.catalog-options label{min-width:0;font-size:12px;line-height:1.8}
+.catalog-fields input{display:block;width:100%;background:#fff;font:inherit;font-size:14px;padding:9px 11px;margin-top:4px;border:1px solid #bdcfaf;border-radius:6px;color:#233d20}
+.catalog-fields .button,.catalog-fields input{min-height:44px}.catalog-options{margin:13px 0 12px}.catalog-options input{vertical-align:middle;accent-color:#496c32}
+.catalog #catalog-form p{font-size:11px;line-height:1.8;margin:6px 0 0;color:#577048}
+.catalog-scopes{gap:8px;margin:0 0 20px}.catalog-scopes [aria-pressed=true]{background:#3f6030;border-color:#3f6030;color:white}.catalog-pager{justify-content:center;font-size:12px;padding:22px 0}
+#catalog-cards .paper-card{overflow-wrap:anywhere}#catalog-cards .paper-card h3 a{color:inherit;text-decoration:none}#catalog-cards .paper-card h3 a:hover{text-decoration:underline}
+@media(max-width:890px){.catalog-fields{grid-template-columns:1fr}.catalog .button{min-height:40px}.catalog-fields input{font-size:16px}#catalog-form{padding:16px}.catalog-entry{display:grid;grid-template-columns:1fr auto;gap:4px}.catalog-entry span{grid-area:2/1/3/2}.catalog-entry svg{grid-column:2;grid-row:1/3}.catalog-options{gap:9px}.catalog-head{gap:5px}}

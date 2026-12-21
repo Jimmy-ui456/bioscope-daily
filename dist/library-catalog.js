@@ -1,0 +1,157 @@
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.123';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.123';
+import { compileReaderQuery } from './reader-query.js?v=0.2.123';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.123';
+import { onlineCitation } from './online-search.js?v=0.2.123';
+import { bilingualExpansion } from './search-terms.js?v=0.2.123';
+
+export const CATALOG_SIZE = 50_000;
+export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
+const normalize = value => String(value || '').normalize('NFKC').replace(/[‐‑‒–—]/gu, '-').replace(/\s+/gu, ' ').trim().toLowerCase();
+
+// Keep the original IDs, links and saved references intact. Collapse only a
+// proven PMC/MED pair when both are visible in the same set of results.
+export function readablePapers(papers) {
+  const pmcGroups = new Map();
+  for (const p of papers) {
+    const id = paperPmcid(p);
+    if (!id) continue;
+    if (!pmcGroups.has(id)) pmcGroups.set(id, []);
+    pmcGroups.get(id).push(p);
+  }
+  const hidden = new Set();
+  for (const pair of pmcGroups.values()) {
+    if (pair.length !== 2) continue;
+    const shell = pair.find(p => p.source === 'PMC' && typeof p.abstract === 'string' && !p.abstract.trim());
+    if (shell && pair.every(p => typeof p.abstract === 'string') && pmcCompanion(shell, { pmcGroups })) hidden.add(shell);
+  }
+  return hidden.size ? papers.filter(p => !hidden.has(p)) : papers;
+}
+
+export function workKeys(p) {
+  const doi = cleanDoi(p.doi), pmc = paperPmcid(p);
+  const keys = [];
+  if (doi) keys.push('d:' + doi);
+  if (p.pmid) keys.push('p:' + p.pmid);
+  if (pmc) keys.push('c:' + pmc);
+  if (p.source && p.sourceId) keys.push('s:' + p.source + ':' + p.sourceId);
+  if (p.id) keys.push('i:' + p.id);
+  return keys;
+}
+
+export function titleKey(title) {
+  const key = normalize(title).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return key.length >= 35 ? key : '';
+}
+
+// Tuple format is data only. Never take a URL from a downloaded row.
+export function unpackRow(row) {
+  const [title, doi, pmid, pmcid, publishedAt, journal, kind, source, key] = row;
+  return { title, doi: doi || null, pmid: pmid || null, pmcid: pmcid || null, publishedAt,
+    year: publishedAt.slice(0, 4), journal, provider: CATALOG_PROVIDERS[kind], source: source || undefined,
+    sourceId: key || pmid || pmcid, abstract: '' };
+}
+
+export function catalogCitation(p) {
+  const item = onlineCitation(p);
+  if (!item) return null;
+  return { ...item, pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal };
+}
+
+export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
+  if (typeof payload !== 'string' || payload.length > 8_000_000) throw new Error('题录包大小异常');
+  const binary = atob(payload);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const rows = JSON.parse(await new Response(stream).text());
+  if (!Array.isArray(rows) || rows.length !== expected || rows.some(row =>
+    !Array.isArray(row) || row.length !== 9 || !CATALOG_PROVIDERS[row[6]] ||
+    row.some((v, i) => i === 6 ? !Number.isInteger(v) : typeof v !== 'string') || !row[0])) {
+    throw new Error('题录包不完整');
+  }
+  return rows;
+}
+
+export function catalogIndex({ current = [], earlier = [], extras = [], rows = [], translations = {} }) {
+  const records = [], seen = new Set(), titles = new Set();
+  const recent = current.concat(earlier);
+  // PMCID alone cannot settle contradictory local journal records.
+  // Keep these pairs visible unless pmcCompanion has verified the match.
+  const blocked = new Set(recent.filter(isRetracted).flatMap(workKeys));
+  function add(paper, section, fields) {
+    const keys = workKeys(paper);
+    const title = titleKey(paper.title);
+    if (!keys.length || keys.some(k => blocked.has(k) || (seen.has(k) && (section === 'archive' || !k.startsWith('c:'))))) return;
+    if (section === 'archive' && title && titles.has(title)) return;
+    for (const key of keys) seen.add(key);
+    if (title) titles.add(title);
+    const titleText = normalize(paper.title);
+    const texts = fields || [titleText, normalize(paper.abstract), '', ''];
+    records.push({ paper, section, titleText, texts, date: paper.publishedAt || paper.year || '' });
+  }
+  const live = new Set(current);
+  const local = readablePapers(recent).slice().sort((a, b) => Number(Boolean(b.abstract)) - Number(Boolean(a.abstract)));
+  for (const p of local) add(p, live.has(p) ? 'current' : 'earlier', titleAbstractFields(p, translations));
+  for (const p of extras) if (!isRetracted(p)) add(p, 'extra');
+  const recentCount = records.length;
+  for (const row of rows) add(unpackRow(row), 'archive');
+  records.sort((a, b) => b.date.localeCompare(a.date));
+  return { records, recentCount };
+}
+
+
+
+const phrases = new Map([
+  ['番茄红素', 'lycopene'], ['核黄素', 'riboflavin'], ['维生素b2', 'riboflavin'], ['泛酸', 'pantothenic acid'],
+  ['乳酸', 'lactic acid'], ['琥珀酸', 'succinic acid'], ['透明质酸', 'hyaluronic acid'], ['类胡萝卜素', 'carotenoid'],
+  ['叶黄素', 'lutein'], ['虾青素', 'astaxanthin'], ['香兰素', 'vanillin'], ['谷胱甘肽', 'glutathione'],
+]);
+function compileField(raw) {
+  const input = String(raw || '').trim();
+  if (!input) return { test: () => true };
+  if (input.length > 512) return { error: '每栏最多 512 个字符。' };
+  return compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : part.replace(/\s+[+＋]\s+|(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ')).join(''), (word, quoted) => {
+    const term = normalize(word.replace(/^TIAB\s*[:：]\s*|^题名摘要\s*[:：]\s*/iu, '').replace(/^"(.+)"$/, '$1'));
+    const doi = cleanDoi(term);
+    if (doi) return p => p.doi === doi;
+    const pmc = /^(?:pmcid\s*:\s*)?pmc(\d+)$/i.exec(term);
+    if (pmc) return p => paperPmcid(p) === 'PMC' + pmc[1];
+    const pmid = /^(?:pmid\s*:\s*)?(\d{5,12})$/i.exec(term);
+    if (pmid) return p => p.pmid === pmid[1];
+    if (!term) return () => false;
+    const terms = [term];
+    if (!quoted) {
+      if (phrases.has(term)) terms.push(phrases.get(term));
+      for (const t of bilingualExpansion(term)?.terms || []) terms.push(normalize(t));
+    }
+    const aliases = !quoted && coliAlias.test(term);
+    return (_, fields, hits) => {
+      for (const field of fields) {
+        if (!field) continue;
+        const found = aliases ? field.match(coliName)?.[0] : terms.find(t => t && field.includes(t));
+        if (found) { if (hits) hits.push(found); return true; }
+      }
+      return false;
+    };
+  });
+}
+
+export function catalogSearch(records, { query = '', within = '', section = '', titleOnly = false, abstracts = false } = {}) {
+  const a = compileField(query), b = compileField(within);
+  const papers = [], counts = {};
+  if (a.error || b.error) return { papers, counts, error: a.error || b.error };
+  const evidence = new Map();
+  for (const row of records) {
+    const { paper, texts } = row;
+    if (abstracts && !paper.abstract?.trim()) continue;
+    const fields = titleOnly ? [texts[0], texts[2]] : texts;
+    const hits = evidence.size < 24 ? [] : undefined;
+    if (!a.test(paper, fields, hits) || !b.test(paper, fields, hits)) continue;
+    counts[row.section] = (counts[row.section] || 0) + 1;
+    if (section && row.section !== section) continue;
+    papers.push(row);
+    if (hits?.length) evidence.set(paper, hits);
+  }
+  return { papers, counts, evidence };
+}

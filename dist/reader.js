@@ -1,7 +1,7 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.122';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.122';
-import { compileReaderQuery } from './reader-query.js?v=0.2.122';
-import { bilingualExpansion } from './search-terms.js?v=0.2.122';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.123';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.123';
+import { compileReaderQuery } from './reader-query.js?v=0.2.123';
+import { bilingualExpansion } from './search-terms.js?v=0.2.123';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -62,6 +62,9 @@ function searchIdentifier(query) {
   return doi ? { kind: 'doi', value: doi } : null;
 }
 const searchRows = new WeakMap();
+export const coliAlias = /^(?:大肠杆菌|大肠埃希(?:氏)?菌|escherichia coli|e\.?\s*coli)$/iu;
+export const coliName = /(?:大肠杆菌|大肠埃希(?:氏)?菌|\b(?:escherichia\s+coli|e\.?\s*coli)\b)/iu;
+
 function searchableText(value) {
   return (typeof value === 'string' || typeof value === 'number' ? String(value) : '')
     .normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -141,6 +144,13 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
     if (identifier) return matchIdentifier(identifier);
     needsText = true;
     const term = searchableText(value);
+    if (!quoted && coliAlias.test(term)) return (_, row, hits) => {
+      for (const field of row.titleAbstract) {
+        const match = field.match(coliName);
+        if (match) { if (hits) hits.push(match[0]); return true; }
+      }
+      return false;
+    };
     return (_, row, hits) => {
       const ok = row.text.includes(term);
       if (ok && hits) hits.push(term);

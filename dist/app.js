@@ -1,41 +1,42 @@
-import { createTopicSearch } from './topic-results.js?v=0.2.122';
-import { retainPublicLibrary } from './public-fallback.js?v=0.2.122';
-import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.122';
-import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.122';
-import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.122';
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.122';
-import { collectionHealth } from './health.js?v=0.2.122';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.122';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.122';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.122';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.122';
-import { evidenceContext } from './evidence.js?v=0.2.122';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.122';
-import { searchPreferences, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.122';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.122';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.122';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.122';
-import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.122';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.122';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.122';
-import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.122';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.122';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, firstPageImpact, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.122';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.122';
-import { createComparison } from './comparison.js?v=0.2.122';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.122';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.122';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.122';
-import { reportRis } from './report-ris.js?v=0.2.122';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.122';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.122';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.122';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.122';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.122';
-import { withBioAITopic } from './bio-ai.js?v=0.2.122';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.122';
+import { createTopicSearch } from './topic-results.js?v=0.2.123';
+import { retainPublicLibrary } from './public-fallback.js?v=0.2.123';
+import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.123';
+import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.123';
+import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.123';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.123';
+import { collectionHealth } from './health.js?v=0.2.123';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.123';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.123';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.123';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.123';
+import { evidenceContext } from './evidence.js?v=0.2.123';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.123';
+import { searchPreferences, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.123';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.123';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.123';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.123';
+import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.123';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.123';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.123';
+import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.123';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.123';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationPage, firstPageImpact, recommendationId, exactRecommendationRetraction, changeRecommendationVote, rankRecommendations } from './recommendations.js?v=0.2.123';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.123';
+import { createComparison } from './comparison.js?v=0.2.123';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.123';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.123';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.123';
+import { reportRis } from './report-ris.js?v=0.2.123';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.123';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.123';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.123';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.123';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.123';
+import { withBioAITopic } from './bio-ai.js?v=0.2.123';
+import { catalogCitation, catalogIndex, catalogSearch, decodeCatalog, readablePapers } from './library-catalog.js?v=0.2.123';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.123';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.122';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.123';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -96,7 +97,7 @@ function allReports() { return [...publicReports, ...state.reports]; }
 let translations = {};
 let earlierPapers = null, earlierStatus = 'idle', earlierIndex = null;
 let earlierRequest = 0;
-const citationSources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES };
+const citationSources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
 let earlierReturn = null, discoveryReturn = null;
 let scopePreviewOpen = false;
 let readerTitleFirst = false;
@@ -243,6 +244,7 @@ function interpretationBlock(p, reading, { report = false } = {}) {
 }
 
 const views = {
+  library: { name: '文献总库', en: 'LITERATURE SEARCH', subtitle: '合并检索近期、往期、补充来源和历史文献。' },
   recommendations: { name: '为你推荐', en: 'FOR YOU', subtitle: '根据近期检索、关注主题和阅读反馈排序。' },
   online: { name: '在线检索', en: 'ONLINE SEARCH', subtitle: '选择 Europe PMC、PubMed、PLOS、OpenAIRE、Crossref 或 DataCite 检索题录。' },
   overview: { name: '研究雷达', en: 'YOUR RESEARCH, IN FOCUS', subtitle: '从海量文献里，发现与你的研究有关的新线索。' },
@@ -284,7 +286,7 @@ function personalTopicsNav() {
 }
 function sidebar() {
   const savedCount = bookmarkCount();
-  return `<div class="mobile-shade" data-action="close-menu" aria-hidden="true"></div><aside id="primary-navigation" class="sidebar" aria-label="主要导航"><button class="icon-button sidebar-close" data-action="close-menu" aria-label="关闭导航">${icon('close', 20)}</button><a href="./#overview" class="brand" data-view="overview" aria-label="生研观察首页"><img src="./icon.svg" alt=""><div><div class="brand-name">生研观察</div><div class="brand-sub">BIOSCOPE DAILY</div></div></a><div class="sidebar-label">DISCOVER / 发现</div><nav>${navItem('overview', '研究雷达', 'grid')}${navItem('recommendations', '为你推荐', 'layers')}${navItem('online', '在线检索', 'search')}${navItem('hot', '文献下载量', 'download')}${navItem('daily', '每日简报', 'file', allReports().length || undefined)}${navItem('bookmarks', '我的收藏', 'bookmark', savedCount, bookmarkNavLabel(savedCount))}</nav><div class="sidebar-label">RESEARCH / 研究方向</div><div class="sidebar-topics">${TOPICS.map(t => `<button class="topic-nav" data-topic="${t.id}" aria-current="${state.view === 'overview' && state.topic === t.id}"><span class="dot ${t.color}"></span>${t.name}</button>`).join('')}</div>${personalTopicsNav()}<div class="sidebar-label">WORKSPACE / 工作台</div><nav>${navItem('topics', '研究主题', 'layers')}${navItem('sources', '信源管理', 'globe')}${navItem('settings', '监控设置', 'settings')}</nav><div class="sidebar-bottom"><div class="local-note"><strong>${icon('leaf', 13)} 为好奇心留一点时间</strong><p>记录证据，保留疑问。<br>让每天的阅读，都更接近研究本身。</p></div><div class="user-row"><span class="user-avatar">研</span><div>个人科研工作台</div><span>V${APP_VERSION}</span></div></div></aside>`;
+  return `<div class="mobile-shade" data-action="close-menu" aria-hidden="true"></div><aside id="primary-navigation" class="sidebar" aria-label="主要导航"><button class="icon-button sidebar-close" data-action="close-menu" aria-label="关闭导航">${icon('close', 20)}</button><a href="./#overview" class="brand" data-view="overview" aria-label="生研观察首页"><img src="./icon.svg" alt=""><div><div class="brand-name">生研观察</div><div class="brand-sub">BIOSCOPE DAILY</div></div></a><div class="sidebar-label">DISCOVER / 发现</div><nav>${navItem('overview', '研究雷达', 'grid')}${navItem('library', '文献总库', 'book')}${navItem('recommendations', '为你推荐', 'layers')}${navItem('online', '在线检索', 'search')}${navItem('hot', '文献下载量', 'download')}${navItem('daily', '每日简报', 'file', allReports().length || undefined)}${navItem('bookmarks', '我的收藏', 'bookmark', savedCount, bookmarkNavLabel(savedCount))}</nav><div class="sidebar-label">RESEARCH / 研究方向</div><div class="sidebar-topics">${TOPICS.map(t => `<button class="topic-nav" data-topic="${t.id}" aria-current="${state.view === 'overview' && state.topic === t.id}"><span class="dot ${t.color}"></span>${t.name}</button>`).join('')}</div>${personalTopicsNav()}<div class="sidebar-label">WORKSPACE / 工作台</div><nav>${navItem('topics', '研究主题', 'layers')}${navItem('sources', '信源管理', 'globe')}${navItem('settings', '监控设置', 'settings')}</nav><div class="sidebar-bottom"><div class="local-note"><strong>${icon('leaf', 13)} 为好奇心留一点时间</strong><p>记录证据，保留疑问。<br>让每天的阅读，都更接近研究本身。</p></div><div class="user-row"><span class="user-avatar">研</span><div>个人科研工作台</div><span>V${APP_VERSION}</span></div></div></aside>`;
 }
 function masthead() {
   const v = personalTopicMode === 'results' ? { name: '我的主题', en: 'MY TOPICS', subtitle: '按你保存的关键词查找文献。' }
@@ -298,7 +300,7 @@ function hero() { return `<section class="hero"><div class="hero-text"><div clas
 function metrics() {
   const papers = activePapers();
   const values = [
-    { label: '当前文献库', n: papers.length, unit: '篇', caption: state.containsImported ? '含个人导入，来源请核对' : state.origin === 'sample' ? '已验证的真实文献样本' : '已采集 · 按文献标识去重', icon: 'book' },
+    { label: '近期收录', n: papers.length, unit: '条', caption: state.containsImported ? '含个人导入，来源请核对' : state.origin === 'sample' ? '已验证的真实文献样本' : '近期记录 · 总库另计', icon: 'book' },
     { label: '人工精选', n: papers.filter(p => boundPaperIds('selected').has(p.id)).length, unit: '篇', caption: '由你判断研究的阅读价值', icon: 'check' },
     { label: '追踪主题', n: state.settings.topics.length, unit: '个', caption: '围绕你的研究兴趣', icon: 'layers' },
     { label: '可读摘要', n: papers.filter(p => p.abstract).length, unit: '篇', caption: '保留原文 · 方便追溯', icon: 'file' }
@@ -374,6 +376,7 @@ function readerResults(view = state.view) {
   if (state.filter === 'research') papers = papers.filter(p => p.type === '期刊论文');
   const results = readingSearchResults(papers, state.search, translations, { suggestBilingual: true, locate: true,
     titleFirst: readerTitleFirst && view === state.view });
+  if (view === 'overview' || view === 'earlier') results.papers = readablePapers(results.papers);
   const suggestion = results.papers.length || results.error || results.compound ? null : suggestAndSearch(papers, state.search, translations);
   return { base, ...results, suggestion };
 }
@@ -395,7 +398,7 @@ function hasReaderConditions() { return activeReaderLabels().length || state.top
 function scopePreview(results) {
   if (state.view !== 'overview' || !state.search.trim() || results.error) return '';
   const toggle = `<button class="reader-expand" id="scope-preview-toggle" data-action="scope-preview" aria-expanded="${scopePreviewOpen}" aria-controls="scope-counts">${scopePreviewOpen ? '收起跨库结果' : '查看三库命中数'}</button>`;
-  return `${toggle}<div id="scope-counts" aria-live="polite" aria-atomic="true">${scopePreviewOpen ? scopeCounts(results) : ''}</div>`;
+  return `${toggle}<button class="reader-expand" data-action="catalog-from-reader">用同一检索词查文献总库 · 含 5 万条历史题录</button><div id="scope-counts" aria-live="polite" aria-atomic="true">${scopePreviewOpen ? scopeCounts(results) : ''}</div>`;
 }
 function discoveryDateNote() {
   const current = snapshotTime(libraryMeta?.fetchedAt);
@@ -669,7 +672,7 @@ function topicPanel(papers = activePapers()) {
 function aside() { const n = activePapers().filter(p => boundPaperIds('selected').has(p.id)).length; return `<aside class="aside" aria-label="研究概览">${topicPanel()}<section class="side-panel daily-panel"><div class="edition">THE DAILY EDITION / 每日一读</div><h2 class="panel-title">将发现，<br>整理成今天的简报。</h2><p class="panel-copy">${n ? `已有 ${n} 篇人工精选。` : '挑选值得读的论文，'}<br>保留原文摘要与出处，随时导出。</p><button class="button small" data-action="generate-report">生成简报 ${icon('arrow', 12)}</button></section><section class="side-panel"><div class="panel-kicker">CONNECTED TO THE SOURCE</div><h2 class="panel-title">信源状态</h2><div class="source-line"><span><i class="status-dot"></i>Europe PMC</span><small>已接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>bioRxiv 直接接口</span><small>待接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>原平台下载量</span><small>按来源可用性</small></div><div class="panel-foot">更新文献后会显示采集结果。<br>已部署云端任务后，关闭网页仍可采集。</div></section></aside>`; }
 function overview() {
   const results = readerResults();
-  return `${hero()}${metrics()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+  return `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>检索 50,000 条历史题录、近期与往期文献</span>${icon('arrow', 16)}</button><div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
 function earlierNotice() {
   const resolve = paperReferenceLookup('bookmarks');
   const missing = state.bookmarks.filter(ref => !resolve(ref)).length;
@@ -707,6 +710,116 @@ async function loadEarlierPapers(paint = true, refresh = false) {
   flushReadingRender();
   if (focus && !pendingReadingRender) $('.earlier-notice, #earlier-status')?.focus({ preventScroll: true });
 }
+const catalogDefaults = { query: '', within: '', section: '', titleOnly: false, abstracts: false };
+let catalogFilters = { ...catalogDefaults }, catalogPageNumber = 1, catalogVisible = [];
+let catalogState = 'idle', catalogRows = null, catalogCache = null, catalogAttempt = 0;
+let catalogPendingInterest = false;
+const catalogPageSize = 20;
+async function loadCatalog() {
+  if (catalogState === 'loading') return;
+  catalogState = 'loading';
+  const attempt = ++catalogAttempt;
+  const retry = attempt > 1 ? '&retry=' + attempt : '';
+  if (attempt > 1 && state.view === 'library') render();
+  try {
+    const [rows] = await Promise.all([
+      catalogRows || import('./catalog-pack.js?v=' + APP_VERSION + retry).then(m => decodeCatalog(m.default)),
+      earlierPapers || loadEarlierPapers(false),
+      discovery || loadDiscoveries(),
+    ]);
+    catalogRows = rows;
+    catalogState = 'ready';
+  } catch {
+    catalogState = 'failed';
+  }
+  if (state.view === 'library') render();
+}
+function catalogResult() {
+  paperReferenceLookup('bookmarks');
+  const deps = [state.papers, earlierIndex, discovery, catalogRows, translations];
+  if (!catalogCache || deps.some((value, i) => value !== catalogCache.deps[i])) {
+    catalogCache = { deps, ...catalogIndex({ current: state.papers, earlier: earlierIndex?.papers || [],
+      extras: discovery?.items || [], rows: catalogRows || [], translations }) };
+  }
+  if (catalogCache.filters !== catalogFilters) {
+    catalogCache.filters = catalogFilters;
+    catalogCache.results = catalogSearch(catalogCache.records, catalogFilters);
+  }
+  const { results } = catalogCache;
+  if (catalogPendingInterest && catalogState !== 'loading') {
+    catalogPendingInterest = false;
+    if (results.evidence?.size && interests.read().weight) {
+      rememberMatches({ papers: [...results.evidence.keys()], matchedTerms: p => results.evidence.get(p) }, translations);
+    }
+  }
+  return results;
+}
+function catalogPage() {
+  if (catalogState === 'idle') queueMicrotask(loadCatalog);
+  const loading = ['idle', 'loading'].includes(catalogState);
+  if (loading) return '<div class="reading-status" role="status">正在载入文献总库，首次打开需下载约 4 MB 公开题录。可先返回研究雷达。</div>';
+  const { papers, counts, error, evidence } = catalogResult();
+  const total = catalogCache.records.length;
+  const { query, within, titleOnly, abstracts, section } = catalogFilters;
+  const scopes = [['', '全部'], ['current', '近期'], ['earlier', '往期'], ['extra', '补充来源'], ['archive', '历史题录']];
+  const missing = [!catalogRows && '历史题录', !earlierPapers && '往期', !discovery && '补充来源'].filter(Boolean);
+  const last = Math.max(1, Math.ceil(papers.length / catalogPageSize));
+  catalogPageNumber = Math.min(last, Math.max(1, catalogPageNumber));
+  const start = (catalogPageNumber - 1) * catalogPageSize;
+  const hits = papers.slice(start, start + catalogPageSize);
+  const terms = p => evidence?.get(p) || [];
+  catalogVisible = [];
+  const cards = hits.map(({ paper, section }) => {
+    if (section === 'current' || section === 'earlier') return paperCard(paper, null, terms(paper));
+    const item = section === 'extra' ? paper : catalogCitation(paper);
+    if (!item) return '';
+    catalogVisible.push(item);
+    return onlineCitationCards([item], () => terms(paper));
+  }).join('');
+  const nAbstracts = papers.filter(row => row.paper.abstract?.trim()).length;
+  const banner = missing.length ? `<div class="earlier-notice" role="alert">${missing.join('、')}未载入，下方只统计可用记录。<button class="button small" data-action="catalog-retry">重试加载</button></div>` : '';
+  const pager = last > 1 ? `<nav class="catalog-pager" aria-label="总库检索结果翻页">
+    <button class="button small" data-action="catalog-prev" ${catalogPageNumber === 1 ? 'disabled' : ''}>上一页</button>
+    <span>第 ${catalogPageNumber} / ${last} 页</span>
+    <button class="button small" data-action="catalog-next" ${catalogPageNumber === last ? 'disabled' : ''}>下一页</button></nav>` : '';
+  return `<section class="catalog">
+    ${banner}
+    <form id="catalog-form">
+      <div class="catalog-head"><strong id="catalog-total" data-total="${total}">${total.toLocaleString('en-US')} 篇可查</strong><span>按发表日期排列 · 跨库去重</span></div>
+      <div class="catalog-fields">
+        <label>产品名、关键词或文献编号<input type="search" id="catalog-query" name="query" value="${esc(query)}" placeholder="例如 番茄红素、DOI、PMID、PMCID" maxlength="512"></label>
+        <label>同时包含<input type="search" id="catalog-within" name="within" value="${esc(within)}" placeholder="例如 大肠杆菌" maxlength="512"></label>
+        <button class="button dark" type="submit">检索总库</button>
+      </div>
+      <div class="catalog-options">
+        <label><input type="checkbox" name="titleOnly" ${titleOnly ? 'checked' : ''}> 仅查题名</label>
+        <label><input type="checkbox" name="abstracts" ${abstracts ? 'checked' : ''}> 仅看站内有摘要</label>
+        <button class="button small" type="button" data-action="catalog-ecoli">限定大肠杆菌</button>
+        <button class="reader-reset" type="button" data-action="catalog-clear">清空条件</button>
+      </div>
+      <p>两栏条件须同时命中。支持大写 AND、OR、NOT 和英文双引号。大肠杆菌同时检索 E. coli 和 Escherichia coli。</p>
+      ${catalogRows ? `<p>${catalogRows.length.toLocaleString('en-US')} 条历史题录来自 Europe PMC、Crossref、OpenAlex、PLOS 和 DOAJ，更新至 2026-12-21。历史题录可查题名和编号，点击题名到来源阅读。近期与往期也可查已有摘要。</p>` : ''}
+    </form>
+    ${error ? `<p class="error-notice" role="alert">${esc(error)}</p>` : `<div class="catalog-scopes" role="group" aria-label="筛选检索范围">
+      ${scopes.map(([key, name]) => `<button type="button" class="button small" data-action="catalog-scope" data-section="${key}" aria-pressed="${section === key}">${name} ${key ? counts[key] || 0 : Object.values(counts).reduce((a,b) => a + b, 0)}</button>`).join('')}
+    </div>
+    <div class="catalog-head" id="catalog-result" tabindex="-1" role="status" data-count="${papers.length}"><strong>命中 ${papers.length.toLocaleString('en-US')} 篇</strong><span>站内有摘要 ${nAbstracts.toLocaleString('en-US')} 篇${papers.length ? ' · 显示 ' + (start + 1) + '–' + (start + hits.length) : ''}</span></div>
+    <div id="catalog-cards">${cards || empty('当前条件没有命中', '可以去掉限定词、换用英文关键词，或核对检索范围。', '<button class="button small" data-view="online">在线检索</button>')}</div>${pager}`}
+  </section>`;
+}
+function runCatalog(fields, remember = false) {
+  catalogFilters = { ...catalogDefaults, ...fields };
+  catalogPendingInterest = remember && Boolean(catalogFilters.query || catalogFilters.within);
+  catalogPageNumber = 1;
+  if (state.view !== 'library') { navigate('library'); return; }
+  render();
+}
+function submitCatalog(form, coli = false) {
+  const fields = new FormData(form);
+  runCatalog({ query: fields.get('query').trim(), within: coli ? '大肠杆菌' : fields.get('within').trim(),
+    titleOnly: fields.has('titleOnly'), abstracts: fields.has('abstracts') }, true);
+}
+
 function earlierPage() {
   const back = '<button class="button small" data-action="back-to-current">返回当前库</button>';
   if (!earlierIndex) {
@@ -985,7 +1098,7 @@ function toggleOnlineCitation(id) {
   const savedIndex = onlineCitations.findIndex(item => item.id === id);
   const saved = savedIndex >= 0;
   const fromDiscovery = inPersonalScope('discovery') || state.view === 'sources' || (state.view === 'recommendations' && quickReading);
-  const list = fromDiscovery ? discovery?.items : online.items;
+  const list = state.view === 'library' ? catalogVisible : fromDiscovery ? discovery?.items : online.items;
   const selected = list?.find(item => item.id === id);
   const citation = fromDiscovery ? onlineCitation(selected) : selected;
   if (!saved && !citation) return;
@@ -1209,7 +1322,7 @@ function recommendationsPage() {
   const builtIn = new Set(activePapers(pool).map(paper => paper.id));
   const matches = localTopicMatches(pool, enabledTopics, translations);
   const denied = catchup && new Set(recommendationVotes.filter(v => v.choice < 0).map(v => v.id));
-  const eligible = pool.filter(p => (builtIn.has(p.id) || matches.has(p.id)) && (!denied || !denied.has(recommendationId(p))));
+  const eligible = readablePapers(pool.filter(p => (builtIn.has(p.id) || matches.has(p.id)) && (!denied || !denied.has(recommendationId(p)))));
   const now = Date.now();
   const searches = searchScores(pool, prefs, translations, now);
   const options = { bookmarks, picks, catalog: translations, searches, isRead,
@@ -1896,7 +2009,7 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const detailsOpen = $('#collection-health-details')?.open;
   const votesOpen = state.view === 'recommendations' && $('#recommendation-votes')?.open;
   const interestsOpen = state.view === 'recommendations' && $('#interest-controls')?.open;
-  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search">${icon('search', 14)}<input id="search" type="search" placeholder="${personalTopicMode === 'results' ? '在本主题内继续检索' : '论文、关键词、DOI / PMID / PMCID'}" aria-label="${personalTopicMode === 'results' ? '在本主题内继续检索' : '搜索已载入文献的题名、关键词、DOI、PMID或PMCID'}" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="web-release" class="web-release" hidden><span role="status"></span><button type="button" class="button dark small"></button><button type="button" class="button small">稍后</button></div><div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: personalTopicPage, sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
+  $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search" ${state.view === 'library' ? 'hidden' : ''}>${icon('search', 14)}<input id="search" type="search" placeholder="${personalTopicMode === 'results' ? '在本主题内继续检索' : '论文、关键词、DOI / PMID / PMCID'}" aria-label="${personalTopicMode === 'results' ? '在本主题内继续检索' : '搜索已载入文献的题名、关键词、DOI、PMID或PMCID'}" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="web-release" class="web-release" hidden><span role="status"></span><button type="button" class="button dark small"></button><button type="button" class="button small">稍后</button></div><div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, library: catalogPage, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: personalTopicPage, sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   updateOnlineConditionsNote();
   paintWebRelease?.();
   if (detailsOpen) $('#collection-health-details').open = true;
@@ -2130,7 +2243,7 @@ function focusAfterResultChange(previousIndex) {
   }
 }
 function displayedPaper(id) {
-  return state.papers.find(p => p.id === id) ?? (quickReading === 'catchup' || ['bookmarks', 'earlier'].includes(state.view) || inPersonalScope('earlier') ||
+  return state.papers.find(p => p.id === id) ?? (quickReading === 'catchup' || ['bookmarks', 'earlier', 'library'].includes(state.view) || inPersonalScope('earlier') ||
     (state.view === 'sources' && journalReading?.earlier) ? earlierIndex?.byId.get(id) : null);
 }
 function showPaper(id, opener) {
@@ -2281,6 +2394,18 @@ document.addEventListener('click', async event => {
       updateFeed();
       $('#title-first')?.focus({ preventScroll: true });
       break;
+    case 'catalog-from-reader': runCatalog({ query: state.search.trim() }, true); break;
+    case 'catalog-clear': runCatalog({}); $('#catalog-query')?.focus(); break;
+    case 'catalog-ecoli': submitCatalog($('#catalog-form'), true); break;
+    case 'catalog-retry': await loadCatalog(); break;
+    case 'catalog-scope': runCatalog({ ...catalogFilters, section: target.dataset.section }); break;
+    case 'catalog-prev':
+    case 'catalog-next':
+      catalogPageNumber += target.dataset.action === 'catalog-next' ? 1 : -1;
+      render();
+      $('#catalog-result')?.focus();
+      $('#catalog-result')?.scrollIntoView({ block: 'start' });
+      break;
     case 'scope-preview':
       if (state.view !== 'overview' || !state.search.trim()) break;
       scopePreviewOpen = !scopePreviewOpen;
@@ -2366,7 +2491,8 @@ document.addEventListener('click', async event => {
       break;
     }
     case 'online-recommendation-vote': {
-      const surface = state.view === 'online' && online.status === 'ready' && target.closest('#online-results') ? online.items
+      const surface = state.view === 'library' && target.closest('#catalog-cards') ? catalogVisible
+        : state.view === 'online' && online.status === 'ready' && target.closest('#online-results') ? online.items
         : state.view === 'recommendations' && quickReading && target.closest('#recommendation-list') ? discovery?.items
         : inPersonalScope('discovery') && target.closest('#local-topic-results') ? discovery?.items
         : state.view === 'sources' && target.closest('#discovery-results') ? discovery?.items
@@ -2629,6 +2755,11 @@ const searchInput = createSearchInputController(value => {
   state.search = value; state.page = 1; updateFeed();
 });
 document.addEventListener('submit', event => {
+  if (event.target.id === 'catalog-form') {
+    event.preventDefault();
+    submitCatalog(event.target);
+    return;
+  }
   if (event.target.id === 'reader-source-form') {
     event.preventDefault();
     updateReaderSources(Object.fromEntries(new FormData(event.target)));
@@ -2809,7 +2940,7 @@ document.addEventListener('keydown', event => {
     if (trapFocus(event, $('.sidebar'))) return;
   }
   if (shouldFocusSearchShortcut(event, document.activeElement) && !$('#paper-dialog').open) {
-    event.preventDefault(); setMenuOpen(false, { returnFocus: false }); $('#search')?.focus();
+    event.preventDefault(); setMenuOpen(false, { returnFocus: false }); $(state.view === 'library' ? '#catalog-query' : '#search')?.focus();
   }
 });
 navigationMedia.addEventListener('change', () => {
