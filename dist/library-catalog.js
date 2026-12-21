@@ -1,9 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.125';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.125';
-import { compileReaderQuery } from './reader-query.js?v=0.2.125';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.125';
-import { onlineCitation } from './online-search.js?v=0.2.125';
-import { bilingualExpansion } from './search-terms.js?v=0.2.125';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.126';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.126';
+import { compileReaderQuery } from './reader-query.js?v=0.2.126';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.126';
+import { onlineCitation } from './online-search.js?v=0.2.126';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.126';
+import { phraseOffset } from './reading-hit.js?v=0.2.126';
 
 export const CATALOG_SIZE = 50_000;
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
@@ -111,8 +112,13 @@ function compileField(raw) {
   const input = String(raw || '').trim();
   if (!input) return { test: () => true };
   if (input.length > 512) return { error: '每栏最多 512 个字符。' };
-  return compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : part.replace(/\s+[+＋]\s+|(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ')).join(''), (word, quoted) => {
-    const term = normalize(word.replace(/^TIAB\s*[:：]\s*|^题名摘要\s*[:：]\s*/iu, '').replace(/^"(.+)"$/, '$1'));
+  let invalid = false;
+  const compiled = compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : part.replace(/\s+[+＋]\s+|(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ')).join(''), (word, quoted) => {
+    const tiab = !quoted && /^(?:TIAB|题名摘要)\s*[:：]\s*(.*)$/isu.exec(word);
+    const phrase = tiab ? tiab[1].trim() : word;
+    const literal = quoted || /^"[^"]+"$/u.test(phrase);
+    const term = normalize(phrase.replace(/^"([^"]+)"$/u, '$1'));
+    if (!term || term.includes('"')) invalid = true;
     const doi = cleanDoi(term);
     if (doi) return p => p.doi === doi;
     const pmc = /^(?:pmcid\s*:\s*)?pmc(\d+)$/i.exec(term);
@@ -121,20 +127,23 @@ function compileField(raw) {
     if (pmid) return p => p.pmid === pmid[1];
     if (!term) return () => false;
     const terms = [term];
-    if (!quoted) {
+    if (!literal) {
       if (phrases.has(term)) terms.push(phrases.get(term));
       for (const t of bilingualExpansion(term)?.terms || []) terms.push(normalize(t));
     }
-    const aliases = !quoted && coliAlias.test(term);
+    const aliases = !literal && coliAlias.test(term);
+    const whole = shortSearchTerm(term);
     return (_, fields, hits) => {
       for (const field of fields) {
         if (!field) continue;
-        const found = aliases ? field.match(coliName)?.[0] : terms.find(t => t && field.includes(t));
+        const found = aliases ? field.match(coliName)?.[0] : whole
+          ? (phraseOffset(field, term, true) >= 0 && term) : terms.find(t => t && field.includes(t));
         if (found) { if (hits) hits.push(found); return true; }
       }
       return false;
     };
   });
+  return invalid ? { error: '请检查题名摘要词组与双引号是否完整。' } : compiled;
 }
 
 export function catalogSearch(records, { query = '', within = '', section = '', titleOnly = false, abstracts = false } = {}) {
@@ -153,5 +162,14 @@ export function catalogSearch(records, { query = '', within = '', section = '', 
     papers.push(row);
     if (hits?.length) evidence.set(paper, hits);
   }
-  return { papers, counts, evidence };
+  // Keep learning bounded to the first 24 matches. Locate highlights on
+  // demand for the actual visible page, including matches beyond that cap.
+  function matchedTerms(row) {
+    const { paper, texts } = row;
+    if (evidence.has(paper)) return markSearchTerms(evidence.get(paper));
+    const fields = titleOnly ? [texts[0], texts[2]] : texts;
+    const hits = [];
+    return a.test(paper, fields, hits) && b.test(paper, fields, hits) ? markSearchTerms(hits) : [];
+  }
+  return { papers, counts, evidence, matchedTerms };
 }

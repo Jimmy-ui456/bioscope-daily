@@ -1,7 +1,7 @@
-import { isRetracted } from './core.js?v=0.2.125';
-import { phraseOffset } from './reading-hit.js?v=0.2.125';
-import { titleAbstractFields } from './reader.js?v=0.2.125';
-import { bilingualExpansion } from './search-terms.js?v=0.2.125';
+import { isRetracted } from './core.js?v=0.2.126';
+import { phraseOffset } from './reading-hit.js?v=0.2.126';
+import { titleAbstractFields } from './reader.js?v=0.2.126';
+import { bilingualExpansion } from './search-terms.js?v=0.2.126';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
@@ -32,7 +32,7 @@ export function confirmedTerms(result, catalog = {}, excluded = null) {
     if (isRetracted(paper)) continue;
     const fields = titleAbstractFields(paper, catalog);
     for (const value of result.matchedTerms(paper)) {
-      const term = normalize(value);
+      const term = normalize(value?.wholeWords === true ? value.text : value);
       if (!term || terms.some(t => sameConcept(t, term)) || !fields.some(text => contains(text, term))) continue;
       if (excluded?.(paper)) break;
       terms.push(term);

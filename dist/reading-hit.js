@@ -3,7 +3,7 @@
 const fold = text => text.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
 let segmenter, sentences;
 
-const wordPart = char => Boolean(char) && /[a-z0-9_]/i.test(char);
+const wordPart = char => Boolean(char) && /[\p{Script=Latin}\p{M}\p{Nd}_]/u.test(char);
 
 // Both strings have already been normalized by the caller. Only require
 // boundaries at English word edges, so Chinese text can sit next to an acronym.

@@ -1,7 +1,8 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.125';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.125';
-import { compileReaderQuery } from './reader-query.js?v=0.2.125';
-import { bilingualExpansion } from './search-terms.js?v=0.2.125';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.126';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.126';
+import { compileReaderQuery } from './reader-query.js?v=0.2.126';
+import { bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.126';
+import { phraseOffset } from './reading-hit.js?v=0.2.126';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -120,7 +121,9 @@ export function titleAbstractFields(paper, catalog = {}) {
   return paperSearchRow(paper, catalog).titleAbstract;
 }
 // A phrase must occur in one title or abstract, never across two fields.
-const inTitleAbstract = (row, term) => row.titleAbstract.some(field => field.includes(term));
+const fieldMatch = (field, term) => phraseOffset(field, term, shortSearchTerm(term)) >= 0;
+const inTitleAbstract = (row, term) => row.titleAbstract.some(field => fieldMatch(field, term));
+const offeredExpansion = term => shortFormExpansion(term) || bilingualExpansion(term);
 
 export function readingSearchResults(papers, query, catalog = {}, { suggestBilingual = false, locate = false, titleFirst = false } = {}) {
   const raw = typeof query === 'string' || typeof query === 'number' ? String(query).trim() : '';
@@ -152,7 +155,7 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
       return false;
     };
     return (_, row, hits) => {
-      const ok = row.text.includes(term);
+      const ok = shortSearchTerm(term) ? inTitleAbstract(row, term) : row.text.includes(term);
       if (ok && hits) hits.push(term);
       return ok;
     };
@@ -160,7 +163,7 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
   const { test, error, compound } = compileReaderQuery(raw, matchTerm, { traceAlternatives: titleFirst });
   if (error) return { papers: [], error };
   if (invalidField) return { papers: [], error: '请在 TIAB: 后输入完整的题名或摘要词组。' };
-  const expansion = suggestBilingual && !compound && bilingualExpansion(raw);
+  const expansion = suggestBilingual && !compound && offeredExpansion(raw);
   const terms = expansion && expansion.terms.map(searchableText);
   let extra = 0;
   const matches = [], priority = [];
@@ -174,14 +177,14 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
     }
     const fields = row?.titleAbstract;
     const promote = trace && fields[1] && !isRetracted(paper) &&
-      trace.some(term => term && (fields[0].includes(term) || fields[2].includes(term)));
+      trace.some(term => term && (fieldMatch(fields[0], term) || fieldMatch(fields[2], term)));
     (promote ? priority : matches).push(paper);
   }
   const result = { papers: matches, compound };
   // The default date order only needs evidence for the displayed rows.
   const matchedTerms = paper => {
     const hits = [];
-    return test(paper, paperSearchRow(paper, catalog), hits) ? [...new Set(hits)] : [];
+    return test(paper, paperSearchRow(paper, catalog), hits) ? markSearchTerms(hits) : [];
   };
   if (locate && needsText) result.matchedTerms = matchedTerms;
   if (trace) {
@@ -191,7 +194,7 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
   if (extra) result.expansion = { ...expansion, extra };
   if (suggestBilingual && compound && raw.includes(' OR TIAB:')) {
     const firstTerm = raw.slice(0, raw.indexOf(' OR TIAB:'));
-    if (bilingualExpansion(firstTerm)?.query === raw) result.originalTerm = firstTerm;
+    if (offeredExpansion(firstTerm)?.query === raw) result.originalTerm = firstTerm;
   }
   return result;
 }
