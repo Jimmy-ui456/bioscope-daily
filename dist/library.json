@@ -1,8 +1,37 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-20T01:56:58.873Z",
+  "fetchedAt": "2026-12-21T02:08:10.194Z",
   "papers": [
+    {
+      "id": "doi:10.1016/j.envres.2026.126396",
+      "title": "From synergistic mechanisms to rational design: Advancing next-generation synthetic microbial communities for pesticide bioremediation.",
+      "abstract": "Pesticide residues pose a serious threat to ecological integrity and public health. Synthetic microbial communities (SynComs) have been proposed as a strategy to improve the degradation of persistent pesticides. However, their application still faces dual challenges regarding mechanistic understanding and engineering strategies. This review first outlines the established synergistic mechanisms by which SynComs drive pesticide degradation (metabolic division of labor, quorum sensing, and spatial organization), along with a proposed mechanism of horizontal gene transfer, and then elucidates how different SynComs designed in various studies achieve degradation of structurally diverse organic pesticides-including organochlorines, organophosphates, carbamates, pyrethroids and neonicotinoids-through functional complementarity among multiple species in controlled conditions. The review further analyzes the ability of SynComs to maintain stable degradation functions under agriculture-related abiotic stresses (such as nutrient imbalance, salinity stress and temperature). Addressing key bottlenecks faced by SynComs-such as the lack of predictive design theories, difficulties in assembling complex metabolic pathways, and the rejection by indigenous microorganisms-this review critically evaluates frontier engineering approaches, including immobilization, synthetic biology and computational tools. Finally, it is proposed that future efforts should focus on advancing the development of standardized pesticide degradation databases, AI-assisted degradation pathway prediction, and the deep integration of multi-omics and computational modelling, to transition next-generation SynComs for pesticide bioremediation from experience-driven to predictive, data-driven, rational design.",
+      "authors": "Han S, Zhao B, Huang Y, Cui Y, Dang W, Zhang Y, Tao Y, Qu J, Wang Y, Cao B, Zhang Y.",
+      "journal": "Environmental research",
+      "doi": "10.1016/j.envres.2026.126396",
+      "pmid": "43160412",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43160412",
+      "url": "https://doi.org/10.1016/j.envres.2026.126396",
+      "publishedAt": "2026-12-19",
+      "discoveredAt": "2026-12-11T12:02:25.591Z",
+      "topics": [
+        "synthetic",
+        "metabolic",
+        "microbial",
+        "bioai"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.21203/rs.3.rs-11639242/v1",
       "title": "A Global Core Coral Metabolome as a Baseline for Holobiont Physiology and Stress Biology",
@@ -109,6 +138,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.64898/2026.12.11.772815",
+      "title": "AI-agent-assisted discovery of first-in-class covalent inhibitors of Menin-MLL interaction with GPU-accelerated SCARdock",
+      "abstract": "Menin-MLL protein-protein interaction (PPI) inhibitors are clinical-stage therapies for KMT2A-rearrangement and NPM1-mutant leukemia, yet covalent inhibitors targeting Menin to date engage Cys329 at the mouth of the MLL-binding pocket and exceeds 500 Da, limiting their developability. W develope SCARdock 2.0, a GPU-accelerated covalent-docking platform with a natural-language AI-agent interface and use it to discover new Menin-MLL covalent inhibitors. Dual Cys329- and Cys241-directed screens of two commercial libraries, validated by fluorescence polarization (FP), yielded three ligands: LHX-2 and LHX-12 engage Cys241 covalently, whereas LHX-1 binds non-covalently. Covalent adduct formation was established by Cys241-dependent, Cys329-independent mass shifts. Because the 12-mer MLL4-15 FP format reports stabilization rather than displacement by these compounds, inhibition was confirmed with a longer MLLMBM1-LBM construct, which showed time- and concentration-dependent blockade of the Menin-MLL interaction, strongest for LHX-12. LHX-2 and LHX-12 were more cytotoxic in the MYC-high cell line MDA-MB-231 than in the MYC-low cell line T47D. This work identifies Cys241 as a covalently targetable site on Menin, delivers the first Cys241-directed Menin-MLL covalent inhibitors, documents a false-negative mode of the short-peptide FP assay for Menin-MLL inhibitors, and provides the first PPI discovery case for SCARdock. SCARdock 2.0 is freely available at https://github.com/SenLiu-Lab/SCARdock-v2.",
+      "authors": "Ai Y, Huang X, Li H, Wang Z, Liu S.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.11.772815",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398345",
+      "url": "https://doi.org/10.64898/2026.12.11.772815",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.779Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.21203/rs.3.rs-11009344/v1",
       "title": "AI-Optimized Deterministic Orthogonal Clinorotation Decouples Simulated Microgravity from Hydrodynamic Shear Stress in Osteoblast Mechanobiology",
       "abstract": "Abstract Random positioning machines and clinostat-based platforms alter the orientation of the gravity vector to generate a ground-based simulated-microgravity environment, but rapid multi-axis reorientation can introduce hydrodynamic shear that confounds cellular readouts. Here, we develop and numerically evaluate a deterministic, piecewise orthogonal tri-planar clinorotation protocol composed of three great-circle sweeps connected by \\(\\:{C}^{2}-continuous\\) transition trajectories. The nominal angular-speed magnitude is \\(\\:0.5236\\:\\text{rad\\hspace{0.17em}}{\\text{s}}^{\\text{-1}}\\), corresponding to 5 rpm, and the apparent gravity vector remains confined to the sphere \\(\\:\\left|\\text{Ⅎ}g\\right|={g}_{0}\\) to numerical precision. An oscillatory Stokes boundary-layer model predicts a steady wall shear stress of approximately 5.66 mPa and a nominal peak of approximately 6.15 mPa, below the assumed 15 mPa detachment criterion. Temporal-grid refinement confirms convergence of the peak shear stress and shows that the terminal cumulative residual metric changes from approximately 6.02 mg at dt = 0.05 s to approximately 5.93 mg at \\(\\:dt={10}^{-4}s\\) under the audited implementation. However, this criterion is not satisfied uniformly throughout the active trajectory: transition intervals produce transient elevations in cumulative-from-start residual acceleration, and therefore local-window, phase-wise, and terminal cumulative metrics are reported separately. A subsequent static-hold interval is treated as a negative control rather than as part of the microgravity-performance benchmark. These results support the use of deterministic orthogonal kinematics as a reproducible low-shear computational baseline, while identifying transition-window residuals, biological sensing timescales, and actuator perturbations as limitations requiring experimental validation.",
@@ -161,6 +216,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.64898/2026.12.17.26370513",
+      "title": "Artificial intelligence for cardiovascular risk assessments with incomplete data: prospective cohort study and external validation",
+      "abstract": "Cardiovascular disease (CVD) is the leading cause of death worldwide; however, its burden can be reduced through primary prevention. Although predictive assessment tools have been developed to calculate an individual's CVD risk, they require complete data, which are often unavailable in practice. Therefore, we proposed an artificial intelligence architecture that predicts the 5-year CVD incidence from incomplete data and quantifies the uncertainty of each prediction. The model was developed using data from 475,781 UK Biobank participants and externally validated using data from 4,553 Korean Genome and Epidemiology Study participants. Our model achieved areas under the receiver-operating characteristic curve of 0.776 and 0.702 for internal and external validation, respectively, outperforming existing models in internal validation. Our model handles missing values by encoding them as a special token, thereby enabling predictions based on incomplete data without imputation. This allows our model to learn from incomplete records and leverage large-scale cohort data, while maintaining robust performance with limited variables. Its risk scores also stratified CVD incidence up to 10 years, and its uncertainty estimates identified participants for whom predictions were more reliable. Our model is publicly available and may help predict CVD risk in resource-limited settings such as low- and middle-income countries.",
+      "authors": "Hong S, Lee YC, Hong I, Kim H, Shim I, Kumar A, Park S, Hong S, Jo H, Yang S, Won H.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.17.26370513",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398319",
+      "url": "https://doi.org/10.64898/2026.12.17.26370513",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.779Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.neuroimage.2026.122404",
       "title": "Biobank-scale benchmarking of automated white matter hyperintensity segmentation methods.",
       "abstract": "White matter hyperintensities (WMH) are a core imaging marker of cerebral small vessel disease, and automatic segmentation is routine in large brain-imaging cohorts, yet how the choice of method propagates to downstream results at biobank scale is unclear. We ran eight WMH segmentation methods (one classical, seven deep-learning) as their developers provide them on T1 and FLAIR imaging in a UK Biobank cohort of 30,083 participants, evaluating three axes: rank and spatial agreement, biological construct validity (age, blood pressure, hypertension), and cognitive and clinical validity (nine cognitive and four incident clinical endpoints), each repeated for deep and periventricular WMH. Median raw WMH volume varied fivefold across methods (577-2,847 mm³), yet participant ranking was concordant (Spearman ρ = 0.61-0.98). Spatial agreement was moderate and burden-dependent: pairwise Dice ranged 0.27-0.77, and voxels labeled by only one method fell from 77% of the lesion union in the lowest burden quartile to 35% in the highest. All methods recovered the expected biological and clinical associations in direction, but magnitudes diverged: standardized age β spanned 0.22-0.55 and per-SD hazard ratios for incident stroke 1.52-2.00, with no method ranking first across all endpoints. Disagreement was concentrated in the deep compartment, where rank concordance (Spearman 0.33-0.98) and age associations (β -0.153 to 0.384) were more method-dependent than periventricular (0.76-0.99; β 0.399-0.561). These methods are largely interchangeable for rank-based, within-cohort epidemiology but not for absolute volume, lesion location, low-burden detection, or effect-size magnitudes; segmentation method should be treated as a pre-specified methodological parameter rather than a preprocessing choice.",
@@ -180,6 +261,32 @@
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.12.17.26370801",
+      "title": "Biological foundation model variant-effect predictions add to genetic support for drug targets",
+      "abstract": "Biological foundation models (BioFMs) predict the effect of genomic variants on molecular phenotypes, but their value for the discovery of genetically supported drug targets remains unclear. We extend gene-based testing (GBT) and Mendelian randomization (MR) frameworks to accommodate BioFM predictions, using a Monte Carlo approach to account for uncertainty, bias, and calibration in direction of effect. We apply this framework using FlashRNA to 19 polygenic traits in the UK Biobank and identify 708 tissue-specific gene-trait associations missed by both unweighted and GTEx v8 eQTL-weighted tests. A new variance-decomposition method allows for flexible identification of BioFM-QTLs, finding approximately 19-fold more genes with a valid instrument and 5-fold more significant MR associations than a comparable GTEx-based analysis. Both BioFM-MR and BioFM-GBT are significantly more enriched for approved drug targets than their GTEx counterparts, and increasing instrument count results in higher enrichment of DrugCentral annotations of specific drug-gene interactions. Across high-confidence gene-trait pairs with a clinical trial outcome, combined BioFM evidence remained predictive of trial success even after adjusting for established genetic support (OR = 5.1, P=2 x 10 -3 ), whereas the equivalent GTEx evidence did not (OR = 1.5, P=0.28). We find that targets carrying both genetic support and BioFM evidence launched at 85% (11/13), double the rate of genetic support alone (14/34).",
+      "authors": "Lorincz-Comi N, Keshavarzian T, Lodaya V, Kaur G, Lazar NH, Frey BJ, Cole CB.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.17.26370801",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398310",
+      "url": "https://doi.org/10.64898/2026.12.17.26370801",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.779Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -343,6 +450,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.64898/2026.12.12.773494",
+      "title": "DeepGeneFinder: a fast, accurate gene caller for prokaryotes and metagenomes",
+      "abstract": "Identifying protein-coding genes in DNA is a key step in analyzing prokaryotic genomes and metagenomes. As sequencing expands, accurate, high-throughput gene prediction becomes increasingly important. We present DeepGeneFinder, a gene caller based on a compact neural network. It uses only short windows around each start codon and shares upstream features across overlapping candidates. Across 100 held-out bacterial genomes, it predicted start sites of curated Swiss-Prot proteins more accurately than Prodigal and GeneMarkS-2. It also achieved the highest accuracy on starts mapped experimentally in Escherichia coli. On the CAMI II metagenomic benchmark, F1 reached 0.876, versus 0.861 for MetaGeneMark-2 and 0.846 for metagenomic Prodigal. DeepGeneFinder's throughput was 3.7 and 76.3 times that of Prodigal and MetaGeneMark-2, respectively. A faster variant, with accuracy comparable to MetaGeneMark-2, reached 341 Mbp per second, 24 times that of Prodigal. Although trained only on bacteria, the model generalized to archaea. DeepGeneFinder enables accurate annotation and re-annotation of large prokaryotic genome and metagenome collections on a single laptop GPU.",
+      "authors": "Zorea A, Burstein D.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.12.773494",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398288",
+      "url": "https://doi.org/10.64898/2026.12.12.773494",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.779Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.ijbiomac.2026.155678",
       "title": "Development of a pocket- and reaction-aware enzyme activity prediction model and experimental validation in the lactate dehydrogenase enzyme system.",
       "abstract": "Artificial intelligence (AI) is catalyzing a paradigm shift in enzyme engineering by enhancing function annotation, stability optimization, and novel biocatalyst discovery. However, accurately predicting enzyme activity, particularly in an engineering-relevant context, remains a major challenge. Here, we integrate sequence-structure clustering with the P2Rank tool to achieve fine-grained annotation of enzyme reaction pockets, while applying an atom-mapping approach to standardize catalyzed reactions. By combining these mechanistic descriptors with sequence information, we develop a pocket- and reaction-aware enzyme activity prediction model to enhance the accuracy of enzyme activity prediction. Using lactate dehydrogenase (LDH) as a case study, the model demonstrated high predictive accuracy and was further employed to guide single-point mutations surrounding the active site. Among the designed variants, five mutants, including LDH-M L316I and S167N, exhibited markedly improved catalytic activity, with increases ranging from approximately 2.0- to 2.7-fold, as confirmed by experimental assays. This work illustrates a generalizable strategy for coupling mechanistic understanding with AI-driven design, offering a robust framework for accelerating enzyme engineering.",
@@ -390,7 +523,7 @@
       "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -605,7 +738,7 @@
     {
       "id": "doi:10.1016/j.mimet.2026.107824",
       "title": "Label-free high-throughput flow cytometric detection and sorting of lycopene-producing Saccharomyces cerevisiae strains.",
-      "abstract": "Lycopene is a potent antioxidant carotenoid with broad applications in functional foods and pharmaceuticals. Current analytical methods for lycopene-producing microbial strains, such as spectrophotometry, HPLC, and plate colorimetry, require cell disruption and organic solvent extraction, severely limiting screening throughput in metabolic engineering and directed evolution campaigns. We report here an extraction-free, high-throughput flow cytometric method for direct detection and sorting of lycopene-producing Saccharomyces cerevisiae cells. Using a MoFlo XDP flow cytometer equipped with a 355 nm ultraviolet laser, we systematically screened emission channels and identified the optimal parameter set at excitation 355 nm and emission 575 nm, which produced maximal fluorescence separation between a non-producing control strain and a lycopene-producing strain (signal-to-noise ratio ≈ 7.6:1). Simulated mixed libraries containing the producing strain at low initial abundances were sorted under low- and high-threshold gating strategies. A single high-threshold sorting round enriched the target population from below 0.04% to 29.4%, corresponding to a 735-fold enrichment, at a throughput exceeding 1 × 103 cells per second. HPLC analysis confirmed the accumulation of lycopene in the sorted red and pink colonies, whereas none was detected in the control. This method eliminates cell disruption and organic extraction, enables live-cell sorting, and provides a transformative tool for ultra-high-throughput screening of carotenoid-producing strains in microbial cell factory development.",
+      "abstract": "Lycopene is a potent antioxidant carotenoid with broad applications in functional foods and pharmaceuticals. Current analytical methods for lycopene-producing microbial strains, such as spectrophotometry, HPLC, and plate colorimetry, require cell disruption and organic solvent extraction, severely limiting screening throughput in metabolic engineering and directed evolution campaigns. We report here an extraction-free, high-throughput flow cytometric method for direct detection and sorting of lycopene-producing Saccharomyces cerevisiae cells. Using a MoFlo XDP flow cytometer equipped with a 355 nm ultraviolet laser, we systematically screened emission channels and identified the optimal parameter set at excitation 355 nm and emission 575 nm, which produced maximal fluorescence separation between a non-producing control strain and a lycopene-producing strain (signal-to-noise ratio ≈ 7.6:1). Simulated mixed libraries containing the producing strain at low initial abundances were sorted under low- and high-threshold gating strategies. A single high-threshold sorting round enriched the target population from below 0.04% to 29.4%, corresponding to a 735-fold enrichment, at a throughput exceeding 1 × 10 3 cells per second. HPLC analysis confirmed the accumulation of lycopene in the sorted red and pink colonies, whereas none was detected in the control. This method eliminates cell disruption and organic extraction, enables live-cell sorting, and provides a transformative tool for ultra-high-throughput screening of carotenoid-producing strains in microbial cell factory development.",
       "authors": "Tu R, Zheng H, Wang L, Wang L, Guo L.",
       "journal": "Journal of microbiological methods",
       "doi": "10.1016/j.mimet.2026.107824",
@@ -710,7 +843,7 @@
     {
       "id": "doi:10.1016/j.biortech.2026.136509",
       "title": "Machine learning-guided engineering of Vitreoscilla hemoglobin enables efficient and scalable indigoid biocatalysis.",
-      "abstract": "Efficient H2O2-driven biocatalytic production of indigoids requires catalysts that combine high oxidative activity with operationally simple reaction conditions. Vitreoscilla hemoglobin (VHb) offers a simple peroxide-driven route to indole oxidation, but its low catalytic output and the combinatorial sequence space surrounding the heme pocket limit practical use. To address this limitation, we established a closed-loop machine-learning workflow, termed CEAML, that combined pairwise interaction-related features with sequential experimental feedback to navigate the five-site sequence space. Applied to five heme-pocket residues, the initial single-site data identified Y29W as the best single mutant at 5.8% yield, while the eventual pentamutant Y29C/F43T/Q53A/P54C/V98C (VHb-M5) ranked only 25th. As experimentally measured combinations entered the training set, VHb-M5 moved to rank 2 and then rank 1 before validation, ultimately giving 81.0% HPLC yield, 11.65-fold above the WT-corrected additive expectation of 6.95%. Retrospective within-dataset analysis of all 156 variants gave a cross-validated R2 of 0.801. VHb-M5 converted indole derivatives in 31-82% HPLC yield, enabled direct cotton coloration, and at 2.0 mmol scale (40 mM) afforded 225.4 mg of isolated indigo in 86% yield within 30 min. These results show how sequential model-assisted prioritization can translate sparse enzyme-engineering data into a practically useful H2O2-driven biocatalytic process.",
+      "abstract": "Efficient H 2 O 2 -driven biocatalytic production of indigoids requires catalysts that combine high oxidative activity with operationally simple reaction conditions. Vitreoscilla hemoglobin (VHb) offers a simple peroxide-driven route to indole oxidation, but its low catalytic output and the combinatorial sequence space surrounding the heme pocket limit practical use. To address this limitation, we established a closed-loop machine-learning workflow, termed CEAML, that combined pairwise interaction-related features with sequential experimental feedback to navigate the five-site sequence space. Applied to five heme-pocket residues, the initial single-site data identified Y29W as the best single mutant at 5.8% yield, while the eventual pentamutant Y29C/F43T/Q53A/P54C/V98C (VHb-M5) ranked only 25th. As experimentally measured combinations entered the training set, VHb-M5 moved to rank 2 and then rank 1 before validation, ultimately giving 81.0% HPLC yield, 11.65-fold above the WT-corrected additive expectation of 6.95%. Retrospective within-dataset analysis of all 156 variants gave a cross-validated R 2 of 0.801. VHb-M5 converted indole derivatives in 31-82% HPLC yield, enabled direct cotton coloration, and at 2.0 mmol scale (40 mM) afforded 225.4 mg of isolated indigo in 86% yield within 30 min. These results show how sequential model-assisted prioritization can translate sparse enzyme-engineering data into a practically useful H 2 O 2 -driven biocatalytic process.",
       "authors": "Yu X, Li S, Ran H, Zheng Q, Bai Y, Du C, Wang L, Chen P, Li F.",
       "journal": "Bioresource technology",
       "doi": "10.1016/j.biortech.2026.136509",
@@ -727,6 +860,32 @@
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.12.11.772858",
+      "title": "MalusSage 1.0: a large language model for apple research",
+      "abstract": "Advances in apple (Malus domestica) biology increasingly depend on the integration of scientific literature and heterogeneous multi-omics data, yet the application of large language models (LLMs) in apple research remains limited by insufficient domain-specific knowledge and access to experimental evidence. In this study, we developed MalusSage 1.0, an evidence-grounded LLM based on a 27-billion-parameter backbone through continual pre-training on 556,410 domain documents and supervised fine-tuning on 250,000 instruction-response pairs. A dual-track retrieval-augmented generation (RAG) framework integrates 552,857 literature passages from 37,608 scientific publications and textbooks with over 1.47 million structured multi-omics records. Domain adaptation reduced domain perplexity by 21.2%, while retrieval augmentation increased factual extraction accuracy by 29.4-47.7 percentage points and the proportion of evidence-supported answer content from 69.33% to 86.93%. In research-direction synthesis, retrieval augmentation improved evidence coverage, logical synthesis, research utility, and completeness, increasing the mean expert-rated review-quality score from 2.10 to 2.70 on a 0-3 scale. MalusSage 1.0 was implemented as an interactive web platform (https://www.malussage.cn/) integrating evidence-grounded question answering, research synthesis, multi-omics exploration, and data visualization. Our study highlights the value of combining domain-specific language modeling with traceable biological evidence and establishes an integrated framework to support functional genomics, candidate-gene prioritization, and hypothesis generation for biological research and molecular breeding for apple.",
+      "authors": "Liu Z, Wang X, Li C, Cao X, Su X, Bai Y, Li M, Zhang W, He J, Dai X, Qian E, Zhou X, Wen J, Niu C, Li X, Zhou Y, Guan Q, Xie Y.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.11.772858",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398247",
+      "url": "https://doi.org/10.64898/2026.12.11.772858",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.779Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -839,6 +998,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.64898/2026.12.17.774924",
+      "title": "PRIoriT: Revealing the Origins of Transfer Across the Prokaryotic Tree of Life",
+      "abstract": "Horizontal gene transfer (HGT) is a key driver of the rising rates of antibiotic resistance, a significant threat to human health. One of the main modes of HGT is plasmid conjugation. To initiate conjugation, the relaxase protein binds to the origin of transfer (oriT), the only DNA element required in cis by the plasmid. Immediately downstream of the oriT lies the leading region, which has recently been shown to harbor diverse anti-defense islands, vital in the plasmid evasion of bacterial immunity during conjugation. Despite its crucial role and location, the majority of plasmids, including those with well-annotated conjugation systems, lack any oriT annotations. Here, we introduce PRIoriT (PRedictive Identification of oriT), a framework combining classical machine learning with methods adapted from object detection that integrates genomic context, secondary structure, and local physicochemical attributes to accurately detect oriT sites across the prokaryotic tree of life. We evaluated the model on external validation sets and in out-of- distribution settings, testing its ability to detect oriTs that vary from the training set in the sequence, host taxonomic order, and even mobility group, achieving high predictive accuracy. Characterization of plasmid mobility in the IMG/PR database using PRIoriT resulted in a ten-fold increase in annotated oriTs, spanning diverse ecosystems, mobility groups, and host phylogenies, including hosts from 23 distinct phyla lacking any prior oriT annotations in this database. This expansion uncovers the mobilization strategy for numerous plasmids, vastly increasing the set of known hijacker plasmids, and reveals multiple putative novel relaxases. By mapping horizontal gene transfer within the mobilome, our findings could improve the prediction and surveillance of antibiotic resistance spread, while the extended dataset of oriTs enables the discovery of novel anti-defense genes in the leading region, providing avenues for microbiome intervention.",
+      "authors": "Ben-Shir O, Burstein D.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.17.774924",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398323",
+      "url": "https://doi.org/10.64898/2026.12.17.774924",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.779Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1016/j.tplants.2026.12.001",
       "title": "Programming plant cell factories with light.",
       "abstract": "Plant cell factories offer a distinctive platform for producing valuable natural products and engineering traits that depend on the plant chassis. However, production must be coordinated with growth, development, resource allocation, and product burden. Microbial studies have shown that optogenetic regulation can dynamically separate growth from production and redirect metabolic flux. Similar control could benefit plant metabolic engineering, but plants pose a particular challenge because light is both a control signal and a major regulator of photosynthesis and development. We argue that overcoming this optical control paradox could enable programmable plant production through transcriptional, post-translational, enzymatic, and signaling-level regulation. Coupling these systems with metabolic and physiological sensing may ultimately support adaptive production while maintaining long-term plant performance.",
@@ -892,6 +1077,33 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.64898/2026.12.16.774653",
+      "title": "Robust assembly of plant plastomes in yeast for synthetic biology",
+      "abstract": "Synthetic plastomes represent an emerging frontier in plant engineering, offering the potential to redesign chloroplast function and introduce complex, coordinated genetic modifications with applications in biotechnology, agriculture, and environmental sustainability. However, extensive manipulation of plastid genomes remains a significant technical challenge. Here, we evaluated strategies for assembling complete plastomes in two members of the Solanaceae family, potato (Solanum tuberosum) and tobacco (Nicotiana tabacum), using yeast homologous recombination. Three approaches were investigated: transformation-associated recombination (TAR) cloning, PCR-based assembly, and pre-cloned assembly. While TAR cloning and PCR-based methods were unsuccessful in the respective species, the pre-cloned strategy achieved assembly efficiencies of ≥90% for both an engineered potato plastome and a redesigned synthetic tobacco plastome. This approach, adapted from a recently established workflow for constructing Phaeodactylum tricornutum chloroplast genomes, demonstrates the feasibility and transferability of extending plastome assembly across distantly related photosynthetic eukaryotes. Successful recovery across yeast and bacterial hosts, together with sustained maintenance of the potato plastome in bacteria, further demonstrates the utility of microbial chassis for iterative plastome engineering. Given the conservation of plastome architecture across plant lineages, this framework is broadly applicable to the assembly of higher plant plastomes. Establishing a reliable method for synthetic plastome assembly represents an important first step toward overcoming the practical barriers to engineering synthetic chloroplasts and, ultimately, synthetic plants.",
+      "authors": "Meaney JS, Walker EJ, Lefevre-Morand RYL, Nasrollahi V, Tahir MS, Robertson WE, Pfotenhauer AC, Lenaghan SC, Karas BJ.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.16.774653",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398291",
+      "url": "https://doi.org/10.64898/2026.12.16.774653",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:45.806Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.64898/2026.12.11.772282",
       "title": "ROOTS: Reasoning Over Ontological Triples for Summarization of Entity-based Curation Activity for the Comparative Toxicogenomics Database",
       "abstract": "Objective: To assist biomedical researchers and practitioners who rely on the Comparative Toxicogenomics Database (CTD) to explore specific chemicals, genes, phenotypes, and diseases for their individual use cases, triaging relevant biological data, and making informed decisions based on summarized evidence, we present Roots. Roots aims to improve the accuracy of and confidence in LLM-generated summaries by providing traceable supporting evidence and reducing hallucinations through a neurosymbolic approach that balances Large Language Model (LLM)-based generation with Knowledge Graph (KG) symbolic verification. Methods: Roots is a five-stage, training-free pipeline. (1) Construct a KG using CTD data. (2) Construct entity-centric subgraphs, rank KG data by importance, and encode the subgraph topological structure to generate biomedical summaries via structured chain-of-thought prompting for domain-expert and general-public audiences. (3) Verify each summary claim against the KG using Scallop logic. (4) Evaluate summaries using structural, readability, and semantic coherence metrics. (5) Compute Correctness Score (CS) and Quality Score (QS) to grade the summaries and iteratively refine summaries until CS and QS are satisfied or three iterations are reached. Results: We evaluated Roots using three LLMs (Claude-Haiku-4.5, DeepSeek-V4-Flash, GPT-4.1), two audiences (expert and general), and 600 entities (200 chemicals, 200 genes, 200 diseases). Claude, DeepSeek, and GPT achieved CS ≥ 0.92 and QS ≥ 0.94. The feedback loop improved CS and QS as the summaries were updated at each stage. Ablation experiment results show that pipeline components incrementally improve CS and QS. GPT achieved the highest CS and QS at 0.99 and 0.96, respectively. Conclusion: Roots provides biomedical researchers and practitioners with more reliable and verifiable summaries by iteratively resolving inconsistencies through neurosymbolic reasoning, supporting a more reliable interpretation of biological relationships.",
@@ -920,7 +1132,7 @@
     {
       "id": "doi:10.1002/ijgo.71579",
       "title": "Safety of non-hormonal neurokinin receptor antagonists for the treatment of menopausal vasomotor symptoms: A real-world study based on the FAERS database.",
-      "abstract": "Neurokinin receptor antagonists represent an important emerging class of nonhormonal therapies for menopausal vasomotor symptoms; however, their postmarketing safety profiles remain insufficiently characterized. This study aimed to systematically evaluate adverse event signals associated with marketed neurokinin receptor antagonists using the Food and Drug Administration Adverse Event Reporting System (FAERS). Quarterly FAERS data covering April 1, 2023, to June 30, 2026, were retrieved and deduplicated. Analyses were restricted to female reports involving the currently marketed neurokinin receptor antagonists fezolinetant or elinzanetant. Adverse events were coded using MedDRA Preferred Terms (PTs) and System Organ Classes (SOCs). Disproportionality was assessed using the reporting odds ratio, proportional reporting ratio, Bayesian confidence propagation neural network, and empirical Bayes geometric mean; only signals meeting all four predefined criteria were considered positive. Time-to-onset (TTO) distributions were summarized and evaluated using Weibull modeling. Age subgroup and physician-reported sensitivity analyses were also performed. A total of 2314 fezolinetant and 256 elinzanetant reports were included. Twenty-six positive PT signals were identified for fezolinetant, predominantly involving hepatic and liver-related laboratory abnormalities, including increased alanine aminotransferase, hepatic enzymes, aspartate aminotransferase, and abnormal liver function tests. Additional signals included insomnia, nightmare, abnormal dreams, decreased glomerular filtration rate, postmenopausal hemorrhage, and phyllodes tumor. Six positive PT signals were detected for elinzanetant, led by somnolence, dizziness, vertigo, seizure, hepatic enzyme increased, and hepatic function abnormal. The median TTO was 19.5 days for fezolinetant and 0.5 days for elinzanetant. Weibull shape parameters were <1 for both drugs, indicating an early failure pattern. Sensitivity analyses generally preserved the predominant hepatic profile of fezolinetant and neurological profile of elinzanetant. Fezolinetant and elinzanetant showed partially overlapping but distinct postmarketing safety patterns, with hepatic abnormalities predominating for fezolinetant and neurological events for elinzanetant. These findings support drug-specific safety monitoring, particularly during early treatment, and warrant validation in longitudinal real-world datasets.",
+      "abstract": "Objective Neurokinin receptor antagonists represent an important emerging class of nonhormonal therapies for menopausal vasomotor symptoms; however, their postmarketing safety profiles remain insufficiently characterized. This study aimed to systematically evaluate adverse event signals associated with marketed neurokinin receptor antagonists using the Food and Drug Administration Adverse Event Reporting System (FAERS). Methods Quarterly FAERS data covering April 1, 2023, to June 30, 2026, were retrieved and deduplicated. Analyses were restricted to female reports involving the currently marketed neurokinin receptor antagonists fezolinetant or elinzanetant. Adverse events were coded using MedDRA Preferred Terms (PTs) and System Organ Classes (SOCs). Disproportionality was assessed using the reporting odds ratio, proportional reporting ratio, Bayesian confidence propagation neural network, and empirical Bayes geometric mean; only signals meeting all four predefined criteria were considered positive. Time-to-onset (TTO) distributions were summarized and evaluated using Weibull modeling. Age subgroup and physician-reported sensitivity analyses were also performed. Results A total of 2314 fezolinetant and 256 elinzanetant reports were included. Twenty-six positive PT signals were identified for fezolinetant, predominantly involving hepatic and liver-related laboratory abnormalities, including increased alanine aminotransferase, hepatic enzymes, aspartate aminotransferase, and abnormal liver function tests. Additional signals included insomnia, nightmare, abnormal dreams, decreased glomerular filtration rate, postmenopausal hemorrhage, and phyllodes tumor. Six positive PT signals were detected for elinzanetant, led by somnolence, dizziness, vertigo, seizure, hepatic enzyme increased, and hepatic function abnormal. The median TTO was 19.5 days for fezolinetant and 0.5 days for elinzanetant. Weibull shape parameters were Conclusion Fezolinetant and elinzanetant showed partially overlapping but distinct postmarketing safety patterns, with hepatic abnormalities predominating for fezolinetant and neurological events for elinzanetant. These findings support drug-specific safety monitoring, particularly during early treatment, and warrant validation in longitudinal real-world datasets.",
       "authors": "Wu Y, Yi H, Pan L, Xiang H, Wang X, Yan X.",
       "journal": "International journal of gynaecology and obstetrics: the official organ of the International Federation of Gynaecology and Obstetrics",
       "doi": "10.1002/ijgo.71579",
@@ -937,6 +1149,33 @@
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.12.17.774123",
+      "title": "SaltEnPep: Sandwich Strategy-based Expression and Systems Biology-guided Evaluation of Saltiness-Enhancing Peptides",
+      "abstract": "Excess dietary sodium remains a major contributor to hypertension, cardiovascular disease, and renal dysfunction, yet reformulation is difficult because salt simultaneously governs taste, preservation, texture, and processing performance. Saltiness-enhancing peptides could preserve perceived salt intensity at lower sodium concentrations, but conventional recovery from protein hydrolysates requires multiple purification steps, whereas direct recombinant expression of short peptides is limited by degradation, translational stress, and potential truncation during purification. We developed SaltEnPep, an integrated synthetic biology and process-engineering platform for producing defined saltiness-enhancing peptides in Escherichia coli. Two reported peptides, Pep_1 (EDEGEQPRPF) and Pep_2 (NQITKPNDVY), and a tandem fusion, Pep_3 (EDEGEQPRPFNQITKPNDVY), were embedded between Sce VMA1 and Mxe GyrA intein modules carrying chitin-binding domains, creating a dual-intein sandwich architecture designed for affinity purification and tagless peptide release. Molecular validation by NdeI/XhoI restriction analysis and Sanger sequencing of the full expression cassettes confirmed the expected inserts of the 7,338-bp Pep_1 and Pep_2 plasmids and the 7,368-bp Pep_3 plasmid. A Hill-function model linked IPTG concentration, promoter cooperativity, and protein-length-dependent expression capacity, predicting a broad saturation regime and potential expression constraints in the 781-791-residue fusions. SDS-PAGE and anti-CBD immunoblotting detected full-length products near 86 kDa after induction. Sequential optimization of chitin-alginate chromatography identified 5-mm beads, a 10-cm bed, pH 7.5, and 50 mM DTT as the most productive tested conditions, with maximal recovery after 28-29 h. UHPLC supported recombinant peptide recovery with relative purities of 50.8% for Pep_1, 92.7% for Pep_2, and 95.4% for Pep_3. Electronic-tongue profiling showed that all peptide-NaCl combinations shifted toward higher salt-associated responses than NaCl alone, corresponding to increases in the instrument's salt-associated score of 77.08%, 68.75%, and 70.83% for Pep_1, Pep_2, and Pep_3, respectively. SaltEnPep therefore connects regulatory modelling, recombinant expression, affinity processing, chemical characterization, and sensory phenotype within a single systems-oriented workflow, providing a modular foundation for microbial production and future food-matrix validation of peptide-enabled sodium-reduction strategies. By treating construct architecture, induction, translation load, cleavage kinetics, product purity, and taste output as coupled design layers, the platform also establishes a quantitative basis for iterative optimization rather than isolated empirical screening across scales. This integration supports future optimization of scalable, food-compatible peptide manufacturing.",
+      "authors": "Ravindran R, Andrew M, Mohan VD, Ramanujam DT, SenthilKumar L, Iyer TB, Jayashankar SP, Gopal SS, Stanley AG, Manikandan AK, Subramaniyan T, Kumar S.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.17.774123",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398282",
+      "url": "https://doi.org/10.64898/2026.12.17.774123",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:45.807Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -1067,6 +1306,32 @@
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.64898/2026.12.11.773394",
+      "title": "The Cave Behind the Waterfall: Detecting Cryptic Pockets Where Collective Motions Converge",
+      "abstract": "Roughly 85% of human proteins look undruggable because their static structures show no obvious place for a drug to bind. Many of these proteins contain cryptic pockets that open only as the protein moves. Molecular dynamics can reveal those openings, yet its computational cost rules it out for screening a broad target list. Machine-learning classifiers run quickly, but act as black boxes that flag residues without showing what motion opens the site or exporting open 3D coordinates to seed simulation and design. They can also miss pocket architectures absent from their training data. Here we introduce PocketParser, a transparent, physics-first system that detects cryptic pockets as coordinated opening events from a single drug-free structure. PocketParser models the soft collective motions a protein naturally prefers with an elastic network and uses persistent homology to verify which motions enclose a genuine cavity. Detection relies on physical mechanics, not a training set. The method works on proteins it has never seen and traces every predicted pocket to the specific structural motions and gating residues that open it. Featured protein runs finish in about 2.7 to 9.4 minutes on a standard CPU. From drug-free structures alone, PocketParser recovers the closed allosteric pocket of TEM-1 β-lactamase, the 14-3-3σ fragment cavity, the sealed sterol tunnel of NPC2, and outer recognition grooves alongside a disulfide-locked β-sandwich core on TREM2. Across 49 proteins with known binding sites, we find a clear division of labor. Motion in one region can pull open a pocket in another, and drug-binding sites concentrate where several independent opening motions converge in the same three-dimensional space. Tying each candidate site to the motions that open it gives simulation and experiment a concrete starting point.",
+      "authors": "Hawkins M.",
+      "journal": "预印本平台",
+      "doi": "10.64898/2026.12.11.773394",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1398351",
+      "url": "https://doi.org/10.64898/2026.12.11.773394",
+      "publishedAt": "2026-12-18",
+      "discoveredAt": "2026-12-21T02:07:47.778Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -1361,13 +1626,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 64,
+        "count": 82,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0364138",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0364138/format/json",
-        "fetchedAt": "2026-12-20T01:56:58.465Z",
+        "fetchedAt": "2026-12-21T02:08:10.018Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -1381,9 +1646,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-20T01:56:58.329Z"
+        "checkedAt": "2026-12-21T02:08:09.901Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-20T01:56:58.329Z"
+      "downloadRefreshLastAttemptAt": "2026-12-21T02:08:09.901Z"
     },
     {
       "id": "doi:10.1038/s41592-026-03411-4",
@@ -1594,13 +1859,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 51,
+        "count": 69,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0364263",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0364263/format/json",
-        "fetchedAt": "2026-12-20T01:56:58.595Z",
+        "fetchedAt": "2026-12-21T02:08:10.064Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -1614,9 +1879,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-20T01:56:58.329Z"
+        "checkedAt": "2026-12-21T02:08:09.901Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-20T01:56:58.329Z"
+      "downloadRefreshLastAttemptAt": "2026-12-21T02:08:09.901Z"
     },
     {
       "id": "doi:10.1016/j.canlet.2026.219043",
@@ -2376,13 +2641,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 80,
+        "count": 103,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015024",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015024/format/json",
-        "fetchedAt": "2026-12-20T01:56:58.693Z",
+        "fetchedAt": "2026-12-21T02:08:10.094Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -2396,9 +2661,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-20T01:56:58.329Z"
+        "checkedAt": "2026-12-21T02:08:09.901Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-20T01:56:58.329Z"
+      "downloadRefreshLastAttemptAt": "2026-12-21T02:08:09.901Z"
     },
     {
       "id": "doi:10.1016/j.mcpro.2026.101730",
@@ -2660,13 +2925,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 239,
+        "count": 281,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015015",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015015/format/json",
-        "fetchedAt": "2026-12-20T01:56:58.829Z",
+        "fetchedAt": "2026-12-21T02:08:10.127Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -2680,9 +2945,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-20T01:56:58.329Z"
+        "checkedAt": "2026-12-21T02:08:09.901Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-20T01:56:58.329Z"
+      "downloadRefreshLastAttemptAt": "2026-12-21T02:08:09.901Z"
     },
     {
       "id": "doi:10.4103/aam.aam_590_26",
@@ -3752,6 +4017,33 @@
       "type": "预印本",
       "status": "预印本 · 未经同行评审",
       "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.ijbiomac.2026.155639",
+      "title": "Programming of bio-inorganic hybrids via enzyme-driven interconnected biochemical networks in a liquid-liquid phase separation system.",
+      "abstract": "The synergistic integration of fragile biomolecules within robust inorganic matrices to construct spatially compartmentalized bio-inorganic hybrids represents a transformative paradigm for developing ultra-stable artificial biosystems. However, traditional fabrication approaches suffer from a fundamental kinetic mismatch between inorganic nucleation and biomolecule assembly, which inherently leads to disordered architectures, low encapsulation efficiencies, and a lack of defined mass transfer channels, thereby severely restricting their overall functional performance and versatility in advanced applications. Herein, we propose a liquid-liquid phase separation (LLPS)-programmed and enzyme-mediated strategy to construct spatially compartmentalized biomolecule-inorganic biohybrids with synchronized kinetic control. Using calcium carbonate (CaCO₃) as a model matrix, we utilized LLPS to precisely condense urease and target biomolecules. The highly enriched urease acts as in situ nucleation sites, driving the kinetically matched co-assembly of CaCO₃ nanoparticles and biomolecules. This approach creates continuous and uniform nanoscale mass transfer pathways and achieves an exceptional enzyme encapsulation efficiency of 97% with minimal leaching (<6%). Furthermore, by employing sequential biomineralization, we successfully localized different enzymes into distinct core and shell regions, respectively. Benefiting from the unprecedented enzyme loading, precise spatial segregation, and interconnected diffusion channels, this compartmentalized system exhibited a remarkable 41.9-fold enhancement in cascade reaction rate-the highest reported for inorganic multienzyme compartments. Additionally, the biohybrids demonstrated superior operational robustness, retaining 60.98% activity after multiple reuse cycles. Ultimately, this LLPS-driven platform bridges synthetic biology and materials science, offering a scalable blueprint for programming high-performance biohybrids that can be broadly extended to advanced applications such as green biomanufacturing, biosensing and drug delivery.",
+      "authors": "Yuan H, Chen J, Pan Y, Sun M, Li F, Guo T, Meng T.",
+      "journal": "International journal of biological macromolecules",
+      "doi": "10.1016/j.ijbiomac.2026.155639",
+      "pmid": "43192715",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43192715",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155639",
+      "publishedAt": "2026-12-16",
+      "discoveredAt": "2026-12-17T08:24:49.741Z",
+      "topics": [
+        "synthetic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -5059,33 +5351,6 @@
         "bioai"
       ],
       "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.ijbiomac.2026.155639",
-      "title": "Programming of bio-inorganic hybrids via enzyme-driven interconnected biochemical networks in a liquid-liquid phase separation system.",
-      "abstract": "The synergistic integration of fragile biomolecules within robust inorganic matrices to construct spatially compartmentalized bio-inorganic hybrids represents a transformative paradigm for developing ultra-stable artificial biosystems. However, traditional fabrication approaches suffer from a fundamental kinetic mismatch between inorganic nucleation and biomolecule assembly, which inherently leads to disordered architectures, low encapsulation efficiencies, and a lack of defined mass transfer channels, thereby severely restricting their overall functional performance and versatility in advanced applications. Herein, we propose a liquid-liquid phase separation (LLPS)-programmed and enzyme-mediated strategy to construct spatially compartmentalized biomolecule-inorganic biohybrids with synchronized kinetic control. Using calcium carbonate (CaCO₃) as a model matrix, we utilized LLPS to precisely condense urease and target biomolecules. The highly enriched urease acts as in situ nucleation sites, driving the kinetically matched co-assembly of CaCO₃ nanoparticles and biomolecules. This approach creates continuous and uniform nanoscale mass transfer pathways and achieves an exceptional enzyme encapsulation efficiency of 97% with minimal leaching (<6%). Furthermore, by employing sequential biomineralization, we successfully localized different enzymes into distinct core and shell regions, respectively. Benefiting from the unprecedented enzyme loading, precise spatial segregation, and interconnected diffusion channels, this compartmentalized system exhibited a remarkable 41.9-fold enhancement in cascade reaction rate-the highest reported for inorganic multienzyme compartments. Additionally, the biohybrids demonstrated superior operational robustness, retaining 60.98% activity after multiple reuse cycles. Ultimately, this LLPS-driven platform bridges synthetic biology and materials science, offering a scalable blueprint for programming high-performance biohybrids that can be broadly extended to advanced applications such as green biomanufacturing, biosensing and drug delivery.",
-      "authors": "Yuan H, Chen J, Pan Y, Sun M, Li F, Guo T, Meng T.",
-      "journal": "International journal of biological macromolecules",
-      "doi": "10.1016/j.ijbiomac.2026.155639",
-      "pmid": "43192715",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43192715",
-      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155639",
-      "publishedAt": "2026-12-15",
-      "discoveredAt": "2026-12-17T08:24:49.741Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -7970,35 +8235,6 @@
       }
     },
     {
-      "id": "doi:10.1016/j.envres.2026.126396",
-      "title": "From Synergistic Mechanisms to Rational Design: Advancing Next-Generation Synthetic Microbial Communities for Pesticide Bioremediation.",
-      "abstract": "Pesticide residues pose a serious threat to ecological integrity and public health. Synthetic microbial communities (SynComs) have been proposed as a strategy to improve the degradation of persistent pesticides. However, their application still faces dual challenges regarding mechanistic understanding and engineering strategies. This review first outlines the established synergistic mechanisms by which SynComs drive pesticide degradation (metabolic division of labor, quorum sensing, and spatial organization), along with a proposed mechanism of horizontal gene transfer, and then elucidates how different SynComs designed in various studies achieve degradation of structurally diverse organic pesticides-including organochlorines, organophosphates, carbamates, pyrethroids and neonicotinoids-through functional complementarity among multiple species in controlled conditions. The review further analyzes the ability of SynComs to maintain stable degradation functions under agriculture-related abiotic stresses (such as nutrient imbalance, salinity stress and temperature). Addressing key bottlenecks faced by SynComs-such as the lack of predictive design theories, difficulties in assembling complex metabolic pathways, and the rejection by indigenous microorganisms-this review critically evaluates frontier engineering approaches, including immobilization, synthetic biology and computational tools. Finally, it is proposed that future efforts should focus on advancing the development of standardized pesticide degradation databases, AI-assisted degradation pathway prediction, and the deep integration of multi-omics and computational modelling, to transition next-generation SynComs for pesticide bioremediation from experience-driven to predictive, data-driven, rational design.",
-      "authors": "Han S, Zhao B, Huang Y, Cui Y, Dang W, Zhang Y, Tao Y, Qu J, Wang Y, Cao B, Zhang Y.",
-      "journal": "Environmental research",
-      "doi": "10.1016/j.envres.2026.126396",
-      "pmid": "43160412",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43160412",
-      "url": "https://doi.org/10.1016/j.envres.2026.126396",
-      "publishedAt": "2026-12-09",
-      "discoveredAt": "2026-12-11T12:02:25.591Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial",
-        "bioai"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
       "id": "doi:10.1002/bit.70467",
       "title": "Global Epigenomic Signatures Link Process Conditions to Productivity and Antibody Aggregation in CHO Perfusion Culture.",
       "abstract": "Integrated continuous biomanufacturing (ICB) requires Chinese hamster ovary (CHO) cell lines that remain stable in productivity and product quality across cultures lasting weeks to months. Epigenetic modifications, particularly DNA methylation and histone acetylation, are known contributors to long-term instability, but locus-specific analyses are slow, expensive, and impractical for screening the large number of clone, media, and process combinations relevant to ICB. Here we evaluated whether global epigenome measurements can serve as a rapid, practical readout linking process conditions to productivity and product quality in long-term perfusion culture. A proprietary monoclonal antibody-producing CHO cell line was cultured for up to 25 days in 1-L working volume perfusion bioreactors with alternating tangential flow filtration. Process parameters (pH, temperature, dissolved oxygen) were perturbed using an in-process 2 3-1 fractional factorial design with replicate conditions. Daily samples were analyzed for global DNA methylation, global histone H3 acetylation, protein abundance of DNA methyltransferases (DNMT1, DNMT3a, DNMT3b), enzymatic activities of histone acetyltransferase (HAT) and histone deacetylase (HDAC), transcript levels of selected epigenetic regulators, titer, and aggregate percentage. Partial least squares (PLS) modeling integrated process, epigenetic, and outcome variables. Titer was positively associated with HAT activity and global histone acetylation, and negatively associated with DNMT1 protein abundance and HDAC transcript levels. Aggregate percentage was associated with DNMT3a and DNMT3b protein abundance and global DNA methylation. Notably, HAT and HDAC enzymatic activities and DNMT1 protein abundance exhibited different multivariate association patterns from their corresponding transcript measurements, suggesting that transcript abundance alone may not fully reflect protein abundance or enzymatic activity under varying process conditions. These findings highlighted the potential of global epigenome analysis as a high-throughput tool for process design in ICB and identified candidate markers that merit evaluation for clone screening and early detection of process-driven instability.",
@@ -9852,7 +10088,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by-nc-nd",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -16583,401 +16819,12 @@
       "license": null,
       "version": null,
       "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1039/d6np00031b",
-      "title": "Construction of cell factories, and multi-enzymatic and chemoenzymatic cascades to enable the efficient production of alkaloids.",
-      "abstract": "Covering: up to 2025Alkaloids constitute an invaluable reservoir for pharmaceutical discovery. However, their therapeutic development has long been constrained by the inefficiencies of plant extraction, as well as the economic impracticality of total chemical synthesis. In recent years, biomanufacturing has emerged as a transformative paradigm, enabling sustainable and scalable access to these complex molecules. This review provides an overview of the pivotal advances in alkaloid biosynthesis, delineated across de novo biosynthesis in prokaryotic and eukaryotic systems, concise multi-enzyme cascades, and chemoenzymatic synthesis. By discussing these pioneering examples, analyzing the strategic lessons, inherent limitations, and corresponding solutions for these platforms, this review illuminates how synthetic biology and biocatalysis are collectively reshaping the landscape of alkaloid production and paving the way for their expanded pharmaceutical applications.",
-      "authors": "Yuan Z, Liu H, Li F, Xiong Q, Liu S, Gao Y, Rao Y.",
-      "journal": "Natural product reports",
-      "doi": "10.1039/d6np00031b",
-      "pmid": "42578823",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "42578823",
-      "url": "https://doi.org/10.1039/d6np00031b",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-11-19T15:27:31.950Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109100",
-      "title": "Enzymatic strategies for PET valorization: Advances in discovery, engineering, and cyanobacterial chassis development.",
-      "abstract": "The global accumulation of plastic waste has intensified the need for sustainable technologies capable of replacing conventional mechanical and chemical recycling. During the past decade, enzymatic plastic biodegradation has rapidly evolved from the identification of individual depolymerases to an interdisciplinary research field integrating environmental microbiology, artificial intelligence, protein engineering, systems biology, and synthetic biology. Despite remarkable progress, current research remains largely fragmented, with enzyme discovery, catalytic optimization, and downstream plastic valorization often being developed independently, thereby limiting the establishment of integrated plastic biomanufacturing platforms. In this review, we critically synthesize advances in plastic-degrading enzymes, covering meta-omics and AI-assisted enzyme discovery, protein engineering strategies that improve catalytic efficiency, thermostability, and substrate specificity, and metabolic engineering approaches for assimilating plastic-derived monomers into value-added products. Rather than viewing these advances as separate research directions, we propose an integrated biotechnology framework that connects environmental enzyme mining, AI-driven protein engineering, microbial metabolic rewiring, and photosynthetic cell factories into a unified plastic-to-product strategy. Recent progress in heterologous protein secretion and metabolic engineering in cyanobacteria supports the continued exploration of solar-powered microbial platforms; however, complete PET-to-product bioconversion in cyanobacteria remains conceptual and has not yet been experimentally demonstrated. We anticipate that the convergence of multi-omics, artificial intelligence, enzyme engineering, and synthetic biology will shift the field from improving individual plastic-degrading enzymes toward constructing complete microbial plastic bioconversion systems, thereby accelerating the realization of a sustainable circular plastic bioeconomy.",
-      "authors": "Zhang J, Yang Q, Chen H, Wang Q.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109100",
-      "pmid": "43044896",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43044896",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109100",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-11-19T15:27:31.950Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial",
-        "bioai"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "PET增值的酶学策略：发现、工程改造和蓝细菌底盘开发的进展",
-        "abstractZh": "全球塑料垃圾的积累加剧了对能够替代传统机械和化学回收的可持续技术的需求。在过去十年中，酶促塑料生物降解已从单个解聚酶的鉴定迅速演变为一个跨学科研究领域，整合了环境微生物学、人工智能、蛋白质工程、系统生物学和合成生物学。尽管取得了显著进展，但目前的研究仍然 largely 碎片化，酶的发现、催化优化和下游塑料增值往往独立开发，从而限制了集成塑料生物制造平台的建立。在本综述中，我们批判性地综合了塑料降解酶方面的进展，涵盖元组学和AI辅助的酶发现、提高催化效率、热稳定性和底物特异性的蛋白质工程策略，以及将塑料衍生单体同化为高附加值产品的代谢工程方法。我们将这些进展视为相互连接的研究方向，而非单独的研究路径，并提出了一种集成的生物技术框架，将环境酶挖掘、AI驱动的蛋白质工程、微生物代谢重布线与光合细胞工厂联系起来，形成统一的塑料到产品策略。蓝细菌中异源蛋白分泌和代谢工程的近期进展支持了对太阳能驱动微生物平台的持续探索；然而，蓝细菌中完整的PET到产品生物转化仍处于概念阶段，尚未通过实验证明。我们预计，多组学、人工智能、酶工程和合成生物学的融合将使该领域从改进单个塑料降解酶转向构建完整的微生物塑料生物转化系统，从而加速实现可持续的循环塑料生物经济。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Enzymatic strategies for PET valorization: Advances in discovery, engineering, and cyanobacterial chassis development.",
-        "sourceAbstract": "The global accumulation of plastic waste has intensified the need for sustainable technologies capable of replacing conventional mechanical and chemical recycling. During the past decade, enzymatic plastic biodegradation has rapidly evolved from the identification of individual depolymerases to an interdisciplinary research field integrating environmental microbiology, artificial intelligence, protein engineering, systems biology, and synthetic biology. Despite remarkable progress, current research remains largely fragmented, with enzyme discovery, catalytic optimization, and downstream plastic valorization often being developed independently, thereby limiting the establishment of integrated plastic biomanufacturing platforms. In this review, we critically synthesize advances in plastic-degrading enzymes, covering meta-omics and AI-assisted enzyme discovery, protein engineering strategies that improve catalytic efficiency, thermostability, and substrate specificity, and metabolic engineering approaches for assimilating plastic-derived monomers into value-added products. Rather than viewing these advances as separate research directions, we propose an integrated biotechnology framework that connects environmental enzyme mining, AI-driven protein engineering, microbial metabolic rewiring, and photosynthetic cell factories into a unified plastic-to-product strategy. Recent progress in heterologous protein secretion and metabolic engineering in cyanobacteria supports the continued exploration of solar-powered microbial platforms; however, complete PET-to-product bioconversion in cyanobacteria remains conceptual and has not yet been experimentally demonstrated. We anticipate that the convergence of multi-omics, artificial intelligence, enzyme engineering, and synthetic biology will shift the field from improving individual plastic-degrading enzymes toward constructing complete microbial plastic bioconversion systems, thereby accelerating the realization of a sustainable circular plastic bioeconomy.",
-        "sourceFingerprint": "72a25aed-2147",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-12-11T06:56:56.032Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 759,
-          "outputTokens": 780,
-          "totalTokens": 1539,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1021/acssynbio.6c00659",
-      "title": "Identification of Type III Polyketide Synthases from Ginger for Dehydrogingerdione and Curcumin Biosynthesis by Engineered Escherichia coli.",
-      "abstract": "Many valuable plant metabolites are synthesized by type III polyketide synthases (PKS) that have become targets for the engineering of microbial production systems of these compounds. The rhizomes of turmeric (Curcuma longa) and ginger (Zingiber officinale) are highly regarded for medicinal and culinary purposes and are the sources of bioactive curcuminoid and gingeroid polyketides. The fast-growing demand for these compounds has sparked efforts to identify their biosynthetic pathways to facilitate their heterologous production. In turmeric, a collaborative diketide synthase (DCS) and PKS (CURS) pair synthesizes curcumin from feruloyl- and malonyl-CoA. Yet, bona fide genes for the biosynthesis of gingeroids in Ginger are not known. Here, we report the identification of two DCS/PKS pairs in Ginger that have different activity profiles in Escherichia coli engineered to provide feruloyl- and hexanoyl-CoA as substrates. We show that one PKS (ZoPKS2) makes 6-dehydrogingerdione (6-DHG) as its major product, while the other PKS (ZoPKS1) is a curcumin synthase. We found that ZoPKS2 becomes an efficient curcumin synthase when hexanoyl-CoA is not available, making it a dual-function enzyme that can be used to easily switch heterologous productions toward either of these two valuable products. Precursor feeding studies show that the substrate promiscuity of the collaborative DCS/PKSs may be exploited to access different dehydrogingerdione derivatives, while structural models of the Ginger PKSs offer insights for future engineering of product profiles. We believe that this work will add to the type III PKS toolbox and enable the development of efficient production platforms for gingeroids.",
-      "authors": "Peña EL, Kang SY, Gaascht F, Schmidt-Dannert C.",
-      "journal": "ACS synthetic biology",
-      "doi": "10.1021/acssynbio.6c00659",
-      "pmid": "43124350",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43124350",
-      "url": "https://doi.org/10.1021/acssynbio.6c00659",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-12-03T22:08:18.444Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "通过工程化大肠杆菌鉴定姜中的III型聚酮合酶用于脱氢姜黄素和姜黄素的生物合成",
-        "abstractZh": "许多有价值的植物代谢物由III型聚酮合酶（PKS）合成，这些酶已成为工程化微生物生产系统以生产这些化合物的目标。姜黄（Curcuma longa）和姜（Zingiber officinale）的根茎因药用和烹饪用途而备受推崇，是生物活性姜黄素类和多酚类聚酮化合物的来源。对这些化合物日益增长的需求激发了人们识别其生物合成途径以促进异源生产的努力。在姜黄中，协同的二酮基合酶（DCS）和PKS（CURS）对利用阿魏酰辅酶A和丙二酰辅酶A合成姜黄素。然而，姜中姜黄素类化合物生物合成的真正基因尚不清楚。在此，我们报道了在提供阿魏酰辅酶A和己酰辅酶A作为底物的工程化大肠杆菌中，从姜中鉴定出的两个具有不同活性特征的DCS/PKS对。我们表明，一个PKS（ZoPKS2）主要产生6-脱氢姜黄素（6-DHG），而另一个PKS（ZoPKS1）是一种姜黄素合酶。我们发现，当没有己酰辅酶A可用时，ZoPKS2成为一种高效的姜黄素合酶，使其成为一种双功能酶，可用于轻松地将异源生产切换至这两种高价值产品之一。前体喂养研究表明，协同DCS/PKS的底物广谱性可能被利用以获得不同的脱氢姜黄素衍生物，而姜PKS的结构模型为未来工程化产物特征提供了见解。我们相信这项工作将增加III型PKS的工具箱，并促进姜黄素类化合物高效生产平台的开发。",
-        "question": {
-          "text": "姜中是否存在生物合成姜黄素类化合物的基因？",
-          "evidence": "Yet, bona fide genes for the biosynthesis of gingeroids in Ginger are not known. ",
-          "source": "abstract",
-          "start": 661,
-          "end": 742
-        },
-        "methods": {
-          "text": "在提供阿魏酰辅酶A和己酰辅酶A作为底物的工程化大肠杆菌中鉴定两个DCS/PKS对，并进行前体喂养研究及结构建模。",
-          "evidence": "Here, we report the identification of two DCS/PKS pairs in Ginger that have different activity profiles in Escherichia coli engineered to provide feruloyl- and hexanoyl-CoA as substrates. ",
-          "source": "abstract",
-          "start": 742,
-          "end": 930
-        },
-        "findings": {
-          "text": "ZoPKS2主要产生6-脱氢姜黄素，ZoPKS1是姜黄素合酶；在无己酰辅酶A时ZoPKS2可转为姜黄素合酶。",
-          "evidence": "We show that one PKS (ZoPKS2) makes 6-dehydrogingerdione (6-DHG) as its major product, while the other PKS (ZoPKS1) is a curcumin synthase. ",
-          "source": "abstract",
-          "start": 930,
-          "end": 1070
-        },
-        "limitations": [],
-        "sourceTitle": "Identification of Type III Polyketide Synthases from Ginger for Dehydrogingerdione and Curcumin Biosynthesis by Engineered Escherichia coli.",
-        "sourceAbstract": "Many valuable plant metabolites are synthesized by type III polyketide synthases (PKS) that have become targets for the engineering of microbial production systems of these compounds. The rhizomes of turmeric (Curcuma longa) and ginger (Zingiber officinale) are highly regarded for medicinal and culinary purposes and are the sources of bioactive curcuminoid and gingeroid polyketides. The fast-growing demand for these compounds has sparked efforts to identify their biosynthetic pathways to facilitate their heterologous production. In turmeric, a collaborative diketide synthase (DCS) and PKS (CURS) pair synthesizes curcumin from feruloyl- and malonyl-CoA. Yet, bona fide genes for the biosynthesis of gingeroids in Ginger are not known. Here, we report the identification of two DCS/PKS pairs in Ginger that have different activity profiles in Escherichia coli engineered to provide feruloyl- and hexanoyl-CoA as substrates. We show that one PKS (ZoPKS2) makes 6-dehydrogingerdione (6-DHG) as its major product, while the other PKS (ZoPKS1) is a curcumin synthase. We found that ZoPKS2 becomes an efficient curcumin synthase when hexanoyl-CoA is not available, making it a dual-function enzyme that can be used to easily switch heterologous productions toward either of these two valuable products. Precursor feeding studies show that the substrate promiscuity of the collaborative DCS/PKSs may be exploited to access different dehydrogingerdione derivatives, while structural models of the Ginger PKSs offer insights for future engineering of product profiles. We believe that this work will add to the type III PKS toolbox and enable the development of efficient production platforms for gingeroids.",
-        "sourceFingerprint": "56b3e058-1847",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-12-11T06:56:57.475Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 865,
-          "outputTokens": 562,
-          "totalTokens": 1427,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1"
-      }
-    },
-    {
-      "id": "doi:10.1111/nph.71760",
-      "title": "Lanosterol is the biosynthetic precursor of solanoeclepins, root-secreted hatching factors for potato cyst nematodes.",
-      "abstract": "Solanoeclepins are highly modified triterpenoids secreted from tomato and potato roots that act as potent hatching factors for potato cyst nematodes and are therefore important targets for the development of sustainable control strategies. However, their biosynthetic origin has remained unknown, limiting our understanding of their biological functions and practical exploitation. In this study, we identified the initial step of solanoeclepin biosynthesis using tomato hairy roots lacking lanosterol synthase, together with chemical complementation and stable isotope feeding experiments using deuterium-labeled lanosterol to validate its precursor role. Disruption of lanosterol synthase abolished lanosterol production and greatly reduced solanoeclepin accumulation. Exogenous lanosterol restored solanoeclepin production, and deuterium-labeled lanosterol was directly incorporated into solanoeclepins, providing definitive evidence that lanosterol is their biosynthetic precursor. Our results establish the entry point to the solanoeclepin biosynthesis and reveal a previously unrecognized function of plant lanosterol metabolism in the biosynthesis of root-secreted signaling molecules. These findings provide a foundation for elucidating the complete solanoeclepin biosynthetic pathway, exploring the biological roles of lanosterol-derived metabolites in plants, and enabling metabolic engineering approaches for sustainable potato cyst nematode control.",
-      "authors": "Akiyama R, Kang B, Suzawa S, Kushida A, Tanino K, Mizutani M.",
-      "journal": "The New phytologist",
-      "doi": "10.1111/nph.71760",
-      "pmid": "43049186",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43049186",
-      "url": "https://doi.org/10.1111/nph.71760",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-11-19T15:27:38.171Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "羊毛甾醇是马铃薯囊线虫根分泌孵化因子solanoeclepins的生物合成前体",
-        "abstractZh": "Solanoeclepins是从番茄和马铃薯根部分泌的高度修饰三萜类化合物，作为马铃薯囊线虫的有效孵化因子，因此是开发可持续控制策略的重要靶点。然而，其生物合成来源尚不清楚，限制了我们对其生物学功能及实际应用的深入理解。在本研究中，我们利用缺乏羊毛甾醇合酶的番茄毛状根，结合化学互补实验以及使用氘标记羊毛甾醇的稳定同位素喂养实验，确定了solanoeclepin生物合成的初始步骤，以验证其前体作用。羊毛甾醇合酶的破坏导致羊毛甾醇产量丧失并大幅降低solanoeclepin的积累。外源性羊毛甾醇恢复了solanoeclepin的产生，且氘标记的羊毛甾醇被直接掺入到solanoeclepins中，提供了确凿证据表明羊毛甾醇是其生物合成前体。我们的结果确立了solanoeclepin生物合成的切入点，并揭示了植物羊毛甾醇代谢在根部分泌信号分子生物合成中此前未被认识的功能。这些发现为阐明完整的solanoeclepin生物合成途径、探索植物中羊毛甾醇衍生代谢物的生物学角色，以及实现用于可持续马铃薯囊线虫控制的代谢工程方法奠定了基础。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Lanosterol is the biosynthetic precursor of solanoeclepins, root-secreted hatching factors for potato cyst nematodes.",
-        "sourceAbstract": "Solanoeclepins are highly modified triterpenoids secreted from tomato and potato roots that act as potent hatching factors for potato cyst nematodes and are therefore important targets for the development of sustainable control strategies. However, their biosynthetic origin has remained unknown, limiting our understanding of their biological functions and practical exploitation. In this study, we identified the initial step of solanoeclepin biosynthesis using tomato hairy roots lacking lanosterol synthase, together with chemical complementation and stable isotope feeding experiments using deuterium-labeled lanosterol to validate its precursor role. Disruption of lanosterol synthase abolished lanosterol production and greatly reduced solanoeclepin accumulation. Exogenous lanosterol restored solanoeclepin production, and deuterium-labeled lanosterol was directly incorporated into solanoeclepins, providing definitive evidence that lanosterol is their biosynthetic precursor. Our results establish the entry point to the solanoeclepin biosynthesis and reveal a previously unrecognized function of plant lanosterol metabolism in the biosynthesis of root-secreted signaling molecules. These findings provide a foundation for elucidating the complete solanoeclepin biosynthetic pathway, exploring the biological roles of lanosterol-derived metabolites in plants, and enabling metabolic engineering approaches for sustainable potato cyst nematode control.",
-        "sourceFingerprint": "3456595e-1579",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-12-11T06:57:00.045Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 729,
-          "outputTokens": 601,
-          "totalTokens": 1330,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1111/pce.71063",
-      "title": "Navigating the Drought Tolerance-Yield Trade-Off in Triticeae Cereals: From Molecular Networks to Climate-Resilient Breeding.",
-      "abstract": "Drought driven by climate change severely threatens food security, particularly for wheat and barley grown in water-limited regions. A major breeding challenge is the trade-off between drought tolerance and yield. This review synthesises current knowledge of drought adaptation mechanisms in Triticeae crops, focusing on the transcriptional cascades, ABA-centric hormonal signalling and posttranslational modifications (kinases, phosphatases and ubiquitination) that confer resilience while often constraining carbon allocation to developing grains. Recent genomic advances, including genome-wide association study (GWAS), multi-omics integration and single-cell RNA-transcriptomics, have uncovered a wealth of drought-associated loci, although their translational potential is limited by data heterogeneity, environmental dependency and a persistent gap between laboratory validation and field performance. Emerging breeding approaches, such as speed breeding, wild-allele introgression, multiplex CRISPR/Cas9 and artificial intelligence (AI)-driven phenotyping are accelerating the development of climate-smart cultivars. Tissue-specific and inducible expression systems show early promise in uncoupling stress protection from growth penalties. Looking ahead, we propose that overcoming the yield-tolerance trade-off will require integrating synthetic biology, explainable AI, systematic exploration of novel variation and field phenomics coupled with digital twin modelling. Collectively, this review provides a strategic framework for engineering next-generation, climate-smart Triticeae cereals capable of maintaining productivity under intensifying drought conditions.",
-      "authors": "Xiong J, Meng R, Xu Y, Peng Y, Shen Q, Zhang X, Xue D, Zhang G.",
-      "journal": "Plant, cell & environment",
-      "doi": "10.1111/pce.71063",
-      "pmid": "43053558",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43053558",
-      "url": "https://doi.org/10.1111/pce.71063",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-11-20T03:59:09.967Z",
-      "topics": [
-        "synthetic",
-        "bioai"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "在 Triticeae 禾谷类作物中应对耐旱性与产量的权衡：从分子网络到气候韧性育种",
-        "abstractZh": "气候变化驱动的干旱严重威胁粮食安全，特别是对于在水分受限地区种植的小麦和大麦而言。一个主要的育种挑战是耐旱性与产量之间的权衡。本综述综合了关于 Triticeae 作物耐旱适应机制的当前知识，重点介绍赋予韧性的转录级联、以脱落酸（ABA）为中心的激素信号传导以及翻译后修饰（激酶、磷酸酶和泛素化），这些机制在提供保护的同时往往限制了向发育中籽粒的碳分配。最近的基因组学进展，包括全基因组关联研究（GWAS）、多组学整合和单细胞 RNA 转录组学，揭示了大量与干旱相关的位点，但其转化潜力受到数据异质性、环境依赖性以及实验室验证与田间表现之间持续存在的差距的限制。新兴的育种方法，如快速育种、野生等位基因导入、多重 CRISPR/Cas9 和人工智能（AI）驱动的表型分析，正在加速气候智能型品种的培育。组织和诱导型表达系统在解耦胁迫保护与生长惩罚方面显示出早期希望。展望未来，我们提出，克服产量-耐旱性权衡将需要整合合成生物学、可解释 AI、对新型变异的系统探索以及与数字孪生建模相结合的田间表型组学。综上所述，本综述为工程化下一代气候智能型 Triticeae 禾谷类作物提供了战略框架，使其能够在日益加剧的干旱条件下维持生产力。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Navigating the Drought Tolerance-Yield Trade-Off in Triticeae Cereals: From Molecular Networks to Climate-Resilient Breeding.",
-        "sourceAbstract": "Drought driven by climate change severely threatens food security, particularly for wheat and barley grown in water-limited regions. A major breeding challenge is the trade-off between drought tolerance and yield. This review synthesises current knowledge of drought adaptation mechanisms in Triticeae crops, focusing on the transcriptional cascades, ABA-centric hormonal signalling and posttranslational modifications (kinases, phosphatases and ubiquitination) that confer resilience while often constraining carbon allocation to developing grains. Recent genomic advances, including genome-wide association study (GWAS), multi-omics integration and single-cell RNA-transcriptomics, have uncovered a wealth of drought-associated loci, although their translational potential is limited by data heterogeneity, environmental dependency and a persistent gap between laboratory validation and field performance. Emerging breeding approaches, such as speed breeding, wild-allele introgression, multiplex CRISPR/Cas9 and artificial intelligence (AI)-driven phenotyping are accelerating the development of climate-smart cultivars. Tissue-specific and inducible expression systems show early promise in uncoupling stress protection from growth penalties. Looking ahead, we propose that overcoming the yield-tolerance trade-off will require integrating synthetic biology, explainable AI, systematic exploration of novel variation and field phenomics coupled with digital twin modelling. Collectively, this review provides a strategic framework for engineering next-generation, climate-smart Triticeae cereals capable of maintaining productivity under intensifying drought conditions.",
-        "sourceFingerprint": "c66ba689-1800",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-12-11T06:57:04.606Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 758,
-          "outputTokens": 778,
-          "totalTokens": 1536,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.bioorg.2026.110784",
-      "title": "Progress in biocatalytic insights into prednisolone: biological synthesis, structural modifications, and therapeutic potentials.",
-      "abstract": "Steroids are widely used in the medicine; however, because of their structural complexity, selective modification of steroids using chemical synthesis can be challenging and often requires harsh conditions and multiple synthetic steps. Prednisolone is an important glucocorticoid with anti-inflammatory and immunosuppressive effects, and its production requires efficient and sustainable production strategies. Microbial and enzymatic biotransformations offer regio- and stereoselective modifications under mild, and environmentally friendly conditions, providing an attractive alternative to conventional synthesis. Specifically, prednisolone can be produced through two consecutive steps: 11β-hydroxylation of cortisone catalyzed by Curvularia lunata, followed by Δ 1 -dehydrogenation of hydrocortisone catalyzed by Arthrobacter simplex. The use of immobilized microbial cells increase the catalytic stability and reusability, thus allowing continuous production of a substance over a long period of time. Two-phase and biphasic systems in aqueous systems further enhance the availability of substrate and recovery of the product whereas new studies have shown that genetically engineered strains and synthetic biology are able to achieve improvements in production yield and selectivity. These advances highlight the potential of biotransformation as a scalable and environmentally friendly approach for synthesizing prednisolone and corticosteroid analogues. In addition to providing efficient synthetic pathways, these strategies may facilitate the identification of novel derivatives with improved pharmacological profiles. The industrial and therapeutic applications of steroid biotransformation are expected to find broader applications in the future due to efforts in microbial engineering and optimization of bioprocesses.",
-      "authors": "Ahmad I, Hafez-Ghoran S, Sadia M, Ahmad M, Kudaibergenova B, Chaudhary MI.",
-      "journal": "Bioorganic chemistry",
-      "doi": "10.1016/j.bioorg.2026.110784",
-      "pmid": "43068511",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43068511",
-      "url": "https://doi.org/10.1016/j.bioorg.2026.110784",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-11-24T06:58:04.338Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC",
-      "enrichment": {
-        "titleZh": "泼尼松龙生物催化研究进展：生物合成、结构修饰与治疗潜力",
-        "abstractZh": "类固醇在医学中广泛应用；然而，由于其结构复杂，使用化学合成对类固醇进行选择性修饰具有挑战性，通常需要苛刻的条件和多个合成步骤。泼尼松龙是一种重要的糖皮质激素，具有抗炎和免疫抑制作用，其生产需要高效且可持续的生产策略。微生物和酶的生物转化可在温和且环保的条件下提供区域和立体选择性修饰，为传统合成提供了有吸引力的替代方案。具体而言，泼尼松龙可通过两步连续反应生产：首先由新月弯菌（Curvularia lunata）催化可的松进行11β-羟基化，随后由简约节杆菌（Arthrobacter simplex）催化氢化可的松进行Δ1-脱氢。固定化微生物细胞的使用提高了催化稳定性和可重复使用性，从而允许长时间连续生产物质。水相中的两相和双相体系进一步提高了底物的可利用性和产品的回收率，而新研究表明，基因工程菌株和合成生物学能够实现产量和选择性的提高。这些进展突显了生物转化作为合成泼尼松龙和皮质类固醇类似物的可扩展且环保的方法的潜力。除了提供高效的合成途径外，这些策略还有助于发现具有改善药理学特征的新型衍生物。由于微生物工程和生物工艺优化的努力，类固醇生物转化的工业和治疗应用预计将在未来找到更广泛的应用。",
-        "question": null,
-        "methods": null,
-        "findings": null,
-        "limitations": [],
-        "sourceTitle": "Progress in biocatalytic insights into prednisolone: biological synthesis, structural modifications, and therapeutic potentials.",
-        "sourceAbstract": "Steroids are widely used in the medicine; however, because of their structural complexity, selective modification of steroids using chemical synthesis can be challenging and often requires harsh conditions and multiple synthetic steps. Prednisolone is an important glucocorticoid with anti-inflammatory and immunosuppressive effects, and its production requires efficient and sustainable production strategies. Microbial and enzymatic biotransformations offer regio- and stereoselective modifications under mild, and environmentally friendly conditions, providing an attractive alternative to conventional synthesis. Specifically, prednisolone can be produced through two consecutive steps: 11β-hydroxylation of cortisone catalyzed by Curvularia lunata, followed by Δ 1 -dehydrogenation of hydrocortisone catalyzed by Arthrobacter simplex. The use of immobilized microbial cells increase the catalytic stability and reusability, thus allowing continuous production of a substance over a long period of time. Two-phase and biphasic systems in aqueous systems further enhance the availability of substrate and recovery of the product whereas new studies have shown that genetically engineered strains and synthetic biology are able to achieve improvements in production yield and selectivity. These advances highlight the potential of biotransformation as a scalable and environmentally friendly approach for synthesizing prednisolone and corticosteroid analogues. In addition to providing efficient synthetic pathways, these strategies may facilitate the identification of novel derivatives with improved pharmacological profiles. The industrial and therapeutic applications of steroid biotransformation are expected to find broader applications in the future due to efforts in microbial engineering and optimization of bioprocesses.",
-        "sourceFingerprint": "a64bf9df-1961",
-        "origin": "model",
-        "model": "qwen3.7-flash",
-        "promptVersion": "bioscope-zh-interpret-v2",
-        "createdAt": "2026-12-11T06:57:05.305Z",
-        "reviewed": false,
-        "scope": "abstract_only",
-        "modelUsage": {
-          "inputTokens": 797,
-          "outputTokens": 737,
-          "totalTokens": 1534,
-          "cachedInputTokens": 0
-        },
-        "terminologyVersion": "bioscope-bio-glossary-v1",
-        "analysisStatus": "translation_only",
-        "analysisFailureCode": "invalid_evidence"
-      }
-    },
-    {
-      "id": "doi:10.1016/j.ijbiomac.2026.155300",
-      "title": "SynAb: Interpretable heavy-light chain synergy modeling for generalizable antibody-antigen interaction prediction.",
-      "abstract": "Accurate prediction of antibody-antigen interactions (AAIs) is essential for therapeutic antibody discovery and high-throughput antibody screening. However, existing sequence-based methods often model antibody heavy and light chains independently, overlooking their cooperative contribution to antigen recognition. In this study, we propose SynAb, a synergy-guided cross-attention framework that integrates heavy-light chain regional cooperation into antibody-antigen interaction modeling. SynAb captures cooperative information across antibody functional regions and uses it to guide the interaction between antibody and antigen representations. Experimental results on the HIV and CoV-AbDab datasets demonstrate that SynAb outperforms the evaluated sequence-based methods and exhibits strong generalization in challenging scenarios involving unseen antibodies, unseen antigens, and previously unobserved antibody-antigen pairs. Beyond its predictive performance, SynAb explicitly characterizes the coordinated roles of paired heavy and light chains in antigen recognition. Moreover, without residue-level contact supervision, the model consistently highlights heavy-chain CDR-enriched regions, particularly CDR-H2 and CDR-H3, providing interpretable evidence consistent with established immunological knowledge. Together, these findings establish SynAb as a robust and interpretable framework for sequence-based AAI prediction and a promising computational tool for candidate prioritization in therapeutic antibody screening and synthetic biology applications.",
-      "authors": "Cai L, Shi J, Zhang Z, Chen H, Wu Z, Fu X.",
-      "journal": "International journal of biological macromolecules",
-      "doi": "10.1016/j.ijbiomac.2026.155300",
-      "pmid": "43051326",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43051326",
-      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155300",
-      "publishedAt": "2026-11-18",
-      "discoveredAt": "2026-11-20T03:59:09.967Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.64898/2026.11.13.766399",
-      "title": "CDK phospho-degron tags for dynamic protein regulation",
-      "abstract": "Cyclin-dependent kinase (CDK) activity underpins cell cycle progression through dynamic and temporally ordered phosphorylation events. While transcriptional regulation has been extensively exploited in synthetic biology, the rational engineering of post-translational signaling circuits remains underdeveloped. Here, we introduce modular CDK-responsive phospho-degron tags derived from the Far1 regulatory region and demonstrate their ability to confer tunable, cell cycle-dependent control over protein stability in budding yeast. By systematically modifying cyclin docking motifs and Cks1 priming sites, we generate degron variants with distinct degradation kinetics and phosphorylation thresholds. These modules enable predictable modulation of transcription factor abundance and downstream gene expression. We further combine CDK-responsive degrons with phosphorylation-controlled localization modules for multi-layered regulation of sequential nuclear import and degradation. We encode multiple kinase activity thresholds within a single protein, demonstrating how complex phosphorylation logic can be compactly implemented. Finally, we show that degron performance is strongly influenced by culture conditions, particularly cell density and associated changes in CDK activity. Together, our results establish CDK-driven phospho-degrons as versatile building blocks for engineering dynamic protein regulation and provide a foundation for constructing synthetic post-translational signaling circuits.",
-      "authors": "Örd M, Shtaida N, Lõoke M, Agerova A, Bulatovic L, Strelchenko S, Valk E, Faustova I.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.11.13.766399",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1369611",
-      "url": "https://doi.org/10.64898/2026.11.13.766399",
-      "publishedAt": "2026-11-17",
-      "discoveredAt": "2026-11-19T15:27:31.951Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1002/bit.70444",
-      "title": "Continuous Concentration of an Enveloped Virus Using Multi-Pass Tangential Flow Filtration.",
-      "abstract": "Continuous biomanufacturing often offers increased productivity and reduced capital costs over batch processing. However, the concentration of biomolecules, a critical step for reducing volumetric load, remains a challenge. While single-pass tangential flow filtration (SPTFF) is designed for continuous workflows, the low feed flow rates often lead to membrane fouling and limited operational stability. In this study, we explore a continuous tangential flow filtration (cTFF) configuration as a robust alternative. The cTFF design utilizes a high flow rate circulation loop with a continuous input and output from the loop. This design decouples membrane crossflow velocity from the overall volumetric throughput, providing increased shear rates to minimize fouling, while maintaining continuous flows into and out of the system. Suid herpesvirus 1 (SuHV) was used as a surrogate enveloped virus to determine an operational space to achieve high recovery without viral titer loss. The configuration was subsequently integrated into a continuous production line for influenza virus-like particles (IA VLPs). The cTFF achieved an 8X volumetric concentration and maintained steady-state operation for 21 h. cTFF bridges the gap between the operational robustness of traditional batch recirculating TFF and the need for continuous bioprocessing, providing a scalable solution for continuous concentration.",
-      "authors": "Sarvari T, Tohidian I, Manchester L, Betenbaugh MJ, Heldt CL.",
-      "journal": "Biotechnology and bioengineering",
-      "doi": "10.1002/bit.70444",
-      "pmid": "43045635",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43045635",
-      "url": "https://doi.org/10.1002/bit.70444",
-      "publishedAt": "2026-11-17",
-      "discoveredAt": "2026-11-19T15:27:32.150Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 135,
+      "hitCount": 136,
       "count": 50,
       "truncated": true
     },
@@ -16989,19 +16836,19 @@
     },
     {
       "topic": "微生物制造",
-      "hitCount": 96,
+      "hitCount": 95,
       "count": 50,
       "truncated": true
     },
     {
       "topic": "生物 + AI",
-      "hitCount": 1710,
+      "hitCount": 1703,
       "count": 46,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "requests": 0
   },
   "receipts": {
@@ -26013,11 +25860,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-20T01:56:58.873Z",
+    "lastRunAt": "2026-12-21T02:08:10.194Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/50567568754"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/50712032218"
     },
     "downloadRefresh": {
       "supported": 4,
@@ -26031,17 +25878,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-20T01:56:58.925Z"
+    "completedAt": "2026-12-21T02:08:10.260Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-21",
-    "through": "2026-12-20",
+    "from": "2026-11-22",
+    "through": "2026-12-21",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 7072,
+        "hits": 7042,
         "received": 20,
         "eligible": 5,
         "fresh": 3,
@@ -26066,7 +25913,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 31533,
+        "hits": 31582,
         "received": 20,
         "eligible": 0,
         "fresh": 0,
@@ -26090,7 +25937,7 @@
       {
         "id": "bioai",
         "status": "ok",
-        "hits": 25687,
+        "hits": 25725,
         "received": 20,
         "eligible": 2,
         "fresh": 2,
