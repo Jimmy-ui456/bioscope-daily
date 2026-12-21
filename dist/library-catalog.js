@@ -1,12 +1,12 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.143';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.143';
-import { compileReaderQuery } from './reader-query.js?v=0.2.143';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.143';
-import { onlineCitation } from './online-search.js?v=0.2.143';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.143';
-import { phraseOffset } from './reading-hit.js?v=0.2.143';
-import { localTopicPredicate } from './local-topics.js?v=0.2.143';
-import journalNames from './catalog-journals.js?v=0.2.143';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.144';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.144';
+import { compileReaderQuery } from './reader-query.js?v=0.2.144';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.144';
+import { onlineCitation } from './online-search.js?v=0.2.144';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.144';
+import { phraseOffset } from './reading-hit.js?v=0.2.144';
+import { localTopicPredicate } from './local-topics.js?v=0.2.144';
+import journalNames from './catalog-journals.js?v=0.2.144';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -420,9 +420,25 @@ export function catalogRanking(result, { query = '', within = '', titleOnly = fa
       if (row.paper.abstract?.trim()) readable.add(row);
     }
   }
+  // The fourth indexed field is the translated abstract for this exact
+  // source version. Original and translated titles alone are not enough.
+  const bilingual = [], originals = [];
+  for (const row of result.papers) {
+    if (!row.paper.abstract?.trim()) continue;
+    if (row.texts?.[3]) bilingual.push(row);
+    else originals.push(row);
+  }
+  const abstracts = bilingual.length + originals.length;
+  const canGroupReading = abstracts > 0 && (abstracts < result.papers.length ||
+    (bilingual.length > 0 && originals.length > 0));
   return {
-    title: title.size, readable: readable.size,
+    title: title.size, readable: readable.size, abstracts, bilingual: bilingual.length, canGroupReading,
     ordered(mode) {
+      if (mode === 'local') {
+        if (!canGroupReading) return result;
+        const citations = result.papers.filter(row => !row.paper.abstract?.trim());
+        return { ...result, papers: [...bilingual, ...originals, ...citations] };
+      }
       const choice = mode === 'readable' ? readable : mode === 'title' ? title : null;
       if (!choice?.size || choice.size === result.papers.length) return result;
       return {

@@ -1,6 +1,6 @@
-import { holdFromRecommendations } from './core.js?v=0.2.143';
-import { versionFor } from './catalog-versions.js?v=0.2.143';
-import { titleKey, workKeys } from './library-catalog.js?v=0.2.143';
+import { holdFromRecommendations } from './core.js?v=0.2.144';
+import { versionFor } from './catalog-versions.js?v=0.2.144';
+import { titleKey, workKeys } from './library-catalog.js?v=0.2.144';
 
 const common = new Set(('about against among along based between both effect effects from how into more novel other over ' +
   'study their these this through under using were what which with without across after before during have toward towards ' +

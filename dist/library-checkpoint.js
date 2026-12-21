@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted } from './core.js?v=0.2.143';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.143';
+import { cleanDoi, isRetracted } from './core.js?v=0.2.144';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.144';
 
 const key = 'bioscope.v1.libraryCheckpoint';
 const validId = id => typeof id === 'string' && id.trim() && id.length <= 1024 && !/[\p{Cc}\p{Cf}]/u.test(id);
