@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.127';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.127';
-import { compileReaderQuery } from './reader-query.js?v=0.2.127';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.127';
-import { onlineCitation } from './online-search.js?v=0.2.127';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.127';
-import { phraseOffset } from './reading-hit.js?v=0.2.127';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.128';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.128';
+import { compileReaderQuery } from './reader-query.js?v=0.2.128';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.128';
+import { onlineCitation } from './online-search.js?v=0.2.128';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.128';
+import { phraseOffset } from './reading-hit.js?v=0.2.128';
 
 export const CATALOG_SIZE = 50_000;
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
@@ -81,6 +81,23 @@ export async function decodeBylines(payload, rows) {
     throw new Error('作者索引与题录不一致');
   }
   return names.map(entry => entry[1]);
+}
+
+// Keep each successful response independently. A transient failure can be
+// retried once, without reloading the other files or waiting for user input.
+export async function catalogSources({ archive, earlier, extra }, mayRetry = () => false) {
+  async function read(source) {
+    let result;
+    try { result = await source(); }
+    catch (error) {
+      if (!(error instanceof TypeError)) return null;
+    }
+    if (result != null || !mayRetry()) return result ?? null;
+    return source();
+  }
+  const results = await Promise.allSettled([archive, earlier, extra].map(read));
+  const [rows, previous, supplemental] = results.map(r => r.status === 'fulfilled' ? r.value ?? null : null);
+  return { rows, previous, supplemental };
 }
 
 export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
