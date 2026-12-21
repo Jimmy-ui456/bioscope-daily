@@ -1,12 +1,12 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.142';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.142';
-import { compileReaderQuery } from './reader-query.js?v=0.2.142';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.142';
-import { onlineCitation } from './online-search.js?v=0.2.142';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.142';
-import { phraseOffset } from './reading-hit.js?v=0.2.142';
-import { localTopicPredicate } from './local-topics.js?v=0.2.142';
-import journalNames from './catalog-journals.js?v=0.2.142';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.143';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.143';
+import { compileReaderQuery } from './reader-query.js?v=0.2.143';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.143';
+import { onlineCitation } from './online-search.js?v=0.2.143';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.143';
+import { phraseOffset } from './reading-hit.js?v=0.2.143';
+import { localTopicPredicate } from './local-topics.js?v=0.2.143';
+import journalNames from './catalog-journals.js?v=0.2.143';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });

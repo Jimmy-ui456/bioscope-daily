@@ -1,6 +1,6 @@
-import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.142';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.142';
-import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.142';
+import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.143';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.143';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.143';
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;
@@ -25,18 +25,20 @@ export function incomingPaperNavigation(href) {
   } catch { return { reportId: null, paper: null }; }
 }
 
-export function resolveSharedPaper(request, index) {
+export function resolveSharedPaper(request, index, earlier = null) {
   if (!request?.identity) return { status: 'invalid' };
   if (!index) return { status: 'unavailable' };
   const { kind, value } = request.identity;
-  const matches = index[kind].get(value) || [];
+  // Never use the archive to settle conflicting live identifiers. Both
+  // indexes are built from validated public records, never personal imports.
+  const matches = index[kind].get(value) || earlier?.[kind].get(value) || [];
   if (matches.length !== 1) return { status: matches.length ? 'ambiguous' : 'missing' };
   return { status: 'found', paper: matches[0] };
 }
-export function pendingSharedPaper(request, index, snapshotStatus) {
+export function pendingSharedPaper(request, index, snapshotStatus, earlier = null) {
   if (!request?.identity) return { status: 'invalid' };
   if (snapshotStatus === 'stale') return { status: 'stale' };
-  return resolveSharedPaper(request, snapshotStatus === 'unavailable' ? null : index);
+  return resolveSharedPaper(request, snapshotStatus === 'unavailable' ? null : index, earlier);
 }
 
 const exactFields = ['title', 'abstract', 'authors', 'journal', 'publishedAt', 'source', 'sourceId', 'collection',
@@ -77,13 +79,13 @@ export function pmcCompanion(paper, index) {
   return samePaperShape(paper, pmc) ? med : pmc;
 }
 
-export function sharedPaperLocation(paper, index, href) {
+export function sharedPaperLocation(paper, index, href, earlier = null) {
   if (!index || !paper) return null;
   const keys = sharedRecordIdentity(paper);
   const kind = keys.doi ? 'doi' : keys.pmid ? 'pmid' : 'source';
   const value = keys[kind];
   if (!value) return null;
-  const original = resolveSharedPaper({ identity: { kind, value } }, index).paper;
+  const original = resolveSharedPaper({ identity: { kind, value } }, index, earlier).paper;
   if (!original || !exactFields.every(field => original[field] === paper[field])) return null;
   const originalKeys = sharedRecordIdentity(original);
   if (keys.doi !== originalKeys.doi || keys.pmid !== originalKeys.pmid) return null;
