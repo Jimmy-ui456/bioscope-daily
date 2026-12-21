@@ -1,12 +1,13 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.129';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.129';
-import { compileReaderQuery } from './reader-query.js?v=0.2.129';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.129';
-import { onlineCitation } from './online-search.js?v=0.2.129';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.129';
-import { phraseOffset } from './reading-hit.js?v=0.2.129';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.130';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.130';
+import { compileReaderQuery } from './reader-query.js?v=0.2.130';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.130';
+import { onlineCitation } from './online-search.js?v=0.2.130';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.130';
+import { phraseOffset } from './reading-hit.js?v=0.2.130';
 
 export const CATALOG_SIZE = 50_000;
+export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
 const normalize = value => String(value || '').normalize('NFKC').replace(/[‐‑‒–—]/gu, '-').replace(/\s+/gu, ' ').trim().toLowerCase();
 

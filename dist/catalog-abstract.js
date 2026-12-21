@@ -1,4 +1,4 @@
-import { API_URL, cleanDoi, isRetracted, plainText } from './core.js?v=0.2.129';
+import { API_URL, cleanDoi, isRetracted, plainText } from './core.js?v=0.2.130';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
