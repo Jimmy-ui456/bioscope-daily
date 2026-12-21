@@ -1,8 +1,8 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.136';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.136';
-import { compileReaderQuery } from './reader-query.js?v=0.2.136';
-import { bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.136';
-import { phraseOffset } from './reading-hit.js?v=0.2.136';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.137';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.137';
+import { compileReaderQuery } from './reader-query.js?v=0.2.137';
+import { bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.137';
+import { phraseOffset } from './reading-hit.js?v=0.2.137';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';

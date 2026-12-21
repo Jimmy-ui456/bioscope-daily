@@ -1,9 +1,9 @@
-import { isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.136';
-import { catalogCitation } from './library-catalog.js?v=0.2.136';
-import { versionFor } from './catalog-versions.js?v=0.2.136';
-import { ONLINE_SOURCES } from './online-search.js?v=0.2.136';
-import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.136';
-import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.136';
+import { isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.137';
+import { catalogCitation } from './library-catalog.js?v=0.2.137';
+import { versionFor } from './catalog-versions.js?v=0.2.137';
+import { ONLINE_SOURCES } from './online-search.js?v=0.2.137';
+import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.137';
+import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.137';
 
 const sources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
 const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录' };
@@ -14,7 +14,7 @@ const contentType = { ris: 'application/x-research-info-systems', csv: 'text/csv
 
 function published(paper) {
   if (validPublicationDate(paper.publishedAt)) return paper.publishedAt;
-  const year = paper.year || paper.publishedAt;
+  const year = Number.isInteger(paper.year) ? String(paper.year) : paper.year || paper.publishedAt;
   return typeof year === 'string' && /^[1-9]\d{3}$/u.test(year) ? year : '';
 }
 

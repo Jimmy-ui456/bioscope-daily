@@ -10,7 +10,7 @@ const wordPart = char => Boolean(char) && /[\p{Script=Latin}\p{M}\p{Nd}_]/u.test
 export function phraseOffset(text, phrase, wholeWords = false) {
   if (!phrase) return -1;
   let offset = text.indexOf(phrase);
-  if (!wholeWords) return offset;
+  if (!wholeWords || offset < 0) return offset;
   const left = wordPart(phrase[0]), right = wordPart(phrase.at(-1));
   while (offset >= 0) {
     if ((!left || !wordPart(text[offset - 1])) && (!right || !wordPart(text[offset + phrase.length]))) return offset;

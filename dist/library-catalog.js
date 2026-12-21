@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.136';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.136';
-import { compileReaderQuery } from './reader-query.js?v=0.2.136';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.136';
-import { onlineCitation } from './online-search.js?v=0.2.136';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.136';
-import { phraseOffset } from './reading-hit.js?v=0.2.136';
+import { cleanDoi, isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.137';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.137';
+import { compileReaderQuery } from './reader-query.js?v=0.2.137';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.137';
+import { onlineCitation } from './online-search.js?v=0.2.137';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.137';
+import { phraseOffset } from './reading-hit.js?v=0.2.137';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -12,7 +12,11 @@ export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', '
 // New provider codes are restricted to the versioned extension, so the
 // original pack continues to reject unknown source codes.
 export const EXTENSION_PUBMED = 5;
-const normalize = value => String(value || '').normalize('NFKC').replace(/[‐‑‒–—]/gu, '-').replace(/\s+/gu, ' ').trim().toLowerCase();
+function normalize(value) {
+  const text = String(value || '');
+  if (!/[^\x20-\x7e]| {2}/.test(text)) return text.trim().toLowerCase();
+  return text.normalize('NFKC').replace(/[‐‑‒–—]/gu, '-').replace(/\s+/gu, ' ').trim().toLowerCase();
+}
 
 // Keep the original IDs, links and saved references intact. Collapse only a
 // proven PMC/MED pair when both are visible in the same set of results.
@@ -51,9 +55,12 @@ function citationTitle(title) {
   return title.replace(/&(?:amp;){0,10}lt;\/?(?:em|strong|i|b|sub|sup)&(?:amp;){0,10}gt;/giu, '').replace(/\s+/gu, ' ').trim();
 }
 
+function titleKeyFromText(text) {
+  return text.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
 export function titleKey(title) {
-  const key = normalize(citationTitle(title)).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  return key;
+  return titleKeyFromText(normalize(citationTitle(title)));
 }
 
 // Tuple format is data only. Never take a URL from a downloaded row.
@@ -165,14 +172,15 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
     const keys = workKeys(paper);
     const published = cleanDoi(paper.publishedDoi);
     if (published) keys.push('d:' + published);
-    const title = titleKey(paper.title);
     if (!keys.length || keys.some(k => blocked.has(k) || (seen.has(k) && (section === 'archive' || !k.startsWith('c:'))))) return;
+    const titleText = normalize(paper.title);
+    const cleanTitle = citationTitle(paper.title);
+    const title = titleKeyFromText(cleanTitle === paper.title ? titleText : normalize(cleanTitle));
     if ((section === 'archive' || section === 'extra') && title && titles.has(title)) return;
     for (const key of keys) seen.add(key);
     if (title) titles.add(title);
-    const titleText = normalize(paper.title);
     const texts = fields || [titleText, normalize(paper.abstract), '', ''];
-    records.push({ paper, section, archivePosition, titleText, texts, date: paper.publishedAt || paper.year || '' });
+    records.push({ paper, section, archivePosition, titleText, texts, date: String(paper.publishedAt || paper.year || '') });
   }
   const live = new Set(current);
   const local = readablePapers(recent).slice().sort((a, b) => Number(Boolean(b.abstract)) - Number(Boolean(a.abstract)));
@@ -210,16 +218,48 @@ for (const [short, full] of journalPairs) {
   journalKey.set(foldName(full), full);
 }
 
+// Archive bylines commonly use single ASCII spaces and one final period.
+// In that subset only case, the period and outer spaces can change. Keep
+// the full Unicode rules for initials, accent marks and nonstandard spaces.
+const bylineCache = new WeakMap();
+function authorField(p, raw) {
+  if (typeof raw !== 'string') return foldName(raw);
+  if (!/[^\x20-\x7e]| {2}|\.(?=.)/.test(raw)) {
+    return (raw.endsWith('.') ? raw.slice(0, -1) : raw).trim().toLowerCase();
+  }
+  // A later byline download can fill or replace the metadata on this object.
+  let previous = bylineCache.get(p);
+  if (previous?.raw !== raw) {
+    previous = { raw, text: foldName(raw) };
+    bylineCache.set(p, previous);
+  }
+  return previous.text;
+}
+
 function metadataMatch(isAuthor, value) {
   const term = foldName(value);
   if (!term || term.length > (isAuthor ? 100 : 160) || !/[\p{L}\p{N}]/u.test(term) || term.includes('"')) return null;
   const alias = !isAuthor && journalKey.get(term);
+  // Crossref lists family and given names with a comma. Removing it affects
+  // a match only if the query crosses that space, not a single surname.
+  const joinNames = term.includes(' ') && !term.includes(',');
+  // The same journal occurs on many papers. Check it once per predicate.
+  const venues = isAuthor ? null : new Map();
   return p => {
     const raw = isAuthor ? p.authors : p.journal;
     if (!raw || ['作者信息未提供', '期刊信息未提供', '预印本平台'].includes(raw)) return false;
-    const value = foldName(raw);
-    const text = isAuthor && p.provider === 'crossref' && !term.includes(',') ? value.replace(/,\s+/gu, ' ') : value;
-    return alias ? journalKey.get(text) === alias : phraseOffset(text, term, true) >= 0;
+    if (venues) {
+      let result = venues.get(raw);
+      if (result === undefined) {
+        const title = foldName(raw);
+        result = alias ? journalKey.get(title) === alias : phraseOffset(title, term, true) >= 0;
+        if (venues.size < 4096) venues.set(raw, result);
+      }
+      return result;
+    }
+    const name = authorField(p, raw);
+    const text = joinNames && p.provider === 'crossref' ? name.replace(/,\s+/gu, ' ') : name;
+    return phraseOffset(text, term, true) >= 0;
   };
 }
 
