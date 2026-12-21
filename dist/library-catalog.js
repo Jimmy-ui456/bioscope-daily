@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.130';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.130';
-import { compileReaderQuery } from './reader-query.js?v=0.2.130';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.130';
-import { onlineCitation } from './online-search.js?v=0.2.130';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.130';
-import { phraseOffset } from './reading-hit.js?v=0.2.130';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.131';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.131';
+import { compileReaderQuery } from './reader-query.js?v=0.2.131';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.131';
+import { onlineCitation } from './online-search.js?v=0.2.131';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.131';
+import { phraseOffset } from './reading-hit.js?v=0.2.131';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -209,7 +209,7 @@ const phrases = new Map([
   ['乳酸', 'lactic acid'], ['琥珀酸', 'succinic acid'], ['透明质酸', 'hyaluronic acid'], ['类胡萝卜素', 'carotenoid'],
   ['叶黄素', 'lutein'], ['虾青素', 'astaxanthin'], ['香兰素', 'vanillin'], ['谷胱甘肽', 'glutathione'],
 ]);
-function compileField(raw) {
+function compileField(raw, titleEvidence = false) {
   const input = String(raw || '').trim();
   if (!input) return { test: () => true };
   if (input.length > 512) return { error: '每栏最多 512 个字符。' };
@@ -241,7 +241,11 @@ function compileField(raw) {
     const aliases = !literal && coliAlias.test(term);
     const whole = shortSearchTerm(term);
     return (_, fields, hits) => {
-      for (const field of fields) {
+      // The Boolean parser suppresses positive hits in every NOT branch.
+      // Keep exclusions on the original scope, even when looking for a
+      // title-only explanation of one successful OR alternative.
+      const target = titleEvidence ? (hits ? fields.titles : fields.all) : fields;
+      for (const field of target) {
         if (!field) continue;
         const found = aliases ? field.match(coliName)?.[0] : whole
           ? (phraseOffset(field, term, true) >= 0 && term) : terms.find(t => t && field.includes(t));
@@ -249,8 +253,49 @@ function compileField(raw) {
       }
       return false;
     };
-  });
+  }, { traceAlternatives: titleEvidence });
   return invalid ? { error: '请检查词组、作者、期刊名称与双引号是否完整。' } : compiled;
+}
+
+// Preserve the exact result set and the original learning sample. Ranking
+// changes presentation only, including the order used by an explicit export.
+export function catalogRanking(result, { query = '', within = '', titleOnly = false } = {}) {
+  const title = new Set(), readable = new Set();
+  const a = compileField(query, true), b = compileField(within, true);
+  function titleMatch(row, hits) {
+    const { paper, texts } = row;
+    const titles = [texts[0], texts[2]];
+    const fields = { titles, all: titleOnly ? titles : texts };
+    hits.length = 0;
+    return a.test(paper, fields, hits) && b.test(paper, fields, hits) && hits.length > 0;
+  }
+  // A metadata-only or exclusion-only result cannot receive title credit.
+  // OR needs a fresh trace as another branch may have supplied the first hit.
+  const possible = result.evidence?.size || /\bOR\b/u.test(query) || /\bOR\b/u.test(within);
+  if (possible && !result.error && !a.error && !b.error && result.papers.length > 1) {
+    const hits = [];
+    for (const row of result.papers) {
+      if (!titleMatch(row, hits)) continue;
+      title.add(row);
+      if (row.paper.abstract?.trim()) readable.add(row);
+    }
+  }
+  return {
+    title: title.size, readable: readable.size,
+    ordered(mode) {
+      const choice = mode === 'readable' ? readable : mode === 'title' ? title : null;
+      if (!choice?.size || choice.size === result.papers.length) return result;
+      return {
+        ...result,
+        papers: [...choice, ...result.papers.filter(row => !choice.has(row))],
+        matchedTerms(row) {
+          const hits = [];
+          if (choice.has(row) && titleMatch(row, hits)) return markSearchTerms(hits);
+          return result.matchedTerms(row);
+        },
+      };
+    },
+  };
 }
 
 export function catalogSearch(records, options = {}) {
