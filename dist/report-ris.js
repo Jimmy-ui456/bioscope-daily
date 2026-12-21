@@ -1,4 +1,5 @@
-import { cleanDoi, validPublicationDate } from './core.js?v=0.2.137';
+import { noticeNotes } from './publication-notices.js?v=0.2.138';
+import { cleanDoi, publicationNotice, validPublicationDate } from './core.js?v=0.2.138';
 
 const LINE_BREAK = '\r\n';
 
@@ -49,6 +50,7 @@ function paperRis(paper) {
     ['UR', originalUrl(paper.url)],
     ['DP', fieldText(paper.collection || paper.source, 200)],
     ['N1', preprint ? 'Preprint' : ''],
+    ...noticeNotes(publicationNotice(paper)).map(text => ['N1', text]),
     ['N1', typeof paper.pmid === 'string' && /^\d{1,20}$/.test(paper.pmid) ? `PMID: ${paper.pmid}` : ''],
   ];
   return risRecord(fields);

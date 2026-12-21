@@ -85,8 +85,20 @@ test('the released extension adds searchable source records and preserves the co
     assert.doesNotMatch(p.authors, /[<>@]|https?:|orcid\.org/iu);
     remember(p);
   }
-  const { records } = catalogIndex({ rows: original.concat(more) });
-  assert.equal(records.length, original.length + more.length);
+  const raw = original.concat(more);
+  const { records } = catalogIndex({ rows: raw });
+  const positions = new Set(records.map(row => row.archivePosition));
+  assert.equal(positions.size, records.length);
+  // The registered withdrawal stays in the source package. Verify that it
+  // alone is omitted and every other title still points at its own byline.
+  const missing = raw.filter((_, i) => !positions.has(i));
+  assert.deepEqual(missing.map(r => unpackRow(r).doi), ['10.1371/journal.pone.0254678']);
+  assert.equal(records.length + missing.length, original.length + more.length);
+  for (const { paper, archivePosition } of records) {
+    const source = unpackRow(raw[archivePosition]);
+    assert.equal(paper.title, source.title);
+    assert.deepEqual(workKeys(paper), workKeys(source));
+  }
   const aliases = ['大肠杆菌', 'E. coli', 'Escherichia coli'];
   for (const [query, min] of [['番茄红素', 19], ['核黄素', 6]]) {
     const hits = aliases.map(within => catalogSearch(records, { query, within, titleOnly: true }).papers.map(r => r.paper.doi));

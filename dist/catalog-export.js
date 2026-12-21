@@ -1,15 +1,16 @@
-import { isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.137';
-import { catalogCitation } from './library-catalog.js?v=0.2.137';
-import { versionFor } from './catalog-versions.js?v=0.2.137';
-import { ONLINE_SOURCES } from './online-search.js?v=0.2.137';
-import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.137';
-import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.137';
+import { noticeNotes } from './publication-notices.js?v=0.2.138';
+import { isRetracted, publicationNotice, paperPmcid, validPublicationDate } from './core.js?v=0.2.138';
+import { catalogCitation } from './library-catalog.js?v=0.2.138';
+import { versionFor } from './catalog-versions.js?v=0.2.138';
+import { ONLINE_SOURCES } from './online-search.js?v=0.2.138';
+import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.138';
+import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.138';
 
 const sources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
 const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录' };
 const types = { JOUR: '期刊记录', MANSCPT: '预印本', GEN: '类型未核实' };
 const columns = ['序号', '题名', '作者', '期刊', '发表日期或年份', '类型', '版本', 'DOI', 'PMID', 'PMCID',
-  '来源', '检索范围', '来源链接', '关联期刊 DOI', '其他来源编号'];
+  '来源', '检索范围', '来源链接', '关联期刊 DOI', '其他来源编号', '出版提示及来源'];
 const contentType = { ris: 'application/x-research-info-systems', csv: 'text/csv' };
 
 function published(paper) {
@@ -51,6 +52,7 @@ export function exportCitation({ paper, section, archivePosition }, bylines, ski
   const link = versionFor(paper);
   const version = Number.isSafeInteger(paper.version) && paper.version > 0 ? 'v' + paper.version : '';
   return { title, journal, authors, source, scope: sections[section], date: published(paper), kind: publicationKind(paper),
+    notices: noticeNotes(publicationNotice(paper)),
     url, doi: originalDoi(paper.doi), recordId: recordId(paper), pmid, pmcid: paperPmcid(paper) || '', version, publishedDoi: originalDoi(paper.publishedDoi || (link?.isPreprint ? link.other : '')) };
 }
 
@@ -66,6 +68,7 @@ function citationRis(p) {
     ['N1', p.pmid && 'PMID: ' + p.pmid], ['N1', p.pmcid && 'PMCID: ' + p.pmcid],
     ['N1', p.recordId],
     ['N1', p.publishedDoi && 'Published DOI: ' + p.publishedDoi],
+    ...p.notices.map(text => ['N1', text]),
   ]);
 }
 
@@ -78,7 +81,7 @@ function cell(value) {
 }
 const csvLine = values => values.map(cell).join(',') + '\r\n';
 const citationCsv = (p, n) => csvLine([n, p.title, p.authors, p.journal, p.date, types[p.kind], p.version,
-  p.doi, p.pmid, p.pmcid, p.source, p.scope, p.url, p.publishedDoi, p.recordId]);
+  p.doi, p.pmid, p.pmcid, p.source, p.scope, p.url, p.publishedDoi, p.recordId, p.notices.join(' | ')]);
 
 // Keep large result sets out of the DOM. Encode small batches and give the
 // reader a chance to cancel between them before offering any download.

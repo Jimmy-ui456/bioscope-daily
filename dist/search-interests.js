@@ -1,7 +1,7 @@
-import { isRetracted } from './core.js?v=0.2.137';
-import { phraseOffset } from './reading-hit.js?v=0.2.137';
-import { titleAbstractFields } from './reader.js?v=0.2.137';
-import { bilingualExpansion } from './search-terms.js?v=0.2.137';
+import { holdFromRecommendations } from './core.js?v=0.2.138';
+import { phraseOffset } from './reading-hit.js?v=0.2.138';
+import { titleAbstractFields } from './reader.js?v=0.2.138';
+import { bilingualExpansion } from './search-terms.js?v=0.2.138';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
@@ -29,7 +29,7 @@ export function confirmedTerms(result, catalog = {}, excluded = null) {
   if (!result?.matchedTerms || result.error) return [];
   const terms = [];
   for (const paper of result.papers) {
-    if (isRetracted(paper)) continue;
+    if (holdFromRecommendations(paper)) continue;
     const fields = titleAbstractFields(paper, catalog);
     for (const value of result.matchedTerms(paper)) {
       const term = normalize(value?.wholeWords === true ? value.text : value);
@@ -115,7 +115,7 @@ export function searchScores(papers, prefs, catalog = {}, now = Date.now()) {
     term, phrases: variants(term), boost: weight * (1 - Math.floor((now - at) / DAY) / 14),
   }));
   for (const paper of papers) {
-    if (isRetracted(paper)) continue;
+    if (holdFromRecommendations(paper)) continue;
     const [title, abstract, zhTitle, zhAbstract] = titleAbstractFields(paper, catalog);
     let best;
     for (const { term, phrases, boost } of recent) {

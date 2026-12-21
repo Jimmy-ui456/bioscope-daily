@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted, validPublicationDate } from './core.js?v=0.2.137';
-import { withSearchFeedback } from './search-interests.js?v=0.2.137';
+import { cleanDoi, holdFromRecommendations, isRetracted, validPublicationDate } from './core.js?v=0.2.138';
+import { withSearchFeedback } from './search-interests.js?v=0.2.138';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;
@@ -169,6 +169,16 @@ export function recommendationId(paper) {
   return typeof paper.id === 'string' && paper.id.trim() && paper.id.length <= 500 && !/\p{Cc}/u.test(paper.id)
     ? `id:${paper.id}` : null;
 }
+export function excludedRecommendationIds(...libraries) {
+  const ids = new Set();
+  for (const source of libraries) {
+    for (const paper of source || []) if (holdFromRecommendations(paper)) {
+      const id = recommendationId(paper);
+      if (id) ids.add(id);
+    }
+  }
+  return ids;
+}
 export function exactRecommendationRetraction(paper, ...libraries) {
   if (isRetracted(paper)) return true;
   const id = recommendationId(paper);
@@ -270,20 +280,21 @@ function feedbackPapers(signals, sources) {
 
 export function rankRecommendations(papers, votes, topicMatches = new Map(),
   { bookmarks = [], picks = [], searches = new Map(), catalog = {}, knownPapers = [], isRead = () => false } = {}) {
-  const excluded = new Set();
+  const excluded = excludedRecommendationIds(papers, knownPapers, bookmarks, picks);
   const disliked = new Set(votes.filter(vote => vote.choice < 0).map(vote => vote.id));
-  for (const source of [papers, knownPapers, bookmarks, picks]) {
-    for (const paper of source) if (isRetracted(paper)) {
-      const id = recommendationId(paper);
-      if (id) excluded.add(id);
-    }
+  // Older local votes can outlive the paper in the current snapshot.
+  for (const { id } of votes) {
+    if (typeof id !== 'string') continue;
+    const paper = id.startsWith('doi:') ? { doi: id.slice(4) }
+      : id.startsWith('id:pmid:') ? { pmid: id.slice(8) } : null;
+    if (paper && holdFromRecommendations(paper)) excluded.add(id);
   }
   const { index: signals, signals: feedback } = signalsByTerm(votes, picks, bookmarks, excluded);
   const frequencies = new Map();
   const candidates = [];
   for (const paper of papers) {
     const id = recommendationId(paper);
-    if (excluded.has(id) || (!id && isRetracted(paper))) continue;
+    if (excluded.has(id) || (!id && holdFromRecommendations(paper))) continue;
     const terms = signals.size ? recommendationTerms(paper.title).filter(term => signals.has(term)) : [];
     for (const term of terms) frequencies.set(term, (frequencies.get(term) || 0) + 1);
     candidates.push({ paper, id, terms });

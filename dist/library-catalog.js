@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.137';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.137';
-import { compileReaderQuery } from './reader-query.js?v=0.2.137';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.137';
-import { onlineCitation } from './online-search.js?v=0.2.137';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.137';
-import { phraseOffset } from './reading-hit.js?v=0.2.137';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.138';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.138';
+import { compileReaderQuery } from './reader-query.js?v=0.2.138';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.138';
+import { onlineCitation } from './online-search.js?v=0.2.138';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.138';
+import { phraseOffset } from './reading-hit.js?v=0.2.138';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -169,6 +169,7 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
   // Keep these pairs visible unless pmcCompanion has verified the match.
   const blocked = new Set(recent.filter(isRetracted).flatMap(workKeys));
   function add(paper, section, fields, archivePosition) {
+    if (section === 'archive' && publicationNotice(paper)?.withdrawn) return;
     const keys = workKeys(paper);
     const published = cleanDoi(paper.publishedDoi);
     if (published) keys.push('d:' + published);
@@ -378,6 +379,15 @@ export function catalogRanking(result, { query = '', within = '', titleOnly = fa
       };
     },
   };
+}
+
+export function catalogWithdrawal(filters = {}) {
+  if (Object.keys(catalogDefaults).some(k => k !== 'query' && filters[k])) return null;
+  const text = String(filters.query || '').trim();
+  const pm = /^(?:pmid\s*:\s*)?([1-9]\d{4,11})$/iu.exec(text);
+  const pmc = /^(?:pmcid\s*:\s*)?(PMC[1-9]\d+)$/iu.exec(text);
+  const notice = publicationNotice(pm ? { pmid: pm[1] } : pmc ? { pmcid: pmc[1] } : { doi: text });
+  return notice?.withdrawn ? notice : null;
 }
 
 export function catalogSearch(records, options = {}) {

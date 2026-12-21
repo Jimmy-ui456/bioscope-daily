@@ -1,4 +1,5 @@
-import { API_URL, cleanDoi, isRetracted, plainText } from './core.js?v=0.2.137';
+import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.138';
+import { API_URL, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.138';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
@@ -45,19 +46,22 @@ export function verifyCatalogAbstract(item, data) {
       String(data.hitCount) !== String(rows.length)) return { status: 'unverified' };
   if (!rows.length) return { status: 'missing' };
   const matching = rows.filter(row => matchesId(item, row));
-  if (matching.some(flagged)) return { status: 'warning' };
-  if (matching.length !== 1) return { status: 'unverified' };
-  const row = matching[0];
+  if (matching.length !== 1) return { status: matching.some(flagged) ? 'warning' : 'unverified' };
+  const row = matching[0], blocked = flagged(row);
   if (typeof row.title !== 'string' || !item.title?.trim() || keyForTitle(plainText(row.title)) !== keyForTitle(item.title)) {
-    return { status: 'unverified' };
+    return { status: blocked ? 'warning' : 'unverified' };
   }
-  if (row.abstractText == null || row.abstractText === '') return { status: 'missing' };
+  const notice = onlinePublicationNotice(row);
+  if (notice?.invalid) return { status: blocked ? 'warning' : 'unverified' };
+  const details = notice ? { notice } : {};
+  if (blocked || notice?.hold) return { status: 'warning', ...details };
+  if (row.abstractText == null || row.abstractText === '') return { status: 'missing', ...details };
   if (typeof row.abstractText !== 'string' || row.abstractText.length > 100000 ||
       /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(row.abstractText)) return { status: 'unverified' };
   const abstract = plainText(row.abstractText);
-  if (!abstract) return { status: 'missing' };
+  if (!abstract) return { status: 'missing', ...details };
   const authors = typeof row.authorString === 'string' ? plainText(row.authorString) : '';
-  return { status: 'ready', abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
+  return { status: 'ready', ...details, abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
     source: row.source, id: row.id, url: 'https://europepmc.org/article/' + row.source + '/' + row.id };
 }
 
@@ -114,9 +118,12 @@ export function createAbstractReader({ esc, repaint, notify, fetchImpl, timeout 
       action + '" data-citation="' + esc(item.id) + '" aria-expanded="' + active + '">' + text + '</button>';
     if (!active) return button('open', result?.status === 'ready' ? '展开在线摘要' : '在线摘要');
     const close = button('close', status === 'loading' ? '取消读取' : '收起在线摘要');
-    if (status !== 'ready') return close + '<span class="preview-note" role="status">' + messages[status] + '</span>' +
+    const known = publicationNotice(item)?.items || [];
+    const additions = result?.notice?.items.filter(n => !known.some(k => k.type === n.type && k.url === n.url));
+    const extra = additions?.length ? noticeMarkup({ ...result.notice, items: additions }, esc) : '';
+    if (status !== 'ready') return close + extra + '<span class="preview-note" role="status">' + messages[status] + '</span>' +
       (['failed', 'limited'].includes(status) ? button('retry', '重试') : '');
-    return close + '<div class="catalog-abstract-body"><p class="preview-note" role="status">原文摘要 · <a href="' +
+    return close + extra + '<div class="catalog-abstract-body"><p class="preview-note" role="status">原文摘要 · <a href="' +
       esc(result.url) + '" target="_blank" rel="noopener noreferrer">Europe PMC · ' + esc(result.source + ' ' + result.id) +
       ' ↗</a></p>' + (result.authors ? '<p class="paper-meta">' + esc(result.authors) + '</p>' : '') +
       '<p class="original-abstract" dir="auto">' + esc(result.abstract) + '</p></div>';

@@ -1,5 +1,5 @@
-import { cleanDoi, isRetracted } from './core.js?v=0.2.137';
-import links from './catalog-links.js?v=0.2.137';
+import { cleanDoi, isRetracted } from './core.js?v=0.2.138';
+import links from './catalog-links.js?v=0.2.138';
 
 const proofLabels = {
   C: 'Crossref 双向登记',

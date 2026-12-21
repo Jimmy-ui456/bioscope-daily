@@ -1,6 +1,7 @@
-import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.137';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.137';
-import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.137';
+import { findPublicationNotice } from './publication-notices.js?v=0.2.138';
+import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.138';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.138';
+import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.138';
 
 export const TOPICS = [
   { id: 'synthetic', name: '合成生物学', en: 'Synthetic biology', query: 'TITLE_ABS:"synthetic biology"', words: ['synthetic biology', 'synthetic circuit', 'synthetic gene', 'genome engineering'], color: 'green' },
@@ -9,7 +10,7 @@ export const TOPICS = [
   BIO_AI_TOPIC,
 ];
 export const API_URL = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-export const APP_VERSION = '0.2.137';
+export const APP_VERSION = '0.2.138';
 
 export function plainText(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -24,6 +25,20 @@ export function canonicalPmcid(value) {
 }
 export function paperPmcid(paper) {
   return canonicalPmcid(paper.pmcid) || (paper.collection === 'Europe PMC' && paper.source === 'PMC' ? canonicalPmcid(paper.sourceId) : null);
+}
+export function publicationNotice(paper) {
+  if (!paper || typeof paper !== 'object') return null;
+  const med = paper.source === 'MED' && paper.sourceId;
+  if (med && paper.pmid && med !== paper.pmid) return null;
+  const pmc = paper.source === 'PMC' ? canonicalPmcid(paper.sourceId) : null;
+  const pmcid = paper.pmcid ? canonicalPmcid(paper.pmcid) : null;
+  if (paper.pmcid && (!pmcid || (pmc && pmc !== pmcid))) return null;
+  const doi = paper.doi ? cleanDoi(paper.doi) : null;
+  if (paper.doi && !doi) return null;
+  return findPublicationNotice(doi, paper.pmid || med, pmc || pmcid);
+}
+export function holdFromRecommendations(paper) {
+  return markedRetraction(paper) || Boolean(publicationNotice(paper)?.hold);
 }
 export function paperCollectionLabel(paper) {
   return paper.collection === 'PubMed' ? 'PubMed' : 'Europe PMC';
@@ -66,6 +81,9 @@ export function classify(record, fallback) {
   return [...new Set([...tags, ...(fallback && fallback !== 'bioai' ? [fallback] : [])])];
 }
 export function isRetracted(paper) {
+  return markedRetraction(paper) || Boolean(publicationNotice(paper)?.withdrawn);
+}
+function markedRetraction(paper) {
   if (!paper || typeof paper !== 'object') return false;
   if (paper.isRetraction === true) return true;
   // Only explicit metadata labels count. A title mentioning retraction, or a
@@ -317,6 +335,9 @@ export function reportMarkdown(report, catalog = {}, currentPapers = []) {
       `- DOI：${p.doi || '接口未提供'}`, `- PMID：${p.pmid || '不适用／未提供'}`);
     if (pmcid) lines.push(`- PMCID：${pmcid}`);
     lines.push(`- 原文：${p.url}`, '');
+    for (const item of publicationNotice(p)?.items || []) {
+      lines.push(`**${item.label}** [${item.action}](${item.url})`, '');
+    }
     if (t?.sourceNote) lines.push(`**原文来源提示：${markdownText(t.sourceNote)}**`, '');
     if (bilingual) lines.push(`**中文摘要（辅助译文）**\n\n${t.abstractZh}`, '');
     else if (hasAbstract) lines.push('中文摘要：待翻译。', '');

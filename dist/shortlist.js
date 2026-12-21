@@ -1,6 +1,6 @@
-import { isRetracted, validPublicationDate } from './core.js?v=0.2.137';
-import { discoveryKeys } from './discovery.js?v=0.2.137';
-import { mixSearchResults, rankRecommendations, recommendationId } from './recommendations.js?v=0.2.137';
+import { holdFromRecommendations, validPublicationDate } from './core.js?v=0.2.138';
+import { discoveryKeys } from './discovery.js?v=0.2.138';
+import { mixSearchResults, rankRecommendations, recommendationId } from './recommendations.js?v=0.2.138';
 
 export const SHORTLIST_LIMIT = 12;
 export const SHORTLIST_DAYS = 14;
@@ -20,10 +20,10 @@ export function readingShortlist({ papers, topics, day, extras = [], votes = [],
   const identity = paper => ['id:' + paper.id, ...discoveryKeys(paper)];
   const seen = new Set();
   for (const paper of knownPapers) {
-    if (isRetracted(paper)) for (const key of identity(paper)) seen.add(key);
+    if (holdFromRecommendations(paper)) for (const key of identity(paper)) seen.add(key);
   }
   for (const paper of pool) {
-    if (isRetracted(paper) || denied.has(recommendationId(paper)) || isRead(paper)) {
+    if (holdFromRecommendations(paper) || denied.has(recommendationId(paper)) || isRead(paper)) {
       for (const key of identity(paper)) seen.add(key);
     }
   }
