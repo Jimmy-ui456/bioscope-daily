@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.140';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.140';
-import { compileReaderQuery } from './reader-query.js?v=0.2.140';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.140';
-import { onlineCitation } from './online-search.js?v=0.2.140';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.140';
-import { phraseOffset } from './reading-hit.js?v=0.2.140';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.141';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.141';
+import { compileReaderQuery } from './reader-query.js?v=0.2.141';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.141';
+import { onlineCitation } from './online-search.js?v=0.2.141';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.141';
+import { phraseOffset } from './reading-hit.js?v=0.2.141';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -193,6 +193,7 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
   // record also occurs in the archive. Do not count it as a new arrival.
   for (const p of supplements) if (!isRetracted(p)) add(p, 'extra');
   records.sort((a, b) => b.date.localeCompare(a.date));
+  if (rows.length) identifierIndexes.set(records, new Map());
   return { records, recentCount };
 }
 
@@ -292,12 +293,38 @@ const phrases = new Map([
   ['乳酸', 'lactic acid'], ['琥珀酸', 'succinic acid'], ['透明质酸', 'hyaluronic acid'], ['类胡萝卜素', 'carotenoid'],
   ['叶黄素', 'lutein'], ['虾青素', 'astaxanthin'], ['香兰素', 'vanillin'], ['谷胱甘肽', 'glutathione'],
 ]);
+function catalogIdentifier(input) {
+  if (input.includes('"')) return null;
+  const id = searchIdentifier(input.replace(/^doi\s*：/iu, 'doi:'));
+  if (id) return id;
+  // Bare numbers are PubMed lookups in the full catalog. Preserve the
+  // reader's ordinary number searches and the original DOI suffix here.
+  const term = normalize(input);
+  if (/^\d{5,12}$/u.test(term)) return { kind: 'pmid', value: term };
+  return /^(?:pmid|pmc)/u.test(term) ? searchIdentifier(term) : null;
+}
+
+function matchIdentifier({ kind, value }) {
+  if (kind === 'pmcid') return paper => paperPmcid(paper) === value;
+  return paper => paper[kind] === value;
+}
+
+// A plus may belong to a DOI suffix or URL parameter inside a Boolean query.
+function expandPluses(part) {
+  return part.replace(/\s+[+＋]\s+/gu, ' AND ').replace(/\S+/gu, token => {
+    if (!/[+＋]/u.test(token) || searchIdentifier(token.replace(/^[（(]/u, ''))) return token;
+    return token.replace(/(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ');
+  });
+}
+
 function compileField(raw, titleEvidence = false) {
   const input = String(raw || '').trim();
   if (!input) return { test: () => true };
   if (input.length > 512) return { error: '每栏最多 512 个字符。' };
+  const identifier = catalogIdentifier(input);
+  if (identifier) return { identifier, test: matchIdentifier(identifier) };
   let invalid = false;
-  const compiled = compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : part.replace(/\s+[+＋]\s+|(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ')).join(''), (word, quoted) => {
+  const compiled = compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : expandPluses(part)).join(''), (word, quoted) => {
     const meta = !quoted && /^(author|auth|au|作者|journal|期刊)\s*[:：]\s*(.*)$/isu.exec(word);
     if (meta) {
       const match = metadataMatch(!/^(journal|期刊)$/iu.test(meta[1]), meta[2].trim().replace(/^"([^"]+)"$/u, '$1'));
@@ -307,14 +334,11 @@ function compileField(raw, titleEvidence = false) {
     const tiab = !quoted && /^(?:TIAB|题名摘要)\s*[:：]\s*(.*)$/isu.exec(word);
     const phrase = tiab ? tiab[1].trim() : word;
     const literal = quoted || /^"[^"]+"$/u.test(phrase);
-    const term = normalize(phrase.replace(/^"([^"]+)"$/u, '$1'));
+    const rawTerm = phrase.replace(/^"([^"]+)"$/u, '$1');
+    const id = catalogIdentifier(rawTerm);
+    if (id) return matchIdentifier(id);
+    const term = normalize(rawTerm);
     if (!term || term.includes('"')) invalid = true;
-    const doi = cleanDoi(term);
-    if (doi) return p => p.doi === doi;
-    const pmc = /^(?:pmcid\s*:\s*)?pmc(\d+)$/i.exec(term);
-    if (pmc) return p => paperPmcid(p) === 'PMC' + pmc[1];
-    const pmid = /^(?:pmid\s*:\s*)?(\d{5,12})$/i.exec(term);
-    if (pmid) return p => p.pmid === pmid[1];
     if (!term) return () => false;
     const terms = [term];
     if (!literal) {
@@ -384,10 +408,32 @@ export function catalogRanking(result, { query = '', within = '', titleOnly = fa
 export function catalogWithdrawal(filters = {}) {
   if (Object.keys(catalogDefaults).some(k => k !== 'query' && filters[k])) return null;
   const text = String(filters.query || '').trim();
-  const pm = /^(?:pmid\s*:\s*)?([1-9]\d{4,11})$/iu.exec(text);
-  const pmc = /^(?:pmcid\s*:\s*)?(PMC[1-9]\d+)$/iu.exec(text);
-  const notice = publicationNotice(pm ? { pmid: pm[1] } : pmc ? { pmcid: pmc[1] } : { doi: text });
+  const id = catalogIdentifier(text);
+  const notice = id && publicationNotice({ [id.kind]: id.value });
   return notice?.withdrawn ? notice : null;
+}
+
+// Only a catalog snapshot owns these lazy maps. Replacing the snapshot
+// drops them. Author loading never changes identifiers. Narrow only an
+// entire exact field, never one branch of a Boolean expression.
+const identifierIndexes = new WeakMap();
+function candidateRows(records, id) {
+  const indexes = id && identifierIndexes.get(records);
+  if (!indexes) return records;
+  const { kind, value } = id;
+  let byId = indexes.get(kind);
+  if (!byId) {
+    byId = new Map();
+    for (const row of records) {
+      const key = kind === 'pmcid' ? paperPmcid(row.paper) : row.paper[kind];
+      if (key) byId.set(key, byId.has(key) ? null : row);
+    }
+    indexes.set(kind, byId);
+  }
+  const hit = byId.get(value);
+  // A conflicting PMCID can legitimately refer to several visible rows.
+  if (hit === null) return records;
+  return hit ? [hit] : [];
 }
 
 export function catalogSearch(records, options = {}) {
@@ -397,7 +443,7 @@ export function catalogSearch(records, options = {}) {
   const papers = [], counts = {};
   if (a.error || b.error || metadata.error) return { papers, counts, error: a.error || b.error || metadata.error };
   const evidence = new Map();
-  for (const row of records) {
+  for (const row of candidateRows(records, a.identifier || b.identifier)) {
     const { paper, texts } = row;
     if (abstracts && !paper.abstract?.trim()) continue;
     if (!metadata.test(paper)) continue;

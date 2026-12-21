@@ -1,50 +1,50 @@
-import { createTopicSearch } from './topic-results.js?v=0.2.140';
-import { retainPublicLibrary } from './public-fallback.js?v=0.2.140';
-import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.140';
-import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.140';
-import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.140';
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.140';
-import { collectionHealth } from './health.js?v=0.2.140';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.140';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.140';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.140';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.140';
-import { evidenceContext } from './evidence.js?v=0.2.140';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.140';
-import { searchPreferences, catalogInterest, interestLabel, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.140';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.140';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.140';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.140';
-import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.140';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.140';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.140';
-import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.140';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.140';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote } from './recommendations.js?v=0.2.140';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.140';
-import { createComparison } from './comparison.js?v=0.2.140';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.140';
-import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.140';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.140';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.140';
-import { reportRis } from './report-ris.js?v=0.2.140';
-import { catalogFile } from './catalog-export.js?v=0.2.140';
-import { alternativeVersion, pairedPreprints, versionFor } from './catalog-versions.js?v=0.2.140';
-import { prepareCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.140';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.140';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.140';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.140';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.140';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.140';
-import { withBioAITopic } from './bio-ai.js?v=0.2.140';
-import { shortFormExpansion } from './search-terms.js?v=0.2.140';
-import { createAbstractReader } from './catalog-abstract.js?v=0.2.140';
-import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.140';
-import { catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.140';
-import { noticeMarkup } from './publication-notices.js?v=0.2.140';
-import { TOPICS, paperPmcid, publicationNotice, holdFromRecommendations, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.140';
+import { createTopicSearch } from './topic-results.js?v=0.2.141';
+import { retainPublicLibrary } from './public-fallback.js?v=0.2.141';
+import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.141';
+import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.141';
+import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.141';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.141';
+import { collectionHealth } from './health.js?v=0.2.141';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.141';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.141';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.141';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.141';
+import { evidenceContext } from './evidence.js?v=0.2.141';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.141';
+import { searchPreferences, catalogInterest, interestLabel, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.141';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.141';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.141';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.141';
+import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.141';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.141';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.141';
+import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.141';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.141';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote } from './recommendations.js?v=0.2.141';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.141';
+import { createComparison } from './comparison.js?v=0.2.141';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.141';
+import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.141';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.141';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.141';
+import { reportRis } from './report-ris.js?v=0.2.141';
+import { catalogFile } from './catalog-export.js?v=0.2.141';
+import { alternativeVersion, pairedPreprints, versionFor } from './catalog-versions.js?v=0.2.141';
+import { prepareCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.141';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.141';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.141';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.141';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.141';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.141';
+import { withBioAITopic } from './bio-ai.js?v=0.2.141';
+import { shortFormExpansion } from './search-terms.js?v=0.2.141';
+import { createAbstractReader } from './catalog-abstract.js?v=0.2.141';
+import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.141';
+import { catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.141';
+import { noticeMarkup } from './publication-notices.js?v=0.2.141';
+import { TOPICS, paperPmcid, publicationNotice, holdFromRecommendations, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.141';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.140';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.141';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1267,7 +1267,7 @@ function catalogPage() {
     <form id="catalog-form">
       <div class="catalog-head"><strong id="catalog-total" data-total="${total}" data-complete="${!partial}">${partial ? '已载入 ' : ''}${total.toLocaleString('en-US')} 篇${partial ? ' · 范围不全' : '可查'}</strong><span>${view.mode === 'date' ? '按发表日期排列' : view.mode === 'title' ? '题名优先' : '题名命中且有摘要优先'} · 跨库去重</span></div>
       <div class="catalog-fields">
-        <label>产品名、关键词或文献编号<input type="search" id="catalog-query" name="query" value="${esc(query)}" placeholder="例如 番茄红素、DOI、PMID、PMCID" maxlength="512"></label>
+        <label>产品名、关键词或文献编号<input type="search" id="catalog-query" name="query" value="${esc(query)}" placeholder="例如 番茄红素、PMID、DOI 或论文链接" maxlength="512"></label>
         <label>同时包含<input type="search" id="catalog-within" name="within" value="${esc(within)}" placeholder="例如 大肠杆菌" maxlength="512"></label>
         <button class="button dark" type="submit">检索总库</button>
       </div>
@@ -1293,7 +1293,7 @@ function catalogPage() {
       <details class="catalog-guide"><summary>检索语法与来源范围</summary>
         <p>两栏须命中同一篇。支持大写 AND、OR、NOT 和英文双引号。AI、ML 等按独立词匹配。大肠杆菌同时查 E. coli 和 Escherichia coli。</p>
         ${catalogRows ? `<p>历史包载入原始题录 ${catalogRows.length.toLocaleString('en-US')} 条，来自 Europe PMC、PubMed、Crossref、OpenAlex、PLOS 和 DOAJ，更新至 2026-12-21。</p>` : ''}
-        <p>出版状态核对至 2026-12-22，覆盖有限。已知撤稿原文不进入常规结果。单独输入对应 DOI、PMID 或 PMCID 可查看撤稿公告。</p>
+        <p>出版状态核对至 2026-12-22，覆盖有限。已知撤稿原文不进入常规结果。单独输入 DOI、PMID、PMCID 或粘贴 DOI、PubMed、PMC、Europe PMC 的文章链接，可核对已知撤稿公告。</p>
       </details>
       ${catalogRows ? '<p>点击“在线摘要”会向 Europe PMC 发送该篇编号，结果仅临时显示。</p>' : ''}
     </form>

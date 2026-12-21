@@ -1,8 +1,8 @@
-# 生研观察 BioScope · v0.2.140
+# 生研观察 BioScope · v0.2.141
 
 ## 文献总库
 
-[打开总库](https://jimmy-ui456.github.io/bioscope-daily/#library)可同时检索近期、往期、补充来源和历史记录。历史包包含 58,747 条原始题录，总库显示去重并排除已知撤稿原文后的可查数。补充来源包括 Crossref、OpenAlex、bioRxiv 和 arXiv。已移出当期列表的补充题录会标注上次核对日期，可继续检索和导出。在第一栏输入产品名或文献编号，第二栏可限定同篇文献中还须出现的词。选择“仅查题名”要求文本条件同时出现在题名。选择“仅看站内有摘要”可排除仅有题录的结果。收藏和推荐反馈仍保存在本机。
+[打开总库](https://jimmy-ui456.github.io/bioscope-daily/#library)可同时检索近期、往期、补充来源和历史记录。历史包包含 58,747 条原始题录，总库显示去重并排除已知撤稿原文后的可查数。补充来源包括 Crossref、OpenAlex、bioRxiv 和 arXiv。已移出当期列表的补充题录会标注上次核对日期，可继续检索和导出。第一栏可输入产品名、DOI、PMID、PMCID，或直接粘贴 DOI、PubMed、PMC 或 Europe PMC 的文章链接。第二栏可以限定同篇文献还须出现的词。选择“仅查题名”要求文本条件同时出现在题名。选择“仅看站内有摘要”可排除仅有题录的结果。收藏和推荐反馈仍保存在本机。
 
 展开“按作者、期刊或发表年份筛选”可单独检索署名、刊名或年份，也可叠加关键词。上方支持 `AUTH:Li AND JOURNAL:"Metab Eng"` 和中文字段名 `作者`、`期刊`。10 组已核对 ISSN 的期刊可用全称或缩写互查。年份包含首尾两端。按公开署名文字匹配，无法区分同名作者。按作者检索、显示历史署名或导出含历史署名的题录时，网页才加载对应的公开署名文件。本版历史题录中 49,879 条有署名，121 条缺失。作者与刊名条件不会作为兴趣词学习。
 
@@ -26,9 +26,13 @@ AI、ML、LLM 等短缩写按题名和摘要中的独立词检索，支持中英
 
 在文献总库点「相似题名」，可沿着一篇论文继续找。检索或筛选得到多篇结果时，先在这些结果里比对，也可以切换到总库。仅命中一篇时直接在总库里找。每次最多显示 5 篇，并列出共同词。点击返回或按 Esc 可回到原来的论文。题名比对在本机完成，不读取全文。题名相近不代表研究结论相同。
 
+2026 年 12 月 22 日通过 [Europe PMC](https://europepmc.org/RestfulWebService) 交叉核对了 7,810 条缺 PMID 的跨来源题录。按 DOI、题名、年份和编号唯一性确认 7,161 条，其中 2,935 条同时补齐 PMCID。另有 9 条题名不同，未自动填入编号。根据 [PubMed 的出版关联](https://pubmed.ncbi.nlm.nih.gov/help/) 增加 121 条更正提示。其中 116 条有可独立核对的公告编号，另 5 条链接至论文记录。补齐编号不增加题录数。
+
 历史题录可点「在线摘要」在原页面查看来源摘要。只在点击后向 [Europe PMC](https://europepmc.org/RestfulWebService) 发送该篇的公共编号或 DOI。核对题名与对应标识后显示原始摘要和来源，不写入个人备份、收藏内容或翻译任务。来源缺失、编号冲突和撤稿提示单独标明。关闭页面即清除临时结果。
 
 维护者可运行 `node scripts/collect-catalog.mjs --download` 分批读取公开元数据，再用 `node scripts/build-catalog.mjs .cache/catalog-20261221/epmc .cache/catalog-20261221/other dist/catalog-pack.js --measure` 核对数量。去掉 `--measure` 生成新版题录包后，使用同一批含作者字段的元数据运行 `node scripts/build-catalog-authors.mjs .cache/catalog-20261221/epmc .cache/catalog-20261221/other --write` 生成配套署名文件。两者需一起按阅读器发布流程校验并签名。上游时间和排序会影响返回集合。采集不读取私有密钥，不调用翻译服务。日常同步不会重建这份历史包。
+
+如需为历史包补充跨来源编号，可将已核实出版提示的 Europe PMC MED 记录数组保存到本地，运行 `node scripts/link-catalog-identifiers.mjs .cache/med.json .cache/checked`。脚本在新目录生成配套的题录、署名和增量文件，默认使用 Node gzip。也可在最后指定含 `pack.gz`、`authors.gz`、`extension.gz` 的目录，复用离线压缩结果。脚本先核对解压内容逐字节一致，再用阅读器解码校验。发布前检查目录差异、标识冲突与公告关联，三个文件一起替换并签名。
 
 ## 阅读器更新
 

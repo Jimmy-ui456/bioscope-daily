@@ -6,8 +6,8 @@
   <meta name="description" content="生研观察BioScope入门：阅读文献、理解代码结构、配置更新、核对统计与恢复个人数据。">
   <title>生研观察 · 使用与项目结构入门</title>
   <link rel="icon" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=0.2.140">
-  <link rel="stylesheet" href="./enrichment.css?v=0.2.140">
+  <link rel="stylesheet" href="./styles.css?v=0.2.141">
+  <link rel="stylesheet" href="./enrichment.css?v=0.2.141">
   <style>
     .guide-nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin:24px 0}.guide-nav a,.guide-copy a{color:#275344;text-decoration:underline;text-underline-offset:3px}.guide-copy{line-height:1.9}.guide-copy h2{scroll-margin-top:24px}.guide-copy li{margin:8px 0}.guide-copy code{overflow-wrap:anywhere;font-size:.94em}.table-scroll{overflow-x:auto;margin:18px 0}.table-scroll:focus-visible{outline:3px solid #91ac72;outline-offset:3px}.guide-table{border-collapse:collapse;min-width:650px;width:100%;font-size:13px}.guide-table th,.guide-table td{border:1px solid #dce3d6;padding:12px;text-align:left;vertical-align:top}.guide-table th{background:#eef3e8}.guide-table caption{text-align:left;font-weight:600;margin-bottom:10px}.guide-terms dt{font-weight:600;margin-top:16px}.guide-terms dd{margin:4px 0 0;color:#52634f}.guide-note{padding:12px 16px;background:#eef3e8;border-left:3px solid #718d5d}@media(max-width:600px){.guide-copy{font-size:14px}.guide-table{font-size:12px}.guide-table th,.guide-table td{padding:9px}}@media print{.guide-nav,.guide-links{display:none}.setup-main{max-width:none;margin:0;padding:0}.table-scroll{overflow:visible}.guide-table{min-width:0;font-size:10px}.guide-table th,.guide-table td{padding:6px}.settings-panel{break-inside:auto}.guide-copy a{color:inherit}}
   </style>
@@ -149,7 +149,7 @@
         <dt>GitHub Pages / Actions / 工作流</dt><dd>Pages把已准备好的文件展示为网站；Actions在云端执行任务；工作流是这些任务的触发方式和执行步骤。</dd>
         <dt>API / API密钥</dt><dd>API是程序向平台获取数据或调用服务的接口；密钥是使用某些服务的凭据，不能随网页公开。</dd>
         <dt>JSON / .env / Secrets</dt><dd>JSON是按字段保存配置和数据的文本格式；.env是本地程序读取的环境配置文件；GitHub Secrets用于保存云端任务的配置凭据。</dd>
-        <dt>DOI / PMID</dt><dd>DOI是论文等成果的数字标识；PMID是PubMed记录编号。项目用这些标识辅助匹配和去重，方便从不同来源定位同一篇论文。</dd>
+        <dt>DOI / PMID / PMCID</dt><dd>DOI 标识论文等成果，PMID 是 PubMed 的记录编号，PMCID 是 PubMed Central 的文献编号。在文献总库可以输入编号，也可以直接粘贴 DOI、PubMed、PMC 或 Europe PMC 的文章链接。</dd>
         <dt>快照 / 回执</dt><dd>快照是某次保存的数据版本；回执记录模型请求已开始、完成或结果未知，帮助避免未经核查就重复请求。</dd>
         <dt>RSS / Markdown / PDF</dt><dd>RSS供阅读器订阅更新；Markdown是可用纯文本保存的排版格式；PDF适合固定版式保存和打印。</dd>
       </dl>

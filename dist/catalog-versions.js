@@ -1,5 +1,6 @@
-import { cleanDoi, isRetracted } from './core.js?v=0.2.140';
-import links from './catalog-links.js?v=0.2.140';
+import { cleanDoi, isRetracted } from './core.js?v=0.2.141';
+import { searchIdentifier } from './reader.js?v=0.2.141';
+import links from './catalog-links.js?v=0.2.141';
 
 const proofLabels = {
   C: 'Crossref 双向登记',
@@ -46,7 +47,9 @@ export function pairedPreprints(rows) {
 export function alternativeVersion(records, filters) {
   const { query, within, author, journal, fromYear, toYear, section, abstracts, titleOnly } = filters;
   if (within || author || journal || fromYear || toYear || section || abstracts || titleOnly) return null;
-  const id = cleanDoi(query);
+  const identifier = searchIdentifier(String(query || '').trim());
+  if (identifier?.kind !== 'doi') return null;
+  const id = identifier.value;
   const link = byDoi.get(id);
   if (!link) return null;
   const match = records.find(r => r.paper.doi === link.other);

@@ -1,8 +1,8 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.140';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.140';
-import { compileReaderQuery } from './reader-query.js?v=0.2.140';
-import { bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.140';
-import { phraseOffset } from './reading-hit.js?v=0.2.140';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.141';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.141';
+import { compileReaderQuery } from './reader-query.js?v=0.2.141';
+import { bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.141';
+import { phraseOffset } from './reading-hit.js?v=0.2.141';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -29,7 +29,7 @@ function canonicalSearchDoi(value) {
   // matching must not apply the compatibility folding used for ordinary text.
   return /^10\.\d{4,9}\/[^\s\u0000-\u001f\u007f]+$/.test(value) ? cleanDoi(value) : null;
 }
-function searchIdentifier(query) {
+export function searchIdentifier(query) {
   const pmid = /^pmid\s*:\s*(\d+)$/i.exec(query);
   if (pmid) return { kind: 'pmid', value: pmid[1] };
   const taggedPmcid = /^pmcid\s*:\s*(?:PMC)?([1-9]\d*)$/i.exec(query);
@@ -50,6 +50,10 @@ function searchIdentifier(query) {
       if (url.hostname === 'pubmed.ncbi.nlm.nih.gov') {
         const match = /^\/(\d+)\/?$/.exec(pathname);
         return match ? { kind: 'pmid', value: match[1] } : null;
+      }
+      if (url.hostname === 'europepmc.org') {
+        const med = /^\/article\/MED\/([1-9]\d{0,11})\/?$/i.exec(pathname);
+        if (med) return { kind: 'pmid', value: med[1] };
       }
       const pathPattern = url.hostname === 'europepmc.org' ? /^\/article\/PMC\/([^/]+)\/?$/
         : url.hostname === 'pmc.ncbi.nlm.nih.gov' ? /^\/articles\/([^/]+)\/?$/ : null;
