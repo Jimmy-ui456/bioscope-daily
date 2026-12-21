@@ -1,7 +1,7 @@
-import { holdFromRecommendations } from './core.js?v=0.2.138';
-import { phraseOffset } from './reading-hit.js?v=0.2.138';
-import { titleAbstractFields } from './reader.js?v=0.2.138';
-import { bilingualExpansion } from './search-terms.js?v=0.2.138';
+import { holdFromRecommendations } from './core.js?v=0.2.139';
+import { phraseOffset } from './reading-hit.js?v=0.2.139';
+import { coliAlias, coliName, titleAbstractFields } from './reader.js?v=0.2.139';
+import { bilingualExpansion } from './search-terms.js?v=0.2.139';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
@@ -14,6 +14,8 @@ const skip = new Set('or and not in of on an as at by to the is are for from wit
 function normalize(value) {
   if (typeof value !== 'string' || value.length > 160) return null;
   const term = value.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
+  // Keep the existing punctuation-free storage format for E. coli aliases.
+  if (term.includes('.') && coliAlias.test(term)) return 'escherichia coli';
   if (term.length < 2 || term.length > 60 || skip.has(term) || term.split(' ').length > 6 ||
       !/^\p{L}[\p{L}\p{M}\d -]*$/u.test(term) || !/\p{L}.*\p{L}/u.test(term) ||
       /^(?:pmc|pmid|pmcid|doi|https?|www|orcid)[ -]?\d*\b/u.test(term) ||
@@ -21,9 +23,39 @@ function normalize(value) {
   return term;
 }
 
-const variants = term => [term, ...(bilingualExpansion(term)?.terms || [])];
-const sameConcept = (term, other) => term === other || variants(term).includes(other);
-const contains = (text, term) => phraseOffset(text, term, true) >= 0;
+// A small allowlist lets a singular noun match its regular plural without
+// accepting arbitrary suffixes, word fragments, abbreviations or identifiers.
+const pluralNoun = /(?:^|[ -])(?:cell|dataset|enzyme|fermentation|food|gene|lipid|metabolite|method|model|network|organism|plant|protein|sample|sequence|strain|yeast)$/u;
+function matcher(term) {
+  if (coliAlias.test(term)) return field => (field.includes('coli') || field.includes('大肠')) && coliName.test(field);
+  const names = [term, ...(bilingualExpansion(term)?.terms || [])];
+  const plurals = new Set(names.filter(name => pluralNoun.test(name)));
+  return field => {
+    if (!field) return false;
+    for (const name of names) {
+      if (!field.includes(name)) continue;
+      if (phraseOffset(field, name, true) >= 0 || (plurals.has(name) && phraseOffset(field, name + 's', true) >= 0)) return true;
+    }
+    return false;
+  };
+}
+const sameConcept = (term, other) => term === other || (coliAlias.test(term) && coliAlias.test(other)) || Boolean(bilingualExpansion(term)?.terms.includes(other));
+const contains = (text, term) => coliAlias.test(term) ? coliName.test(text) : phraseOffset(text, term, true) >= 0;
+const parts = item => item.also ? [item.term, ...item.also] : [item.term];
+export const interestLabel = item => parts(item).join(' + ');
+const sameGroup = (a, b) => a.length === b.length && a.every(term => b.some(other => sameConcept(term, other)));
+const validGroup = terms => terms.length > 0 && terms.length <= 4 && terms.every((term, i) =>
+  term && normalize(term) === term && !terms.slice(0, i).some(other => sameConcept(term, other)));
+// A title hit for only part of a group gets the lower abstract weight.
+function matchStrength(tests, title, abstract, zhTitle, zhAbstract) {
+  let strength = 1;
+  for (const matches of tests) {
+    if (matches(title) || matches(zhTitle)) continue;
+    if (!matches(abstract) && !matches(zhAbstract)) return 0;
+    strength = 0.5;
+  }
+  return strength;
+}
 
 export function confirmedTerms(result, catalog = {}, excluded = null) {
   if (!result?.matchedTerms || result.error) return [];
@@ -40,6 +72,31 @@ export function confirmedTerms(result, catalog = {}, excluded = null) {
     }
   }
   return terms;
+}
+
+// Each entry is the evidence of one successful path through a catalog
+// expression. Failed branches, exclusions, metadata and IDs have no hits.
+// Never let a partial or overlong conjunction turn into separate boosts.
+export function catalogInterest(result, catalog = {}, excluded = null) {
+  if (result.error || !result.evidence?.size) return null;
+  const groups = [];
+  let count = 0;
+  for (const [paper, hits] of result.evidence) {
+    if (holdFromRecommendations(paper) || excluded?.(paper)) continue;
+    const fields = titleAbstractFields(paper, catalog);
+    const terms = [];
+    for (const hit of hits) {
+      const term = normalize(hit);
+      if (!term || !fields.some(matcher(term))) { terms.length = 0; break; }
+      if (!terms.some(other => sameConcept(term, other))) terms.push(term);
+      if (terms.length > 4) break;
+    }
+    if (!terms.length || count + terms.length > 4 || groups.some(group => sameGroup(group, terms))) continue;
+    groups.push(terms);
+    count += terms.length;
+    if (count === 4) break;
+  }
+  return count ? { groups } : null;
 }
 
 export function onlineTerms(fields, papers) {
@@ -66,8 +123,9 @@ export function searchPreferences(storage, key) {
         const value = JSON.parse(raw);
         if (value?.version === 1 && WEIGHTS[value.weight] !== undefined && Number.isInteger(value.weight) &&
             typeof value.picks === 'boolean' && Array.isArray(value.items) && value.items.length <= LIMIT &&
-            value.items.every(item => item && item.term && normalize(item.term) === item.term &&
-              Number.isSafeInteger(item.at) && item.at > 0)) {
+            value.items.every(item => item && (item.also === undefined || (Array.isArray(item.also) && item.also.length)) &&
+              validGroup(parts(item)) && Number.isSafeInteger(item.at) && item.at > 0) &&
+            value.items.flatMap(parts).length <= LIMIT) {
           const items = value.weight ? active(value.items, now) : [];
           const state = { version: 1, weight: value.weight, picks: value.picks, items };
           if (items.length !== value.items.length && storage.getItem(key) === raw) {
@@ -80,6 +138,7 @@ export function searchPreferences(storage, key) {
     } catch { return { ...defaults(), weight: 0, unavailable: true }; }
   }
   function update(change, now = Date.now()) {
+    if (!change) return false;
     const current = read(now);
     if (current.unavailable && !change.reset) return false;
     const next = change.reset ? defaults() : current;
@@ -89,15 +148,17 @@ export function searchPreferences(storage, key) {
     }
     if (typeof change.picks === 'boolean') next.picks = change.picks;
     if (change.clear || !next.weight) next.items = [];
-    else if (change.remove) next.items = next.items.filter(item => item.term !== change.remove);
-    else if (change.terms) {
-      const terms = [...new Set(change.terms.map(normalize).filter(Boolean))];
-      if (!terms.length) return false;
-      for (const term of terms.reverse()) {
-        next.items = next.items.filter(item => !sameConcept(item.term, term));
-        next.items.unshift({ term, at: now });
-        next.items.length = Math.min(next.items.length, LIMIT);
+    else if (change.remove) next.items = next.items.filter(item => interestLabel(item) !== change.remove);
+    else if (change.groups || change.terms) {
+      if (!change.groups && !Array.isArray(change.terms)) return false;
+      const groups = change.groups || change.terms.map(normalize).filter(Boolean).map(term => [term]);
+      if (!Array.isArray(groups) || !groups.length || !groups.every(g => Array.isArray(g) && validGroup(g))) return false;
+      for (const group of groups.slice().reverse()) {
+        next.items = next.items.filter(item => !sameGroup(parts(item), group));
+        const [term, ...also] = group;
+        next.items.unshift({ term, ...(also.length ? { also } : {}), at: now });
       }
+      while (next.items.flatMap(parts).length > LIMIT) next.items.pop();
     }
     try { storage.setItem(key, JSON.stringify(next)); return true; }
     catch { return false; }
@@ -111,19 +172,21 @@ export function searchScores(papers, prefs, catalog = {}, now = Date.now()) {
   const scores = new Map();
   const weight = WEIGHTS[prefs.weight];
   if (!weight || !prefs.items.length) return scores;
-  const recent = active(prefs.items, now).map(({ term, at }) => ({
-    term, phrases: variants(term), boost: weight * (1 - Math.floor((now - at) / DAY) / 14),
-  }));
+  const recent = active(prefs.items, now).map(item => {
+    const words = parts(item);
+    return { term: interestLabel(item), words, tests: words.map(matcher),
+      boost: weight * (1 - Math.floor((now - item.at) / DAY) / 14) };
+  });
   for (const paper of papers) {
     if (holdFromRecommendations(paper)) continue;
     const [title, abstract, zhTitle, zhAbstract] = titleAbstractFields(paper, catalog);
     let best;
-    for (const { term, phrases, boost } of recent) {
+    for (const { term, words, tests, boost } of recent) {
       if (best && best.days >= boost) continue;
-      const inTitle = phrases.some(p => contains(title, p) || contains(zhTitle, p));
-      if (!inTitle && !phrases.some(p => contains(abstract, p) || contains(zhAbstract, p))) continue;
-      const days = inTitle ? boost : boost / 2;
-      if (!best || best.days < days) best = { term, inTitle, days, slots: prefs.weight };
+      const strength = matchStrength(tests, title, abstract, zhTitle, zhAbstract);
+      if (!strength) continue;
+      const days = boost * strength;
+      if (!best || best.days < days) best = { term, ...(words.length > 1 ? { words } : {}), inTitle: strength === 1, days, slots: prefs.weight };
     }
     if (best) scores.set(paper.id, best);
   }
@@ -135,8 +198,8 @@ export function searchScores(papers, prefs, catalog = {}, now = Date.now()) {
 export function withSearchFeedback(searches, candidates, signals, references = new Map(), catalog = {}) {
   if (!searches.size || !signals.size) return searches;
   const evidence = new Map();
-  for (const { term } of searches.values()) {
-    if (!evidence.has(term)) evidence.set(term, { phrases: variants(term), positive: [] });
+  for (const { term, words } of searches.values()) {
+    if (!evidence.has(term)) evidence.set(term, { tests: (words || [term]).map(matcher), positive: [] });
   }
   const local = new Map(candidates.map(({ id, paper }) => [id, searches.get(paper.id)?.term]));
   for (const { id, choice, picked, title } of signals.values()) {
@@ -147,7 +210,7 @@ export function withSearchFeedback(searches, candidates, signals, references = n
     const fields = reference ? [...titleAbstractFields(reference, catalog)] : [];
     if (title && title !== reference?.title) fields.push(title.normalize('NFKC').replace(/\s+/gu, ' ').toLowerCase());
     for (const [term, group] of evidence) {
-      if (local.get(id) !== term && !group.phrases.some(p => fields.some(field => contains(field, p)))) continue;
+      if (local.get(id) !== term && !group.tests.every(test => fields.some(test))) continue;
       group.positive.push({ id, factor: choice > 0 ? 2 : picked ? 1.6 : 1.25,
         source: choice > 0 ? '喜欢' : picked ? '精选' : '收藏' });
     }
