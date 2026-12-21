@@ -49,10 +49,10 @@ for(const [direction,filter,n] of queries){
 async function supplements() {
 const dir='.cache/catalog-20261221/other';mkdirSync(dir,{recursive:true});
 const sources=[
-  ['crossref', ['1096-7176','2161-5063','1475-2859','2405-805X','0734-9750','0958-1669','0175-7598','0006-3592','1573-0972','0960-8524'], issn=>'https://api.crossref.org/journals/'+issn+'/works?'+new URLSearchParams({rows:1000,filter:'from-pub-date:2000-01-01,until-pub-date:2026-12-21,type:journal-article',sort:'published',order:'desc',select:'DOI,title,published,container-title,type'}), o=>o.message.items],
-  ['openalex',['synthetic biology','industrial biotechnology','biomanufacturing','bioinformatics','food microbiology','computational biology'],q=>'https://api.openalex.org/works?'+new URLSearchParams({filter:'title.search:'+q+',from_publication_date:2000-01-01,to_publication_date:2026-12-21,type:article,is_retracted:false',select:'id,title,publication_date,doi,ids,primary_location,is_retracted',per_page:'200'}),o=>o.results],
+  ['crossref', ['1096-7176','2161-5063','1475-2859','2405-805X','0734-9750','0958-1669','0175-7598','0006-3592','1573-0972','0960-8524'], issn=>'https://api.crossref.org/journals/'+issn+'/works?'+new URLSearchParams({rows:1000,filter:'from-pub-date:2000-01-01,until-pub-date:2026-12-21,type:journal-article',sort:'published',order:'desc',select:'DOI,title,published,container-title,type,author'}), o=>o.message.items],
+  ['openalex',['synthetic biology','industrial biotechnology','biomanufacturing','bioinformatics','food microbiology','computational biology'],q=>'https://api.openalex.org/works?'+new URLSearchParams({filter:'title.search:'+q+',from_publication_date:2000-01-01,to_publication_date:2026-12-21,type:article,is_retracted:false',select:'id,title,publication_date,doi,ids,primary_location,is_retracted,authorships',per_page:'200'}),o=>o.results],
   ['doaj',['biotechnology','bioinformatics','food microbiology','computational biology'],q=>'https://doaj.org/api/search/articles/'+encodeURIComponent('bibjson.title:"'+q+'"')+'?pageSize=100',o=>o.results],
-  ['plos',['biotechnology','bioinformatics','synthetic biology','computational biology'],q=>'https://api.plos.org/search?'+new URLSearchParams({q:'title:"'+q+'" AND doc_type:full',rows:400,fl:'id,title,journal,publication_date',wt:'json'}),o=>o.response.docs],
+  ['plos',['biotechnology','bioinformatics','synthetic biology','computational biology'],q=>'https://api.plos.org/search?'+new URLSearchParams({q:'title:"'+q+'" AND doc_type:full',rows:400,fl:'id,title,journal,publication_date,author',wt:'json'}),o=>o.response.docs],
 ];
 const log=[];
 for(const [s,words,url,extract] of sources){
@@ -60,7 +60,7 @@ for(const [s,words,url,extract] of sources){
  for(const [i,q] of words.entries()){
    const file=dir+'/'+s+'-'+i+'.json';
    try{
-    const data=existsSync(file)?JSON.parse(readFileSync(file)):JSON.parse(execFileSync(curl,['--compressed','--fail','-sS','--connect-timeout','10','--max-time','45','--max-filesize','12000000',url(q)],{maxBuffer:12e6,stdio:['ignore','pipe','pipe']}));
+    const data=existsSync(file)?JSON.parse(readFileSync(file)):JSON.parse(execFileSync(curl,['--compressed','--fail','-sS','--connect-timeout','10','--max-time','45','--max-filesize','24000000',url(q)],{maxBuffer:24e6,stdio:['ignore','pipe','pipe']}));
     const rows=extract(data);
     if(!Array.isArray(rows))throw Error('no array');
     if(!existsSync(file))writeFileSync(file,JSON.stringify(data));

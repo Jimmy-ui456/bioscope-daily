@@ -1,10 +1,10 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.126';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.126';
-import { compileReaderQuery } from './reader-query.js?v=0.2.126';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.126';
-import { onlineCitation } from './online-search.js?v=0.2.126';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.126';
-import { phraseOffset } from './reading-hit.js?v=0.2.126';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.127';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.127';
+import { compileReaderQuery } from './reader-query.js?v=0.2.127';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.127';
+import { onlineCitation } from './online-search.js?v=0.2.127';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.127';
+import { phraseOffset } from './reading-hit.js?v=0.2.127';
 
 export const CATALOG_SIZE = 50_000;
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
@@ -46,26 +46,45 @@ export function titleKey(title) {
 }
 
 // Tuple format is data only. Never take a URL from a downloaded row.
-export function unpackRow(row) {
+export function unpackRow(row, authors = '') {
   const [title, doi, pmid, pmcid, publishedAt, journal, kind, source, key] = row;
   return { title, doi: doi || null, pmid: pmid || null, pmcid: pmcid || null, publishedAt,
-    year: publishedAt.slice(0, 4), journal, provider: CATALOG_PROVIDERS[kind], source: source || undefined,
+    year: publishedAt.slice(0, 4), journal, authors: typeof authors === 'string' ? authors : '', provider: CATALOG_PROVIDERS[kind], source: source || undefined,
     sourceId: key || pmid || pmcid, abstract: '' };
 }
 
 export function catalogCitation(p) {
   const item = onlineCitation(p);
   if (!item) return null;
-  return { ...item, pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal };
+  return { ...item, pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal, authors: p.authors || item.authors || '' };
 }
 
-export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
+async function decompress(payload) {
   if (typeof payload !== 'string' || payload.length > 8_000_000) throw new Error('题录包大小异常');
   const binary = atob(payload);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const rows = JSON.parse(await new Response(stream).text());
+  return JSON.parse(await new Response(stream).text());
+}
+
+// The original nine-column catalog stays usable by existing readers. Each
+// optional byline is bound to the exact identifier at that position.
+export const bylineKey = row => row[2] || row[1] || row[3];
+
+export async function decodeBylines(payload, rows) {
+  if (typeof payload !== 'string' || payload.length > 3_420_000) throw new Error('作者索引大小异常');
+  const names = await decompress(payload);
+  if (!Array.isArray(names) || names.length !== rows.length || names.some((entry, i) =>
+    !Array.isArray(entry) || entry.length !== 2 || !entry[0] || entry[0] !== bylineKey(rows[i]) ||
+    typeof entry[1] !== 'string' || entry[1].length > 6000 || /[\p{Cc}\p{Cf}<>@]/u.test(entry[1]))) {
+    throw new Error('作者索引与题录不一致');
+  }
+  return names.map(entry => entry[1]);
+}
+
+export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
+  const rows = await decompress(payload);
   if (!Array.isArray(rows) || rows.length !== expected || rows.some(row =>
     !Array.isArray(row) || row.length !== 9 || !CATALOG_PROVIDERS[row[6]] ||
     row.some((v, i) => i === 6 ? !Number.isInteger(v) : typeof v !== 'string') || !row[0])) {
@@ -74,13 +93,13 @@ export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
   return rows;
 }
 
-export function catalogIndex({ current = [], earlier = [], extras = [], rows = [], translations = {} }) {
+export function catalogIndex({ current = [], earlier = [], extras = [], rows = [], translations = {}, bylines = [] }) {
   const records = [], seen = new Set(), titles = new Set();
   const recent = current.concat(earlier);
   // PMCID alone cannot settle contradictory local journal records.
   // Keep these pairs visible unless pmcCompanion has verified the match.
   const blocked = new Set(recent.filter(isRetracted).flatMap(workKeys));
-  function add(paper, section, fields) {
+  function add(paper, section, fields, archivePosition) {
     const keys = workKeys(paper);
     const title = titleKey(paper.title);
     if (!keys.length || keys.some(k => blocked.has(k) || (seen.has(k) && (section === 'archive' || !k.startsWith('c:'))))) return;
@@ -89,19 +108,75 @@ export function catalogIndex({ current = [], earlier = [], extras = [], rows = [
     if (title) titles.add(title);
     const titleText = normalize(paper.title);
     const texts = fields || [titleText, normalize(paper.abstract), '', ''];
-    records.push({ paper, section, titleText, texts, date: paper.publishedAt || paper.year || '' });
+    records.push({ paper, section, archivePosition, titleText, texts, date: paper.publishedAt || paper.year || '' });
   }
   const live = new Set(current);
   const local = readablePapers(recent).slice().sort((a, b) => Number(Boolean(b.abstract)) - Number(Boolean(a.abstract)));
   for (const p of local) add(p, live.has(p) ? 'current' : 'earlier', titleAbstractFields(p, translations));
   for (const p of extras) if (!isRetracted(p)) add(p, 'extra');
   const recentCount = records.length;
-  for (const row of rows) add(unpackRow(row), 'archive');
+  for (const [i, row] of rows.entries()) add(unpackRow(row, bylines[i]), 'archive', undefined, i);
   records.sort((a, b) => b.date.localeCompare(a.date));
   return { records, recentCount };
 }
 
 
+
+// Paired by ISSN in the two metadata sources. Match the complete pair only,
+// so that a journal with an additional suffix remains a different journal.
+const journalPairs = [
+  ['Metab Eng', 'Metabolic Engineering'],                          // 1096-7176
+  ['ACS Synth Biol', 'ACS Synthetic Biology'],                     // 2161-5063
+  ['Microb Cell Fact', 'Microbial Cell Factories'],                // 1475-2859
+  ['Synth Syst Biotechnol', 'Synthetic and Systems Biotechnology'], // 2405-805X
+  ['Biotechnol Adv', 'Biotechnology Advances'],                    // 0734-9750
+  ['Curr Opin Biotechnol', 'Current Opinion in Biotechnology'],    // 0958-1669
+  ['Appl Microbiol Biotechnol', 'Applied Microbiology and Biotechnology'], // 0175-7598
+  ['Biotechnol Bioeng', 'Biotechnology and Bioengineering'],       // 0006-3592
+  ['World J Microbiol Biotechnol', 'World Journal of Microbiology and Biotechnology'], // 1573-0972
+  ['Bioresour Technol', 'Bioresource Technology'],                 // 0960-8524
+];
+const foldName = s => normalize(s).normalize('NFD').replace(/\p{M}+/gu, '').replace(/\.|(?<=l)·(?=l)/gu, '').trim();
+const journalKey = new Map();
+for (const [short, full] of journalPairs) {
+  journalKey.set(foldName(short), full);
+  journalKey.set(foldName(full), full);
+}
+
+function metadataMatch(isAuthor, value) {
+  const term = foldName(value);
+  if (!term || term.length > (isAuthor ? 100 : 160) || !/[\p{L}\p{N}]/u.test(term) || term.includes('"')) return null;
+  const alias = !isAuthor && journalKey.get(term);
+  return p => {
+    const raw = isAuthor ? p.authors : p.journal;
+    if (!raw || ['作者信息未提供', '期刊信息未提供', '预印本平台'].includes(raw)) return false;
+    const text = foldName(raw);
+    return alias ? journalKey.get(text) === alias : phraseOffset(text, term, true) >= 0;
+  };
+}
+
+export function needsBylines({ query = '', within = '', author = '' } = {}) {
+  return Boolean(String(author || '').trim()) || [query, within].some(s =>
+    /(?:^|[\s(（+＋])(?:author|auth|au|作者)\s*[:：]/iu.test(s));
+}
+
+function metadataFilters({ author, journal, fromYear, toYear }) {
+  const start = String(fromYear ?? '').trim(), end = String(toYear ?? '').trim();
+  if ([start, end].some(y => y && !/^[1-9]\d{3}$/u.test(y))) return { error: '发表年份请填写四位数字，或留空。' };
+  if (start && end && start > end) return { error: '起始年份不能晚于结束年份。' };
+  const name = String(author ?? '').trim(), venue = String(journal ?? '').trim();
+  const authorTest = name && metadataMatch(true, name), journalTest = venue && metadataMatch(false, venue);
+  if ((name && !authorTest) || (venue && !journalTest)) return { error: '请检查作者和期刊名称，字段内直接填写名称即可。' };
+  return {
+    test(paper) {
+      if (start || end) {
+        const year = String(paper.publishedAt || paper.year || '').slice(0, 4);
+        if (!/^[1-9]\d{3}$/u.test(year) || (start && year < start) || (end && year > end)) return false;
+      }
+      return (!journalTest || journalTest(paper)) && (!authorTest || authorTest(paper));
+    },
+  };
+}
 
 const phrases = new Map([
   ['番茄红素', 'lycopene'], ['核黄素', 'riboflavin'], ['维生素b2', 'riboflavin'], ['泛酸', 'pantothenic acid'],
@@ -114,6 +189,12 @@ function compileField(raw) {
   if (input.length > 512) return { error: '每栏最多 512 个字符。' };
   let invalid = false;
   const compiled = compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : part.replace(/\s+[+＋]\s+|(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ')).join(''), (word, quoted) => {
+    const meta = !quoted && /^(author|auth|au|作者|journal|期刊)\s*[:：]\s*(.*)$/isu.exec(word);
+    if (meta) {
+      const match = metadataMatch(!/^(journal|期刊)$/iu.test(meta[1]), meta[2].trim().replace(/^"([^"]+)"$/u, '$1'));
+      if (!match) invalid = true;
+      return match || (() => false);
+    }
     const tiab = !quoted && /^(?:TIAB|题名摘要)\s*[:：]\s*(.*)$/isu.exec(word);
     const phrase = tiab ? tiab[1].trim() : word;
     const literal = quoted || /^"[^"]+"$/u.test(phrase);
@@ -143,17 +224,20 @@ function compileField(raw) {
       return false;
     };
   });
-  return invalid ? { error: '请检查题名摘要词组与双引号是否完整。' } : compiled;
+  return invalid ? { error: '请检查词组、作者、期刊名称与双引号是否完整。' } : compiled;
 }
 
-export function catalogSearch(records, { query = '', within = '', section = '', titleOnly = false, abstracts = false } = {}) {
+export function catalogSearch(records, options = {}) {
+  const { query = '', within = '', section = '', titleOnly = false, abstracts = false } = options;
+  const metadata = metadataFilters(options);
   const a = compileField(query), b = compileField(within);
   const papers = [], counts = {};
-  if (a.error || b.error) return { papers, counts, error: a.error || b.error };
+  if (a.error || b.error || metadata.error) return { papers, counts, error: a.error || b.error || metadata.error };
   const evidence = new Map();
   for (const row of records) {
     const { paper, texts } = row;
     if (abstracts && !paper.abstract?.trim()) continue;
+    if (!metadata.test(paper)) continue;
     const fields = titleOnly ? [texts[0], texts[2]] : texts;
     const hits = evidence.size < 24 ? [] : undefined;
     if (!a.test(paper, fields, hits) || !b.test(paper, fields, hits)) continue;

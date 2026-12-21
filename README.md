@@ -1,8 +1,10 @@
-# 生研观察 BioScope · v0.2.126
+# 生研观察 BioScope · v0.2.127
 
 ## 文献总库
 
 [打开总库](https://jimmy-ui456.github.io/bioscope-daily/#library)可同时检索近期、往期、补充来源和 50,000 条历史题录。在第一栏输入产品名或文献编号，第二栏可限定同篇文献中还须出现的词。选择“仅查题名”要求文本条件同时出现在题名。选择“仅看站内有摘要”可排除仅有题录的结果。收藏和推荐反馈仍保存在本机。
+
+展开“按作者、期刊或发表年份筛选”可单独检索署名、刊名或年份，也可叠加关键词。上方支持 `AUTH:Li AND JOURNAL:"Metab Eng"` 和中文字段名 `作者`、`期刊`。10 组已核对 ISSN 的期刊可用全称或缩写互查。年份包含首尾两端。按公开署名文字匹配，无法区分同名作者。只在按作者检索或点击“显示历史署名”时，网页才加载对应的公开署名文件。本版历史题录中 49,879 条有署名，121 条缺失。作者与刊名条件不会作为兴趣词学习。
 
 研究雷达的近期快照最多保留 500 条。后台每个方向按两页、每页至多 50 条读取候选，实际条数受来源响应与去重影响。每日快照和往期文献继续更新，主页不下载历史题录包。历史题录为 2026-12-21 版，采集区间从 2000 年开始，覆盖 Europe PMC、Crossref、OpenAlex、DOAJ 和 PLOS 的部分记录。题名和标识可在浏览器检索，原文及摘要以来源页面为准。与后续快照重合时优先展示带摘要的记录，数量以总库实时去重结果为准。
 
@@ -10,7 +12,7 @@ AI、ML、LLM 等短缩写按题名和摘要中的独立词检索，支持中英
 
 历史题录可点「在线摘要」在原页面查看来源摘要。只在点击后向 [Europe PMC](https://europepmc.org/RestfulWebService) 发送该篇的公共编号或 DOI。核对题名与对应标识后显示原始摘要和来源，不写入个人备份、收藏内容或翻译任务。来源缺失、编号冲突和撤稿提示单独标明。关闭页面即清除临时结果。
 
-维护者可运行 `node scripts/collect-catalog.mjs --download` 分批读取公开元数据，再用 `node scripts/build-catalog.mjs .cache/catalog-20261221/epmc .cache/catalog-20261221/other dist/catalog-pack.js --measure` 核对数量。去掉 `--measure` 可生成新版题录包，须按阅读器发布流程校验并签名。上游时间和排序会影响返回集合。采集不读取私有密钥，不调用翻译服务。日常同步不会重建这份历史包。
+维护者可运行 `node scripts/collect-catalog.mjs --download` 分批读取公开元数据，再用 `node scripts/build-catalog.mjs .cache/catalog-20261221/epmc .cache/catalog-20261221/other dist/catalog-pack.js --measure` 核对数量。去掉 `--measure` 生成新版题录包后，使用同一批含作者字段的元数据运行 `node scripts/build-catalog-authors.mjs .cache/catalog-20261221/epmc .cache/catalog-20261221/other --write` 生成配套署名文件。两者需一起按阅读器发布流程校验并签名。上游时间和排序会影响返回集合。采集不读取私有密钥，不调用翻译服务。日常同步不会重建这份历史包。
 
 ## 阅读器更新
 
