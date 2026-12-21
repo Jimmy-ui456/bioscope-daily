@@ -1,6 +1,6 @@
-import { cleanDoi, isValidPaper } from './core.js?v=0.2.134';
-import { indexPaperReferences } from './paper-references.js?v=0.2.134';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.134';
+import { cleanDoi, isValidPaper } from './core.js?v=0.2.135';
+import { indexPaperReferences } from './paper-references.js?v=0.2.135';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.135';
 
 // The archive has its own lifetime. Never merge it into the current library,
 // a personal import, the recommendation pool or the daily collection counts.

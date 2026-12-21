@@ -1,14 +1,17 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.134';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.134';
-import { compileReaderQuery } from './reader-query.js?v=0.2.134';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.134';
-import { onlineCitation } from './online-search.js?v=0.2.134';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.134';
-import { phraseOffset } from './reading-hit.js?v=0.2.134';
+import { cleanDoi, isRetracted, paperPmcid, validPublicationDate } from './core.js?v=0.2.135';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.135';
+import { compileReaderQuery } from './reader-query.js?v=0.2.135';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.135';
+import { onlineCitation } from './online-search.js?v=0.2.135';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.135';
+import { phraseOffset } from './reading-hit.js?v=0.2.135';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
+// New provider codes are restricted to the versioned extension, so the
+// original pack continues to reject unknown source codes.
+export const EXTENSION_PUBMED = 5;
 const normalize = value => String(value || '').normalize('NFKC').replace(/[‐‑‒–—]/gu, '-').replace(/\s+/gu, ' ').trim().toLowerCase();
 
 // Keep the original IDs, links and saved references intact. Collapse only a
@@ -54,17 +57,18 @@ export function titleKey(title) {
 }
 
 // Tuple format is data only. Never take a URL from a downloaded row.
-export function unpackRow(row, authors = '') {
+export function unpackRow(row, authors = row[9] || '') {
   const [title, doi, pmid, pmcid, publishedAt, journal, kind, source, key] = row;
   return { title: citationTitle(title), doi: doi || null, pmid: pmid || null, pmcid: pmcid || null, publishedAt,
-    year: publishedAt.slice(0, 4), journal, authors: typeof authors === 'string' ? authors : '', provider: CATALOG_PROVIDERS[kind], source: source || undefined,
+    year: publishedAt.slice(0, 4), journal, authors: typeof authors === 'string' ? authors : '', provider: kind === EXTENSION_PUBMED ? 'pubmed' : CATALOG_PROVIDERS[kind], source: source || undefined,
     sourceId: key || pmid || pmcid, abstract: '' };
 }
 
 export function catalogCitation(p) {
   const item = onlineCitation(p);
   if (!item) return null;
-  return { ...item, pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal, authors: p.authors || item.authors || '' };
+  return { ...item, ...(item.provider === 'pubmed' ? { sourceId: item.pmid } : {}),
+    pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal, authors: p.authors || item.authors || '' };
 }
 
 async function decompress(payload) {
@@ -93,7 +97,7 @@ export async function decodeBylines(payload, rows) {
 
 // Keep each successful response independently. A transient failure can be
 // retried once, without reloading the other files or waiting for user input.
-export async function catalogSources({ archive, earlier, extra }, mayRetry = () => false) {
+export async function catalogSources({ archive, earlier, extra, extension }, mayRetry = () => false) {
   async function read(source) {
     let result;
     try { result = await source(); }
@@ -103,9 +107,11 @@ export async function catalogSources({ archive, earlier, extra }, mayRetry = () 
     if (result != null || !mayRetry()) return result ?? null;
     return source();
   }
-  const results = await Promise.allSettled([archive, earlier, extra].map(read));
-  const [rows, previous, supplemental] = results.map(r => r.status === 'fulfilled' ? r.value ?? null : null);
-  return { rows, previous, supplemental };
+  const inputs = [archive, earlier, extra];
+  if (extension) inputs.push(extension);
+  const results = await Promise.allSettled(inputs.map(read));
+  const [rows, previous, supplemental, more] = results.map(r => r.status === 'fulfilled' ? r.value ?? null : null);
+  return { rows, previous, supplemental, ...(extension ? { more } : {}) };
 }
 
 export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
@@ -114,6 +120,37 @@ export async function decodeCatalog(payload, expected = CATALOG_SIZE) {
     !Array.isArray(row) || row.length !== 9 || !CATALOG_PROVIDERS[row[6]] ||
     row.some((v, i) => i === 6 ? !Number.isInteger(v) : typeof v !== 'string') || !row[0])) {
     throw new Error('题录包不完整');
+  }
+  return rows;
+}
+
+// The extension is a separate asset so older readers can still use their
+// exact 50,000-row catalog and its position-bound bylines. The signed file
+// stores each field as a column. No link targets or executable data are read.
+export async function decodeCatalogExtension(payload) {
+  if (typeof payload !== 'string' || payload.length > 1_100_000) throw new Error('新增题录大小异常');
+  const { version, count, columns } = await decompress(payload) || {};
+  if (version !== 1 || !Number.isInteger(count) || count < 1 || count > 20_000
+    || !Array.isArray(columns) || columns.length !== 10 || columns.some(col => !Array.isArray(col) || col.length !== count)) {
+    throw new Error('新增题录结构不完整');
+  }
+  const rows = [];
+  for (let i = 0; i < count; i++) {
+    const row = columns.map(col => col[i]);
+    const [title, doi, pmid, pmcid, date, journal, , source, key, authors] = row;
+    if (row.some((v, j) => j === 6 ? v !== 0 && !(v === EXTENSION_PUBMED && source === 'MED') : typeof v !== 'string')
+      || !title || title.length > 1250 || journal.length > 125 || authors.length > 6000
+      || /[\p{Cc}\p{Cf}]/u.test(title + journal + authors) || /[<>@]/u.test(authors)
+      || !validPublicationDate(date) || !['MED', 'PMC', 'PPR', 'AGR', 'ETH'].includes(source)
+      || (doi && (doi.length > 350 || cleanDoi(doi) !== doi || /[<>"\\\p{C}]/u.test(doi)
+        || doi.split('/').some(part => !part || part === '.' || part === '..')))
+      || (pmid && !/^[1-9]\d{0,11}$/u.test(pmid)) || (pmcid && !/^PMC[1-9]\d*$/u.test(pmcid))
+      || (!doi && !pmid && !pmcid) || (source === 'MED' && (!pmid || key))
+      || (source === 'PMC' && (!pmcid || key || pmid)) || (source === 'PPR' && !/^PPR[1-9]\d*$/u.test(key))
+      || (!['PMC', 'MED'].includes(source) && (!/^[\w.:-]{1,160}$/u.test(key) || /^\.{1,2}$/u.test(key)))) {
+      throw new Error('新增题录字段无效');
+    }
+    rows.push(row);
   }
   return rows;
 }

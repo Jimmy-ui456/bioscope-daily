@@ -1,7 +1,7 @@
-import { isRetracted, validPublicationDate } from './core.js?v=0.2.134';
-import { crossrefSupplementView } from './crossref-supplement.js?v=0.2.134';
-import { DISCOVERY_TOPICS, discoveryAbstract, discoveryCitation } from './discovery.js?v=0.2.134';
-import { onlineCitation } from './online-search.js?v=0.2.134';
+import { isRetracted, validPublicationDate } from './core.js?v=0.2.135';
+import { crossrefSupplementView } from './crossref-supplement.js?v=0.2.135';
+import { DISCOVERY_TOPICS, discoveryAbstract, discoveryCitation } from './discovery.js?v=0.2.135';
+import { onlineCitation } from './online-search.js?v=0.2.135';
 
 function journal({ doi, title, publishedAt }) {
   if (typeof doi !== 'string' || /[<>"\\?#]/u.test(doi) || doi.split('/').some(s => !s || s === '.' || s === '..')

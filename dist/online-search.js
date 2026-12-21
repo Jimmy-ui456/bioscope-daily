@@ -1,8 +1,8 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.134';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.135';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.134';
-import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.134';
-import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.134';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.135';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.135';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.135';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
@@ -104,6 +104,7 @@ export function onlineCitation(value) {
   const rawYear = value.year ?? value.pubYear;
   const year = ['string', 'number'].includes(typeof rawYear) ? String(rawYear) : '';
   return { id: doi ? `doi:${doi}` : `epmc:${source}:${sourceId}`, source, sourceId, title, authors, journal, publishedAt,
+    ...(source === 'PPR' ? { publicationType: 'preprint' } : {}),
     year: /^\d{4}$/.test(year) ? year : null, doi, url: `https://europepmc.org/article/${source}/${encodeURIComponent(sourceId)}` };
 }
 

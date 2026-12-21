@@ -1,47 +1,47 @@
-import { createTopicSearch } from './topic-results.js?v=0.2.134';
-import { retainPublicLibrary } from './public-fallback.js?v=0.2.134';
-import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.134';
-import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.134';
-import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.134';
-import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.134';
-import { collectionHealth } from './health.js?v=0.2.134';
-import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.134';
-import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.134';
-import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.134';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.134';
-import { evidenceContext } from './evidence.js?v=0.2.134';
-import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.134';
-import { searchPreferences, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.134';
-import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.134';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.134';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.134';
-import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.134';
-import { manualCollectionOutcome } from './manual-collection.js?v=0.2.134';
-import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.134';
-import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.134';
-import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.134';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, exactRecommendationRetraction, changeRecommendationVote } from './recommendations.js?v=0.2.134';
-import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.134';
-import { createComparison } from './comparison.js?v=0.2.134';
-import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.134';
-import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.134';
-import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.134';
-import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.134';
-import { reportRis } from './report-ris.js?v=0.2.134';
-import { catalogFile } from './catalog-export.js?v=0.2.134';
-import { prepareCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.134';
-import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.134';
-import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.134';
-import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.134';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.134';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.134';
-import { withBioAITopic } from './bio-ai.js?v=0.2.134';
-import { shortFormExpansion } from './search-terms.js?v=0.2.134';
-import { createAbstractReader } from './catalog-abstract.js?v=0.2.134';
-import { catalogDefaults, catalogCitation, catalogIndex, catalogRanking, catalogSearch, catalogSources, decodeCatalog, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.134';
-import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.134';
+import { createTopicSearch } from './topic-results.js?v=0.2.135';
+import { retainPublicLibrary } from './public-fallback.js?v=0.2.135';
+import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.135';
+import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.135';
+import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.135';
+import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.135';
+import { collectionHealth } from './health.js?v=0.2.135';
+import { snapshotCoverage, snapshotDirections, snapshotTime } from './snapshot-coverage.js?v=0.2.135';
+import { indexSharedRecords, sharedReportChanges } from './report-comparison.js?v=0.2.135';
+import { createReaderTransferBlob, readReaderTransferFile, prepareReaderTransfer, checkReaderTransferStorage, persistReaderTransfer } from './reader-transfer.js?v=0.2.135';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.135';
+import { evidenceContext } from './evidence.js?v=0.2.135';
+import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.135';
+import { searchPreferences, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.135';
+import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.135';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.135';
+import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.135';
+import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.135';
+import { manualCollectionOutcome } from './manual-collection.js?v=0.2.135';
+import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.135';
+import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.135';
+import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.135';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, exactRecommendationRetraction, changeRecommendationVote } from './recommendations.js?v=0.2.135';
+import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.135';
+import { createComparison } from './comparison.js?v=0.2.135';
+import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.135';
+import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.135';
+import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.135';
+import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.135';
+import { reportRis } from './report-ris.js?v=0.2.135';
+import { catalogFile } from './catalog-export.js?v=0.2.135';
+import { prepareCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.135';
+import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.135';
+import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.135';
+import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.135';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.135';
+import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.135';
+import { withBioAITopic } from './bio-ai.js?v=0.2.135';
+import { shortFormExpansion } from './search-terms.js?v=0.2.135';
+import { createAbstractReader } from './catalog-abstract.js?v=0.2.135';
+import { catalogDefaults, catalogCitation, catalogIndex, catalogRanking, catalogSearch, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.135';
+import { TOPICS, paperPmcid, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.135';
 
-import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.134';
+import { translationCatalogItems, attachEnrichment, readingAvailability, metricGroup, metricLabel, metricCoverageLabel, metricFetchedAtLabel, rankDownloads, validateDownloadMetric, rankableDownloadMetric, downloadRefreshLabel, downloadRefreshSummaryLabel } from './enrichment.js?v=0.2.135';
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -677,7 +677,7 @@ function topicPanel(papers = activePapers()) {
 function aside() { const n = activePapers().filter(p => boundPaperIds('selected').has(p.id)).length; return `<aside class="aside" aria-label="研究概览">${topicPanel()}<section class="side-panel daily-panel"><div class="edition">THE DAILY EDITION / 每日一读</div><h2 class="panel-title">将发现，<br>整理成今天的简报。</h2><p class="panel-copy">${n ? `已有 ${n} 篇人工精选。` : '挑选值得读的论文，'}<br>保留原文摘要与出处，随时导出。</p><button class="button small" data-action="generate-report">生成简报 ${icon('arrow', 12)}</button></section><section class="side-panel"><div class="panel-kicker">CONNECTED TO THE SOURCE</div><h2 class="panel-title">信源状态</h2><div class="source-line"><span><i class="status-dot"></i>Europe PMC</span><small>已接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>bioRxiv 直接接口</span><small>待接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>原平台下载量</span><small>按来源可用性</small></div><div class="panel-foot">更新文献后会显示采集结果。<br>已部署云端任务后，关闭网页仍可采集。</div></section></aside>`; }
 function overview() {
   const results = readerResults();
-  return `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>检索 50,000 条历史题录、近期与往期文献</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+  return `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>检索 5 万多条历史题录、近期与往期文献</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
 function earlierNotice() {
   const resolve = paperReferenceLookup('bookmarks');
   const missing = state.bookmarks.filter(ref => !resolve(ref)).length;
@@ -838,9 +838,10 @@ function handleCatalogWatch(action, target) {
   paintCatalogWatches(message);
 }
 let catalogFilters = { ...catalogDefaults }, catalogPageNumber = 1, catalogVisible = [];
-let catalogState = 'idle', catalogRows = null, catalogCache = null, catalogAttempt = 0;
+let catalogState = 'idle', catalogRows = null, catalogCache = null;
+let catalogBaseRows = null, catalogExtension = null, catalogAttempt = 0, extensionAttempt = 0;
 let catalogPendingInterest = false;
-let catalogDraft = null, catalogBylines = null, bylineCount = 0;
+let catalogDraft = null, catalogBylines = null, bylineCount = 0, extensionBylineCount = 0;
 let bylineStatus = 'idle', bylineAttempt = 0;
 const catalogPageSize = 20;
 const catalogAbstracts = createAbstractReader({
@@ -859,13 +860,20 @@ async function loadCatalog() {
   const first = catalogState === 'idle';
   catalogState = 'loading';
   if (!first && state.view === 'library') render();
-  const { rows } = await catalogSources({
+  const { rows, more } = await catalogSources({
     async archive() {
-      if (catalogRows) return catalogRows;
+      if (catalogBaseRows) return catalogBaseRows;
       const attempt = ++catalogAttempt;
       const retry = attempt > 1 ? '&retry=' + attempt : '';
       const pack = await import('./catalog-pack.js?v=' + APP_VERSION + retry);
       return decodeCatalog(pack.default);
+    },
+    async extension() {
+      if (catalogExtension) return catalogExtension;
+      const attempt = ++extensionAttempt;
+      const retry = attempt > 1 ? '&retry=' + attempt : '';
+      const pack = await import('./catalog-extension.js?v=' + APP_VERSION + retry);
+      return decodeCatalogExtension(pack.default);
     },
     async earlier() {
       if (!earlierPapers) await loadEarlierPapers(false);
@@ -876,21 +884,27 @@ async function loadCatalog() {
       return discovery?.history === null ? null : discovery;
     },
   }, () => first && navigator.onLine !== false && state.view === 'library');
-  catalogRows = rows;
-  catalogState = rows && earlierPapers && discovery && discovery.history !== null ? 'ready' : 'failed';
+  catalogBaseRows = rows;
+  if (catalogExtension !== more) extensionBylineCount = more?.filter(row => row[9]).length || 0;
+  catalogExtension = more;
+  catalogRows = rows && more ? rows.concat(more) : rows || more;
+  catalogState = rows && more && earlierPapers && discovery && discovery.history !== null ? 'ready' : 'failed';
   if (state.view === 'library') render();
 }
 let authorDataPromise;
+function needsArchiveBylines(row) {
+  return catalogBaseRows && row.section === 'archive' && row.archivePosition < catalogBaseRows.length;
+}
 function catalogAuthorData() {
   if (authorDataPromise) return authorDataPromise;
   const retry = ++bylineAttempt > 1 ? '&retry=' + bylineAttempt : '';
   authorDataPromise = import('./catalog-authors.js?v=' + APP_VERSION + retry)
-    .then(pack => decodeBylines(pack.default, catalogRows))
+    .then(pack => decodeBylines(pack.default, catalogBaseRows))
     .catch(error => { authorDataPromise = null; throw error; });
   return authorDataPromise;
 }
 async function loadCatalogAuthors() {
-  if (!catalogRows || catalogBylines || bylineStatus === 'loading') return;
+  if (!catalogBaseRows || catalogBylines || bylineStatus === 'loading') return;
   bylineStatus = 'loading';
   try {
     catalogBylines = await catalogAuthorData();
@@ -931,13 +945,13 @@ function catalogResult() {
     catalogCache.results = entry?.result || { papers: [], counts: {}, error: '当前无法比较收录时间。可返回全部命中，稍后再试。' };
     return catalogCache.results;
   }
-  if (catalogRows && !catalogBylines && needsBylines(catalogFilters)) {
+  if (catalogBaseRows && !catalogBylines && needsBylines(catalogFilters)) {
     if (bylineStatus === 'idle') queueMicrotask(loadCatalogAuthors);
     return { papers: [], counts: {}, bylinesPending: true };
   }
   if (catalogBylines && !catalogCache.hasBylines) {
     for (const row of catalogCache.records) {
-      if (row.section === 'archive') row.paper.authors = catalogBylines[row.archivePosition];
+      if (needsArchiveBylines(row)) row.paper.authors = catalogBylines[row.archivePosition];
     }
     catalogCache.hasBylines = true;
     catalogCache.filters = null;
@@ -947,7 +961,7 @@ function catalogResult() {
     catalogCache.results = catalogSearch(catalogCache.records, catalogFilters);
   }
   const { results } = catalogCache;
-  if (catalogPendingInterest && catalogRows && earlierPapers && discovery && discovery.history !== null) {
+  if (catalogPendingInterest && catalogBaseRows && catalogExtension && earlierPapers && discovery && discovery.history !== null) {
     catalogPendingInterest = false;
     if (results.evidence?.size && interests.read().weight) {
       rememberMatches({ papers: [...results.evidence.keys()], matchedTerms: p => results.evidence.get(p) }, translations);
@@ -1003,7 +1017,7 @@ function catalogExportControls(papers, hits, partial) {
   if (!papers.length) return '';
   const count = n => n.toLocaleString('en-US');
   const scope = partial ? '已载入范围' : catalogOnlyNew ? '全部新增' : '全部命中';
-  const fetchNames = !catalogBylines && papers.some(row => row.section === 'archive');
+  const fetchNames = !catalogBylines && papers.some(needsArchiveBylines);
   return `<details class="catalog-download" id="catalog-download">
     <summary>导出题录 <span>RIS · CSV</span></summary>
     <div class="catalog-download-actions">
@@ -1053,7 +1067,7 @@ async function exportCatalog(format) {
   let loadingNames = false;
   try {
     let bylines = catalogBylines;
-    if (!skipNames && !bylines && selected.some(row => row.section === 'archive')) {
+    if (!skipNames && !bylines && selected.some(needsArchiveBylines)) {
       loadingNames = true;
       status.textContent = '正在读取历史署名…';
       bylines = await Promise.race([
@@ -1091,7 +1105,7 @@ async function exportCatalog(format) {
 function catalogPage() {
   if (catalogState === 'idle') queueMicrotask(loadCatalog);
   const loading = ['idle', 'loading'].includes(catalogState);
-  if (loading) return '<div class="reading-status" role="status">正在载入文献总库，首次打开需下载约 4 MB 公开题录。可先返回研究雷达。</div>';
+  if (loading) return '<div class="reading-status" role="status">正在载入文献总库，首次打开需下载约 5 MB 公开题录。可先返回研究雷达。</div>';
   const view = presentedCatalog();
   const { papers, counts, error, matchedTerms, bylinesPending } = view.results;
   const total = catalogCache.records.length;
@@ -1099,11 +1113,13 @@ function catalogPage() {
   const active = catalogOnlyNew && summary.find(row => row.item.name === catalogOnlyNew);
   const { query, within, titleOnly, abstracts, author, journal, fromYear, toYear } = catalogDraft || catalogFilters;
   const { section } = catalogFilters;
-  const authorNote = !catalogRows ? '当前只检索已载入的署名。' : catalogBylines
-    ? '历史题录中有 ' + bylineCount.toLocaleString('en-US') + ' 条提供署名，缺失 ' + (catalogRows.length - bylineCount) + ' 条。'
+  const names = bylineCount + extensionBylineCount;
+  const authorNote = !catalogBaseRows ? '当前只检索已载入的署名。' : catalogBylines
+    ? '历史题录中有 ' + names.toLocaleString('en-US') + ' 条提供署名，缺失 ' + (catalogRows.length - names) + ' 条。'
     : '首次按作者检索时，本站会加载约 2.5 MB 的公开署名。';
   const scopes = [['', '全部'], ['current', '近期'], ['earlier', '往期'], ['extra', '补充来源'], ['archive', '历史题录']];
-  const missing = [!catalogRows && '历史题录', !earlierPapers && '往期', !discovery && '扩展文献',
+  const missing = [!catalogBaseRows && '基础历史题录', !catalogExtension && '新增历史题录',
+    !earlierPapers && '往期', !discovery && '扩展文献',
     discovery?.history === null && '往期补充题录'].filter(Boolean);
   const partial = missing.length > 0;
   const last = Math.max(1, Math.ceil(papers.length / catalogPageSize));
@@ -1157,7 +1173,7 @@ function catalogPage() {
       ${catalogExpansion('query', query)}${catalogExpansion('within', within)}
       <details class="catalog-guide"><summary>检索语法与来源范围</summary>
         <p>两栏须命中同一篇。支持大写 AND、OR、NOT 和英文双引号。AI、ML 等按独立词匹配。大肠杆菌同时查 E. coli 和 Escherichia coli。</p>
-        ${catalogRows ? `<p>历史题录共 ${catalogRows.length.toLocaleString('en-US')} 条，来自 Europe PMC、Crossref、OpenAlex、PLOS 和 DOAJ，更新至 2026-12-21。</p>` : ''}
+        ${catalogRows ? `<p>历史题录共 ${catalogRows.length.toLocaleString('en-US')} 条，来自 Europe PMC、PubMed、Crossref、OpenAlex、PLOS 和 DOAJ，更新至 2026-12-21。</p>` : ''}
       </details>
       ${catalogRows ? '<p>点击“在线摘要”会向 Europe PMC 发送该篇编号，结果仅临时显示。</p>' : ''}
     </form>
@@ -1169,7 +1185,7 @@ function catalogPage() {
         : `<button type="button" class="button small" data-action="catalog-scope" data-section="${key}" aria-pressed="${section === key}">${key ? name : partial ? '已载入' : name} ${key ? counts[key] || 0 : Object.values(counts).reduce((a,b) => a + b, 0)}</button>`).join('')}
     </div>
     <div class="catalog-head" id="catalog-result" tabindex="-1" role="status" data-count="${papers.length}" data-complete="${!partial}"><strong>${partial ? '已载入范围内' : ''}命中 ${papers.length.toLocaleString('en-US')} 篇</strong><span>站内有摘要 ${nAbstracts.toLocaleString('en-US')} 篇${papers.length ? ' · 显示 ' + (start + 1) + '–' + (start + hits.length) : ''}</span>
-      ${!catalogBylines && hits.some(row => row.section === 'archive') ? `<button type="button" class="button small" data-action="catalog-show-authors" ${bylineStatus === 'loading' ? 'disabled' : ''}>${bylineStatus === 'loading' ? '载入中…' : bylineStatus === 'failed' ? '重试加载署名' : '显示历史署名 · 2.5 MB'}</button>` : ''}
+      ${!catalogBylines && hits.some(needsArchiveBylines) ? `<button type="button" class="button small" data-action="catalog-show-authors" ${bylineStatus === 'loading' ? 'disabled' : ''}>${bylineStatus === 'loading' ? '载入中…' : bylineStatus === 'failed' ? '重试加载署名' : '显示历史署名 · 2.5 MB'}</button>` : ''}
     </div>
     ${partial ? `<div class="catalog-incomplete">尚缺${missing.join('、')}，命中数仅供参考。<button class="button small" data-action="catalog-retry-missing">重试缺失来源</button></div>` : ''}
     ${catalogOrderTools(view)}
@@ -1372,7 +1388,7 @@ function onlineCitationCards(items, matchedTerms = null, archived = false) {
       ${item.publishedDoi ? `<a class="help" href="https://doi.org/${item.publishedDoi.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener noreferrer">关联期刊 DOI ↗</a>` : ''}
       ${item.recordUrl ? `<a class="help" href="${esc(item.recordUrl)}" target="_blank" rel="noopener noreferrer">查看来源题录 ↗</a>` : ''}
       ${archived ? `<div class="catalog-abstract" data-id="${esc(item.id)}">${catalogAbstracts.markup(item)}</div>` : ''}
-      ${archived && /^[1-9]\d{0,11}$/.test(item.pmid) ? `<a class="help" href="https://pubmed.ncbi.nlm.nih.gov/${item.pmid}/" target="_blank" rel="noopener noreferrer">PubMed 记录 ↗</a>` : ''}
+      ${archived && item.provider !== 'pubmed' && /^[1-9]\d{0,11}$/.test(item.pmid) ? `<a class="help" href="https://pubmed.ncbi.nlm.nih.gov/${item.pmid}/" target="_blank" rel="noopener noreferrer">PubMed 记录 ↗</a>` : ''}
       ${archived && /^PMC[1-9]\d+$/.test(item.pmcid) ? `<a class="help" href="https://pmc.ncbi.nlm.nih.gov/articles/${item.pmcid}/" target="_blank" rel="noopener noreferrer">PMC 全文入口 ↗</a>` : ''}
       <button type="button" class="button small" data-online-save="${esc(item.id)}" aria-label="${saved ? '取消在线收藏' : '在线收藏'}：${esc(item.title)}">${saved ? '取消收藏' : '收藏'}</button>
       ${voteButtons(item, true)}</article>`;
