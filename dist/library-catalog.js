@@ -1,9 +1,9 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.123';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.123';
-import { compileReaderQuery } from './reader-query.js?v=0.2.123';
-import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.123';
-import { onlineCitation } from './online-search.js?v=0.2.123';
-import { bilingualExpansion } from './search-terms.js?v=0.2.123';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.124';
+import { pmcCompanion } from './paper-navigation.js?v=0.2.124';
+import { compileReaderQuery } from './reader-query.js?v=0.2.124';
+import { titleAbstractFields, coliAlias, coliName } from './reader.js?v=0.2.124';
+import { onlineCitation } from './online-search.js?v=0.2.124';
+import { bilingualExpansion } from './search-terms.js?v=0.2.124';
 
 export const CATALOG_SIZE = 50_000;
 export const CATALOG_PROVIDERS = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
@@ -41,7 +41,7 @@ export function workKeys(p) {
 
 export function titleKey(title) {
   const key = normalize(title).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  return key.length >= 35 ? key : '';
+  return key;
 }
 
 // Tuple format is data only. Never take a URL from a downloaded row.

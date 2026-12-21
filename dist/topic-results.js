@@ -1,6 +1,6 @@
-import { localTopicMatches } from './local-topics.js?v=0.2.123';
-import { readingSearchResults } from './reader.js?v=0.2.123';
-import { discoveryIdResults, discoveryKeys } from './discovery.js?v=0.2.123';
+import { localTopicMatches } from './local-topics.js?v=0.2.124';
+import { readingSearchResults } from './reader.js?v=0.2.124';
+import { discoveryIdResults, discoveryKeys } from './discovery.js?v=0.2.124';
 
 // Keep one topic's membership per source. Typing in the search box only
 // filters those hits. Replacing a snapshot or its translations invalidates it.

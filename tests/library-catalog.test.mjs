@@ -73,10 +73,14 @@ test('all fifty thousand compressed citations have validated source URLs and ind
     if (!keys.length || keys.some(id => ids.has(id))) assert.fail('Repeated identifier ' + keys[0]);
     keys.forEach(id => ids.add(id));
     const title = titleKey(paper.title);
-    if (title && titles.has(title)) assert.fail('Repeated title ' + title);
-    if (title) titles.add(title);
+    if (!title || titles.has(title)) assert.fail('Repeated title ' + title);
+    assert.doesNotMatch(paper.title, /^(?:issue (?:editorial masthead|publication information)|(?:outside |inside )?(?:front |back )?cover image|thank you|publisher correction|author correction)\b/i);
+    if (paper.source === 'PMC') assert.equal(paper.sourceId, paper.pmcid);
+    if (paper.source === 'MED') assert.equal(paper.sourceId, paper.pmid);
+    titles.add(title);
     providers.add(paper.provider);
   }
+  assert.equal(titles.size, CATALOG_SIZE);
   assert.deepEqual(providers, new Set(CATALOG_PROVIDERS));
   const { records } = catalogIndex({ rows });
   const { papers } = catalogSearch(records, { query: '番茄红素', within: '大肠杆菌', titleOnly: true });

@@ -13,13 +13,15 @@ const load = file => JSON.parse(readFileSync(file, 'utf8'));
 const clean = s => plainText(String(s ?? '')).replace(/[\p{Cc}\p{Cf}]/gu,' ').replace(/\s+/g,' ').trim();
 const digits = s => /^[1-9]\d{0,11}$/.test(s || '') ? s : '';
 const dateText = values => (values || []).map(v => String(v).padStart(2, '0')).join('-');
+// Some journals assign real DOIs to mastheads, covers and similar notices.
+const frontMatter = /^(?:(?:issue )?(?:editorial masthead|publication information|editorial board)|(?:outside |inside )?(?:front |back )?cover(?: image)?(?:$|[,:.])|(?:outside|inside) (?:front|back) cover|(?:front|back) matter|table of contents|thank you|acknowledg(?:e)?ments? (?:of|to) reviewers|call for papers|letter to the editor|reply to (?:a |the )?(?:letter|comment)|book review|author correction|publisher correction|withdrawal notice|reviewer acknowledg(?:e)?ment|author index|subject index|journal information|in memoriam|obituary|abstracts of (?:the )?\d+|in this issue|preface|news and views|highlights of (?:the |this )?issue|meet the editor|bioinformatics\.?$|computational biology\.?$|synthetic biology\.?$|food microbiology\.?$)/iu;
 const providers = ['europepmc', 'crossref', 'openalex', 'doaj', 'plos'];
 const buckets = new Map(), ids = new Set(), titles = new Set();
 const stats = { received: 0, invalid: 0, duplicateId: 0, duplicateTitle: 0, accepted: 0, chosen: {} };
 function convert(o, provider) {
   let title, doi, pmid, pmcid, date, journal, source = '', key = '';
   if (provider === 'europepmc') {
-    if (/retraction|retracted|withdrawn|correction|erratum/i.test(o.pubType || '')) return;
+    if (/retraction|retracted|withdrawn|correction|erratum|corrigendum|editorial|letter|comment|news|biography|interview|expression of concern|obituary/i.test(o.pubType || '')) return;
     ({ title, doi, pmid, pmcid, source, firstPublicationDate: date, journalTitle: journal } = o);
     if (source === 'MED') pmid ||= o.id;
     if (source === 'PMC') pmcid ||= o.id;
@@ -44,7 +46,8 @@ function convert(o, provider) {
     doi = o.id; title = o.title; journal = o.journal; date = o.publication_date?.slice(0, 10);
   }
   title = clean(title);
-  if (title.length < 12 || title.length > 1250 || /^(?:retracted|retraction|withdrawn|correction|corrigendum|erratum|editorial|contents|addendum|expression of concern)\b/i.test(title)) return;
+  if (frontMatter.test(title) || !titleKey(title)) return;
+  if (title.length < 18 || title.length > 1250 || /^(?:retracted|retraction|withdrawn|correction|corrigendum|erratum|editorial|contents|addendum|expression of concern)\b/i.test(title)) return;
   if (!date || !/^(?:20[012]\d)(?:-\d\d(?:-\d\d)?)?$/.test(date) || date > '2026-12-21') return;
   if (!validPublicationDate(date)) date = date.slice(0, 4);
   doi = cleanDoi(doi) || '';
@@ -109,7 +112,7 @@ rows.sort((a,b) => b[4].localeCompare(a[4]) || (a[0] < b[0] ? -1 : 1));
 const bytes = gzipSync(Buffer.from(JSON.stringify(rows)), { level: 9 });
 const encoded = bytes.toString('base64');
 console.log(JSON.stringify({ ...stats, records: rows.length, compressed: bytes.length, encoded: encoded.length }));
-if (rows.length !== CATALOG_SIZE || encoded.length > 7500000) {
+if (rows.length !== CATALOG_SIZE || providers.some((_, i) => !rows.some(row => row[6] === i)) || encoded.length > 7500000) {
   if (!process.argv.includes('--measure')) throw new Error('Catalog incomplete or too large. Previous edition kept.');
 } else if (!process.argv.includes('--measure')) {
   const lines = encoded.match(/.{1,8192}/g);
