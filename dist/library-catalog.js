@@ -1,12 +1,12 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.144';
-import { pmcCompanion } from './paper-navigation.js?v=0.2.144';
-import { compileReaderQuery } from './reader-query.js?v=0.2.144';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.144';
-import { onlineCitation } from './online-search.js?v=0.2.144';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.144';
-import { phraseOffset } from './reading-hit.js?v=0.2.144';
-import { localTopicPredicate } from './local-topics.js?v=0.2.144';
-import journalNames from './catalog-journals.js?v=0.2.144';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.145';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.145';
+import { compileReaderQuery } from './reader-query.js?v=0.2.145';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.145';
+import { onlineCitation } from './online-search.js?v=0.2.145';
+import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.145';
+import { phraseOffset } from './reading-hit.js?v=0.2.145';
+import { localTopicPredicate } from './local-topics.js?v=0.2.145';
+import journalNames from './catalog-journals.js?v=0.2.145';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -22,7 +22,7 @@ function normalize(value) {
 
 // Keep the original IDs, links and saved references intact. Collapse only a
 // proven PMC/MED pair when both are visible in the same set of results.
-export function readablePapers(papers) {
+export function readablePapers(papers, companions) {
   const pmcGroups = new Map();
   for (const p of papers) {
     const id = paperPmcid(p);
@@ -34,7 +34,11 @@ export function readablePapers(papers) {
   for (const pair of pmcGroups.values()) {
     if (pair.length !== 2) continue;
     const shell = pair.find(p => p.source === 'PMC' && typeof p.abstract === 'string' && !p.abstract.trim());
-    if (shell && pair.every(p => typeof p.abstract === 'string') && pmcCompanion(shell, { pmcGroups })) hidden.add(shell);
+    const counterpart = shell && pair.every(p => typeof p.abstract === 'string') && pmcCompanion(shell, { pmcGroups });
+    if (counterpart) {
+      hidden.add(shell);
+      companions?.set(shell.id, counterpart.id);
+    }
   }
   return hidden.size ? papers.filter(p => !hidden.has(p)) : papers;
 }
@@ -186,7 +190,8 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
     records.push({ paper, section, archivePosition, titleText, texts, date: String(paper.publishedAt || paper.year || '') });
   }
   const live = new Set(current);
-  const local = readablePapers(recent).slice().sort((a, b) => Number(Boolean(b.abstract)) - Number(Boolean(a.abstract)));
+  const companions = new Map();
+  const local = readablePapers(recent, companions).slice().sort((a, b) => Number(Boolean(b.abstract)) - Number(Boolean(a.abstract)));
   for (const p of local) add(p, live.has(p) ? 'current' : 'earlier', titleAbstractFields(p, translations));
   for (const p of extras) if (!isRetracted(p)) add(p, 'extra');
   const recentCount = records.length;
@@ -196,7 +201,7 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
   for (const p of supplements) if (!isRetracted(p)) add(p, 'extra');
   records.sort((a, b) => b.date.localeCompare(a.date));
   if (rows.length) identifierIndexes.set(records, new Map());
-  return { records, recentCount };
+  return { records, recentCount, companions };
 }
 
 
@@ -255,6 +260,49 @@ function journalCode(term) {
     }
   }
   return journalAliases.get(term);
+}
+
+// Use public identifiers only. Never treat similar titles or an unverified
+// PMCID alone as permission to replace a saved citation with another paper.
+export function savedCatalogScope(records, { bookmarks = [], online = [] }, companions = new Map()) {
+  const local = bookmarks.map(id => {
+    const source = /^epmc:([^:]+):(.+)$/u.exec(id);
+    return { id, doi: /^doi:/iu.test(id) ? cleanDoi(id) : null,
+      pmid: /^pmid:\d+$/u.test(id) ? id.slice(5) : null,
+      source: source?.[1], sourceId: source?.[2] };
+  });
+  const requests = local.concat(online).map(item => {
+    const pmid = item.pmid || (item.source === 'MED' ? item.sourceId : null);
+    const keys = workKeys({ ...item, pmid }).filter(key => !key.startsWith('c:'));
+    if (companions.has(item.id)) keys.push('i:' + companions.get(item.id));
+    return { item, pmid, keys };
+  });
+  // Avoid a second full-library index. Collect only the IDs on this shelf.
+  const index = new Map();
+  for (const { keys } of requests) for (const key of keys) index.set(key, undefined);
+  if (index.size) {
+    for (const row of records) for (const key of workKeys(row.paper)) {
+      if (index.has(key)) index.set(key, index.get(key) === undefined ? row : null);
+    }
+  }
+  const selected = new Set();
+  let matched = 0;
+  for (const { item, pmid, keys } of requests) {
+    const hits = new Set(keys.map(key => index.get(key)).filter(row => row !== undefined));
+    if (hits.size !== 1 || hits.has(null)) continue;
+    const [row] = hits;
+    const p = row.paper;
+    const pmcid = paperPmcid(item) || (item.source === 'PMC' ? item.sourceId : null);
+    if ((pmcid && paperPmcid(p) && pmcid !== paperPmcid(p)) ||
+        (item.doi && p.doi && cleanDoi(item.doi) !== cleanDoi(p.doi)) ||
+        (pmid && p.pmid && pmid !== p.pmid) ||
+        (item.source && item.source === p.source && item.sourceId !== p.sourceId) ||
+        (item.title && comparableTitle(item.title) !== comparableTitle(p.title))) continue;
+    selected.add(row);
+    matched++;
+  }
+  return { rows: records.filter(row => selected.has(row)), total: requests.length,
+    missing: requests.length - matched, merged: matched - selected.size };
 }
 
 export function personalCatalogScope(records, { topic, journal, term }, titleOnly = false) {
@@ -358,6 +406,7 @@ function compileField(raw, titleEvidence = false) {
   if (identifier) return { identifier, test: matchIdentifier(identifier) };
   let invalid = false;
   const compiled = compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : expandPluses(part)).join(''), (word, quoted) => {
+    if (!quoted && /^HAS\s*[:：]\s*PMC$/iu.test(word)) return paper => Boolean(paperPmcid(paper));
     const meta = !quoted && /^(author|auth|au|作者|journal|期刊)\s*[:：]\s*(.*)$/isu.exec(word);
     if (meta) {
       const match = metadataMatch(!/^(journal|期刊)$/iu.test(meta[1]), meta[2].trim().replace(/^"([^"]+)"$/u, '$1'));

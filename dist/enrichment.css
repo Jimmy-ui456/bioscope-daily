@@ -231,6 +231,7 @@
 #catalog-cards [data-online-save]+.catalog-find-similar{margin:4px 8px;padding:6px 4px}
 .topic-catalog-entry,.catalog-origin{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .topic-catalog-entry{margin:18px 0 0}
+.shelf-entry{margin-bottom:16px}
 .topic-catalog-entry .help{margin:0;flex:1 1 190px}
 .catalog-origin{padding:13px 16px;margin:12px 0 16px;border:1px solid #cbd9bd;border-radius:12px;background:#f2f6ec}
 .catalog-origin>div{min-width:0;flex:1 1 240px;overflow-wrap:anywhere}
