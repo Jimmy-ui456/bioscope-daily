@@ -1,12 +1,13 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.145';
-import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.145';
-import { compileReaderQuery } from './reader-query.js?v=0.2.145';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.145';
-import { onlineCitation } from './online-search.js?v=0.2.145';
-import { bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.145';
-import { phraseOffset } from './reading-hit.js?v=0.2.145';
-import { localTopicPredicate } from './local-topics.js?v=0.2.145';
-import journalNames from './catalog-journals.js?v=0.2.145';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.146';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.146';
+import { compileReaderQuery } from './reader-query.js?v=0.2.146';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.146';
+import { onlineCitation } from './online-search.js?v=0.2.146';
+import { indexedNames } from './catalog-names.js?v=0.2.146';
+import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.146';
+import { phraseOffset } from './reading-hit.js?v=0.2.146';
+import { localTopicPredicate } from './local-topics.js?v=0.2.146';
+import journalNames from './catalog-journals.js?v=0.2.146';
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -187,6 +188,10 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
     for (const key of keys) seen.add(key);
     if (title) titles.add(title);
     const texts = fields || [titleText, normalize(paper.abstract), '', ''];
+    // Keep title fields even and abstract fields odd. An indexed name is
+    // evidence of a match, never a substitute for a readable abstract.
+    const terms = section === 'archive' && indexedNames(paper);
+    if (terms) for (const term of terms) texts.push('', term);
     records.push({ paper, section, archivePosition, titleText, texts, date: String(paper.publishedAt || paper.year || '') });
   }
   const live = new Set(current);
@@ -427,6 +432,7 @@ function compileField(raw, titleEvidence = false) {
       if (phrases.has(term)) terms.push(phrases.get(term));
       for (const t of bilingualExpansion(term)?.terms || []) terms.push(normalize(t));
     }
+    const product = !literal && productName(term);
     const aliases = !literal && coliAlias.test(term);
     const whole = shortSearchTerm(term);
     return (_, fields, hits) => {
@@ -436,7 +442,7 @@ function compileField(raw, titleEvidence = false) {
       const target = titleEvidence ? (hits ? fields.titles : fields.all) : fields;
       for (const field of target) {
         if (!field) continue;
-        const found = aliases ? field.match(coliName)?.[0] : whole
+        const found = product ? field.match(product.match)?.[0] : aliases ? field.match(coliName)?.[0] : whole
           ? (phraseOffset(field, term, true) >= 0 && term) : terms.find(t => t && field.includes(t));
         if (found) { if (hits) hits.push(found); return true; }
       }

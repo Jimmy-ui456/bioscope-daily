@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { productName } from '../dist/search-terms.js';
+import { catalogIndex, catalogSearch, decodeCatalogExtension, personalCatalogScope, catalogRanking } from '../dist/library-catalog.js';
+import { readingSearchResults } from '../dist/reader.js';
+import { onlineQuery, onlineRequest } from '../dist/online-search.js';
+import extra from '../dist/catalog-extension.js';
+import base from '../dist/catalog-pack.js';
+import { decodeCatalog } from '../dist/library-catalog.js';
+
+const aliases = ['D-泛醇', 'D泛醇', '右泛醇', 'D-泛酰醇', 'Ｄ－泛醇', 'd‑泛醇', 'D−泛醇', 'dexPanthenol', 'D panthenol', '81-13-0'];
+const papers = ['Dexpanthenol', 'D‐panthenol', 'panthenol', 'DL-panthenol', 'pantothenic acid', 'D-泛酸', '泛醇', 'and panthenol', 'dexpanthenolamine', 'L-panthenol', '81-13-01', 'control'].map((title, i) =>
+  ({ id: 'art' + i, title, abstract: i === 11 ? 'D-panthenol' : '', publishedAt: '2025-01-01', topics: [] }));
+test('D-specific aliases match compounds in the same citation and preserve literal limits', () => {
+  for (const term of aliases) {
+    assert.ok(productName(term)?.specific);
+    assert.deepEqual(readingSearchResults(papers, term).papers, [papers[0], papers[1], papers[11]]);
+  }
+  assert.equal(productName('泛酸'), null);
+  assert.equal(productName('D-泛醇 OR vitamin'), null);
+  assert.equal(productName('"D-泛醇"'), null);
+  assert.equal(productName('panthenol').specific, false);
+  assert.deepEqual(readingSearchResults(papers, '"D-泛醇"').papers, []);
+  assert.equal(readingSearchResults(papers, 'D-泛醇 AND NOT control').papers.length, 2);
+});
+test('local name evidence is not a title, a bilingual abstract or a separate article', async () => {
+  const original = await decodeCatalog(base);
+  const additions = await decodeCatalogExtension(extra);
+  const { records } = catalogIndex({ rows: original.concat(additions) });
+  const find = (query, rest) => catalogSearch(records, { query, ...rest });
+  const first = find(aliases[0]);
+  const ids = first.papers.map(x => x.paper.pmid || x.paper.doi);
+  assert.ok(ids.length >= 370);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const query of aliases.slice(1)) assert.deepEqual(find(query).papers.map(x => x.paper.pmid || x.paper.doi), ids);
+  const titles = find('D-泛醇', { titleOnly: true }).papers;
+  assert(titles.length >= 215 && titles.length < ids.length);
+  assert.ok(titles.every(row => productName('D-泛醇').match.test(row.titleText)));
+  assert(titles.some(r => r.paper.pmid === '40738312'));
+  assert(titles.some(r => r.paper.pmid === '15794335'));
+  const indexed = first.papers.find(r => r.paper.pmid === '37935194');
+  assert(indexed && !titles.includes(indexed));
+  assert.equal(indexed.paper.abstract, '');
+  assert.equal(find('D-泛醇', { abstracts: true }).papers.length, 0);
+  assert.equal(catalogRanking(first, { query: 'D-泛醇' }).title, titles.length);
+  const combined = find('D-泛醇', { within: '大肠杆菌' }).papers;
+  assert(combined.includes(indexed));
+  assert.deepEqual(find('D-泛醇 + E. coli').papers, combined);
+  assert.deepEqual(find('D-泛醇 AND Escherichia coli').papers, combined);
+  assert(!find('D-泛醇 AND NOT 大肠杆菌').papers.includes(indexed));
+  assert(!find('D-泛醇', { within: 'E. coli', titleOnly: true }).papers.includes(indexed));
+  assert.equal(find('"D-泛醇"').papers.length, 0);
+  assert.ok(find('泛醇').papers.length > ids.length);
+  const topic = { name: 'demo', phrases: ['D-泛醇'], bilingual: true };
+  assert(personalCatalogScope(records, {topic}).includes(indexed));
+  assert(!personalCatalogScope(records, {topic}, true).includes(indexed));
+});
+test('only public term or title queries expand on supported online sources', () => {
+  const ep = onlineQuery({title:'D-泛醇',journal:'D-泛醇',author:'D-泛醇'}).query;
+  assert(ep.includes('TITLE:"dexpanthenol"') && ep.includes('OR TITLE:"D-panthenol"'));
+  assert(ep.includes('AUTH:"D-泛醇"') && ep.includes('JOURNAL:"D-泛醇"'));
+  assert(!ep.includes('TITLE:"panthenol"'));
+  const pm = onlineRequest({provider:'pubmed',terms:'右泛醇',title:'D-泛醇',journal:'D-泛醇'}).url.searchParams.get('term');
+  assert(pm.includes('"D-panthenol"[All Fields]') && pm.includes('"dexpanthenol"[Title]') && pm.includes('"D-泛醇"[Journal]'));
+  assert.equal(onlineQuery({terms:'泛酸'}).query, '"泛酸"');
+});

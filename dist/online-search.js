@@ -1,8 +1,9 @@
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.145';
+import { productName } from './search-terms.js?v=0.2.146';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.146';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.145';
-import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.145';
-import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.145';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.146';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.146';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.146';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
@@ -24,7 +25,10 @@ export function onlineQuery(input) {
   for (const [key, field] of Object.entries(fields)) {
     const value = (input[key] ?? '').trim();
     if (value.length > ONLINE_TEXT_LIMIT || /\p{Cc}/u.test(value)) throw new Error('每个检索字段最多 160 字，请检查输入。');
-    if (value) clauses.push(field + phrase(value));
+    if (value) {
+      const name = (key === 'terms' || key === 'title') && productName(value);
+      clauses.push(name ? '(' + name.online.map(term => field + phrase(term)).join(' OR ') + ')' : field + phrase(value));
+    }
   }
   const exact = (input.doi ?? '').trim();
   const doi = doiValue(exact);
@@ -166,7 +170,10 @@ export function onlineRequest(input) {
       if (typeof raw !== 'string') throw new Error('检索字段格式无效。');
       const value = raw.trim();
       if (key !== 'doi' && value.length > ONLINE_TEXT_LIMIT || /[\p{Cc}\p{Cf}]/u.test(value)) throw new Error('每个检索字段最多 160 字，请检查输入。');
-      if (value) clauses.push(`${phrase(value)}${field}`);
+      if (value) {
+        const name = (key === 'terms' || key === 'title') && productName(value);
+        clauses.push(name ? '(' + name.online.map(term => phrase(term) + field).join(' OR ') + ')' : phrase(value) + field);
+      }
     }
     if (!clauses.length) throw new Error('请输入至少一个检索条件。');
     const url = new URL('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi');

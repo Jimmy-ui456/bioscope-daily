@@ -1,8 +1,8 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.145';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.145';
-import { compileReaderQuery } from './reader-query.js?v=0.2.145';
-import { bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.145';
-import { phraseOffset } from './reading-hit.js?v=0.2.145';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.146';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.146';
+import { compileReaderQuery } from './reader-query.js?v=0.2.146';
+import { productName, bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.146';
+import { phraseOffset } from './reading-hit.js?v=0.2.146';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -151,9 +151,10 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
     if (identifier) return matchIdentifier(identifier);
     needsText = true;
     const term = searchableText(value);
-    if (!quoted && coliAlias.test(term)) return (_, row, hits) => {
+    const name = !quoted && productName(term);
+    if (name || (!quoted && coliAlias.test(term))) return (_, row, hits) => {
       for (const field of row.titleAbstract) {
-        const match = field.match(coliName);
+        const match = field.match(name ? name.match : coliName);
         if (match) { if (hits) hits.push(match[0]); return true; }
       }
       return false;
@@ -167,7 +168,7 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
   const { test, error, compound } = compileReaderQuery(raw, matchTerm, { traceAlternatives: titleFirst });
   if (error) return { papers: [], error };
   if (invalidField) return { papers: [], error: '请在 TIAB: 后输入完整的题名或摘要词组。' };
-  const expansion = suggestBilingual && !compound && offeredExpansion(raw);
+  const expansion = suggestBilingual && !compound && !productName(raw) && offeredExpansion(raw);
   const terms = expansion && expansion.terms.map(searchableText);
   let extra = 0;
   const matches = [], priority = [];

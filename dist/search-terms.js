@@ -16,6 +16,22 @@ const groups = [
 ];
 
 const normalize = value => value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+// D-panthenol (PubChem CID 131204) is a specific isomer. Never treat
+// pantothenic acid, unspecified panthenol or DL-panthenol as evidence for D.
+const dName = /^(?:d[\s\-‐‑‒–—−]*(?:泛醇|泛酰醇|panthenol|pantothenol)|右(?:旋)?泛醇|右(?:旋)?泛酰醇|dexpanthenol|dexpantenol|(?:cas\s*[:：]?\s*)?81-13-0)$/iu;
+const familyName = /^(?:泛醇|泛酰醇|panthenol|pantothenol)$/iu;
+const specific = /(?<![a-z0-9])(?:d[\s\-‐‑‒–—−]*(?:panthenol|pantothenol)|dexpanthenol|dexpantenol|81-13-0)(?![a-z0-9])|(?<![a-z0-9])d[\s\-‐‑‒–—−]*泛(?:酰)?醇|右(?:旋)?泛(?:酰)?醇/iu;
+const general = /panthenol|pantothenol|dexpantenol|泛(?:酰)?醇|(?<!\d)81-13-0(?!\d)/iu;
+const dNames = ['D-泛醇', 'D泛醇', '右泛醇', '右旋泛醇', 'D-panthenol', 'dexpanthenol', 'dexpantenol', 'D-pantothenol', '81-13-0'];
+const generalNames = ['泛醇', 'panthenol', 'pantothenol', 'dexpantenol'];
+export function productName(value) {
+  if (typeof value !== 'string' || value.length > 60) return null;
+  const key = normalize(value);
+  if (dName.test(key)) return { terms: dNames.slice(), match: specific, online: ['dexpanthenol', 'D-panthenol', 'D-pantothenol', 'dexpantenol'], specific: true };
+  if (familyName.test(key)) return { terms: generalNames.slice(), match: general, online: ['panthenol', 'dexpanthenol', 'pantothenol'], specific: false };
+  return null;
+}
+
 const lookup = new Map(groups.flatMap(group => group.map(term => [normalize(term), group])));
 
 // Acronyms carry multiple meanings. Offer long forms as a separate choice
@@ -50,7 +66,7 @@ export function bilingualExpansion(query) {
   const original = query.trim();
   // Exact lookup only. Quotes, identifiers and compound queries have no entry.
   const key = normalize(original);
-  const group = lookup.get(key);
+  const group = productName(key)?.terms || lookup.get(key);
   if (!group) return null;
   const terms = group.filter(term => normalize(term) !== key);
   return { terms, query: `${original}${terms.map(term => ` OR TIAB:"${term}"`).join('')}` };

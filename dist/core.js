@@ -1,7 +1,7 @@
-import { findPublicationNotice } from './publication-notices.js?v=0.2.145';
-import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.145';
-import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.145';
-import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.145';
+import { findPublicationNotice } from './publication-notices.js?v=0.2.146';
+import { readingAvailability, sourceFingerprint } from './enrichment.js?v=0.2.146';
+import { collectionSourceLabel, validWorkflowRunUrl } from './collection-source.js?v=0.2.146';
+import { BIO_AI_TOPIC, matchesBioAI, withBioAITopic } from './bio-ai.js?v=0.2.146';
 
 export const TOPICS = [
   { id: 'synthetic', name: '合成生物学', en: 'Synthetic biology', query: 'TITLE_ABS:"synthetic biology"', words: ['synthetic biology', 'synthetic circuit', 'synthetic gene', 'genome engineering'], color: 'green' },
@@ -10,7 +10,7 @@ export const TOPICS = [
   BIO_AI_TOPIC,
 ];
 export const API_URL = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-export const APP_VERSION = '0.2.145';
+export const APP_VERSION = '0.2.146';
 
 export function plainText(value = '') {
   return String(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => Number(n) <= 0x10ffff ? String.fromCodePoint(Number(n)) : '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
