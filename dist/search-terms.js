@@ -13,6 +13,22 @@ const groups = [
   ['合成生物学', 'synthetic biology'], ['代谢工程', 'metabolic engineering'],
   ['生物制造', 'biomanufacturing'], ['生物技术', 'biotechnology'],
   ['微生物制造', 'microbial biomanufacturing'], ['酶学', 'enzymology'],
+  ['泛酸', '维生素B5', '维生素 B5', 'pantothenic acid', 'vitamin B5', 'vitamin B-5'],
+  ['D-泛酸', 'D泛酸', 'D-pantothenic acid'],
+  ['泛酸盐', 'pantothenate'], ['泛酸钙', 'calcium pantothenate'],
+  ['D-泛酸钙', 'D泛酸钙', 'calcium D-pantothenate', 'D-calcium pantothenate'],
+  ['核黄素', '维生素B2', '维生素 B2', 'riboflavin', 'vitamin B2'],
+  ['生物素', 'biotin'], ['硫胺素', 'thiamine'], ['钴胺素', 'cobalamin'],
+  ['番茄红素', 'lycopene'], ['乳酸', 'lactic acid'], ['琥珀酸', 'succinic acid'],
+  ['透明质酸', 'hyaluronic acid'], ['类胡萝卜素', 'carotenoid'],
+  ['叶黄素', 'lutein'], ['虾青素', 'astaxanthin'], ['香兰素', 'vanillin'], ['谷胱甘肽', 'glutathione'],
+  ['酿酒酵母', 'Saccharomyces cerevisiae'], ['微生物组', 'microbiome'],
+  ['生物催化', 'biocatalysis'], ['生物转化', 'biotransformation'],
+  ['蛋白质结构', 'protein structure'], ['蛋白质折叠', 'protein folding'],
+  ['计算生物学', 'computational biology'], ['系统生物学', 'systems biology'],
+  ['宏基因组学', 'metagenomics'], ['多组学', 'multi-omics', 'multiomics'],
+  ['氨基酸', 'amino acid'], ['辅酶A', '辅酶 A', 'coenzyme A'],
+  ['生物传感器', 'biosensor'], ['食品微生物学', 'food microbiology'],
 ];
 
 const normalize = value => value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();

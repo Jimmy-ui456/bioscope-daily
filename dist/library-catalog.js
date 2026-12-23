@@ -1,13 +1,29 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.146';
-import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.146';
-import { compileReaderQuery } from './reader-query.js?v=0.2.146';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.146';
-import { onlineCitation } from './online-search.js?v=0.2.146';
-import { indexedNames } from './catalog-names.js?v=0.2.146';
-import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.146';
-import { phraseOffset } from './reading-hit.js?v=0.2.146';
-import { localTopicPredicate } from './local-topics.js?v=0.2.146';
-import journalNames from './catalog-journals.js?v=0.2.146';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.147';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.147';
+import { compileReaderQuery } from './reader-query.js?v=0.2.147';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.147';
+import { onlineCitation } from './online-search.js?v=0.2.147';
+import { mergeVolumes } from './catalog-volumes.js?v=0.2.147';
+import { indexedNames } from './catalog-names.js?v=0.2.147';
+import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.147';
+import { phraseOffset } from './reading-hit.js?v=0.2.147';
+import { localTopicPredicate } from './local-topics.js?v=0.2.147';
+import directoryInfo from './catalog-directory-info.js?v=0.2.147';
+import journalNames from './catalog-journals.js?v=0.2.147';
+
+// A public example can point to a local search. Only two simple terms
+// are accepted. Never import reader state, actions or remote addresses.
+export function catalogFromHash(hash) {
+  if (typeof hash !== 'string' || hash.length > 3100 || !hash.startsWith('#library?')) return null;
+  const params = new URLSearchParams(hash.slice(9));
+  for (const [name, value] of params) {
+    if (!['q', 'within'].includes(name) || params.getAll(name).length !== 1 ||
+        !value.trim() || value.length > 160 || !/^[\p{L}\p{M}\p{N}\p{Zs}\p{Pd}.,−·]+$/u.test(value) ||
+        !/[\p{L}\p{N}]/u.test(value)) return null;
+  }
+  const query = params.get('q')?.trim();
+  return query ? { query, within: params.get('within')?.trim() || '' } : null;
+}
 
 export const CATALOG_SIZE = 50_000;
 export const catalogDefaults = Object.freeze({ author: '', journal: '', fromYear: '', toYear: '', query: '', within: '', section: '', titleOnly: false, abstracts: false });
@@ -169,7 +185,7 @@ export async function decodeCatalogExtension(payload) {
   return rows;
 }
 
-export function catalogIndex({ current = [], earlier = [], extras = [], supplements = [], rows = [], translations = {}, bylines = [] }) {
+export function catalogIndex({ current = [], earlier = [], extras = [], supplements = [], rows = [], translations = {}, bylines = [], volumes = [] }) {
   const records = [], seen = new Set(), titles = new Set();
   const recent = current.concat(earlier);
   // PMCID alone cannot settle contradictory local journal records.
@@ -205,6 +221,11 @@ export function catalogIndex({ current = [], earlier = [], extras = [], suppleme
   // record also occurs in the archive. Do not count it as a new arrival.
   for (const p of supplements) if (!isRetracted(p)) add(p, 'extra');
   records.sort((a, b) => b.date.localeCompare(a.date));
+  if (volumes.length) {
+    for (const k of blocked) seen.add(k);
+    const names = new Set(Array.from(titles, title => title.replaceAll(' ', '')));
+    return { records: mergeVolumes(records, volumes, seen, names), recentCount, companions };
+  }
   if (rows.length) identifierIndexes.set(records, new Map());
   return { records, recentCount, companions };
 }
@@ -257,7 +278,7 @@ let journalAliases;
 function journalCode(term) {
   if (!journalAliases) {
     journalAliases = new Map(journalKey);
-    for (const [short, full, id] of journalNames) {
+    for (const [short, full, id] of [...journalNames, ...directoryInfo.aliases]) {
       const a = foldName(short), b = foldName(full);
       const code = journalKey.get(a) || journalKey.get(b) || id;
       journalAliases.set(a, code);
@@ -323,7 +344,9 @@ export function personalCatalogScope(records, { topic, journal, term }, titleOnl
 }
 
 function metadataMatch(isAuthor, value, exact = false) {
-  const term = foldName(value);
+  const only = !isAuthor && value.startsWith('=');
+  if (only) exact = true;
+  const term = foldName(only ? value.slice(1) : value);
   if (!term || term.length > (isAuthor ? 100 : 160) || !/[\p{L}\p{N}]/u.test(term) || term.includes('"')) return null;
   const alias = !isAuthor && journalCode(term);
   const strict = exact || journalKey.has(term);
@@ -374,11 +397,6 @@ function metadataFilters({ author, journal, fromYear, toYear }) {
   };
 }
 
-const phrases = new Map([
-  ['番茄红素', 'lycopene'], ['核黄素', 'riboflavin'], ['维生素b2', 'riboflavin'], ['泛酸', 'pantothenic acid'],
-  ['乳酸', 'lactic acid'], ['琥珀酸', 'succinic acid'], ['透明质酸', 'hyaluronic acid'], ['类胡萝卜素', 'carotenoid'],
-  ['叶黄素', 'lutein'], ['虾青素', 'astaxanthin'], ['香兰素', 'vanillin'], ['谷胱甘肽', 'glutathione'],
-]);
 function catalogIdentifier(input) {
   if (input.includes('"')) return null;
   const id = searchIdentifier(input.replace(/^doi\s*：/iu, 'doi:'));
@@ -429,7 +447,6 @@ function compileField(raw, titleEvidence = false) {
     if (!term) return () => false;
     const terms = [term];
     if (!literal) {
-      if (phrases.has(term)) terms.push(phrases.get(term));
       for (const t of bilingualExpansion(term)?.terms || []) terms.push(normalize(t));
     }
     const product = !literal && productName(term);
@@ -450,6 +467,23 @@ function compileField(raw, titleEvidence = false) {
     };
   }, { traceAlternatives: titleEvidence });
   return invalid ? { error: '请检查词组、作者、期刊名称与双引号是否完整。' } : compiled;
+}
+
+// Only attribute evidence for an unambiguous name by itself. A second
+// text condition or a Boolean expression may match different fields.
+export function catalogAccess(rows, { query, within, titleOnly } = {}) {
+  const active = /^HAS:PMC$/i.test(within || '');
+  if (!query || (within && !active)) return null;
+  const product = !titleOnly && productName(query);
+  let title = 0, sourceOnly = 0, pmc = 0;
+  for (const row of rows) {
+    if (paperPmcid(row.paper)) pmc++;
+    if (!product) continue;
+    const words = row.texts;
+    if (product.match.test(words[0]) || product.match.test(words[2] || '')) title++;
+    else if (words.slice(5).some(term => product.match.test(term))) sourceOnly++;
+  }
+  return { active, pmc, title, sourceOnly };
 }
 
 // Preserve the exact result set and the original learning sample. Ranking
@@ -523,7 +557,11 @@ export function catalogWithdrawal(filters = {}) {
 const identifierIndexes = new WeakMap();
 function candidateRows(records, id) {
   const indexes = id && identifierIndexes.get(records);
-  if (!indexes) return records;
+  if (!indexes) {
+    if (!id || records.length < 100000) return records;
+    const matches = matchIdentifier(id);
+    return records.filter(row => matches(row.paper));
+  }
   const { kind, value } = id;
   let byId = indexes.get(kind);
   if (!byId) {
@@ -547,13 +585,15 @@ export function catalogSearch(records, options = {}) {
   const papers = [], counts = {};
   if (a.error || b.error || metadata.error) return { papers, counts, error: a.error || b.error || metadata.error };
   const evidence = new Map();
+  const inspect = Boolean(query || within);
   for (const row of candidateRows(records, a.identifier || b.identifier)) {
-    const { paper, texts } = row;
+    const { paper } = row;
     if (abstracts && !paper.abstract?.trim()) continue;
     if (!metadata.test(paper)) continue;
-    const fields = titleOnly ? [texts[0], texts[2]] : texts;
-    const hits = evidence.size < 24 ? [] : undefined;
-    if (!a.test(paper, fields, hits) || !b.test(paper, fields, hits)) continue;
+    const texts = inspect && row.texts;
+    const fields = inspect && titleOnly ? [texts[0], texts[2]] : texts;
+    const hits = inspect && evidence.size < 24 ? [] : undefined;
+    if (inspect && (!a.test(paper, fields, hits) || !b.test(paper, fields, hits))) continue;
     counts[row.section] = (counts[row.section] || 0) + 1;
     if (section && row.section !== section) continue;
     papers.push(row);

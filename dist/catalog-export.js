@@ -1,10 +1,10 @@
-import { noticeNotes } from './publication-notices.js?v=0.2.146';
-import { isRetracted, publicationNotice, paperPmcid, validPublicationDate } from './core.js?v=0.2.146';
-import { catalogCitation } from './library-catalog.js?v=0.2.146';
-import { versionFor } from './catalog-versions.js?v=0.2.146';
-import { ONLINE_SOURCES } from './online-search.js?v=0.2.146';
-import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.146';
-import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.146';
+import { noticeNotes } from './publication-notices.js?v=0.2.147';
+import { isRetracted, publicationNotice, paperPmcid, validPublicationDate } from './core.js?v=0.2.147';
+import { catalogCitation } from './library-catalog.js?v=0.2.147';
+import { versionFor } from './catalog-versions.js?v=0.2.147';
+import { ONLINE_SOURCES } from './online-search.js?v=0.2.147';
+import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.147';
+import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.147';
 
 const sources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
 const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录' };
@@ -83,9 +83,20 @@ const csvLine = values => values.map(cell).join(',') + '\r\n';
 const citationCsv = (p, n) => csvLine([n, p.title, p.authors, p.journal, p.date, types[p.kind], p.version,
   p.doi, p.pmid, p.pmcid, p.source, p.scope, p.url, p.publishedDoi, p.recordId, p.notices.join(' | ')]);
 
+// Offer contiguous ranges for readers who cannot load a full-library
+// spreadsheet in one pass. Offsets refer to the current filtered order.
+export function catalogBatches(total) {
+  const size = 25000;
+  if (!Number.isSafeInteger(total) || total <= size) return [];
+  return Array.from({ length: Math.ceil(total / size) }, (_, i) => ({
+    key: 'part-' + (i + 1), start: i * size, end: Math.min((i + 1) * size, total),
+  }));
+}
+
 // Keep large result sets out of the DOM. Encode small batches and give the
 // reader a chance to cancel between them before offering any download.
-export async function catalogFile(rows, { format, bylines, skipArchiveAuthors = false, progress, signal } = {}) {
+export async function catalogFile(rows, { format, bylines, skipArchiveAuthors = false, progress, signal, offset = 0 } = {}) {
+  if (!Number.isSafeInteger(offset) || offset < 0) throw Error('请重新选择导出范围。');
   if (!['csv', 'ris'].includes(format) || !rows.length) throw Error('请选择有结果的导出范围。');
   const parts = format === 'csv' ? ['\uFEFF' + csvLine(columns)] : [];
   let missingAuthors = 0;
@@ -96,7 +107,7 @@ export async function catalogFile(rows, { format, bylines, skipArchiveAuthors = 
     for (let n = start; n < end; n++) {
       const p = exportCitation(rows[n], bylines, skipArchiveAuthors);
       if (!p.authors) missingAuthors++;
-      part += format === 'csv' ? citationCsv(p, n + 1) : (n ? '\r\n' : '') + citationRis(p);
+      part += format === 'csv' ? citationCsv(p, offset + n + 1) : (n ? '\r\n' : '') + citationRis(p);
     }
     parts.push(new Blob([part]));
     progress?.(end, rows.length);

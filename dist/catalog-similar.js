@@ -1,6 +1,6 @@
-import { holdFromRecommendations } from './core.js?v=0.2.146';
-import { versionFor } from './catalog-versions.js?v=0.2.146';
-import { titleKey, workKeys } from './library-catalog.js?v=0.2.146';
+import { holdFromRecommendations } from './core.js?v=0.2.147';
+import { versionFor } from './catalog-versions.js?v=0.2.147';
+import { titleKey, workKeys } from './library-catalog.js?v=0.2.147';
 
 const common = new Set(('about against among along based between both effect effects from how into more novel other over ' +
   'study their these this through under using were what which with without across after before during have toward towards ' +
@@ -45,20 +45,23 @@ export async function indexSimilarTitles(records, pause = yieldTask) {
     if (holdFromRecommendations(row.paper)) continue;
     size++;
     for (const word of words(row)) {
-      let entry = postings.get(word);
-      if (!entry) {
-        entry = { ids: [], weight: 0 };
-        postings.set(word, entry);
-      }
-      entry.ids.push(i);
+      // Most rare terms occur only once. Retain their contribution to the
+      // title norm without allocating an object and an array per singleton.
+      const entry = postings.get(word);
+      if (entry === undefined) postings.set(word, i);
+      else if (typeof entry === 'number') postings.set(word, { ids: [entry, i], weight: 0 });
+      else entry.ids.push(i);
     }
   }
+  const singleWeight = Math.log((size + 1) / 1.5) ** 2;
   let processed = 0;
   for (const entry of postings.values()) {
     if (!(processed++ % 256) && performance.now() >= deadline) {
       await pause();
       deadline = performance.now() + 8;
     }
+    if (typeof entry === 'number') { norms[entry] += singleWeight; continue; }
+    if (entry.ids.length >= 256) entry.ids = Uint32Array.from(entry.ids);
     entry.weight = Math.log((size + 1) / (entry.ids.length + 0.5)) ** 2;
     for (const i of entry.ids) norms[i] += entry.weight;
   }
@@ -66,7 +69,7 @@ export async function indexSimilarTitles(records, pause = yieldTask) {
   return function similarTitles(seed, excluded = () => false) {
     const index = records.indexOf(seed);
     if (index < 0 || !norms[index] || !canFindSimilar(seed)) return [];
-    const terms = [...words(seed)];
+    const terms = [...words(seed)].filter(term => typeof postings.get(term) === 'object');
     const scores = new Float64Array(records.length), counts = new Uint16Array(records.length);
     for (const term of terms) {
       const { ids, weight } = postings.get(term);
