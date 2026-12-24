@@ -2,6 +2,346 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-24",
+      "kind": "public_daily",
+      "date": "2026-12-24",
+      "windowStart": "2026-12-18",
+      "createdAt": "2026-12-24T03:16:40.209Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1128/aem.02061-26",
+          "title": "Revisiting acetate metabolism suggests an energy-conserving acetate-acetaldehyde cycle in the C1-gas-fermenting acetogen Clostridium ljungdahlii .",
+          "abstract": "Acetogens play a prominent role in the global carbon cycle and in the bioconversion of one-carbon gases (C1-gases) to biofuels and value-added chemicals. Their autotrophic growth on C1-gases has been elucidated by coupling the Wood-Ljungdahl pathway (WLP) to energy conservation via the Rnf (or Ech)-ATPase system, electron-bifurcating enzymes, and MTHFR-associated membrane-integral electron transport. However, the mechanism of energy metabolism is still not fully understood. Here, we revisited the C1-gas fermentation with acetate supplementation by Clostridium ljungdahlii . The results suggest an acetate-acetaldehyde cycle (AAC) as an efficient and complementary mode of energy conservation. This cycle couples three thermodynamically driven steps: (i) acetate reduction with ferredoxin (E 0 ', -420 mV) to acetaldehyde, (ii) acetaldehyde oxidation with NAD + (E 0 ', -320 mV) to acetyl-CoA, and (iii) ATP formation and acetate regeneration from acetyl-CoA via acetyl-phosphate by substrate-level phosphorylation. Each turn of the cycle consumes one reduced ferredoxin to net produce one NADH and one ATP in theory. We provide multiple evidences, including growth and product profiles, ATP level determination, transcript level analysis, aor knockout, 13 C isotope tracing, biochemical analysis of the key enzymes aldehyde:ferredoxin oxidoreductase (AOR2) and bifunctional acetaldehyde/alcohol dehydrogenase (AdhE1), and reconstruction of the enzyme-catalyzing AAC in vitro . Although AAC was proposed under acetate-supplemented conditions, it likely also functions during growing on C1-gases only, given that acetate is continuously formed and accumulated. Moreover, the observed ethanol production, primarily from acetate, and ethanol re-oxidation extend the AAC into an acetate-acetaldehyde-ethanol conversion cycle, implying a well-coordinated system for regulating energy conservation and redox balance during C1-gas fermentation. Importance Wood-Ljungdahl pathway (WLP) in acetogens represents the most energetically efficient route for fixing one-carbon gases (C1-gases). This unique capability positions acetogens as one of the important players in the global carbon cycle and one of the promising microbial cell factories for the sustainable production of biofuels and bulk chemicals from C1 gases. However, the WLP itself generates no net ATP, and the coupling mechanisms of energy conservation to sustain autotrophic growth have not been completely elucidated. Here, we report the evidences for an energy-conserving acetate-acetaldehyde cycle (AAC) in C1-gas fermentation with acetate supplementation by Clostridium ljungdahlii . It is suggested that AAC and the known energy conservation modes such as the Rnf-ATPase system and electron-bifurcation function together, enabling C. ljungdahlii to achieve efficient energy gain at the thermodynamic limit. The findings provide new insights into energy metabolism in acetogens and open up alternative synthetic biology avenues for carbon-negative biomanufacturing.",
+          "authors": "Yi J, Sun H, Si M, Huang H, Wang S.",
+          "journal": "Applied and environmental microbiology",
+          "doi": "10.1128/aem.02061-26",
+          "pmid": "43231134",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43231134",
+          "url": "https://doi.org/10.1128/aem.02061-26",
+          "publishedAt": "2026-12-23",
+          "discoveredAt": "2026-12-24T03:16:41.926Z",
+          "topics": [
+            "synthetic",
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109143",
+          "title": "Programmable diagnostics: Modular design, artificial intelligence, and the path to clinical translation.",
+          "abstract": "Synthetic biology-based diagnostics are entering a second decade defined less by individual biosensor demonstrations than by how programmable biology, artificial intelligence (AI), and engineering hardware converge into deployable platforms. Despite landmark advances - CRISPR-Cas systems, toehold switches, cell-free expression, and AI-driven design - none of the synthetic biology platforms surveyed here has obtained full marketing authorization; as of 9 December 2026, only two held emergency use authorizations, which cease to be in effect when the underlying U.S. Department of Health and Human Services (HHS) declaration terminates on 26 December 2026. Here we (i) organize the field around a three-axis modular framework (sensing modality, chassis, hardware format) and argue that the axes contribute unequally to translatability; (ii) grade representative platforms by explicit clinical evidence tiers against commercial molecular diagnostics; and (iii) specify the reporting, manufacturing, and regulatory infrastructure required to move programmable diagnostics from demonstration to routine care.",
+          "authors": "Jeon H, Cho B, Kim J, Cho E, Lee Y, Na E, Song J.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109143",
+          "pmid": "43228066",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43228066",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109143",
+          "publishedAt": "2026-12-22",
+          "discoveredAt": "2026-12-24T03:16:41.926Z",
+          "topics": [
+            "synthetic",
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.jbiotec.2026.12.011",
+          "title": "Komagataella phaffii cell-free protein synthesis system for AOX1 promoter engineering.",
+          "abstract": "Komagataella phaffii is a premier eukaryotic expression host for recombinant protein expression and high value-added chemical synthesis in synthetic biology field. Its famous alcohol oxidase 1 promoter (P AOX1 ) stood in the center of K. phaffii genetic engineering as a dominant element. Therefore, promoter engineering emerged as a necessary work to clarify the regulation mechanism and gene expression enhancement. To avoid the time-consuming and labor-intensive process of traditional P AOX1 engineering, here we developed a K. phaffii cell-free protein synthesis (CFPS) platform to evaluate P AOX1 variants the whole procedure within 72h. Two regions of P AOX1 , 5' untranslated region (5' UTR) and Kozak sequence were optimized to demonstrate rapid evaluation process. The optimized promoter K3 provided 2.71-fold of green fluorescent protein (GFP), and was confirmed by 78.9% higher level of xylanase B than that of P AOX1 . Remarkably, polyA needless in gene cassette for P AOX1 -based K. phaffii CFPS enabled and increased various recombinant protein expression significantly, such as xylanase B and membrane protein CDC42BPB.The capability of K3 was confirmed in recombinant K. phaffii cell pattern. K. phaffii CFPS platform achieved 74.8% cost reduction and over 10-fold improvement in efficiency than that of cell culture pattern. Thus, this K. phaffii CFPS platform combined the advantages of rapid gene component screening and efficient synthesis of complex proteins, demonstrating as a high-throughput cell-free tool for eukaryotic synthetic biology.",
+          "authors": "Zhang Y, Jiang X, Wu J, Xu Z, Gen M, Zhou H, Cong W, Zhang J.",
+          "journal": "Journal of biotechnology",
+          "doi": "10.1016/j.jbiotec.2026.12.011",
+          "pmid": "43228261",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43228261",
+          "url": "https://doi.org/10.1016/j.jbiotec.2026.12.011",
+          "publishedAt": "2026-12-22",
+          "discoveredAt": "2026-12-24T03:16:41.926Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.tibtech.2026.12.005",
+          "title": "Designing electrocatalysis for microbial food production.",
+          "abstract": "Electro-biomanufacturing offers a route to sustainable food production independent of agricultural carbon feedstocks, but electrochemical efficiency does not guarantee biological productivity. Wei and colleagues integrate tandem electrocatalysis with fungal fermentation, demonstrating how microbial physiology can guide catalyst design for converting CO 2 into protein-rich biomass using the edible fungus Neurospora intermedia.",
+          "authors": "Yoo DY.",
+          "journal": "Trends in biotechnology",
+          "doi": "10.1016/j.tibtech.2026.12.005",
+          "pmid": "43223764",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43223764",
+          "url": "https://doi.org/10.1016/j.tibtech.2026.12.005",
+          "publishedAt": "2026-12-21",
+          "discoveredAt": "2026-12-23T03:20:17.849Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acssynbio.6c00546",
+          "title": "Expanding the Promoter Toolbox for Metabolic Engineering in the Lignocellulolytic Thermophile Anaerocellum bescii.",
+          "abstract": "Anaerocellum (formerly Caldicellulosiruptor) bescii, an anaerobic, extremely thermophilic (Topt ∼78 °C) lignocellulolytic bacterium, is a promising chassis for metabolic engineering and next-generation bioprocessing. Yet, a lack of well-characterized genetic parts in A. bescii has hampered metabolic engineering efforts. Here, using a previously developed hyperthermophilic β-galactosidase reporter system, we screened a diverse panel of putative A. bescii promoter sequences, identifying promoters that drove expression resulting in a broad range of reporter activity. For a select subset, we mapped their transcriptional start sites (TSSs) and evaluated ribosome binding site (RBS) regions using chimeric promoter constructs. By constructing truncated promoter variants, we defined functional regions within the widely used, high-expression S-layer protein promoter (Pslp) and engineered a compact 99 bp variant that retained substantial reporter activity. Finally, we demonstrated that these new promoters can be used for metabolic engineering by using two newly characterized promoters to express an established thermostable alcohol dehydrogenase from Thermoclostridium stercorarium to drive ethanol production in A. bescii. Together, this work expands and diversifies the A. bescii genetic toolkit, opening doors to future metabolic engineering efforts in this species.",
+          "authors": "Galindo JL, Tjo H, Srivastava A, Harmon-Smith M, Blaby I, Conway JM.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.6c00546",
+          "pmid": "43220445",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43220445",
+          "url": "https://doi.org/10.1021/acssynbio.6c00546",
+          "publishedAt": "2026-12-21",
+          "discoveredAt": "2026-12-23T03:20:17.875Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.21203/rs.3.rs-11926370/v1",
+          "title": "Nicotiana pan-genome provides insights into nicotine biosynthesis and BBL gene evolution",
+          "abstract": "Abstract Background The genus Nicotiana (Solanaceae), encompassing over 100 species, possesses a genus-specific nicotine biosynthesis pathway fulfilling vital roles in induced defense and ecological adaptation. Despite the great utility of pan-genome analyses for characterizing interspecific genetic diversity, identifying key genes, and dissecting adaptive evolutionary mechanisms, Nicotiana has no available pan-genome. Results Here, we constructed a gene-based pan-genome for the genus Nicotiana from six proteomes. This resource resolved fine-scale phylogenetic relationships and revealed that allotetraploidy drove gene family expansions in N. benthamiana and N. tabacum . In nicotine metabolism, a genus-specific duplication expanded the berberine bridge enzyme-like ( BBL ) family. Phylogenetic analyses showed that BBL proteins in clade 1–1 uniquely conserved C-terminal motifs adjacent to the substrate-binding domain, and this conservation may underpin functional divergence in nicotine ring conjugation. Clade 1–1 BBL sequences exhibited intron loss and possessed a distinct distribution of cis -acting elements in their promoters compared with other members of this gene family. These data demonstrate that BBL gene duplication and specialization underpin nicotine metabolic innovation across Nicotiana . Conclusions Collectively, our Nicotiana pan-genome resource establishes a framework for deciphering the genetic basis of specialized metabolism and BBL gene family evolution. It sheds light on how gene duplication and regulatory specialization drove the evolutionary trajectory of nicotine biosynthesis, offering valuable insights for tobacco breeding and metabolic engineering.",
+          "authors": "Tao K, Wei Z, Wang X, Zhu J, Hu H, Feng C, Yue Z, Hu Z, Liao J, Dai J, Chen S.",
+          "journal": "预印本平台",
+          "doi": "10.21203/rs.3.rs-11926370/v1",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1399729",
+          "url": "https://doi.org/10.21203/rs.3.rs-11926370/v1",
+          "publishedAt": "2026-12-21",
+          "discoveredAt": "2026-12-23T03:20:17.875Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1111/pbi.70814",
+          "title": "Tobacco BY-2 Cell-Derived IDUA Corrects IDUA Deficiency in a Mouse Model of MPS I.",
+          "abstract": "Plant-based expression systems are being explored as alternatives for producing recombinant proteins, including therapeutic enzymes. Compared with microbial and mammalian-cell systems, plants can produce complex proteins with proper eukaryotic post-translational modifications with low contamination risks and reduced production costs. Nicotiana tabacum BY-2 suspension-cell culture provides a controlled cultivation system with defined media and process conditions. Secretion of recombinant proteins into the culture medium simplifies the downstream processing. These features position plant cell cultures as promising platforms for industrial scale biomanufacturing. In this study, we engineered transgenic BY-2 cells to produce human α-L-iduronidase (hIDUA), the enzyme deficient in mucopolysaccharidosis type I (MPS I). MPS I is a lysosomal storage disorder characterized by glycosaminoglycan accumulation, multi-organ dysfunction and neurological impairment. Current enzyme replacement therapy uses CHO-derived laronidase (Aldurazyme), which provides systemic benefits but is limited by prohibitively expensive cost and ineffective central-nervous-system exposure after standard intravenous administration. IDUA was therefore selected as a clinically relevant lysosomal glycoprotein with an established therapeutic benchmark. Here, we purified secreted hIDUA from BY-2 suspension cultures at 0.86 mg/L, with 53% overall recovery and > 95% purity. In IDUA knockout mice, a model of severe MPS I, BY2-rhIDUA treatment significantly increased IDUA activity in liver, spleen and brain with improved morphological and locomotor outcomes. No induced inflammatory and allergic responses or liver damage were detected, confirming its biosafety. Our findings provide the first in vivo proof of plant-produced hIDUA efficacy, highlighting BY-2 cells as a cost-effective and scalable platform for developing ERTs to treat various human disorders.",
+          "authors": "Yuen WM, Peng W, Zhai L, Leung SKP, Lo SW, Leung MF, Yin H, Goh RCW, Ke Y, Yang D, Yao Z, Hwang I, Yao X, Jiang L.",
+          "journal": "Plant biotechnology journal",
+          "doi": "10.1111/pbi.70814",
+          "pmid": "43230610",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43230610",
+          "url": "https://doi.org/10.1111/pbi.70814",
+          "publishedAt": "2026-12-23",
+          "discoveredAt": "2026-12-24T03:16:43.157Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1515/cclm-2026-1793",
+          "title": "Integration of PA-100 into an AI-supported diagnostic pathway for urinary tract infection in the emergency department.",
+          "abstract": "Objectives Urinary tract infections (UTIs) are frequently managed empirically in emergency departments (EDs) because conventional urine culture and antimicrobial susceptibility testing (AST) are not available during initial decision-making. We evaluated PA-100 within an artificial intelligence (AI)- and clinical decision support system (CDSS)-supported UTI pathway. Methods This single-center multicomponent study included a diagnostic accuracy analysis, a prospective clinical cohort, and an ED clinician survey. Patients with suspected UTI were screened using a previously validated machine-learning UTI score. PA-100 bacteriuria and phenotypic AST results were compared with conventional microbiology. In the clinical cohort, PA-100 results were communicated in real time to clinicians. Outcomes were compared with age- and sex-matched controls followed for 30 days. Results Among 139 evaluable samples, 117 were culture-positive. PA-100 showed 93.2 % sensitivity, 90.9 % specificity, and 92.8 % accuracy for bacteriuria detection. Restricting the analysis to target-species subgroup increased sensitivity to 94.8 % and negative predictive value from 71.4 to 80.0 %. The clinical cohort included 139 intervention and 142 control patients. Progression to sepsis or septic shock was lower with PA-100 availability (6.5 vs. 14.8 %; RR 0.44, 95 % CI 0.21-0.92; p=0.024), while hospital admission and ED readmission were numerically lower. 19 physicians completed the survey, reporting high perceived utility, reduced diagnostic uncertainty, and strong support for routine rapid AST implementation. Conclusions Integrating AI-based patient selection, rapid phenotypic AST, and real-time laboratory-clinician communication was feasible and showed potential clinical utility in the ED. Larger prospective studies are required to confirm its effect on patient outcomes.",
+          "authors": "Torreblanca R, Martínez-Fernandez B, Puig-Chacon L, Barrilado Jackson AT, Díaz E, Diéguez Zaragoza S, Flores E.",
+          "journal": "Clinical chemistry and laboratory medicine",
+          "doi": "10.1515/cclm-2026-1793",
+          "pmid": "43226007",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43226007",
+          "url": "https://doi.org/10.1515/cclm-2026-1793",
+          "publishedAt": "2026-12-23",
+          "discoveredAt": "2026-12-23T03:20:17.896Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.chemrestox.6c00292",
+          "title": "Dose-Enabled AI/ML Framework for Predicting Drug-Induced Liver Injury (DILI) in Small Molecules through Integration of Chemical, Biological, and Exposure Features.",
+          "abstract": "Drug-induced liver injury (DILI) remains one of the leading causes of clinical attrition, post-marketing safety warnings, and drug withdrawal. DILI prediction models that rely primarily on chemical structure or physicochemical properties often do not explicitly incorporate therapeutic dose, biological interactions, or dose-dependent toxicity. We therefore developed an integrated combination modeling framework incorporating physicochemical descriptors, predicted off-target interactions, and therapeutic dose information to predict DILI risk. The curated dataset comprised 508 compounds categorized as no-DILI concern (N-DILI), less-DILI concern (L-DILI), and most-DILI concern (M-DILI) based on DILIrank annotations. Model training used the 289 compounds in the binary N-DILI and M-DILI classes (136 N-DILI, 153 M-DILI); the 219 L-DILI compounds served as an exploratory intermediate-category evaluation set. Integrated feature models consistently outperformed dose-only, physicochemical-only, and off-target-only models across multiple machine learning approaches, achieving area under the receiver operating characteristic curve values of approximately 0.86. Variable importance analyses identified therapeutic dose, lipophilicity, molecular flexibility, and ionization-related descriptors as major contributors. Liver-relevant off-target interactions, including CYP1A2 and CYP2C9, strongly contributed to discrimination and classifications retaining L-DILI compounds. A regression-based framework generated compound-specific predicted probability-dose curves across simulated daily doses from 1 to 10,000 mg. Using this approach, we estimated model-predicted risk-threshold doses (RTDs), defined as the dose at which predicted M-DILI probability reached the training-derived classification threshold; the RTD is a property of the fitted model rather than an experimentally determined effective dose. M-DILI compounds were predicted to cross this threshold at lower doses than N-DILI compounds. Applied to the independent L-DILI evaluation set, the model produced intermediate and heterogeneous probability distributions, without establishing severity prediction across the full DILI spectrum. Collectively, these findings suggest that integrated chemistry-, biology-, and dose-based modeling provides a mechanistically informed, new approach methodology (NAM)-aligned framework for translational DILI risk assessment and compound prioritization.",
+          "authors": "Rao M, Nassiri V, Monecke P, Schmidt F, McDuffie E, Sachs C.",
+          "journal": "Chemical research in toxicology",
+          "doi": "10.1021/acs.chemrestox.6c00292",
+          "pmid": "43231226",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43231226",
+          "url": "https://doi.org/10.1021/acs.chemrestox.6c00292",
+          "publishedAt": "2026-12-23",
+          "discoveredAt": "2026-12-24T03:16:42.190Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jctc.6c01682",
+          "title": "Edge-Aware Graph Attention Networks for Interpreting Biophysical Mechanisms from Molecular Dynamics Simulations.",
+          "abstract": "Graph attention networks (GATs) are emerging as powerful tools for learning biomolecular dynamics, yet extracting mechanistic insight from learned attention remains challenging. Here, we present an interpretable AI approach that combines molecular dynamics (MD) prediction with mechanistic interpretation through attention-derived communication networks. We develop three edge-aware GAT models─edge-conditioned, edge-injected, and edge-gated─that differ in how edge information is incorporated during message passing. Our edge-aware GAT models enable accurate prediction of MD trajectories while recovering complementary aspects of residue communication. Application to Chignolin and HIV-1 protease demonstrates their ability to characterize communication networks underlying protein folding, allostery, and mutation-induced functional remodeling. Analysis of the communication networks using graph-based descriptors of communication throughput, intensity, and relay revealed that the edge-conditioned model preferentially emphasizes communication hubs characterized by high communication throughput and intensity; the edge-injected model preferentially highlights high-intensity communication within functionally important regions; and the edge-gated model most clearly resolves long-range communication relay. This complementarity can guide the selection of edge-aware architectures according to the biological question under investigation. Overall, this approach provides an interpretable AI strategy for uncovering the communication mechanisms that underlie folding, allostery, and long-range signal propagation in molecular machines, while also supporting AI-guided modulation of biomolecular function and rational protein engineering.",
+          "authors": "Ahsan M, Pindi C, Rodriguez L, Shah P, Palermo G.",
+          "journal": "Journal of chemical theory and computation",
+          "doi": "10.1021/acs.jctc.6c01682",
+          "pmid": "43228745",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43228745",
+          "url": "https://doi.org/10.1021/acs.jctc.6c01682",
+          "publishedAt": "2026-12-23",
+          "discoveredAt": "2026-12-24T03:16:42.191Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1128/aem.02061-26",
+            "doi:10.1016/j.biotechadv.2026.109143",
+            "doi:10.1016/j.jbiotec.2026.12.011"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1016/j.tibtech.2026.12.005",
+            "doi:10.1021/acssynbio.6c00546",
+            "doi:10.21203/rs.3.rs-11926370/v1"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1111/pbi.70814",
+            "doi:10.1515/cclm-2026-1793"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.1021/acs.chemrestox.6c00292",
+            "doi:10.1021/acs.jctc.6c01682"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-24T03:17:14.780Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/51498861463"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 204,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-23",
       "kind": "public_daily",
       "date": "2026-12-23",
@@ -3767,344 +4107,6 @@
         ],
         "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
         "coverageNote": "收录范围为文献库当前关注的主题。"
-      },
-      "metrics": {
-        "inputCount": 500,
-        "uniqueCount": 500,
-        "candidateCount": 34,
-        "selectedCount": 10,
-        "sectionCount": 3
-      }
-    },
-    {
-      "id": "public-daily-2026-12-10",
-      "kind": "public_daily",
-      "date": "2026-12-10",
-      "windowStart": "2026-12-04",
-      "createdAt": "2026-12-10T11:17:51.826Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1093/jimb/kuag034",
-          "title": "Translational Biotechnology of Siderophores: Industrial Applications, Deployment Barriers, and Future Perspectives.",
-          "abstract": "Siderophores are high-affinity metal-chelating molecules traditionally associated with microbial iron acquisition; however, their structural diversity, metal specificity, and biodegradability have positioned them as promising platforms for biotechnological innovation. This review examines the industrial and translational potential of siderophores by integrating academic research with the global patent landscape across agriculture, environmental bioremediation, medicine, and biosensing. Advances in microbial biotechnology and chemical biology have revealed diverse siderophore functions in metal mobilization, plant growth promotion, pathogen suppression, microbial competition, and targeted molecular delivery. Concurrently, patent activity demonstrates increasing industrial interest in siderophore-enabled technologies, including biofertilizers, phytoextraction systems, metal recovery processes, siderophore-antibiotic conjugates, anti-virulence therapeutics, diagnostic imaging agents, and biosensor platforms. Despite substantial mechanistic understanding, translational progress remains uneven across sectors. Agricultural and environmental applications are comparatively advanced, whereas medical and biosensing technologies continue to face challenges related to scalability, stability, validation, and regulatory approval. Importantly, the patent landscape reveals a persistent divergence between mechanistic insights from academic research and functional claims in applied technologies. This review reframes siderophores as multifunctional translational platforms at the interface of microbial biotechnology, industrial innovation, and sustainable technology development. Furthermore, it identifies key priorities for accelerating industrial deployment, including synthetic biology-driven optimization, scalable bioprocessing, structure-function characterization, and interdisciplinary integration across biotechnology sectors.",
-          "authors": "Ikegwuoha NPP, Cooper A, van Zyl L, Trindade M.",
-          "journal": "Journal of industrial microbiology & biotechnology",
-          "doi": "10.1093/jimb/kuag034",
-          "pmid": "43158561",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43158561",
-          "url": "https://doi.org/10.1093/jimb/kuag034",
-          "publishedAt": "2026-12-09",
-          "discoveredAt": "2026-12-10T11:18:31.977Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1002/bit.70465",
-          "title": "Multi-Omics Guided Metabolic Engineering of Starmerella bombicola to Enhance Sophorolipids Production by Targeting Gluconeogenesis Pathway.",
-          "abstract": "Sophorolipids (SLs) are green glycolipid biosurfactants with wide applications in cosmetics, detergents, and agriculture, yet their industrial production remains constrained by low titers and a limited understanding of stage-specific regulation. To address these bottlenecks, we integrated oleic acid feeding optimization, time-resolved multi-omics analysis, and targeted metabolic engineering in Starmerella bombicola. First, continuous feeding at a low residual oleic acid concentration (~10 g/L) with a moderate foam layer improved gas-liquid mass transfer and achieved 115.8 g/L SLs. Then, transcriptomic and metabolomic profiling across three fermentation stages revealed that the growth-to-production transition involves sequential metabolic reprogramming, in which nitrogen limitation activated MAPK signaling and autophagy while suppressing ribosomal and glycolytic genes. Furthermore, during rapid SLs synthesis, central carbon metabolism and β-oxidation were coordinately upregulated, channeling acetyl-CoA toward gluconeogenesis. Notably, gluconeogenesis, particularly the PEPCK-catalyzed step, was identified as the rate-limiting node supplying glucose-6-phosphate for both NADPH generation and UDP-glucose synthesis. Accordingly, overexpression of PEPCK increased the SL titer by 18.2% in shake flasks and, upon scale-up in a 5-L bioreactor, by 19.7%, reaching 138.5 g/L with a space-time yield of 2.57 g/(L·h) and advancing the initiation of SL production by 12 h. Collectively, this work provides a practical fermentation process and demonstrates that targeting upstream precursor supply, rather than the biosynthetic gene cluster alone, is an effective strategy for industrial biosurfactant production.",
-          "authors": "Shen Y, Wu J, Zhou X, Tang X, Zhang B, Zhou J, Huang L, Liu Z, Zheng Y.",
-          "journal": "Biotechnology and bioengineering",
-          "doi": "10.1002/bit.70465",
-          "pmid": "43155918",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43155918",
-          "url": "https://doi.org/10.1002/bit.70465",
-          "publishedAt": "2026-12-08",
-          "discoveredAt": "2026-12-10T11:18:29.584Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s00203-026-05311-9",
-          "title": "Engineered probiotics as living drug carriers: advances in biohybrid therapeutic platforms.",
-          "abstract": "Engineered probiotics are being developed as living drug carriers to address limitations of conventional delivery: poor access to hypoxic and mucosal sites, systemic off-target exposure, and the absence of feedback control. This review examines probiotic-based biohybrid platforms for targeted and controlled delivery. Chassis strains including Escherichia coli Nissle 1917, Lactococcus lactis and Lactobacillus species are biocompatible and genetically tractable, and synthetic biology has been used to equip them with sensors that detect disease signals and circuits that release cytokines, enzymes, antigens or metabolic regulators in response. Combining these approaches with bacterial ghosts, outer membrane vesicles and nanoparticles has been reported to improve targeting, cargo stability and release kinetics. Applications span cancer therapy, inflammatory bowel disease, vaccine delivery, metabolic disorders and neurological disease, and the principal design constraints are common to all of them: host-microbe interaction, immunogenicity, biosafety, genetic stability under prolonged expression, and reproducible manufacture at scale. CRISPR-based genome engineering, logic-gated circuits and stimuli-responsive coatings are being investigated as routes to finer therapeutic control. The evidence base, however, is almost entirely in vitro and animal work: no engineered probiotic is approved by any authority, and clinical experience is confined to a small number of early-phase trials, chiefly in inborn errors of metabolism. Clinical value therefore remains to be established in adequately powered, controlled human trials.",
-          "authors": "Khan FR, Joshi M, Namdeo B, Pradhan M, Ajazuddin, Minz S, Singh D, Singh MR, Yadav K.",
-          "journal": "Archives of microbiology",
-          "doi": "10.1007/s00203-026-05311-9",
-          "pmid": "43152930",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43152930",
-          "url": "https://doi.org/10.1007/s00203-026-05311-9",
-          "publishedAt": "2026-12-08",
-          "discoveredAt": "2026-12-10T11:18:31.977Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.critrevonc.2026.105757",
-          "title": "Chimeric Antigen Receptor Therapy for Lung Cancer: A Review of Targets, Modes, and Host Characteristics.",
-          "abstract": "Objective This review explores chimeric antigen receptor (CAR) cell therapy for lung cancer to clarify its mechanisms of action and clinical applications. Methods Following PRISMA guidelines, we conducted a systematic search of Embase, Cochrane Library, Web of Science, and PubMed from inception through March 6, 2026. The search utilized keywords such as lung cancer, CAR, therapeutic targets, cellular platforms, host factors, tumor microenvironment (TME), and immunotherapy. We included studies that reported on treatment targets, cellular platforms, mechanisms of action, host factors, or clinical outcomes associated with CAR therapy for lung cancer. Results The antitumor activity of CAR therapy in lung cancer is mediated through the formation of non-classical immune synapses, perforin- and granzyme-dependent pyroptosis, and reprogramming of the immunosuppressive TME. Over the past five years, several novel targets have been identified, including B7-H3, c-Met, CDH17, AXL, VEGFR2, and GD2. Antitumor efficacy has been demonstrated across multiple CAR platforms, including CAR-T, CAR-NK, CAR-Ms, CAR-γδT, CAR-iNKT, and CAR DCs. Treatment efficacy and the risk of adverse reactions are influenced by host characteristics, including age, disease stage, prior treatment history, and cytokine levels. Conclusion CAR cell therapy holds promise for patients with advanced, recurrent, or drug-resistant lung cancer. However, its clinical translation remains constrained by a highly immunosuppressive TME, antigen heterogeneity, and limited CAR cell persistence. Next-generation CAR designs, advanced gene delivery and synthetic biology strategies, dual-targeting strategies, combination regimens, and nanomaterial-based approaches may overcome these challenges and improve clinical outcomes.",
-          "authors": "Wen B, Li T, Wang J.",
-          "journal": "Critical reviews in oncology/hematology",
-          "doi": "10.1016/j.critrevonc.2026.105757",
-          "pmid": "43154310",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43154310",
-          "url": "https://doi.org/10.1016/j.critrevonc.2026.105757",
-          "publishedAt": "2026-12-08",
-          "discoveredAt": "2026-12-10T11:18:31.977Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1093/femsle/fnag144",
-          "title": "Neutral integration sites for stable gene expression in Methanococcus maripaludis JJ.",
-          "abstract": "Methanogens are major producers of the potent greenhouse gas methane and key players in the global carbon cycle. Hydrogenotrophic methanogens are utilized for biomethanation and are promising host organisms for engineered biocatalytic CO2 conversions to value-added products, owing to their ability to fix CO2 via their energy metabolism. Methanococcus maripaludis strain JJ is currently the model methanogen where genetic manipulations can be most efficiently performed, facilitating studies of archaeal genetics, physiology and enzymology. Integrating multiple genes into the chromosome, however, requires the existence of neutral sites for stable genomic integration. Our aim was to identify sites that enable stable gene expression without altering the physiology of M. maripaludis. To this end, we integrated a β-glucuronidase (EC 3.2.1.31) reporter gene at different genomic loci using a CRISPR/Cas12a-based genome editing tool. We identified seven suitable genomic sites that were edited efficiently and did not alter the growth of M. maripaludis JJ on either formate or H2 and CO2 as substrates. The inserted reporter gene was reliably expressed at comparable levels for all sites. To support future metabolic engineering in M. maripaludis, we provide CRISPR/Cas12a plasmid and repair suicide vector maps for each site.",
-          "authors": "de Dios Mateos E, Sova K, Bao J, Jouhten P, Scheller S.",
-          "journal": "FEMS microbiology letters",
-          "doi": "10.1093/femsle/fnag144",
-          "pmid": "43158536",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43158536",
-          "url": "https://doi.org/10.1093/femsle/fnag144",
-          "publishedAt": "2026-12-09",
-          "discoveredAt": "2026-12-10T11:18:29.583Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s10142-026-02156-9",
-          "title": "LpMYB4 promotes phlorizin biosynthesis in Lithocarpus polystachyus by activating LpP2'​GT2 and repressing LpCHI.",
-          "abstract": "Leaves of Lithocarpus polystachyus accumulate abundant amounts of the hypoglycemic phlorizin, and promoter methylation of the chalcone isomerase gene LpCHI has been implicated in the regulation of phlorizin metabolism. However, the upstream MYB-mediated regulatory cascade governing this pathway remains poorly understood. This study identified an R2R3-MYB transcription factor, LpMYB4, through an integrative multi-omics analysis. Subcellular localization and yeast autoactivation assays demonstrated that LpMYB4 localizes to the nucleus and possesses intrinsic transcriptional activation activity. Transient overexpression assays showed that LpMYB4 significantly upregulated the terminal biosynthetic gene LpP2'GT2 while downregulating the branch-point enzyme gene LpCHI, resulting in a 30.22% increase in leaf phlorizin content (P < 0.001). Electrophoretic mobility shift assays (EMSAs) and dual-luciferase reporter (DLR) assays further demonstrated that LpMYB4 directly binds to the promoters of both genes and regulates their transcriptional activity. In vitro methylation of the promoter fragments had little effect on the DNA-binding affinity of LpMYB4 but markedly attenuated its regulatory output in reporter assays in Nicotiana benthamiana. Histochemical GUS staining of an LpMYB4 promoter: GUS reporter showed that reporter activity responded differentially to light quality and that this responsiveness was attenuated following in vitro methylation of the promoter fragment. Collectively, these findings identify LpMYB4 as a candidate upstream regulator of phlorizin biosynthesis. Together with the previously established correlation between endogenous LpCHI promoter methylation and LpCHI expression in L. polystachyus, the reporter-based results support a working model in which light signaling, promoter methylation, and LpMYB4 coordinately contribute to the regulation of phlorizin biosynthesis. However, the endogenous methylation dynamics of the LpP2'GT2 and LpMYB4 promoters remain to be directly quantified. LpMYB4 thus represents a promising candidate for the metabolic engineering of L. polystachyus.",
-          "authors": "Ding J, Liang J, Jiao M, Liu M, Feng C, Tian Y, Huang J, Zhang H, Long Y, Xing Z.",
-          "journal": "Functional & integrative genomics",
-          "doi": "10.1007/s10142-026-02156-9",
-          "pmid": "43149727",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43149727",
-          "url": "https://doi.org/10.1007/s10142-026-02156-9",
-          "publishedAt": "2026-12-08",
-          "discoveredAt": "2026-12-09T07:42:01.565Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s00203-026-05347-x",
-          "title": "Secondary metabolites of Gordonia: from genome mining to biotechnological applications.",
-          "abstract": "Gordonia is a metabolically versatile genus of actinobacteria with substantial potential for specialized-metabolite biosynthesis and environmental biotechnology. Genome sequencing and comparative genomic analyses have revealed a large and diverse repertoire of biosynthetic gene clusters (BGCs), yet only a limited fraction of this predicted biosynthetic potential has been linked to chemically characterized metabolites. This review summarizes current knowledge of secondary metabolites produced by Gordonia, with emphasis on biosurfactants, carotenoids, steroids, polyketides, and peptide-related bioactive compounds, and examines the genomic basis of this metabolic diversity, including pan-genome resources, major BGC classes, and genome-mining strategies. Particular attention is given to approaches for activating cryptic BGCs, including OSMAC, co-cultivation, elicitation, heterologous expression, and synthetic biology. Finally, current limitations in genetic engineering, metabolite production, biosafety, and process development are discussed, and future directions for developing Gordonia as a platform for natural-product discovery and sustainable biomanufacturing are proposed.",
-          "authors": "Fan W, Lu Z, Li C, Wang T, Nie G, Liu Q, Li D.",
-          "journal": "Archives of microbiology",
-          "doi": "10.1007/s00203-026-05347-x",
-          "pmid": "43147257",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43147257",
-          "url": "https://doi.org/10.1007/s00203-026-05347-x",
-          "publishedAt": "2026-12-07",
-          "discoveredAt": "2026-12-09T07:42:01.559Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.21203/rs.3.rs-11943045/v1",
-          "title": "Production of Violacein Pathway Compounds in Aspergillus niger",
-          "abstract": "Abstract Background Aspergillus niger is a prominent industrial microbial cell factory owing to its metabolic versatility and robustness in large-scale fermentations. It is widely used for production of organic acids, proteins and natural products. The bacterial violacein pathway from Chromobacterium violaceum is a well-established model for studying assembly strategies and pathway flux in bacteria and yeast. Violacein pathway-derived pigments are commercially interesting as dyes, while violacein has also attracted interest due to its reported biological activities. Results We engineered A. niger ATCC 1015 and the less-pigmented, melanin-deficient A. niger Δ albA strain for heterologous expression of the violacein pathway genes ( vioABCDE ). Random integration of different vio gene combinations enabled clear colony pigmentation corresponding to the expression of prodeoxyviolacein (green), proviolacein (green), deoxyviolacein (purple), and violacein (purple). Strains with the complete violacein pathway predominantly accumulated deoxyviolacein and prodeoxyviolacein. Notably, the deoxyviolacein levels of approximately 255 mg/L achieved in bioreactor cultures represent the highest reported in a fungal host. Conclusions This study provides the first demonstration of heterologous reconstruction of the bacterial violacein pathway in A. niger . Although further optimization is needed to achieve stable production, these findings highlight the potential for using A. niger as a host for violacein pathway pigment production. Furthermore, the multigene violacein pathway could serve as a model system for synthetic biology applications in filamentous fungi.",
-          "authors": "Umashankar P, Mojzita D, Choi B, Nygård Y.",
-          "journal": "预印本平台",
-          "doi": "10.21203/rs.3.rs-11943045/v1",
-          "pmid": null,
-          "pmcid": null,
-          "source": "PPR",
-          "sourceId": "PPR1388588",
-          "url": "https://doi.org/10.21203/rs.3.rs-11943045/v1",
-          "publishedAt": "2026-12-09",
-          "discoveredAt": "2026-12-10T11:18:31.977Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "预印本",
-          "status": "预印本 · 未经同行评审",
-          "isPreprint": true,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biortech.2026.136440",
-          "title": "Multi-level metabolic engineering and enzyme remodeling enables high-efficiency de novo biosynthesis of icariin in Yarrowia lipolytica.",
-          "abstract": "Icariin (ICA), a pharmacologically active prenylated flavonoid glycoside from Epimedium, has broad pharmaceutical and functional food applications. Microbial de novo biosynthesis offers a sustainable alternative to plant extraction, yet low glycosyltransferase specificity, severe by-product generation, and endogenous product degradation greatly hinder high-yield ICA heterologous production. In this work, a multi-level metabolic engineering strategy was implemented in Yarrowia lipolytica for efficient de novo ICA biosynthesis from glucose. First, the baohuoside I (BI) synthetic pathway was reconstructed via heterologous expression of the flavonoid 3-O-rhamnosyltransferase EkF3RT and a UDP-rhamnose supply module. Xylose-induced temporal regulation of EkF3RT effectively reduced non-specific glycosylation and alleviated baohuoside II (BII) accumulation. Semi-rational enzyme design and molecular docking indicated that the H164M mutation remodels the EkF3RT substrate-binding microenvironment, suppressing non-specific catalysis toward 8-prenylkaempferol and remarkably improving BI titer and product selectivity. Subsequent screening identified Sb7GT as the optimal 7-O-glucosyltransferase for the final BI-to-ICA catalytic step. Furthermore, double deletion of the endogenous glycoside hydrolase genes EXG1 and BGL2 blocked endogenous ICA degradation and improved precursor utilization. The BI-producing strain Yl-bi05 achieved a record de novo titer of 174.37 mg/L BI, whereas the final strain Yl-ICA04 produced 48.10 mg/L ICA, both representing the highest de novo titers reported to date. This study establishes an efficient Y. lipolytica chassis for prenylated flavonoid glycoside production and provides a universal strategy for synthesizing complex plant secondary metabolites.",
-          "authors": "Wang X, Chen Y, Zhang P, Yin BC, Liu WB, Ye BC.",
-          "journal": "Bioresource technology",
-          "doi": "10.1016/j.biortech.2026.136440",
-          "pmid": "43154351",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43154351",
-          "url": "https://doi.org/10.1016/j.biortech.2026.136440",
-          "publishedAt": "2026-12-08",
-          "discoveredAt": "2026-12-10T11:18:29.585Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1128/aem.00919-26",
-          "title": "Development of a strain-adapted CRISPR/nCas9 genome editing tool for Lactobacillus gasseri VB247.",
-          "abstract": "Lactobacillus gasseri , a key commensal bacterium for vaginal microecological homeostasis, holds potential as a live biotherapeutic chassis, but lacks efficient genetic tools and biocontainment strategies for engineering applications. We optimized the competent cell preparation conditions, electric field strength, and recovery time of the patented strain L. gasseri VB247; constructed an 11-member constitutive promoter library; and used promoter engineering to assemble and fine-tune key genetic elements. The refined CRISPR/nCas9 system targeted four auxotrophy-related genes ( glnA , glmS , thyA , and alr ), generating strains rendered auxotrophic through enzyme inactivation. L. gasseri VB247 exhibited intrinsic antimicrobial activity, supporting its potential as a live biotherapeutic chassis. Optimized electroporation conditions increased the transformation efficiency to 3.9 × 10⁴ CFU/μg DNA. Excessively high nCas9 promoter activity suppressed the editing efficiency of the CRISPR/nCas9 system, and sgRNA promoter strength correlated positively with editing efficiency. No transformants were detected after plating when a plasmid encoding Cas9 (instead of nCas9) was electroporated into L. gasseri VB247. Growth curve confirmed the successful construction of all four auxotrophic strains. This study reports the first highly efficient genome editing system in L. gasseri via promoter engineering, achieving a record efficiency of 83.3%. The genetic operating system and efficient CRISPR/nCas9 gene editing tool deployed in L. gasseri VB247 expand Lactobacillus engineering and provide a methodological foundation for model-oriented non-model strain modification. The engineered auxotrophy-based kill-switch module functions as an effective genetic biocontainment strategy, providing reliable technical support and biosafety assurance for the further application of recombinant L. gasseri as a clinically applicable live biotherapeutic.IMPORTANCEThis study focuses on Lactobacillus gasseri VB247, a key commensal bacterium maintaining vaginal microecological homeostasis. Addressing the technical bottlenecks of inefficient genetic manipulation and lack of biocontainment strategies, we established the first highly efficient CRISPR/nCas9 genome editing system via promoter engineering, achieving a transformation efficiency of 3.9 × 10⁴ CFU/μg DNA and a gene editing efficiency of 83.3%-the highest reported to date in L. gasseri . Four auxotrophic strains were successfully constructed with an auxotrophy-based kill-switch module as a biosafety strategy. This work breaks through the technical barriers to engineering L. gasseri as a live biotherapeutic chassis, providing critical technical support and biosafety assurance for the clinical translation of Lactobacillus -based live biotherapeutics, with significant implications for microbial synthetic biology, female reproductive tract microbiome regulation, and live biotherapeutic development.",
-          "authors": "Liang T, Yang Y, Zhang W.",
-          "journal": "Applied and environmental microbiology",
-          "doi": "10.1128/aem.00919-26",
-          "pmid": "43152639",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43152639",
-          "url": "https://doi.org/10.1128/aem.00919-26",
-          "publishedAt": "2026-12-08",
-          "discoveredAt": "2026-12-09T07:42:01.559Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1093/jimb/kuag034",
-            "doi:10.1002/bit.70465",
-            "doi:10.1007/s00203-026-05311-9",
-            "doi:10.1016/j.critrevonc.2026.105757"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1093/femsle/fnag144",
-            "doi:10.1007/s10142-026-02156-9",
-            "doi:10.1007/s00203-026-05347-x"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.21203/rs.3.rs-11943045/v1",
-            "doi:10.1016/j.biortech.2026.136440",
-            "doi:10.1128/aem.00919-26"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-12-10T11:18:41.283Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/48533926434"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "按发表日期和主题覆盖规则自动整理的文献清单，非人工科研价值精选。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "仅整理当前文献库及配置主题，不代表该领域的全部新文献；未依据下载量或科研质量评分排序。"
       },
       "metrics": {
         "inputCount": 500,
