@@ -1,0 +1,75 @@
+// Record positions follow publication date (newest first). Fingerprints
+// select candidates only. Always re-check the materialized citation.
+export const PAGE = 1024;
+export const WORD_BITS = 11;
+export const ID_BITS = 10;
+export function fingerprint(text) {
+  let value = 2166136261;
+  for (let i = 0; i < text.length; i++) value = Math.imul(value ^ text.charCodeAt(i), 16777619);
+  value = Math.imul(value ^ (value >>> 16), 0x7feb352d);
+  value = Math.imul(value ^ (value >>> 15), 0x846ca68b);
+  return (value ^ (value >>> 16)) >>> 0;
+}
+export function words(text) {
+  return text.normalize('NFKC').toLowerCase().match(/\p{Script=Han}|(?:(?!\p{Script=Han})[\p{L}\p{M}\p{N}])+/gu) || [];
+}
+export function identifierKey(kind, value) {
+  return fingerprint(kind + ':' + value) & 0x7ffffff;
+}
+
+const invalid = () => Error('历史索引与题录不一致，请重新加载。');
+
+// Each word has a list of monotonically increasing row numbers. Identifier
+// buckets contain single rows and can have repeated keys after hashing.
+export function lookup(bytes, key, count, identifier = false) {
+  let offset = 0, current = 0;
+  function read() {
+    let n = 0;
+    for (let shift = 0; shift <= 28 && offset < bytes.length; shift += 7) {
+      const c = bytes[offset++];
+      n += (c & 127) * 2 ** shift;
+      if (c < 128) return n;
+    }
+    throw invalid();
+  }
+  const found = [];
+  while (offset < bytes.length) {
+    current += read();
+    if (current > key) break;
+    if (identifier) {
+      if (offset + 3 > bytes.length) throw invalid();
+      const id = bytes[offset] | bytes[offset + 1] << 8 | bytes[offset + 2] << 16;
+      if (id >= count) throw invalid();
+      if (current === key) found.push(id);
+      offset += 3;
+    } else {
+      const size = read();
+      if (!size || size > count || offset + size > bytes.length) throw invalid();
+      if (current !== key) {
+        for (let i = 0; i < size; i++) read();
+        continue;
+      }
+      const ids = new Uint32Array(size);
+      let id = 0;
+      for (let i = 0; i < size; i++) {
+        id += read();
+        if (id >= count || (i && id <= ids[i - 1])) throw invalid();
+        ids[i] = id;
+      }
+      return ids;
+    }
+  }
+  return Uint32Array.from(found);
+}
+
+export function citationAt(columns, position, venues) {
+  const n = position % PAGE;
+  const [ids, pmcs, dois, titles, dates, journals] = columns;
+  const date = String(dates[n]);
+  const [journal, issn] = venues[journals[n]] || [];
+  if (!journal || !titles[n] || !ids[n] || !/^\d{8}$/.test(date)) throw invalid();
+  return { pmid: String(ids[n]), pmcid: pmcs[n] ? 'PMC' + pmcs[n] : null, doi: dois[n] || null,
+    title: titles[n], journal, issn, year: date.slice(0, 4),
+    publishedAt: date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6),
+    source: 'MED', sourceId: String(ids[n]), provider: 'europepmc', authors: '', abstract: '' };
+}

@@ -85,6 +85,9 @@ export function productName(value) {
 }
 
 const lookup = new Map(groups.flatMap(group => group.map(term => [normalize(term), group])));
+// Offline title indexing uses the same curated spellings as the reader.
+// Keep ambiguous acronyms outside automatic expansion.
+export const bilingualGroups = () => groups.map(group => group.slice());
 
 // Acronyms carry multiple meanings. Offer long forms as a separate choice
 // and keep this map out of personal topics and automatic interest expansion.

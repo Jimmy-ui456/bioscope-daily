@@ -1,0 +1,137 @@
+import { PAGE, WORD_BITS, ID_BITS, fingerprint, words, identifierKey, lookup, citationAt } from './history-codec.js?v=0.2.148';
+import { readVolume } from './catalog-volumes.js?v=0.2.148';
+import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.148';
+import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.148';
+import { catalogCitation } from './library-catalog.js?v=0.2.148';
+import { validPublicationDate, publicationNotice } from './core.js?v=0.2.148';
+
+const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
+
+function intersect(a, b) {
+  const out = new Uint32Array(Math.min(a.length, b.length));
+  let i = 0, j = 0, n = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { out[n++] = a[i++]; j++; }
+    else if (a[i] < b[j]) i++;
+    else j++;
+  }
+  return out.slice(0, n);
+}
+function phrase(title, tokens, terms) {
+  const normalized = ' ' + words(title).join(' ') + ' ';
+  return tokens.some((t, i) => normalized.includes(' ' + t.join(' ') + ' ') &&
+    (!['亮氨酸', '丙氨酸', '丝氨酸'].includes(terms[i]) || compoundText(title, terms[i])));
+}
+
+function clause(raw) {
+  const id = searchIdentifier(raw) || (/^[1-9]\d{4,11}$/.test(raw) && { kind: 'pmid', value: raw });
+  if (id) return { id, terms: [], check: p => p[id.kind] === id.value };
+  const product = productName(raw);
+  const coli = coliAlias.test(raw);
+  const quoted = /^"(.+)"$/u.exec(raw);
+  const group = aliases.get(raw.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' '));
+  const terms = quoted ? [quoted[1]] : coli ? ['Escherichia coli', 'E. coli', 'Ecoli', '大肠杆菌', '大肠埃希菌', '大肠埃希氏菌']
+    : product?.terms || group || [raw];
+  const tokens = terms.map(words).filter(a => a.length);
+  if (!tokens.length) throw Error('请输入题名词或文献编号。');
+  if (product || coli) {
+    const pattern = product?.match || coliName;
+    // The same predicate is applied to the original title, including
+    // punctuation, after the inverted index has selected candidates.
+    return { terms, all: [coli ? '@coli' : product.specific ? '@d-panthenol' : '@panthenol'],
+      check: p => pattern.test(p.title.normalize('NFKC')) };
+  }
+  if (group) return { terms, all: ['@alias:' + group[0]], check: p => phrase(p.title, tokens, terms) };
+  if (quoted) return { terms, all: tokens[0], check: p => phrase(p.title, tokens, terms) };
+  return { terms, all: tokens[0], check: p => {
+    const present = new Set(words(p.title));
+    return tokens[0].every(t => present.has(t));
+  } };
+}
+
+export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '' }) {
+  const fields = [query, within].map(q => q.trim()).filter(Boolean);
+  if (!fields.length) throw Error('请输入题名词、DOI、PMID 或 PMCID。');
+  const parts = fields.flatMap(q => searchIdentifier(q) || /^".+"$/u.test(q) ? [q] : q.split(/\s+(?:\+|AND)\s+/iu));
+  if (parts.some(q => !searchIdentifier(q) && !/^".+"$/u.test(q) && /(?:^|\s)(?:OR|NOT)(?:\s|$)|\w+:/iu.test(q))) {
+    throw Error('复杂逻辑和字段检索请切换到高级检索。');
+  }
+  const clauses = parts.map(clause);
+  if (clauses.reduce((n, c) => n + (c.all || [c.id]).length, 0) > 24) throw Error('请缩短检索词。');
+  const year = v => /^(?:19|20)\d{2}$/u.test(v);
+  if ((fromYear && !year(fromYear)) || (toYear && !year(toYear)) || (fromYear && toYear && +fromYear > +toYear)) {
+    throw Error('请检查起止年份。');
+  }
+  const venue = words(journal).join(' ');
+  return { clauses, highlights: markSearchTerms(clauses.flatMap(c => c.terms)),
+    min: +(fromYear || 1900) * 10000 + 101, max: +(toYear || 2099) * 10000 + 1231,
+    match: p => clauses.every(c => c.check(p)) && (!venue || words(p.journal).join(' ').includes(venue)) };
+}
+
+export async function openHistory(manifest, options = {}) {
+  const info = await readVolume(manifest, options);
+  if (info.format !== 1 || !Number.isInteger(info.size) || info.size < 1 || info.size > 2 ** 24 ||
+      info.pages.length !== Math.ceil(info.size / PAGE) || info.words.length !== 2 ** WORD_BITS ||
+      info.identifiers.length !== 2 ** ID_BITS) throw Error('历史索引版本不兼容。');
+  const venues = await readVolume(info.venues, options);
+  async function search(filters, signal) {
+    const plan = historyQuery(filters);
+    const opts = { ...options, signal, binary: true };
+    async function find(key, id) {
+      const bits = id ? ID_BITS : WORD_BITS;
+      const entry = (id ? info.identifiers : info.words)[key & ((1 << bits) - 1)];
+      return lookup(await readVolume(entry, opts), key >>> bits, info.size, id);
+    }
+    let candidates;
+    for (const c of plan.clauses) {
+      let hits;
+      if (c.id) hits = await find(identifierKey(c.id.kind, c.id.value), true);
+      else {
+        for (const term of new Set(c.all)) {
+          const result = await find(fingerprint(term), false);
+          hits = hits ? intersect(hits, result) : result;
+          if (!hits.length) break;
+        }
+      }
+      candidates = candidates ? intersect(candidates, hits) : hits;
+      if (!candidates.length) break;
+    }
+    let at = 0, loaded = -1, data;
+    while (at < candidates.length && info.pages[Math.floor(candidates[at] / PAGE)].oldest > plan.max) at++;
+    function more() {
+      return at < candidates.length && info.pages[Math.floor(candidates[at] / PAGE)].newest >= plan.min;
+    }
+    async function next(limit = 10, maxPages = 12) {
+      const results = [];
+      let fetched = 0;
+      try {
+        while (more() && results.length < limit) {
+          signal?.throwIfAborted();
+          const pos = candidates[at], page = Math.floor(pos / PAGE);
+          if (page !== loaded) {
+            if (fetched >= maxPages) break;
+            data = await readVolume(info.pages[page], { ...options, signal });
+            loaded = page;
+            fetched++;
+          }
+          const paper = citationAt(data, pos, venues);
+          const date = data[4][pos % PAGE];
+          if (date < plan.min) { at = candidates.length; break; }
+          if (!validPublicationDate(paper.publishedAt)) throw Error('历史日期校验失败。');
+          if (date <= plan.max && plan.match(paper) && !publicationNotice(paper)?.withdrawn) {
+            const item = catalogCitation(paper);
+            if (!item || item.title !== paper.title || item.pmid !== paper.pmid) throw Error('题录标识校验失败。');
+            results.push({ paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', ''] });
+          }
+          at++;
+        }
+      } catch (error) {
+        signal?.throwIfAborted();
+        return { results, more: more(), error };
+      }
+      return { results, more: more() };
+    }
+    return { next, highlights: plan.highlights };
+  }
+  return { size: info.size, search };
+}

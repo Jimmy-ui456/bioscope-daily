@@ -72,7 +72,7 @@ async function fetchBlock(request, url, signal, reload) {
   return get('reload');
 }
 
-export async function readVolume(entry, { signal, request = fetch, remote = false, retry = false, storage } = {}) {
+export async function readVolume(entry, { signal, request = fetch, remote = false, retry = false, storage, binary = false } = {}) {
   if (!digestOk(entry)) throw formatError();
   const url = new URL(entry.hash + '.bin', remote ? publicDirectory : directory);
   const timeout = new AbortController();
@@ -103,7 +103,7 @@ export async function readVolume(entry, { signal, request = fetch, remote = fals
     }
     const decoded = await limited(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')), 16000000);
     signal?.throwIfAborted();
-    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decoded));
+    return binary ? decoded : JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decoded));
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', stop);

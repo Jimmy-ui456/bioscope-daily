@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, rmSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, basename } from 'node:path';
+import { buildHistory } from '../scripts/build-history.mjs';
+import { openHistory, historyQuery } from '../dist/history-search.js';
+import { PAGE, lookup } from '../dist/history-codec.js';
+import { exportCitation } from '../dist/catalog-export.js';
+
+test('historical title/identifier search reads only verified buckets and pages', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'bioscope-history-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const titles = ['D-panthenol evidence in E. coli', 'DL-panthenol in Escherichia coli',
+    'Dexpanthenol and skin barrier function', 'Vitamin B12 in yeast',
+    'Biofilms and vitamin B1 in microbial communities', 'Isoleucine in yeast', 'Lysine fermentation by E. coli'];
+  const rows = Array.from({ length: PAGE + 1 }, (_, i) => [
+    3100000 + i, i === 0 ? 123456 : null, i === 0 ? '10.1234/abc-1' : '',
+    titles[i] || (i === PAGE ? 'D-pantothenol in historical research' : 'Yeast transcriptomics study ' + i),
+    i === PAGE ? 19590203 : 20251101, 'Food Chem', '1873-7072',
+  ]);
+  const { info, manifest } = await buildHistory(rows, join(root, 'volumes'), join(root, 'work'));
+  const paths = [];
+  let fail = '', corrupt = '';
+  const request = async (url, opts) => {
+    paths.push(url);
+    assert.equal(opts.credentials, 'omit');
+    assert.equal(opts.referrerPolicy, 'no-referrer');
+    assert.equal(url.search, '');
+    if (fail && url.href.includes(fail)) return new Response(null, { status: 404 });
+    const bytes = readFileSync(join(root, 'volumes', basename(url.pathname)));
+    if (corrupt && url.href.includes(corrupt)) bytes[0] ^= 1;
+    return new Response(bytes);
+  };
+  const archive = await openHistory(manifest, { request, storage: null });
+  assert.equal(archive.size, PAGE + 1);
+  async function run(query, opts = {}) {
+    const search = await archive.search({ query, ...opts });
+    const page = await search.next();
+    assert.ifError(page.error);
+    return page.results.map(r => r.paper.pmid);
+  }
+  const d = ['3100000', '3100002', String(3100000 + PAGE)];
+  for (const alias of ['D-泛醇', '右旋泛醇', 'Dexpanthenol', 'D-pantothenol', '81-13-0']) {
+    assert.deepEqual(await run(alias), d);
+  }
+  assert.deepEqual(await run('D-泛醇 + 大肠杆菌'), ['3100000']);
+  assert.deepEqual(await run('D-panthenol', { within: 'Escherichia coli' }), ['3100000']);
+  assert.deepEqual(await run('赖氨酸', { within: '大肠杆菌' }), ['3100006']);
+  assert.deepEqual(await run('维生素B1'), ['3100004']);
+  assert.deepEqual(await run('亮氨酸'), []);
+  assert.deepEqual(await run('D-泛醇', { journal: 'other' }), []);
+  paths.length = 0;
+  assert.deepEqual(await run('右泛醇', { toYear: '1960' }), [d[2]]);
+  assert.equal(paths.length, 2);
+  for (const id of ['3100000', 'PMID:3100000', '10.1234/ABC-1', 'https://doi.org/10.1234/abc-1', 'PMC123456', 'PMCID:123456']) {
+    paths.length = 0;
+    assert.deepEqual(await run(id), ['3100000']);
+    assert.equal(paths.length, 2);
+  }
+  const abort = new AbortController();
+  abort.abort();
+  await assert.rejects(archive.search({ query: 'yeast' }, abort.signal), { name: 'AbortError' });
+  const search = await archive.search({ query: '右泛醇' });
+  fail = info.pages[1].hash;
+  const part = await search.next();
+  assert.equal(part.results.length, 2);
+  assert.ok(part.more && part.error);
+  fail = '';
+  const rest = await search.next();
+  assert.equal(rest.more, false);
+  assert.equal(rest.results[0].paper.publishedAt, '1959-02-03');
+  const entry = exportCitation(part.results[0]);
+  assert.equal(entry.pmid, '3100000');
+  assert.equal(entry.authors, '');
+  assert.match(entry.url, /3100000/);
+  assert.equal(entry.doi, '10.1234/abc-1');
+  corrupt = info.pages[0].hash;
+  assert.ok((await (await archive.search({ query: '3100000' })).next()).error);
+});
+
+test('reject malformed postings, invalid dates and unsupported query syntax', () => {
+  assert.throws(() => lookup(new Uint8Array([128]), 0, 10));
+  assert.throws(() => lookup(new Uint8Array([0, 1, 10]), 0, 10));
+  assert.throws(() => lookup(new Uint8Array([0, 2, 1, 0]), 0, 10));
+  assert.throws(() => historyQuery({ query: 'yeast', fromYear: '2010', toYear: '1980' }));
+  assert.throws(() => historyQuery({ query: 'yeast OR fungi' }));
+  assert.throws(() => historyQuery({ query: '   ' }));
+  assert.equal(historyQuery({ query: 'PMID:12345' }).match({ pmid: '67890' }), false);
+});
