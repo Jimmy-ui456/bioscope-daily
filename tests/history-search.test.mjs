@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, rmSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { hash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { join, basename } from 'node:path';
 import { buildHistory } from '../scripts/build-history.mjs';
+import { verifyHistory } from '../scripts/verify-history.mjs';
 import { openHistory, historyQuery } from '../dist/history-search.js';
 import { PAGE, lookup, DenseIds } from '../dist/history-codec.js';
 import { exportCitation } from '../dist/catalog-export.js';
@@ -20,6 +23,16 @@ test('historical title/identifier search reads only verified buckets and pages',
     i === PAGE ? 19590203 : 20251101, 'Food Chem', '1873-7072',
   ]);
   const { info, manifest } = await buildHistory(rows, join(root, 'volumes'), join(root, 'work'));
+  const audit = verifyHistory(manifest, join(root, 'volumes'));
+  assert.equal(audit.lowerBound, PAGE + 1);
+  assert.equal(audit.routes, PAGE + 3);
+  // Even a correctly hashed manifest is invalid if its identifier list
+  // points only to empty buckets.
+  const empty = info.identifiers.reduce((a, b) => a.bytes < b.bytes ? a : b);
+  const data = gzipSync(JSON.stringify({ ...info, identifiers: info.identifiers.map(() => empty) }));
+  const incomplete = { hash: hash('sha256', data, 'hex'), bytes: data.length };
+  writeFileSync(join(root, 'volumes', incomplete.hash + '.bin'), data);
+  assert.throws(() => verifyHistory(incomplete, join(root, 'volumes')), /Unreachable citation/);
   const paths = [];
   let fail = '', corrupt = '';
   const request = async (url, opts) => {
@@ -100,6 +113,7 @@ test('retain year-only sources, links and non-title evidence without guessing a 
     [0, 0, '10.1234/test', 'Synthesis of D(+)‐panthenol', 19770000, 'Chemical reports', '', ['crossref', '', '', []]],
   ];
   const { manifest } = await buildHistory(rows, join(root, 'volumes'), join(root, 'work'));
+  assert.equal(verifyHistory(manifest, join(root, 'volumes')).byYear, 1);
   const request = async url => new Response(readFileSync(join(root, 'volumes', basename(url.pathname))));
   const archive = await openHistory(manifest, { request, storage: null });
   const both = await (await archive.search({ query: 'D-泛醇' })).next();
