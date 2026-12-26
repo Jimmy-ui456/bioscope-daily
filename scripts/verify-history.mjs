@@ -151,7 +151,7 @@ export function verifyHistory(manifest, directory, { published = false } = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { default: edition } = await import('../dist/history-info.js');
   assert(edition, 'No history edition in this build');
-  const audit = verifyHistory(edition.manifest, fileURLToPath(new URL('../dist/history/', import.meta.url)), { published: true });
+  const audit = verifyHistory(edition.manifest, fileURLToPath(new URL('../dist/hist/', import.meta.url)), { published: true });
   assert.equal(audit.size, edition.size);
   console.log(audit);
 }

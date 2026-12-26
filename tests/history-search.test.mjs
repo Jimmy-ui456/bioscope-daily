@@ -40,7 +40,7 @@ test('historical title/identifier search reads only verified buckets and pages',
     assert.equal(opts.credentials, 'omit');
     assert.equal(opts.referrerPolicy, 'no-referrer');
     assert.equal(url.search, '');
-    assert.ok(url.pathname.endsWith('/history/' + basename(url.pathname).slice(0, 2) + '/' + basename(url.pathname)));
+    assert.ok(url.pathname.endsWith('/hist/' + basename(url.pathname).slice(0, 2) + '/' + basename(url.pathname)));
     if (fail && url.href.includes(fail)) return new Response(null, { status: 404 });
     const bytes = readFileSync(join(root, 'volumes', basename(url.pathname)));
     if (corrupt && url.href.includes(corrupt)) bytes[0] ^= 1;
@@ -50,7 +50,7 @@ test('historical title/identifier search reads only verified buckets and pages',
   assert.equal(archive.size, PAGE + 1);
   await openHistory(manifest, { request, storage: null, remote: true });
   assert.equal(paths.at(-1).origin, 'https://jimmy-ui456.github.io');
-  assert.ok(paths.at(-1).pathname.startsWith('/bioscope-daily/history/'));
+  assert.ok(paths.at(-1).pathname.startsWith('/bioscope-daily/hist/'));
   async function run(query, opts = {}) {
     const search = await archive.search({ query, ...opts });
     const page = await search.next();
