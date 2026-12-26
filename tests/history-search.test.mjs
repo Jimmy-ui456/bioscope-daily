@@ -124,6 +124,11 @@ test('retain year-only sources, links and non-title evidence without guessing a 
   assert.ifError(both.error);
   assert.equal(both.results.length, 2);
   assert.deepEqual(both.results[0].evidence, ['dexpanthenol']);
+  const titles = await (await archive.search({ query: 'D-泛醇', titleOnly: true })).next();
+  assert.ifError(titles.error);
+  assert.deepEqual(titles.results.map(r => r.paper.doi), ['10.1234/test']);
+  assert.equal(historyQuery({ query: 'E. coli', within: 'D-泛醇', titleOnly: true })
+    .match({ title: 'E. coli', evidence: ['dexpanthenol'] }), false);
   assert.equal(both.results[0].paper.journal, '');
   const one = await (await archive.search({ query: '10.1234/test', fromYear: '1977', toYear: '1977' })).next();
   const citation = exportCitation(one.results[0]);

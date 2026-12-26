@@ -3399,13 +3399,11 @@ document.addEventListener('click', async event => {
     case 'history-open': {
       if (!historyReader || catalogOrigin || catalogExportJob) break;
       const form = $('#catalog-form');
-      const fields = form ? Object.fromEntries(new FormData(form)) : {};
-      const { query = '', within = '', fromYear = '', toYear = '', journal = '' } = fields;
+      const fields = form ? catalogFormFields(form) : {};
       quickCatalog = true;
       catalogAbstracts.reset();
       if (archiveJob) archiveJob.abort();
-      if (query || within) await historyReader.run({ query, within, fromYear, toYear, journal });
-      else render();
+      await historyReader.enter(fields);
       $('#catalog-query')?.focus();
       break;
     }

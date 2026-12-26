@@ -33,7 +33,7 @@ function phrase(title, tokens, terms) {
     (!['亮氨酸', '丙氨酸', '丝氨酸'].includes(terms[i]) || compoundText(title, terms[i])));
 }
 
-function clause(raw) {
+function clause(raw, titleOnly) {
   const id = searchIdentifier(raw) || (/^[1-9]\d{4,11}$/.test(raw) && { kind: 'pmid', value: raw });
   if (id) return { id, terms: [], check: p => p[id.kind] === id.value };
   const product = productName(raw);
@@ -49,7 +49,7 @@ function clause(raw) {
     // The same predicate is applied to the original title, including
     // punctuation, after the inverted index has selected candidates.
     return { terms, all: [coli ? '@coli' : product.specific ? '@d-panthenol' : '@panthenol'],
-      check: p => pattern.test(evidenceText(p.title)) || p.evidence?.some(t => pattern.test(evidenceText(t))) };
+      check: p => pattern.test(evidenceText(p.title)) || (!titleOnly && p.evidence?.some(t => pattern.test(evidenceText(t)))) };
   }
   if (group) return { terms, all: ['@alias:' + group[0]], check: p => phrase(p.title, tokens, terms) };
   if (quoted) return { terms, all: tokens[0], check: p => phrase(p.title, tokens, terms) };
@@ -59,7 +59,7 @@ function clause(raw) {
   } };
 }
 
-export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '' }) {
+export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '', titleOnly = false }) {
   const fields = [query, within].map(q => q.trim()).filter(Boolean);
   if (!fields.length) throw Error('请输入题名词、DOI、PMID 或 PMCID。');
   const parts = fields.flatMap(q => searchIdentifier(q) || /^".+"$/u.test(q) ? [q] :
@@ -67,7 +67,7 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
   if (parts.some(q => !searchIdentifier(q) && !/^".+"$/u.test(q) && /(?:^|\s)(?:OR|NOT)(?:\s|$)|\w+:/iu.test(q))) {
     throw Error('复杂逻辑和字段检索请切换到高级检索。');
   }
-  const clauses = parts.map(clause);
+  const clauses = parts.map(part => clause(part, titleOnly));
   if (clauses.reduce((n, c) => n + (c.all || [c.id]).length, 0) > 24) throw Error('请缩短检索词。');
   const year = v => /^(?:19|20)\d{2}$/u.test(v);
   if ((fromYear && !year(fromYear)) || (toYear && !year(toYear)) || (fromYear && toYear && +fromYear > +toYear)) {

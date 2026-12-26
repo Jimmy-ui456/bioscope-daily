@@ -10,6 +10,26 @@ function panel(open, download = () => {}) {
     card: r => '<article>' + r.paper.title + '</article>' });
 }
 
+test('switching catalogs keeps unsupported filters visible and clears stale results for blank input', async () => {
+  const queries = [];
+  const ui = panel(async () => ({ size: 1000, search: async input => {
+    queries.push(input);
+    return { next: async () => ({ results: [row('Earlier article')], more: true }) };
+  } }));
+  await ui.enter({ query: 'journal', author: 'Li', titleOnly: true, abstracts: true });
+  assert.deepEqual(queries, [{ query: 'journal', titleOnly: true }]);
+  assert.match(ui.markup(), /仅在综合检索中生效/);
+  assert.match(ui.markup(), /name="titleOnly" checked/);
+  assert.match(ui.markup(), /当前结果 · journal · 仅查题名/);
+  ui.draft({ query: 'amended', within: '2017' }, false);
+  assert.deepEqual(ui.fields, { query: 'amended', within: '2017', author: 'Li', titleOnly: false, abstracts: true });
+  await ui.enter({ query: '', within: '', journal: 'Nature' });
+  assert.equal(queries.length, 1);
+  assert.doesNotMatch(ui.markup(), /Earlier article|继续查找|已显示|仅在综合检索中生效/);
+  assert.match(ui.markup(), /value="Nature"/);
+  assert.equal(ui.fields.author, '');
+});
+
 test('query validation happens before requesting any data and drafts stay local', async () => {
   let calls = 0;
   const ui = panel(async () => { calls++; throw Error('offline'); });

@@ -4,6 +4,7 @@ import { catalogFile } from './catalog-export.js?v=0.2.149';
 export function historyPanel({ edition, esc, render, card, remote, download, notify, open = openHistory }) {
   let index, cursor, active, busy = false, message = '', failure = false, more = false;
   let filters = {}, draft = {}, rows = [], expanded = false;
+  let classic = {};
   function stop() {
     active?.abort();
     active = null;
@@ -14,16 +15,24 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       message = '检索已停止，已显示的结果仍可阅读。';
     }
   }
+  function reset(input) {
+    stop();
+    filters = draft = { ...input };
+    expanded ||= Boolean(input.fromYear || input.toYear || input.journal);
+    rows = [];
+    more = failure = false;
+    cursor = null;
+    message = '';
+  }
+  function enter({ author = '', abstracts = false, ...shared }) {
+    classic = { author, abstracts };
+    if (shared.query?.trim() || shared.within?.trim()) return run(shared);
+    reset(shared);
+    render();
+  }
   async function run(input) {
     if (busy && !input) return;
-    if (input) {
-      stop();
-      filters = draft = { ...input };
-      expanded ||= Boolean(input.fromYear || input.toYear || input.journal);
-      rows = [];
-      more = false;
-      cursor = null;
-    }
+    if (input) reset(input);
     const job = active = new AbortController();
     busy = true;
     failure = false;
@@ -66,6 +75,11 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<div class="catalog-fields"><label>题名、产品名或文献编号<input type="search" id="catalog-query" name="query" maxlength="512" placeholder="如 D-泛醇、DOI、PMID、PMC" value="' + field('query') + '"></label>' +
       '<label>同时包含<input type="search" id="catalog-within" name="within" maxlength="512" placeholder="如 大肠杆菌" value="' + field('within') + '"></label>' +
       '<button class="button dark" type="submit">检索</button></div>' +
+      '<div class="catalog-options"><label><input type="checkbox" name="titleOnly"' +
+      (draft.titleOnly ? ' checked' : '') + '> 仅查题名</label></div>' +
+      (classic.author || classic.abstracts ? '<p class="history-criteria">' +
+        [classic.author && '作者', classic.abstracts && '仅看站内有摘要'].filter(Boolean).join('、') +
+        '条件仅在综合检索中生效，切回后保留。</p>' : '') +
       '<details id="history-limits"' + (expanded ? ' open' : '') + '><summary>发表年份与期刊</summary><div class="catalog-fields">' +
       '<label>起始年份<input inputmode="numeric" name="fromYear" maxlength="4" value="' + field('fromYear') + '"></label>' +
       '<label>截止年份<input inputmode="numeric" name="toYear" maxlength="4" value="' + field('toYear') + '"></label>' +
@@ -77,7 +91,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       (busy ? action('cancel', '停止') : failure ? action('retry', '重试') : '') +
       (rows.length ? '<span>导出已显示的 ' + rows.length + ' 条（不含署名） ' + action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
       '</div>' + (rows.length ? '<p class="history-criteria">当前结果 · ' +
-        [filters.query, filters.within, filters.journal, filters.fromYear && filters.fromYear + ' 年起', filters.toYear && '至 ' + filters.toYear + ' 年'].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
+        [filters.query, filters.within, filters.titleOnly && '仅查题名', filters.journal, filters.fromYear && filters.fromYear + ' 年起', filters.toYear && '至 ' + filters.toYear + ' 年'].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
       '<div id="catalog-cards" aria-busy="' + busy + '">' + cards + '</div>' +
       (!busy && !failure && more ? '<div class="catalog-pager">' + action('more', '继续查找') + '</div>' : '') + '</section>';
   }
@@ -89,9 +103,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
-    run, stop, markup, exportRows,
+    enter, run, stop, markup, exportRows,
     draft(value, showLimits) { draft = { ...value }; expanded = showLimits; },
-    get fields() { return { ...draft }; },
+    get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
     retry() { return cursor ? run() : run(filters); },
   };
 }
