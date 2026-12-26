@@ -1,15 +1,15 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.147';
-import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.147';
-import { compileReaderQuery } from './reader-query.js?v=0.2.147';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.147';
-import { onlineCitation } from './online-search.js?v=0.2.147';
-import { mergeVolumes } from './catalog-volumes.js?v=0.2.147';
-import { indexedNames } from './catalog-names.js?v=0.2.147';
-import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.147';
-import { phraseOffset } from './reading-hit.js?v=0.2.147';
-import { localTopicPredicate } from './local-topics.js?v=0.2.147';
-import directoryInfo from './catalog-directory-info.js?v=0.2.147';
-import journalNames from './catalog-journals.js?v=0.2.147';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.148';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.148';
+import { compileReaderQuery } from './reader-query.js?v=0.2.148';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.148';
+import { onlineCitation } from './online-search.js?v=0.2.148';
+import { mergeVolumes } from './catalog-volumes.js?v=0.2.148';
+import { indexedNames } from './catalog-names.js?v=0.2.148';
+import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.148';
+import { phraseOffset } from './reading-hit.js?v=0.2.148';
+import { localTopicPredicate } from './local-topics.js?v=0.2.148';
+import directoryInfo from './catalog-directory-info.js?v=0.2.148';
+import journalNames from './catalog-journals.js?v=0.2.148';
 
 // A public example can point to a local search. Only two simple terms
 // are accepted. Never import reader state, actions or remote addresses.
@@ -98,7 +98,8 @@ export function catalogCitation(p) {
   const item = onlineCitation(p);
   if (!item) return null;
   return { ...item, ...(item.provider === 'pubmed' ? { sourceId: item.pmid } : {}),
-    pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal, authors: p.authors || item.authors || '' };
+    pmid: p.pmid || item.pmid, pmcid: p.pmcid, journal: item.journal || p.journal, authors: p.authors || item.authors || '',
+    ...(p.issn || p.journalIssn ? { issn: p.issn || p.journalIssn } : {}) };
 }
 
 async function decompress(payload) {
@@ -452,6 +453,7 @@ function compileField(raw, titleEvidence = false) {
     const product = !literal && productName(term);
     const aliases = !literal && coliAlias.test(term);
     const whole = shortSearchTerm(term);
+    const names = terms.map(t => [t, chemicalBoundary(t)]);
     return (_, fields, hits) => {
       // The Boolean parser suppresses positive hits in every NOT branch.
       // Keep exclusions on the original scope, even when looking for a
@@ -460,7 +462,8 @@ function compileField(raw, titleEvidence = false) {
       for (const field of target) {
         if (!field) continue;
         const found = product ? field.match(product.match)?.[0] : aliases ? field.match(coliName)?.[0] : whole
-          ? (phraseOffset(field, term, true) >= 0 && term) : terms.find(t => t && field.includes(t));
+          ? (phraseOffset(field, term, true) >= 0 && term) : names.find(([t, exact]) => t && (exact
+            ? phraseOffset(field, t, true) >= 0 : compoundText(field, t)))?.[0];
         if (found) { if (hits) hits.push(found); return true; }
       }
       return false;

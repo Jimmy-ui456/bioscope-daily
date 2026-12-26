@@ -1,7 +1,7 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.147';
-import { phraseOffset } from './reading-hit.js?v=0.2.147';
-import { bilingualExpansion } from './search-terms.js?v=0.2.147';
-import { coliAlias } from './reader.js?v=0.2.147';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.148';
+import { phraseOffset } from './reading-hit.js?v=0.2.148';
+import { bilingualExpansion, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.148';
+import { coliAlias } from './reader.js?v=0.2.148';
 
 const coliNames = ['大肠杆菌', '大肠埃希菌', '大肠埃希氏菌', 'Escherichia coli', 'E. coli', 'E.coli', 'E coli', 'Ecoli'];
 
@@ -56,7 +56,7 @@ export function localTopicTerms(topic) {
 
 export function localTopicHighlights(topic) {
   const terms = localTopicTerms(topic);
-  return terms.map(text => topic.wholeWords === true || (topic.bilingual === true && coliAlias.test(normal(text)))
+  return terms.map(text => topic.wholeWords === true || (topic.bilingual === true && (coliAlias.test(normal(text)) || chemicalBoundary(normal(text))))
     ? { text, wholeWords: true } : text);
 }
 
@@ -104,7 +104,8 @@ export function localTopicPredicate(topic) {
     // search. Saved topic phrases preserve them as entered.
     if (/[‐‑‒–—]/u.test(originalTitle)) fields = [normal(originalTitle), ...fields.slice(1)];
     return terms.some(term => fields.some((text, i) =>
-      (!titleOnly || i % 2 === 0) && text && phraseOffset(text, term.text, term.wholeWords) >= 0));
+      (!titleOnly || i % 2 === 0) && text && (topic.bilingual === true && !term.wholeWords
+        ? compoundText(text, term.text) : phraseOffset(text, term.text, term.wholeWords) >= 0)));
   };
 }
 

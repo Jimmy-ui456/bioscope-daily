@@ -15,6 +15,8 @@ import { translationCatalogItems } from '../dist/enrichment.js';
 import { indexEarlierPapers, parseEarlierPapers } from '../dist/earlier-papers.js';
 import { volumeLibrary, readVolume } from '../dist/catalog-volumes.js';
 import { directoryData, nlmJournals } from '../dist/journal-directory.js';
+import { evidenceField } from '../dist/catalog-names.js';
+import { productName } from '../dist/search-terms.js';
 import { exportCitation } from '../dist/catalog-export.js';
 
 const root = process.argv[2] || 'dist';
@@ -39,6 +41,20 @@ const library = volumeLibrary(manifest);
 await library.load({ request });
 await library.load({ request, authors: true });
 assert(library.complete && !library.needsAuthors);
+// Keep the previous reader's immutable URLs available for rollback. No
+// superseded volume is counted in this edition or used by current searches.
+if (manifest.fallback) {
+  const prior = volumeLibrary(manifest.fallback);
+  await prior.load({ request });
+  await prior.load({ request, authors: true });
+  assert(prior.complete && !prior.needsAuthors);
+  const current = new Map(library.ready.slice(-2).flat().map(row => [row.pmid || row.doi, row]));
+  for (const rows of prior.ready) for (const old of rows) {
+    const fresh = current.get(old.pmid || old.doi);
+    assert(fresh);
+    for (const field of ['title', 'doi', 'pmid', 'pmcid', 'journal', 'authors', 'date']) assert.equal(fresh[field], old[field]);
+  }
+}
 const menu = directoryData(await readVolume(directory, { request }), directory);
 const list = nlmJournals(await readVolume(nlm, { request }), nlm.count);
 const entries = readdirSync(join(root,'volumes'), { withFileTypes: true });
@@ -151,7 +167,7 @@ const issue = { fetchedAt: snapshot.fetchedAt, total: records.length, counts };
 if (directory.issue?.fetchedAt === snapshot.fetchedAt) assert.deepEqual(directory.issue, issue);
 if (process.argv.includes('--journal-counts')) {
   // Save a separate candidate. Publishing it requires the normal reader signature.
-  assert(!directory.issue);
+  assert(!directory.issue || directory.issue.fetchedAt !== snapshot.fetchedAt);
   writeFileSync(join(root, 'indexed-directory.js'), 'export default ' + JSON.stringify({ ...directory, issue }) + ';\n', { flag: 'wx' });
 }
 console.log(JSON.stringify({ verifiedVolumes: files.size, through: manifest.through, snapshot: snapshot.fetchedAt,
@@ -159,5 +175,11 @@ console.log(JSON.stringify({ verifiedVolumes: files.size, through: manifest.thro
   venues: byVenue.size, totals, crossrefJournals: fixed.size, europePmcJournals: directory.serials,
   selected: menu.journals.length, contributions: directory.contributions, feeds: directory.publishers,
   titles: menu.articles.length, pubmed: list.length, dPanthenol: panthenol.length, title,
-  abstractOnly: panthenol.length - title, narrower: matches('D-泛醇 + 大肠杆菌').length,
+  outsideTitle: panthenol.length - title,
+  evidence: panthenol.reduce((counts, row) => {
+    const hit = row.texts.findIndex(t => productName('D-泛醇').match.test(t || ''));
+    const key = hit < 5 ? hit % 2 ? 'abstract' : 'title' : evidenceField(row.paper.pmid, row.texts[hit]);
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {}), narrower: matches('D-泛醇 + 大肠杆菌').length,
   broad: matches('泛醇').length, coli: matches('大肠杆菌').length }, null, 2));

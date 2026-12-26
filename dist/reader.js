@@ -1,8 +1,8 @@
-import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.147';
-import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.147';
-import { compileReaderQuery } from './reader-query.js?v=0.2.147';
-import { productName, bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms } from './search-terms.js?v=0.2.147';
-import { phraseOffset } from './reading-hit.js?v=0.2.147';
+import { TOPICS, cleanDoi, canonicalPmcid, paperPmcid, beijingDay, dayBefore, validPublicationDate, isRetracted } from './core.js?v=0.2.148';
+import { translationLookupKeys, validEnrichment, readingAvailability } from './enrichment.js?v=0.2.148';
+import { compileReaderQuery } from './reader-query.js?v=0.2.148';
+import { productName, bilingualExpansion, shortFormExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.148';
+import { phraseOffset } from './reading-hit.js?v=0.2.148';
 export function paperKind(paper) {
   if (paper.isPreprint) return 'preprint';
   if (paper.type === '综述') return 'review';
@@ -125,7 +125,8 @@ export function titleAbstractFields(paper, catalog = {}) {
   return paperSearchRow(paper, catalog).titleAbstract;
 }
 // A phrase must occur in one title or abstract, never across two fields.
-const fieldMatch = (field, term) => phraseOffset(field, term, shortSearchTerm(term)) >= 0;
+const fieldMatch = (field, term) => shortSearchTerm(term) || chemicalBoundary(term)
+  ? phraseOffset(field, term, true) >= 0 : compoundText(field, term);
 const inTitleAbstract = (row, term) => row.titleAbstract.some(field => fieldMatch(field, term));
 const offeredExpansion = term => shortFormExpansion(term) || bilingualExpansion(term);
 
@@ -160,7 +161,7 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
       return false;
     };
     return (_, row, hits) => {
-      const ok = shortSearchTerm(term) ? inTitleAbstract(row, term) : row.text.includes(term);
+      const ok = shortSearchTerm(term) ? inTitleAbstract(row, term) : fieldMatch(row.text, term);
       if (ok && hits) hits.push(term);
       return ok;
     };

@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { gunzipSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
+import { journalLookup, journalLine, createJournalBadges, publicJournalTotals } from '../dist/journal-badges.js';
+import { readJournalTable, parseJournals } from '../dist/journal-import.js';
+import { journalIssn, publicationKey } from '../dist/journal-key.js';
+import { nlmJournals } from '../dist/journal-directory.js';
+import facts from '../dist/journal-facts.js';
+import info from '../dist/catalog-nlm-info.js';
+
+const directory = nlmJournals(JSON.parse(gunzipSync(readFileSync(new URL('../dist/volumes/' + info.hash + '.bin', import.meta.url)))));
+const journals = directory.filter(j => ['Nature', 'Front Microbiol', 'Metab Eng'].includes(j.short));
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<', '&lt;').replaceAll('"','&quot;');
+const lookup = journalLookup();
+const current = {journal:'Front. Microbiol.', publishedAt:'2025-07-10', doi:'10.1000/abcd?x#y'};
+const summary = line => line.split('</summary>')[0];
+const metric = p => journalLine(p, 'Europe PMC', esc, lookup);
+const csv = '\ufeffISSN,期刊名,年份,IF,JCR分区,中科院分区,中科院年份,学科,来源\r\n' +
+  '1664-302X,Front Microbiol,2024,4.2,Q2,3区,2023,"A, B","<b>""local""</b>"\r\n';
+
+test('public publisher evidence is independent, traceable and keyed by unique names or serial identifiers', () => {
+  assert(publicJournalTotals[0] >= 500);
+  assert.equal(publicationKey('Sci.  Rep.'), 'scirep');
+  assert.equal(journalIssn('1664302x'), '1664-302X');
+  assert.equal(journalIssn('1664-3021'), '');
+  for (const [code, , , issns, names, primary, cas] of facts.rows) {
+    for (const issn of issns) assert.equal(lookup({issn})?.code, code);
+    for (const journal of names) assert.equal(lookup({journal})?.code, code);
+    for (const ref of [primary, cas].filter(Boolean)) assert.match(facts.sources[ref[2]][2], /^https:\/\//);
+  }
+  assert.equal(lookup({journal:'Nature'}).code, '0410462');
+  assert.equal(lookup({journal:'Nature', issn:'1664-302X'}), undefined);
+  assert.equal(lookup({journal:'Nature', issn:'bad'}), undefined);
+  assert.equal(lookup({journal:'Nature', issn:['0028-0836', '1664-302X']}), undefined);
+  assert.equal(lookup({journal:'Nature Communications Plus'}), undefined);
+  assert.equal(lookup({journal:'Nature',isPreprint:true}), undefined);
+  assert.equal(lookup({journal:'Nature',provider:'biorxiv'}), undefined);
+  assert.equal(lookup({journal:'Nature',publicationType:'preprint'}), undefined);
+});
+
+test('journal row folds absent fields and separates publication dates, rank methods, DOI and letters', () => {
+  const line = metric(current);
+  assert.match(summary(line), /Front\. Microbiol\..+2025.+Europe PMC.+IF .+JCR Q1/);
+  assert.doesNotMatch(summary(line), /中科院|DOI|CiteScore|未核实/);
+  assert.match(line, /出版社列出的 JIF 分区/);
+  assert.match(line, /https:\/\/doi\.org\/10\.1000\/abcd%3Fx%23y/);
+  const noMatch = metric({...current,journal:'Unknown <journal>',pmid:'18345588'});
+  assert.match(noMatch, /文献评论/);
+  assert.match(noMatch, /&lt;journal>/);
+  assert.doesNotMatch(summary(noMatch), /IF |JCR |中科院 /);
+  assert.match(metric({journal:'Metab Eng'}), /未注明统计年/);
+  assert.match(metric({journal:'Synth Syst Biotechnol'}), /中科院 1区/);
+  assert.match(metric({journal:'Molecules'}), /最高 JCR 分区/);
+  assert.match(metric({journal:'Nature',pmid:'42257438'}), /期刊来信/);
+});
+
+test('local import keeps true years separate, escapes text and falls back for blank cells only', () => {
+  const rows = parseJournals(csv, journals);
+  assert.deepEqual(readJournalTable(JSON.stringify(rows)),rows);
+  const q = journalLookup(rows);
+  const line = journalLine(current,'PubMed',esc,q);
+  assert.match(summary(line),/IF 4.2 · 本机.+JCR Q2 · 本机.+中科院 3区 · 本机/);
+  assert.match(line,/2023 年 · A, B · 本机导入/);
+  assert.doesNotMatch(line, /<b>|href="<|https:\/\/www.frontiersin.org/);
+  assert.match(line, /&lt;b>&quot;local&quot;/);
+  const one = journalLookup(parseJournals('ISSN\t年份\t中科院分区\n1664302x\t2024\t1',journals))(current);
+  assert.strictEqual(one.entries[2].local, true);
+  assert.strictEqual(one.entries[0].url, lookup(current).entries[0].url);
+  assert(!lookup(current).entries[2]);
+});
+
+test('a bad year, invalid serial, unexpected quote, duplicate, mismatching ID or ambiguous title cannot replace a table', () => {
+  for (const data of [csv.replace('302X','3021'),csv.replace('2024','2999'),csv.replace('4.2','4e2'),
+    csv.replace('Q2','Q5'),csv.replace('3区','6区'),csv.replace('Front Microbiol','Nature'),csv + csv.split('\r\n')[1],
+    '期刊名,年份,IF\nNature,2023,"1.4', 'ISSN,年份,IF\n,,3','期刊名,年份,IF\nNature,2023,=1+1',
+    '期刊名,年份,JCR,IF,JIF\nNature,2023,Q1,2.3,3.4']) assert.throws(() => parseJournals(data,journals));
+  assert.throws(() => parseJournals('期刊名,年份,IF\nNature,2023,2.3',[...journals,{...journals[0], name:'Nature', short:'Something'}]));
+  assert.throws(() => readJournalTable('[]'));
+  assert.throws(() => readJournalTable(JSON.stringify(parseJournals(csv,journals)).replace('Q2','Q5')));
+});
+
+test('file selection is a preview, apply is guarded against concurrent tabs, clear is explicit', async t => {
+  const original = globalThis.document;
+  globalThis.document = { getElementById: () => null };
+  t.after(() => { if (!original) delete globalThis.document; else globalThis.document = original; });
+  let value = null;
+  const storage = { getItem: () => value, setItem: (k, v) => {value=v;}, removeItem: () => {value=null;} };
+  const ui = createJournalBadges({ storage, esc, fetchDirectory: async () => journals, notify: () => {}, key: 'test' });
+  await ui.select(new Blob([csv]));
+  assert.equal(value,null);
+  assert.match(ui.panel(), /已核对 1 种/);
+  value = 'another tab';
+  ui.action('apply');
+  assert.equal(value,'another tab');
+  value = null;
+  ui.action('apply');
+  assert.match(ui.line(current,'Europe PMC'),/IF 4.2 · 本机/);
+  ui.action('remove');
+  ui.action('cancel');
+  assert(value);
+  ui.action('remove');
+  ui.action('apply');
+  assert.equal(value,null);
+  assert.doesNotMatch(ui.line(current,'Europe PMC'),/IF 4.2 · 本机/);
+});

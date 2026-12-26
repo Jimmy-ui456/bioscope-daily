@@ -327,3 +327,41 @@
 .catalog-abstract-body .paper-meta{font-size:12px;line-height:1.6}
 @media(max-width:600px){.catalog-abstract-body{padding:14px}.catalog-abstract .button{min-height:40px}}
 @media(max-width:890px){.catalog-fields{grid-template-columns:1fr}.catalog .button{min-height:40px}.catalog-fields input{font-size:16px}#catalog-form{padding:16px}.catalog-entry{display:grid;grid-template-columns:1fr auto;gap:4px}.catalog-entry span{grid-area:2/1/3/2}.catalog-entry svg{grid-column:2;grid-row:1/3}.catalog-options{gap:9px}.catalog-head{gap:5px}}
+/* Journal, publication year and independently verifiable indicator badges. */
+.journal-line{min-width:0;width:100%;margin:5px 0 11px;color:var(--ink);line-height:1.45}
+.journal-line summary{display:flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:100%;cursor:pointer;list-style:none;font-size:12px;min-height:28px}
+.journal-line summary::-webkit-details-marker{display:none}
+.journal-line summary:focus-visible,.metrics-settings summary:focus-visible,.metrics-settings label:focus-within{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.metric-venue{font-weight:650;overflow-wrap:anywhere;letter-spacing:.01em}
+.metric-date{color:#586960;margin-right:3px;font-variant-numeric:tabular-nums}
+.metric-chip{display:inline-flex;max-width:100%;font-size:11.5px;font-weight:650;line-height:1.45;border-radius:4px;padding:2px 7px;white-space:nowrap;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.metric-source{color:#175483;background:#e3f2ff}
+.metric-if{color:#0b644e;background:#d8f4e7}
+.metric-q{color:#76400c;background:#ffedc8}
+.metric-cas{color:#593895;background:#eee7ff}
+.metric-role{color:#79362e;background:#fae5e4}
+.metric-caret{display:inline-block;font:600 15px/1.25 system-ui;color:#42644d;transform:translateY(-3px);margin-left:1px}
+.journal-line[open] .metric-caret{transform:rotate(180deg) translateY(-2px)}
+.metric-sr,.metrics-settings input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+.metric-detail{margin:7px 0 5px;background:#f5f8f5;border:1px solid var(--line);border-radius:7px;padding:10px 13px;line-height:1.8;font-size:12px;overflow-wrap:anywhere;color:#465a50}
+.metric-detail a,.metric-detail button{color:#205a46;text-decoration:underline;text-underline-offset:3px}
+.metric-detail button{min-height:30px}
+.metrics-settings summary{font-size:15px;font-weight:650;cursor:pointer}
+.metrics-settings summary span{font-size:12px;margin-left:10px;color:#536759;font-weight:400}
+.metrics-settings .settings-buttons{flex-wrap:wrap}
+.metrics-settings label{position:relative;cursor:pointer}
+.metrics-settings p[role=status]{color:#205a46;overflow-wrap:anywhere}
+.metrics-settings p[role=status]:empty,.paper-card p.paper-meta:empty{display:none}
+@media(max-width:600px){.journal-line summary{gap:4px;min-height:36px}.metric-chip{padding:3px 6px}.metric-detail{padding:9px 10px}.metrics-settings summary span{display:block;margin:6px 0 0}.metrics-settings .button{min-height:40px}}
+.citation-row.paper-card{padding-block:20px;min-width:0}
+.citation-row .journal-line{margin:0 0 6px}
+.citation-row.paper-card>h3{margin:0 0 7px;line-height:1.45;font-size:17px;overflow-wrap:anywhere}
+.citation-row.paper-card>p.paper-meta,.citation-row .catalog-byline{font-size:12.5px;color:#53665d;line-height:1.65;overflow-wrap:anywhere;margin:6px 0;display:block}
+.citation-row.paper-card>p.paper-meta:empty{display:none}
+.citation-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-top:12px;min-width:0}
+.citation-actions>.catalog-abstract,.citation-actions>.vote-controls{margin:0;min-width:0}
+.citation-actions>.catalog-abstract:has(.catalog-abstract-body,.preview-note){flex-basis:100%}
+.citation-actions>.help,.citation-actions>.paper-action{font-size:12px;color:#3c604f;line-height:1.65;overflow-wrap:anywhere;margin:0}
+.citation-actions>.vote-controls{margin-left:auto}
+.citation-actions>.button,.citation-actions>.catalog-abstract>.button,.citation-actions>.vote-controls .paper-action{font-size:12px;min-height:32px}
+@media(max-width:600px){.citation-actions{gap:5px 10px}.citation-actions>.vote-controls{margin-left:0}.citation-actions>.button,.citation-actions>.catalog-abstract>.button,.citation-actions>.vote-controls .paper-action{min-height:38px}.citation-row.paper-card>h3{font-size:16px}}

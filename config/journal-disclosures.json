@@ -1,0 +1,6413 @@
+{
+ "asOf": "2026-12-26",
+ "sources": {
+  "mdpi": [
+   "MDPI",
+   2025,
+   "https://www.mdpi.com/about/journals/wos",
+   "出版社列出的最高 JCR 分区"
+  ],
+  "front": [
+   "Frontiers",
+   2025,
+   "https://www.frontiersin.org/about/impact",
+   "出版社列出的 JIF 分区"
+  ],
+  "nature": [
+   "Nature Portfolio",
+   2025,
+   "https://www.nature.com/nature-portfolio/about-journals/journal-metrics",
+   ""
+  ],
+  "embo": [
+   "Springer Nature · EMBO Press",
+   2025,
+   "https://wap.sciencenet.cn/blog-3432244-1482259.html?mobile=1",
+   ""
+  ],
+  "keai": [
+   "科爱",
+   2025,
+   "https://blog.sciencenet.cn/home.php?do=blog&id=1479207&mod=space&quickforward=1&uid=3496796",
+   ""
+  ],
+  "jia": [
+   "JIA 编辑部",
+   2025,
+   "https://blog.sciencenet.cn/blog-3618084-1479117.html",
+   ""
+  ],
+  "ref4": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/bioinformatics/pages/about",
+   ""
+  ],
+  "ref5": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/NAR/pages/About",
+   ""
+  ],
+  "ref6": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/JB/pages/About",
+   ""
+  ],
+  "ref7": [
+   "Elsevier",
+   0,
+   "https://www.sciencedirect.com/journal/metabolic-engineering/",
+   ""
+  ],
+  "ref8": [
+   "ACS Publications",
+   2025,
+   "https://pubs.acs.org/asbcd6/pages/about",
+   ""
+  ],
+  "p11": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/bioresource-technology/issues",
+   ""
+  ],
+  "p12": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/international-journal-of-biological-macromolecules/vol/376/suppl/C",
+   ""
+  ],
+  "p13": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/food-chemistry/vol/531/suppl/C",
+   ""
+  ],
+  "p14": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/journal-of-hazardous-materials/vol/516/suppl/C",
+   ""
+  ],
+  "p15": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/biotechnology-advances/vol/93/suppl/C",
+   ""
+  ],
+  "p16": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/science/journal/09639969",
+   ""
+  ],
+  "p17": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/water-research/about/call-for-papers",
+   ""
+  ],
+  "p18": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/journal-of-environmental-management/vol/326/part/PA",
+   ""
+  ],
+  "p19": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/ecotoxicology-and-environmental-safety/vol/310/suppl/C",
+   ""
+  ],
+  "p20": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/environmental-pollution/vol/367/suppl/C",
+   ""
+  ],
+  "p21": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/special-issue/10G5CT493GG",
+   ""
+  ],
+  "p22": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/journal-of-biotechnology/about/editorial-board",
+   ""
+  ],
+  "p23": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/science/journal/01681605",
+   ""
+  ],
+  "p24": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/science/journal/0006291x",
+   ""
+  ],
+  "p25": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/synthetic-and-systems-biotechnology/vol/20/suppl/C",
+   ""
+  ],
+  "p26": [
+   "Wiley",
+   0,
+   "https://onlinelibrary.wiley.com/journal/16000536",
+   ""
+  ],
+  "p27": [
+   "Wiley",
+   0,
+   "https://www.onlinelibrary.wiley.com/journal/14732165",
+   ""
+  ],
+  "p28": [
+   "Wiley",
+   0,
+   "https://acrjournals.onlinelibrary.wiley.com/journal/14682494",
+   ""
+  ],
+  "p29": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/jafc",
+   ""
+  ],
+  "p30": [
+   "ACS Publications",
+   2025,
+   "https://pubs.acs.org/ancham/pages/about",
+   ""
+  ],
+  "p31": [
+   "ACS Publications",
+   2025,
+   "https://pubs.acs.org/page/acsodf/about.html",
+   ""
+  ],
+  "p32": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/jacsat/pages/eic-profile",
+   ""
+  ],
+  "p33": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/JCIM/",
+   ""
+  ],
+  "p34": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/esthag/pages/about",
+   ""
+  ],
+  "p35": [
+   "ACS Publications",
+   2025,
+   "https://pubs.acs.org/page/bichaw/about.html",
+   ""
+  ],
+  "p36": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/bib/pages/about",
+   ""
+  ],
+  "p37": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/JAMBIO/pages/about",
+   ""
+  ],
+  "p38": [
+   "Wiley",
+   0,
+   "https://onlinelibrary.wiley.com/journal/10970290",
+   ""
+  ],
+  "p39": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/Jid/pages/About",
+   ""
+  ],
+  "p40": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/femsre/pages/about",
+   ""
+  ],
+  "p41": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/microbiological-research/vol/313/suppl/C",
+   ""
+  ],
+  "p42": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/microbial-pathogenesis/vol/205/suppl/C",
+   ""
+  ],
+  "p43": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/journal/bioorganic-chemistry",
+   ""
+  ],
+  "p44": [
+   "Wiley Online Library",
+   0,
+   "https://enviromicro-journals.onlinelibrary.wiley.com/journal/17517915",
+   ""
+  ],
+  "p45": [
+   "Wiley Online Library",
+   0,
+   "https://www.onlinelibrary.wiley.com/journal/14708744",
+   ""
+  ],
+  "p46": [
+   "Wiley Online Library",
+   0,
+   "https://chemistry-europe.onlinelibrary.wiley.com/journal/15213773",
+   ""
+  ],
+  "p47": [
+   "Wiley Online Library",
+   0,
+   "https://onlinelibrary.wiley.com/journal/20458827",
+   ""
+  ],
+  "p48": [
+   "Wiley Online Library",
+   0,
+   "https://www.onlinelibrary.wiley.com/journal/18607314",
+   ""
+  ],
+  "p49": [
+   "Wiley Online Library",
+   0,
+   "https://onlinelibrary.wiley.com/journal/14622920",
+   ""
+  ],
+  "p50": [
+   "Wiley Online Library",
+   0,
+   "https://iadns.onlinelibrary.wiley.com/journal/10970010",
+   ""
+  ],
+  "p51": [
+   "Wiley Online Library",
+   0,
+   "https://onlinelibrary.wiley.com/journal/21983844",
+   ""
+  ],
+  "p52": [
+   "Wiley Online Library",
+   0,
+   "https://onlinelibrary.wiley.com/journal/15214095",
+   ""
+  ]
+ },
+ "journals": {
+  "0026251": [
+   [
+    "Scientia Pharmaceutica"
+   ],
+   [
+    "3.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "0105072": [
+   [
+    "Water Research"
+   ],
+   [
+    "12.8",
+    "",
+    "p17",
+    ""
+   ],
+   null
+  ],
+  "0114060": [
+   [
+    "Experimental Biology and Medicine"
+   ],
+   [
+    "3.8",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "0213155": [
+   [
+    "Environmental Science & Technology"
+   ],
+   [
+    "12.2",
+    "",
+    "p34",
+    ""
+   ],
+   null
+  ],
+  "0370123": [
+   [
+    "Public Health Reviews"
+   ],
+   [
+    "5.2",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "0370401": [
+   [
+    "Acta Virologica"
+   ],
+   [
+    "1.1",
+    "Q4",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "0370536": [
+   [
+    "Analytical Chemistry"
+   ],
+   [
+    "7.3",
+    "",
+    "p30",
+    ""
+   ],
+   null
+  ],
+  "0370543": [
+   [
+    "Angewandte Chemie International Edition"
+   ],
+   [
+    "17.6",
+    "",
+    "p46",
+    ""
+   ],
+   null
+  ],
+  "0370623": [
+   [],
+   [
+    "2.6",
+    "",
+    "p35",
+    ""
+   ],
+   null
+  ],
+  "0372516": [
+   [
+    "Biochemical and Biophysical Research Communications"
+   ],
+   [
+    "2.5",
+    "",
+    "p24",
+    ""
+   ],
+   null
+  ],
+  "0374755": [
+   [
+    "Journal of Agricultural and Food Chemistry"
+   ],
+   [
+    "6.7",
+    "",
+    "p29",
+    ""
+   ],
+   null
+  ],
+  "0376334": [
+   [
+    "Journal of the Science of Food and Agriculture"
+   ],
+   [
+    "4.0",
+    "",
+    "p50",
+    ""
+   ],
+   null
+  ],
+  "0376600": [
+   [
+    "The Journal of Biochemistry"
+   ],
+   [
+    "2.4",
+    "",
+    "ref6",
+    ""
+   ],
+   null
+  ],
+  "0401664": [
+   [
+    "Journal of Environmental Management"
+   ],
+   [
+    "9.2",
+    "",
+    "p18",
+    ""
+   ],
+   null
+  ],
+  "0410462": [
+   [],
+   [
+    "56.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "0411011": [
+   [
+    "Nucleic Acids Research"
+   ],
+   [
+    "15.0",
+    "",
+    "ref5",
+    ""
+   ],
+   null
+  ],
+  "0413675": [
+   [
+    "The Journal of Infectious Diseases"
+   ],
+   [
+    "4.1",
+    "",
+    "p39",
+    ""
+   ],
+   null
+  ],
+  "100883692": [
+   [
+    "Environmental Microbiology"
+   ],
+   [
+    "4.0",
+    "",
+    "p49",
+    ""
+   ],
+   null
+  ],
+  "100890575": [
+   [
+    "Nature Cell Biology"
+   ],
+   [
+    "22.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "100912837": [
+   [
+    "Briefings in Bioinformatics"
+   ],
+   [
+    "7.3",
+    "",
+    "p36",
+    ""
+   ],
+   null
+  ],
+  "100931761": [
+   [
+    "Current Issues in Molecular Biology"
+   ],
+   [
+    "4.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "100941354": [
+   [
+    "Nature Immunology"
+   ],
+   [
+    "26.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "100962779": [
+   [
+    "Nature Reviews Genetics"
+   ],
+   [
+    "51.4",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "100962781": [
+   [
+    "Nature Reviews Neuroscience"
+   ],
+   [
+    "29.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "100962782": [
+   [
+    "Nature Reviews Molecular Cell Biology"
+   ],
+   [
+    "118.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "100963049": [
+   [],
+   null,
+   [
+    1,
+    "生物学",
+    "embo"
+   ]
+  ],
+  "100964009": [
+   [],
+   [
+    "5.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101092791": [
+   [
+    "International Journal of Molecular Sciences"
+   ],
+   [
+    "5.6",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101124168": [
+   [
+    "Nature Reviews Cancer"
+   ],
+   [
+    "60.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101124169": [
+   [
+    "Nature Reviews Immunology"
+   ],
+   [
+    "62.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101124171": [
+   [
+    "Nature Reviews Drug Discovery"
+   ],
+   [
+    "91.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101130964": [
+   [
+    "Journal of Cosmetic Dermatology"
+   ],
+   [
+    "3.5",
+    "",
+    "p27",
+    ""
+   ],
+   null
+  ],
+  "101155473": [
+   [
+    "Nature Materials"
+   ],
+   [
+    "38.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101186374": [
+   [
+    "Nature Structural and Molecular Biology"
+   ],
+   [
+    "10.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101190261": [
+   [
+    "Nature Reviews Microbiology"
+   ],
+   [
+    "104.6",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101204366": [
+   [
+    "Sensors"
+   ],
+   [
+    "4.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101213729": [
+   [
+    "Marine Drugs"
+   ],
+   [
+    "5.7",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101215604": [
+   [
+    "Nature Methods"
+   ],
+   [
+    "28.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101230060": [
+   [
+    "Journal of Chemical Information and Modeling"
+   ],
+   [
+    "6.4",
+    "",
+    "p33",
+    ""
+   ],
+   null
+  ],
+  "101231976": [
+   [
+    "Nature Chemical Biology"
+   ],
+   [
+    "15.8",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101235387": [
+   [
+    "Nature Physics"
+   ],
+   [
+    "18.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101235389": [
+   [
+    "Molecular Systems Biology"
+   ],
+   null,
+   [
+    1,
+    "生物学",
+    "embo"
+   ]
+  ],
+  "101238453": [
+   [
+    "Pharmaceuticals"
+   ],
+   [
+    "5.7",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101243469": [
+   [],
+   [
+    "0.3",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101243874": [
+   [
+    "Entropy"
+   ],
+   [
+    "2.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101265833": [
+   [
+    "Biotechnology Journal"
+   ],
+   [
+    "3.7",
+    "",
+    "p48",
+    ""
+   ],
+   null
+  ],
+  "101283273": [
+   [
+    "Nature Nanotechnology"
+   ],
+   [
+    "37.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101283276": [
+   [
+    "Nature Photonics"
+   ],
+   [
+    "38.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101284307": [
+   [
+    "Nature Protocols"
+   ],
+   [
+    "18.4",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101304551": [
+   [
+    "International Journal of Public Health"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101316335": [
+   [
+    "Microbial Biotechnology"
+   ],
+   [
+    "6.7",
+    "",
+    "p44",
+    ""
+   ],
+   null
+  ],
+  "101477914": [
+   [
+    "Frontiers in Molecular Neuroscience"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477935": [
+   [
+    "Frontiers in Cellular Neuroscience"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477940": [
+   [
+    "Frontiers in Neural Circuits"
+   ],
+   [
+    "2.9",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477943": [
+   [
+    "Frontiers in Neuroanatomy"
+   ],
+   [
+    "2.4",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477946": [
+   [
+    "Frontiers in Systems Neuroscience"
+   ],
+   [
+    "3.6",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477950": [
+   [
+    "Frontiers in Integrative Neuroscience"
+   ],
+   [
+    "3.0",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477952": [
+   [
+    "Frontiers in Behavioral Neuroscience"
+   ],
+   [
+    "3.4",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477954": [
+   [
+    "Frontiers in Human Neuroscience"
+   ],
+   [
+    "3.6",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477956": [
+   [
+    "Frontiers in Computational Neuroscience"
+   ],
+   [
+    "3.3",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477957": [
+   [
+    "Frontiers in Neuroinformatics"
+   ],
+   [
+    "2.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101477958": [
+   [
+    "Frontiers in Neurorobotics"
+   ],
+   [
+    "3.5",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101478481": [
+   [
+    "Frontiers in Neuroscience"
+   ],
+   [
+    "4.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101482213": [
+   [
+    "Nature Geoscience"
+   ],
+   [
+    "20.6",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101487380": [
+   [
+    "EMBO Molecular Medicine"
+   ],
+   null,
+   [
+    1,
+    "医学",
+    "embo"
+   ]
+  ],
+  "101499734": [
+   [
+    "Nature Chemistry"
+   ],
+   [
+    "24.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500072": [
+   [
+    "Nature Reviews Neurology"
+   ],
+   [
+    "36.9",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500075": [
+   [
+    "Nature Reviews Cardiology"
+   ],
+   [
+    "50.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500077": [
+   [
+    "Nature Reviews Clinical Oncology"
+   ],
+   [
+    "94.6",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500078": [
+   [
+    "Nature Reviews Endocrinology"
+   ],
+   [
+    "39.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500079": [
+   [
+    "Nature Reviews Gastroenterology & Hepatology"
+   ],
+   [
+    "57.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500080": [
+   [
+    "Nature Reviews Rheumatology"
+   ],
+   [
+    "33.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500081": [
+   [
+    "Nature Reviews Nephrology"
+   ],
+   [
+    "46.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101500082": [
+   [
+    "Nature Reviews Urology"
+   ],
+   [
+    "13.6",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101508612": [
+   [],
+   [
+    "2.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101509722": [
+   [],
+   [
+    "3.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101519906": [
+   [
+    "Oncology Reviews"
+   ],
+   [
+    "4.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101520026": [
+   [],
+   [
+    "2.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101521595": [
+   [],
+   [
+    "5.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101525824": [
+   [
+    "Frontiers in Aging Neuroscience"
+   ],
+   [
+    "5.2",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101526829": [
+   [],
+   [
+    "4.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101528555": [
+   [
+    "Nature Communications"
+   ],
+   [
+    "18.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101530765": [
+   [],
+   [
+    "4.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101532119": [
+   [
+    "Journal of Eye Movement Research"
+   ],
+   [
+    "2.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101534003": [
+   [],
+   [
+    "6.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101535908": [
+   [
+    "Microbiology Research"
+   ],
+   [
+    "2.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101537203": [
+   [
+    "Infectious Disease Reports"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101541666": [
+   [
+    "Craniomaxillofacial Trauma & Reconstruction"
+   ],
+   [
+    "1.0",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101545006": [
+   [
+    "Frontiers in Psychiatry"
+   ],
+   [
+    "3.8",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101545357": [
+   [],
+   [
+    "5.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101546899": [
+   [
+    "Frontiers in Neurology"
+   ],
+   [
+    "3.3",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101548923": [
+   [
+    "Frontiers in Pharmacology"
+   ],
+   [
+    "5.4",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101548972": [
+   [
+    "Frontiers in Synaptic Neuroscience"
+   ],
+   [
+    "6.9",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101548977": [
+   [
+    "Frontiers in Microbiology"
+   ],
+   [
+    "5.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101549006": [
+   [
+    "Frontiers in Physiology"
+   ],
+   [
+    "4.3",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101550902": [
+   [
+    "Frontiers in Psychology"
+   ],
+   [
+    "3.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101551097": [
+   [],
+   [
+    "3.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101551542": [
+   [
+    "Pediatric Reports"
+   ],
+   [
+    "1.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101551564": [
+   [
+    "Neurology International"
+   ],
+   [
+    "3.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101555782": [
+   [
+    "Frontiers in Endocrinology"
+   ],
+   [
+    "5.7",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101555929": [
+   [
+    "Materials"
+   ],
+   [
+    "3.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101556723": [
+   [
+    "Hematology Reports"
+   ],
+   [
+    "1.9",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101557419": [
+   [
+    "Nature Climate Change"
+   ],
+   [
+    "26.9",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101560621": [
+   [
+    "Frontiers in Genetics"
+   ],
+   [
+    "3.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101560960": [
+   [
+    "Frontiers in Immunology"
+   ],
+   [
+    "7.0",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101562250": [
+   [],
+   [
+    "2.6",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101563282": [
+   [
+    "Clinics and Practice"
+   ],
+   [
+    "2.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101563288": [
+   [
+    "Scientific Reports"
+   ],
+   [
+    "4.9",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101568200": [
+   [
+    "Frontiers in Plant Science"
+   ],
+   [
+    "5.9",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101568867": [
+   [
+    "Frontiers in Oncology"
+   ],
+   [
+    "3.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101570734": [
+   [
+    "Journal of Functional Biomaterials"
+   ],
+   [
+    "5.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101574235": [
+   [],
+   [
+    "3.0",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101575075": [
+   [
+    "ACS Synthetic Biology"
+   ],
+   [
+    "4.5",
+    "",
+    "ref8",
+    ""
+   ],
+   null
+  ],
+  "101576826": [
+   [
+    "Behavioral Sciences"
+   ],
+   [
+    "3.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101577807": [
+   [],
+   [
+    "4.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101578790": [
+   [],
+   [
+    "4.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101579976": [
+   [],
+   [
+    "4.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101580302": [
+   [],
+   [
+    "2.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101580444": [
+   [
+    "Life"
+   ],
+   [
+    "3.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101585359": [
+   [
+    "Frontiers in Cellular and Infection Microbiology"
+   ],
+   [
+    "5.5",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101587489": [
+   [
+    "Antibodies"
+   ],
+   [
+    "3.3",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101587988": [
+   [],
+   [
+    "4.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101588314": [
+   [],
+   [
+    "3.6",
+    "",
+    "p47",
+    ""
+   ],
+   null
+  ],
+  "101590303": [
+   [
+    "Journal of Integrative Agriculture"
+   ],
+   null,
+   [
+    1,
+    "农林科学",
+    "jia"
+   ]
+  ],
+  "101592662": [
+   [
+    "Nursing Reports"
+   ],
+   [
+    "3.1",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101596099": [
+   [],
+   [
+    "1.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101596181": [
+   [
+    "Plants"
+   ],
+   [
+    "4.7",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101596317": [
+   [],
+   [
+    "3.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101596414": [
+   [],
+   [
+    "5.6",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101598646": [
+   [
+    "Brain Sciences"
+   ],
+   [
+    "3.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101599172": [
+   [],
+   [
+    "3.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101600052": [
+   [],
+   [
+    "6.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101600557": [
+   [
+    "Journal of Marine Science and Engineering"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101606588": [
+   [
+    "Journal of Clinical Medicine"
+   ],
+   [
+    "3.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101607806": [
+   [],
+   [
+    "1.1",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101609191": [
+   [],
+   [
+    "6.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101610216": [
+   [
+    "Nanomaterials"
+   ],
+   [
+    "4.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101613409": [
+   [
+    "Journal of Developmental Biology"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101613462": [
+   [],
+   [
+    "2.3",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101613952": [
+   [],
+   [
+    "3.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101615492": [
+   [
+    "Frontiers in Pediatrics"
+   ],
+   [
+    "2.2",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101616579": [
+   [
+    "Frontiers in Public Health"
+   ],
+   [
+    "4.1",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101621966": [
+   [],
+   [
+    "4.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101622308": [
+   [],
+   [
+    "0.6",
+    "",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101623074": [
+   [
+    "ISPRS International Journal of Geo-Information"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101624400": [
+   [
+    "Administrative Sciences"
+   ],
+   [
+    "3.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101624426": [
+   [
+    "Remote Sensing"
+   ],
+   [
+    "4.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101625893": [
+   [],
+   [
+    "4.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101626657": [
+   [],
+   [
+    "2.1",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101627798": [
+   [
+    "Frontiers in Physics"
+   ],
+   [
+    "2.2",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101627988": [
+   [
+    "Frontiers in Chemistry"
+   ],
+   [
+    "5.3",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101628362": [
+   [
+    "Healthcare in Low-Resource Settings"
+   ],
+   [
+    "0.5",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101629322": [
+   [
+    "Medical Sciences"
+   ],
+   [
+    "5.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101629355": [
+   [],
+   [
+    "3.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101630011": [
+   [
+    "Pastoralism: Research, Policy and Practice"
+   ],
+   [
+    "3.8",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101630250": [
+   [
+    "Frontiers in Cell and Developmental Biology"
+   ],
+   [
+    "5.3",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101630280": [
+   [],
+   [
+    "2.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101632513": [
+   [
+    "Frontiers in Bioengineering and Biotechnology"
+   ],
+   [
+    "5.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101632872": [
+   [
+    "Societies"
+   ],
+   [
+    "2.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101632987": [
+   [],
+   [
+    "3.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101633495": [
+   [
+    "Applied Sciences"
+   ],
+   [
+    "2.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101633915": [
+   [
+    "Frontiers in Ecology and Evolution"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101635592": [
+   [],
+   [
+    "3.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101635614": [
+   [
+    "Animals"
+   ],
+   [
+    "3.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101635973": [
+   [],
+   [
+    "2.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101636232": [
+   [],
+   [
+    "3.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101636280": [
+   [],
+   [
+    "3.4",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101637404": [
+   [
+    "Antibiotics"
+   ],
+   [
+    "5.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101638676": [
+   [
+    "Frontiers in Environmental Science"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101639560": [
+   [
+    "The Crop Journal"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101639637": [
+   [],
+   [
+    "4.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101640056": [
+   [
+    "Social Sciences"
+   ],
+   [
+    "2.0",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101640192": [
+   [
+    "Scientific Data"
+   ],
+   [
+    "7.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101640903": [
+   [],
+   [
+    "3.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101642264": [
+   [
+    "Frontiers in Nutrition"
+   ],
+   [
+    "5.5",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101644681": [
+   [
+    "Audiology Research"
+   ],
+   [
+    "1.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101645127": [
+   [
+    "Frontiers in Surgery"
+   ],
+   [
+    "1.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101647187": [
+   [
+    "Avian Research"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101648047": [
+   [
+    "Frontiers in Medicine"
+   ],
+   [
+    "3.6",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101648936": [
+   [
+    "Children"
+   ],
+   [
+    "2.6",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101651125": [
+   [
+    "Dermatopathology"
+   ],
+   [
+    "1.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101651414": [
+   [
+    "Journal of Cardiovascular Development and Disease"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101651677": [
+   [
+    "Nature Plants"
+   ],
+   [
+    "15.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101652294": [
+   [
+    "Non-Coding RNA"
+   ],
+   [
+    "4.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101653173": [
+   [
+    "Frontiers in Molecular Biosciences"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101653204": [
+   [
+    "Processes"
+   ],
+   [
+    "3.4",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101653388": [
+   [
+    "Frontiers in Cardiovascular Medicine"
+   ],
+   [
+    "3.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101658402": [
+   [
+    "Diagnostics"
+   ],
+   [
+    "3.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101664454": [
+   [],
+   [
+    "3.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101664569": [
+   [
+    "Advanced Science"
+   ],
+   [
+    "14.1",
+    "",
+    "p51",
+    ""
+   ],
+   null
+  ],
+  "101665400": [
+   [
+    "International Journal of Neonatal Screening"
+   ],
+   [
+    "3.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101665403": [
+   [],
+   [
+    "1.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101666525": [
+   [
+    "Healthcare"
+   ],
+   [
+    "3.4",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101666579": [
+   [
+    "Minerals"
+   ],
+   [
+    "2.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101666658": [
+   [
+    "Frontiers in Veterinary Science"
+   ],
+   [
+    "3.1",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101668981": [
+   [
+    "Antioxidants"
+   ],
+   [
+    "8.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101670569": [
+   [],
+   [
+    "6.0",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101671170": [
+   [],
+   [
+    "2.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101671521": [
+   [
+    "Agronomy"
+   ],
+   [
+    "4.1",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101671827": [
+   [
+    "Journal of Fungi"
+   ],
+   [
+    "4.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101672103": [
+   [
+    "Nature Reviews Disease Primers"
+   ],
+   [
+    "79.8",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101674010": [
+   [],
+   [
+    "2.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101674771": [
+   [
+    "Informatics"
+   ],
+   [
+    "5.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101674869": [
+   [
+    "Nature Microbiology"
+   ],
+   [
+    "18.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101676056": [
+   [
+    "Bioengineering"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101676081": [
+   [
+    "Fibers"
+   ],
+   [
+    "4.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101677738": [
+   [
+    "Chemosensors"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101678532": [
+   [
+    "Pharmacy"
+   ],
+   [
+    "2.2",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101680127": [
+   [
+    "Veterinary Sciences"
+   ],
+   [
+    "2.7",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101682561": [
+   [],
+   [
+    "1.5",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101685294": [
+   [
+    "Bioactive Materials"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101685855": [
+   [],
+   [
+    "4.1",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101691304": [
+   [],
+   [
+    "4.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101691658": [
+   [],
+   [
+    "5.2",
+    "",
+    "p31",
+    ""
+   ],
+   null
+  ],
+  "101691665": [
+   [],
+   [
+    "3.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101692128": [
+   [
+    "Nature Reviews Materials"
+   ],
+   [
+    "83.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101692406": [
+   [],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101692772": [
+   [],
+   [
+    "5.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101694371": [
+   [
+    "Synthetic and Systems Biotechnology"
+   ],
+   [
+    "4.8",
+    "",
+    "p25",
+    ""
+   ],
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101695672": [
+   [],
+   [
+    "4.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101696424": [
+   [
+    "Plant Diversity"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101696896": [
+   [
+    "Nature Biomedical Engineering"
+   ],
+   [
+    "26.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101696925": [
+   [],
+   [
+    "6.4",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101697329": [
+   [
+    "Advances in Respiratory Medicine"
+   ],
+   [
+    "4.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101697750": [
+   [
+    "Nature Human Behaviour"
+   ],
+   [
+    "18.8",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101698577": [
+   [
+    "Nature Ecology & Evolution"
+   ],
+   [
+    "17.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101698819": [
+   [
+    "Journal of Imaging"
+   ],
+   [
+    "3.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101699018": [
+   [
+    "Condensed Matter"
+   ],
+   [
+    "1.5",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101699766": [
+   [],
+   [
+    "2.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101700965": [
+   [
+    "Horticultural Plant Journal"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101701430": [
+   [
+    "Journal of Xenobiotics"
+   ],
+   [
+    "4.6",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101702810": [
+   [
+    "Computation"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101702929": [
+   [
+    "Frontiers in Materials"
+   ],
+   [
+    "3.5",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101703631": [
+   [
+    "Nature Reviews Chemistry"
+   ],
+   [
+    "50.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101703749": [
+   [
+    "Information"
+   ],
+   [
+    "4.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101704019": [
+   [
+    "Geriatrics"
+   ],
+   [
+    "2.4",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101705186": [
+   [
+    "Safety"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101709042": [
+   [
+    "Tropical Medicine and Infectious Disease"
+   ],
+   [
+    "3.1",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101709821": [
+   [
+    "Education Sciences"
+   ],
+   [
+    "3.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101710854": [
+   [
+    "Gastroenterology Insights"
+   ],
+   [
+    "1.6",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101711520": [
+   [],
+   [
+    "3.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101712257": [
+   [
+    "Journal of Functional Morphology and Kinesiology"
+   ],
+   [
+    "2.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101714581": [
+   [
+    "Nature Catalysis"
+   ],
+   [
+    "48.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101714787": [
+   [
+    "Frontiers in Communication"
+   ],
+   [
+    "2.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101714986": [
+   [
+    "npj 2D Materials and Applications"
+   ],
+   [
+    "9.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101716125": [
+   [
+    "Dentistry Journal"
+   ],
+   [
+    "3.4",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101717655": [
+   [
+    "Animal Nutrition"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "101718019": [
+   [
+    "Frontiers in Research Metrics and Analytics"
+   ],
+   [
+    "3.1",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101719173": [
+   [
+    "Nature Electronics"
+   ],
+   [
+    "42.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101719179": [
+   [
+    "Communications Biology"
+   ],
+   [
+    "5.8",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101719189": [
+   [
+    "Biomimetics"
+   ],
+   [
+    "4.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101720073": [
+   [
+    "Methods and Protocols"
+   ],
+   [
+    "2.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101722684": [
+   [
+    "Sports"
+   ],
+   [
+    "3.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101723660": [
+   [],
+   [
+    "2.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101724525": [
+   [],
+   [
+    "0.7",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101725670": [
+   [
+    "Communications Chemistry"
+   ],
+   [
+    "6.9",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101725728": [
+   [
+    "Journal of Gerontology and Geriatrics"
+   ],
+   [
+    "0.9",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101727241": [
+   [],
+   [
+    "2.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101729233": [
+   [
+    "Frontiers in Applied Mathematics and Statistics"
+   ],
+   [
+    "2.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101732409": [
+   [
+    "Nature Sustainability"
+   ],
+   [
+    "32.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101732934": [
+   [
+    "Fermentation"
+   ],
+   [
+    "4.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101733282": [
+   [
+    "Vision"
+   ],
+   [
+    "2.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101733574": [
+   [],
+   [
+    "3.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101734042": [
+   [
+    "Nature Energy"
+   ],
+   [
+    "70.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101735833": [
+   [
+    "Aerospace"
+   ],
+   [
+    "2.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101736579": [
+   [
+    "Clocks & Sleep"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101736590": [
+   [],
+   [
+    "2.2",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101736592": [
+   [
+    "Nature Metabolism"
+   ],
+   [
+    "27.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101736595": [
+   [],
+   [
+    "4.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101737383": [
+   [
+    "Soil Systems"
+   ],
+   [
+    "4.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101738506": [
+   [
+    "Nature Astronomy"
+   ],
+   [
+    "15.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101738683": [
+   [
+    "Beverages"
+   ],
+   [
+    "3.0",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101739125": [
+   [],
+   [
+    "3.9",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101740243": [
+   [
+    "Nature Machine Intelligence"
+   ],
+   [
+    "29.8",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101742113": [
+   [
+    "Communications Physics"
+   ],
+   [
+    "5.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101745902": [
+   [
+    "Acoustics"
+   ],
+   [
+    "1.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101746829": [
+   [
+    "Inventions"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101746929": [
+   [],
+   [
+    "3.4",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101748773": [
+   [
+    "Frontiers in Earth Science"
+   ],
+   [
+    "2.3",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101748883": [
+   [
+    "Coatings"
+   ],
+   [
+    "3.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101748888": [
+   [
+    "Agriculture"
+   ],
+   [
+    "4.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101748935": [
+   [
+    "Climate"
+   ],
+   [
+    "4.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101749049": [
+   [
+    "Fire"
+   ],
+   [
+    "3.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101749350": [
+   [
+    "Frontiers in Robotics and AI"
+   ],
+   [
+    "3.7",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101751466": [
+   [
+    "European Journal of Investigation in Health, Psychology and Education"
+   ],
+   [
+    "3.7",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101752278": [
+   [
+    "Frontiers in Sustainable Food Systems"
+   ],
+   [
+    "4.1",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101753367": [
+   [],
+   [
+    "3.3",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101753486": [
+   [
+    "Frontiers in Built Environment"
+   ],
+   [
+    "3.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101755595": [
+   [
+    "Gastrointestinal Disorders"
+   ],
+   [
+    "1.9",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101755741": [
+   [],
+   [
+    "4.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101757880": [
+   [
+    "Reports"
+   ],
+   [
+    "0.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101758847": [
+   [
+    "Frontiers in Computer Science"
+   ],
+   [
+    "3.4",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101760759": [
+   [
+    "Languages"
+   ],
+   [
+    "1.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101761102": [
+   [
+    "Nature Food"
+   ],
+   [
+    "24.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101761119": [
+   [
+    "Nature Cancer"
+   ],
+   [
+    "28.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101764971": [
+   [
+    "Communications Materials"
+   ],
+   [
+    "9.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101765780": [
+   [
+    "Frontiers in Sports and Active Living"
+   ],
+   [
+    "3.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101766203": [
+   [],
+   [
+    "3.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101766564": [
+   [
+    "Mathematics"
+   ],
+   [
+    "2.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101767129": [
+   [],
+   [
+    "2.2",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101768480": [
+   [
+    "Frontiers in Education"
+   ],
+   [
+    "2.6",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101768989": [
+   [
+    "Urban Science"
+   ],
+   [
+    "3.2",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101769247": [
+   [
+    "Reproductive Medicine"
+   ],
+   [
+    "0.9",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101769936": [
+   [],
+   [
+    "1.1",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101770551": [
+   [
+    "Frontiers in Artificial Intelligence"
+   ],
+   [
+    "6.7",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101770603": [
+   [
+    "Frontiers in Big Data"
+   ],
+   [
+    "3.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101770664": [
+   [
+    "Environments"
+   ],
+   [
+    "4.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101771060": [
+   [
+    "Nature Reviews Earth & Environment"
+   ],
+   [
+    "74.1",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101771889": [
+   [
+    "Frontiers in Digital Health"
+   ],
+   [
+    "5.2",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101772310": [
+   [],
+   [
+    "1.9",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101772522": [
+   [],
+   [
+    "1.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101772626": [
+   [
+    "Frontiers in Medical Technology"
+   ],
+   [
+    "4.6",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101772745": [
+   [
+    "Communications Earth & Environment"
+   ],
+   [
+    "9.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101772905": [
+   [
+    "Prosthesis"
+   ],
+   [
+    "2.9",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101773223": [
+   [],
+   [
+    "2.2",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101773306": [
+   [
+    "Nature Aging"
+   ],
+   [
+    "25.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101774315": [
+   [],
+   [
+    "4.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101774905": [
+   [
+    "Frontiers in Political Science"
+   ],
+   [
+    "2.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101775476": [
+   [
+    "Nature Computational Science"
+   ],
+   [
+    "20.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101775515": [
+   [
+    "Frontiers in Virtual Reality"
+   ],
+   [
+    "3.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101775540": [
+   [
+    "Frontiers in Genome Editing"
+   ],
+   [
+    "5.9",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101776281": [
+   [
+    "Frontiers in Global Women's Health"
+   ],
+   [
+    "2.5",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101776633": [
+   [],
+   [
+    "4.3",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101777089": [
+   [
+    "Nature Reviews Physics"
+   ],
+   [
+    "46.6",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101777459": [
+   [
+    "Frontiers in Sociology"
+   ],
+   [
+    "2.3",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101777639": [
+   [
+    "Frontiers in Astronomy and Space Sciences"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101777956": [
+   [
+    "Frontiers in Dental Medicine"
+   ],
+   [
+    "2.7",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101777990": [
+   [
+    "Frontiers in Toxicology"
+   ],
+   [
+    "5.1",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "101778010": [
+   [
+    "Nature Reviews Methods Primers"
+   ],
+   [
+    "54.2",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "101778039": [
+   [],
+   [
+    "1.7",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "101778892": [
+   [
+    "Biomechanics"
+   ],
+   [
+    "1.4",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "1303703": [
+   [
+    "Bioorganic Chemistry"
+   ],
+   [
+    "5.1",
+    "",
+    "p43",
+    ""
+   ],
+   null
+  ],
+  "14520300R": [
+   [
+    "Acta Biochimica Polonica"
+   ],
+   [
+    "2.2",
+    "Q4",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "7502021": [
+   [
+    "Biotechnology and Bioengineering"
+   ],
+   [
+    "3.9",
+    "",
+    "p38",
+    ""
+   ],
+   null
+  ],
+  "7503056": [
+   [],
+   [
+    "16.6",
+    "",
+    "p32",
+    ""
+   ],
+   null
+  ],
+  "7604950": [
+   [],
+   [
+    "4.1",
+    "",
+    "p26",
+    ""
+   ],
+   null
+  ],
+  "7702639": [
+   [
+    "Food Chemistry"
+   ],
+   [
+    "10.4",
+    "",
+    "p13",
+    ""
+   ],
+   null
+  ],
+  "7805381": [
+   [
+    "Ecotoxicology and Environmental Safety"
+   ],
+   [
+    "6.6",
+    "",
+    "p19",
+    ""
+   ],
+   null
+  ],
+  "7909578": [
+   [
+    "International Journal of Biological Macromolecules"
+   ],
+   [
+    "8.7",
+    "",
+    "p12",
+    ""
+   ],
+   null
+  ],
+  "8007161": [
+   [
+    "International Journal of Cosmetic Science"
+   ],
+   [
+    "2.6",
+    "",
+    "p28",
+    ""
+   ],
+   null
+  ],
+  "8208664": [
+   [
+    "The EMBO Journal"
+   ],
+   null,
+   [
+    1,
+    "生物学",
+    "embo"
+   ]
+  ],
+  "8403708": [
+   [
+    "Biotechnology Advances"
+   ],
+   [
+    "14.1",
+    "",
+    "p15",
+    ""
+   ],
+   null
+  ],
+  "8411927": [
+   [
+    "Journal of Biotechnology"
+   ],
+   [
+    "4.0",
+    "",
+    "p22",
+    ""
+   ],
+   null
+  ],
+  "8412849": [
+   [
+    "International Journal of Food Microbiology"
+   ],
+   [
+    "5.7",
+    "",
+    "p23",
+    ""
+   ],
+   null
+  ],
+  "8501423": [
+   [],
+   [
+    "0.7",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "8606191": [
+   [
+    "Microbial Pathogenesis"
+   ],
+   [
+    "3.9",
+    "",
+    "p42",
+    ""
+   ],
+   null
+  ],
+  "8609465": [
+   [
+    "Biotechnology and Applied Biochemistry"
+   ],
+   [
+    "2.5",
+    "",
+    "p45",
+    ""
+   ],
+   null
+  ],
+  "8804476": [
+   [
+    "Environmental Pollution"
+   ],
+   [
+    "7.2",
+    "",
+    "p20",
+    ""
+   ],
+   null
+  ],
+  "8902526": [
+   [
+    "FEMS Microbiology Reviews"
+   ],
+   [
+    "16.9",
+    "",
+    "p40",
+    ""
+   ],
+   null
+  ],
+  "8908516": [
+   [
+    "Transplant International"
+   ],
+   [
+    "3.6",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9100492": [
+   [
+    "Current Opinion in Biotechnology"
+   ],
+   [
+    "7.8",
+    "",
+    "p21",
+    ""
+   ],
+   null
+  ],
+  "9210143": [
+   [
+    "Food Research International"
+   ],
+   [
+    "8.8",
+    "",
+    "p16",
+    ""
+   ],
+   null
+  ],
+  "9216904": [
+   [
+    "Nature Genetics"
+   ],
+   [
+    "25.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9309208": [
+   [
+    "British Journal of Biomedical Science"
+   ],
+   [
+    "11.9",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9422688": [
+   [
+    "Journal of Hazardous Materials"
+   ],
+   [
+    "10.6",
+    "",
+    "p14",
+    ""
+   ],
+   null
+  ],
+  "9425208": [
+   [
+    "Medicina"
+   ],
+   [
+    "2.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9433813": [
+   [],
+   [
+    "3.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9437794": [
+   [
+    "Microbiological Research"
+   ],
+   [
+    "8.5",
+    "",
+    "p41",
+    ""
+   ],
+   null
+  ],
+  "9502015": [
+   [
+    "Nature Medicine"
+   ],
+   [
+    "52.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9502503": [
+   [
+    "Current Oncology"
+   ],
+   [
+    "3.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9604648": [
+   [
+    "Nature Biotechnology"
+   ],
+   [
+    "44.5",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9706087": [
+   [
+    "Pathology and Oncology Research"
+   ],
+   [
+    "2.7",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9706280": [
+   [
+    "Journal of Applied Microbiology"
+   ],
+   [
+    "2.8",
+    "",
+    "p37",
+    ""
+   ],
+   null
+  ],
+  "9807281": [
+   [
+    "Journal of Pharmacy and Pharmaceutical Sciences"
+   ],
+   [
+    "5.5",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9808944": [
+   [],
+   [
+    "5.5",
+    "",
+    "ref4",
+    ""
+   ],
+   null
+  ],
+  "9809671": [
+   [
+    "Nature Neuroscience"
+   ],
+   [
+    "20.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9815657": [
+   [
+    "Metabolic Engineering"
+   ],
+   [
+    "7.3",
+    "",
+    "ref7",
+    ""
+   ],
+   null
+  ],
+  "9885358": [
+   [
+    "Advanced Materials"
+   ],
+   [
+    "29.1",
+    "",
+    "p52",
+    ""
+   ],
+   null
+  ],
+  "9889523": [
+   [
+    "Bioresource Technology"
+   ],
+   [
+    "8.2",
+    "",
+    "p11",
+    ""
+   ],
+   null
+  ],
+  "9918205373106676": [
+   [
+    "Oceans"
+   ],
+   [
+    "2.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918226380906676": [
+   [],
+   [
+    "1.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918226481006676": [
+   [
+    "Frontiers in Agronomy"
+   ],
+   [
+    "4.2",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918226779906676": [
+   [
+    "Frontiers in Water"
+   ],
+   [
+    "3.7",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918227262706676": [
+   [
+    "Frontiers in Oral Health"
+   ],
+   [
+    "3.4",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918227263306676": [
+   [
+    "Frontiers in Bioinformatics"
+   ],
+   [
+    "3.6",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918227269806676": [
+   [
+    "Frontiers in Pain Research"
+   ],
+   [
+    "3.5",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918227270506676": [
+   [
+    "Earth"
+   ],
+   [
+    "4.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918227354706676": [
+   [],
+   [
+    "1.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918227355906676": [
+   [
+    "Frontiers in Allergy"
+   ],
+   [
+    "3.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918227358906676": [
+   [
+    "Frontiers in Rehabilitation Sciences"
+   ],
+   [
+    "2.5",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918230899006676": [
+   [
+    "Frontiers in Reproductive Health"
+   ],
+   [
+    "3.1",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918230902806676": [
+   [],
+   [
+    "2.2",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918231199706676": [
+   [
+    "Frontiers in Aging"
+   ],
+   [
+    "4.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918232504006676": [
+   [
+    "Frontiers in Conservation Science"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918248508606676": [
+   [
+    "Fluids"
+   ],
+   [
+    "2.1",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918249608106676": [
+   [
+    "Frontiers in Climate"
+   ],
+   [
+    "3.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918250414506676": [
+   [
+    "Communications Medicine"
+   ],
+   [
+    "7.4",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918266295306676": [
+   [
+    "Frontiers in Clinical Diabetes and Healthcare"
+   ],
+   [
+    "3.5",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918266298706676": [
+   [],
+   [
+    "1.6",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918266300506676": [
+   [
+    "Frontiers in Fungal Biology"
+   ],
+   [
+    "4.3",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918282977906676": [
+   [
+    "Applied System Innovation"
+   ],
+   [
+    "3.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918284149506676": [
+   [
+    "Frontiers in Animal Science"
+   ],
+   [
+    "2.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918284280206676": [
+   [
+    "Nature Cardiovascular Research"
+   ],
+   [
+    "12.6",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918299581806676": [
+   [
+    "Frontiers in Soil Science"
+   ],
+   [
+    "6.0",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918299586006676": [
+   [
+    "Women"
+   ],
+   [
+    "1.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918300879006676": [
+   [],
+   [
+    "2.1",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918317782606676": [
+   [],
+   [
+    "4.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918332788306676": [
+   [],
+   [
+    "2.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918333886406676": [
+   [
+    "Epidemiologia"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918334487406676": [
+   [
+    "Frontiers in Network Physiology"
+   ],
+   [
+    "3.1",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918334884106676": [
+   [
+    "Frontiers in Virology"
+   ],
+   [
+    "2.3",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918334887706676": [
+   [
+    "Frontiers in Health Services"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918350785506676": [
+   [
+    "Frontiers in Drug Discovery"
+   ],
+   [
+    "5.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918350785906676": [
+   [],
+   [
+    "2.7",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918351182706676": [
+   [
+    "Frontiers in Sustainable Cities"
+   ],
+   [
+    "3.3",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918366786906676": [
+   [
+    "Nature Synthesis"
+   ],
+   [
+    "22.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918366984506676": [
+   [
+    "Kidney and Dialysis"
+   ],
+   [
+    "1.3",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918366985006676": [
+   [
+    "Sustainable Chemistry"
+   ],
+   [
+    "5.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918367586306676": [
+   [
+    "Frontiers in Radiology"
+   ],
+   [
+    "4.0",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918367777306676": [
+   [
+    "Robotics"
+   ],
+   [
+    "3.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918367782206676": [
+   [
+    "Zoonotic Diseases"
+   ],
+   [
+    "1.4",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918368074006676": [
+   [],
+   [
+    "1.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918368078506676": [
+   [
+    "Chemistry"
+   ],
+   [
+    "2.6",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918382979306676": [
+   [
+    "Humanities"
+   ],
+   [
+    "0.3",
+    "",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918382980006676": [
+   [
+    "Buildings"
+   ],
+   [
+    "3.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918382980306676": [
+   [],
+   [
+    "6.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918383080306676": [
+   [],
+   [
+    "2.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918383086206676": [
+   [
+    "BioTech"
+   ],
+   [
+    "3.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918383886006676": [
+   [
+    "Big Data and Cognitive Computing"
+   ],
+   [
+    "5.3",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918400388306676": [
+   [
+    "Nature Reviews Psychology"
+   ],
+   [
+    "22.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918400687506676": [
+   [
+    "Advanced Optical Technologies"
+   ],
+   [
+    "3.2",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918402186806676": [
+   [
+    "Journal of Composites Science"
+   ],
+   [
+    "4.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918402274506676": [
+   [],
+   [
+    "0.7",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918402285106676": [
+   [
+    "npj Aging"
+   ],
+   [
+    "13.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918402287506676": [
+   [
+    "Frontiers in Chemical Engineering"
+   ],
+   [
+    "4.0",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918402378206676": [
+   [
+    "Frontiers in Signal Processing"
+   ],
+   [
+    "2.6",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918402387106676": [
+   [
+    "Frontiers in Neuroimaging"
+   ],
+   [
+    "2.5",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918418188206676": [
+   [],
+   [
+    "2.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918419158106676": [
+   [
+    "Frontiers in Epidemiology"
+   ],
+   [
+    "2.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918419176106676": [
+   [
+    "Frontiers in Ophthalmology"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918419273606676": [
+   [
+    "Mathematical and Computational Applications"
+   ],
+   [
+    "2.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918419278306676": [
+   [
+    "Frontiers in Nanotechnology"
+   ],
+   [
+    "5.8",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918434681906676": [
+   [],
+   [
+    "2.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918435075106676": [
+   [
+    "Frontiers in Systems Biology"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918451286706676": [
+   [
+    "Frontiers in Sleep"
+   ],
+   [
+    "2.0",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918453686506676": [
+   [
+    "Biomass"
+   ],
+   [
+    "6.1",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918453689006676": [
+   [
+    "Birds"
+   ],
+   [
+    "1.7",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918469487906676": [
+   [
+    "Frontiers in Nephrology"
+   ],
+   [
+    "2.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918469589006676": [
+   [
+    "Frontiers in Drug Delivery"
+   ],
+   [
+    "4.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918470388806676": [
+   [
+    "Frontiers in Nuclear Medicine"
+   ],
+   [
+    "2.5",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918470889006676": [
+   [
+    "AI"
+   ],
+   [
+    "6.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918486680306676": [
+   [
+    "Frontiers in Food Science and Technology"
+   ],
+   [
+    "3.8",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918486682406676": [
+   [
+    "Disabilities"
+   ],
+   [
+    "1.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918486684106676": [
+   [],
+   [
+    "1.6",
+    "Q4",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918486688606676": [
+   [
+    "Publications"
+   ],
+   [
+    "3.4",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918486688806676": [
+   [
+    "Nature Mental Health"
+   ],
+   [
+    "9.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918487348806676": [
+   [
+    "Frontiers in Insect Science"
+   ],
+   [
+    "3.7",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918487385806676": [
+   [
+    "Multimodal Technologies and Interaction"
+   ],
+   [
+    "3.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918487475206676": [
+   [
+    "Psychiatry International"
+   ],
+   [
+    "1.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918487580106676": [
+   [],
+   [
+    "2.9",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918487584206676": [
+   [],
+   [
+    "3.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918503688806676": [
+   [
+    "Frontiers in Urology"
+   ],
+   [
+    "1.7",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918505087106676": [
+   [
+    "Frontiers in Photonics"
+   ],
+   [
+    "1.9",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918505287106676": [
+   [
+    "Hygiene"
+   ],
+   [
+    "2.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918506187006676": [
+   [
+    "Water Biology and Security"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "9918506279606676": [
+   [],
+   [
+    "1.6",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918523382506676": [
+   [
+    "Communications Engineering"
+   ],
+   [
+    "7.0",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918539088206676": [
+   [],
+   [
+    "1.8",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918539488706676": [
+   [],
+   [
+    "0.9",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918540080706676": [
+   [
+    "Frontiers in Microbiomes"
+   ],
+   [
+    "3.0",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918540680506676": [
+   [
+    "Fractal and Fractional"
+   ],
+   [
+    "3.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918540785306676": [
+   [
+    "Frontiers in Stroke"
+   ],
+   [
+    "1.2",
+    "Q4",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918556388706676": [
+   [],
+   [
+    "3.6",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918556587706676": [
+   [
+    "Future Pharmacology"
+   ],
+   [
+    "2.7",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918556685606676": [
+   [
+    "Oxygen"
+   ],
+   [
+    "3.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918557185706676": [
+   [
+    "Frontiers in Antibiotics"
+   ],
+   [
+    "3.9",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918557783706676": [
+   [
+    "Nature Water"
+   ],
+   [
+    "30.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918573587206676": [
+   [
+    "Frontiers in Parasitology"
+   ],
+   [
+    "2.1",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918573886606676": [
+   [
+    "Nature Reviews Bioengineering"
+   ],
+   [
+    "42.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918573988006676": [
+   [
+    "Frontiers in Transplantation"
+   ],
+   [
+    "2.1",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918591671906676": [
+   [
+    "Thalassemia Reports"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918591685806676": [
+   [
+    "Frontiers in Electronics"
+   ],
+   [
+    "1.8",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918591786806676": [
+   [],
+   [
+    "2.7",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918592284206676": [
+   [
+    "Frontiers in Analytical Science"
+   ],
+   [
+    "2.5",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918609187806676": [
+   [],
+   [
+    "1.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918609776706676": [
+   [],
+   [
+    "0.7",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918609776806676": [
+   [
+    "Frontiers in Environmental Chemistry"
+   ],
+   [
+    "4.7",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918609778106676": [
+   [
+    "European Burn Journal"
+   ],
+   [
+    "1.0",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918627188506676": [
+   [
+    "Frontiers in Child and Adolescent Psychiatry"
+   ],
+   [
+    "1.5",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918646274806676": [
+   [
+    "Dietetics"
+   ],
+   [
+    "1.8",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918663089006676": [
+   [
+    "Frontiers in Neuroergonomics"
+   ],
+   [
+    "3.1",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918663673206676": [
+   [
+    "Resources"
+   ],
+   [
+    "4.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918663771906676": [
+   [
+    "Frontiers in Cognition"
+   ],
+   [
+    "2.6",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918663887706676": [
+   [
+    "Textiles"
+   ],
+   [
+    "4.8",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918697388006676": [
+   [
+    "Computers"
+   ],
+   [
+    "5.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918697479006676": [
+   [
+    "Frontiers in Hematology"
+   ],
+   [
+    "1.2",
+    "Q4",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918714789006676": [
+   [],
+   [
+    "2.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918716086506676": [
+   [],
+   [
+    "1.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918716587206676": [
+   [
+    "Youth"
+   ],
+   [
+    "1.6",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918716686006676": [
+   [],
+   [
+    "3.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918716686206676": [
+   [
+    "Communications Psychology"
+   ],
+   [
+    "6.4",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918733088906676": [
+   [
+    "Oral"
+   ],
+   [
+    "1.5",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918733281906676": [
+   [
+    "Frontiers in Language Sciences"
+   ],
+   [
+    "1.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918734188706676": [
+   [],
+   [
+    "2.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918734284006676": [
+   [],
+   [
+    "3.5",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918752187906676": [
+   [
+    "Nature Chemical Engineering"
+   ],
+   [
+    "29.7",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918767688806676": [
+   [],
+   [
+    "3.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918769089006676": [
+   [
+    "Applied Biosciences"
+   ],
+   [
+    "4.3",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918786986506676": [
+   [],
+   [
+    "1.6",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918787387606676": [
+   [],
+   [
+    "5.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918787575706676": [
+   [
+    "Frontiers in Dementia"
+   ],
+   [
+    "2.7",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918803285406676": [
+   [
+    "Quantum Beam Science"
+   ],
+   [
+    "1.3",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918804280906676": [
+   [],
+   [
+    "1.8",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918842688906676": [
+   [
+    "Frontiers in Space Technologies"
+   ],
+   [
+    "2.4",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918880689006676": [
+   [],
+   [
+    "3.0",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918881287406676": [
+   [
+    "Applied Mechanics"
+   ],
+   [
+    "1.8",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918882188906676": [
+   [
+    "Plasma"
+   ],
+   [
+    "3.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918956961606676": [
+   [
+    "Frontiers in Future Transportation"
+   ],
+   [
+    "1.9",
+    "Q3",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9918957758806676": [
+   [],
+   [
+    "2.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918977759906676": [
+   [],
+   [
+    "3.1",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918977760506676": [
+   [
+    "Journal of Molecular Pathology"
+   ],
+   [
+    "2.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918987696006676": [
+   [],
+   [
+    "2.3",
+    "Q4",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918991994806676": [
+   [
+    "Clinical and Translational Neuroscience"
+   ],
+   [
+    "2.0",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9918994792806676": [
+   [
+    "Nature Cities"
+   ],
+   [
+    "15.3",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9918994895806676": [
+   [
+    "Journal of Sensor and Actuator Networks"
+   ],
+   [
+    "4.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919014694106676": [
+   [],
+   [
+    "2.4",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919033302306676": [
+   [
+    "Nature Reviews Electrical Engineering"
+   ],
+   [
+    "34.8",
+    "",
+    "nature",
+    ""
+   ],
+   null
+  ],
+  "9919061472606676": [
+   [
+    "Geomatics"
+   ],
+   [
+    "3.7",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919130032206676": [
+   [],
+   [
+    "4.1",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919143946506676": [
+   [],
+   [
+    "4.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919208566406676": [
+   [],
+   [
+    "2.5",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919208566606676": [
+   [
+    "Analytica"
+   ],
+   [
+    "7.4",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919257009406676": [
+   [
+    "Journal of Zoological and Botanical Gardens"
+   ],
+   [
+    "1.6",
+    "Q3",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919257215806676": [
+   [
+    "Journal of Future Foods"
+   ],
+   null,
+   [
+    1,
+    "",
+    "keai"
+   ]
+  ],
+  "9919260116606676": [
+   [
+    "Frontiers in Human Dynamics"
+   ],
+   [
+    "2.8",
+    "Q1",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9919264007206676": [
+   [
+    "International Medical Education"
+   ],
+   [
+    "2.2",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919264014406676": [
+   [
+    "Frontiers in Sustainability"
+   ],
+   [
+    "4.2",
+    "Q2",
+    "front",
+    ""
+   ],
+   null
+  ],
+  "9919270151706676": [
+   [
+    "Clean Technologies"
+   ],
+   [
+    "5.9",
+    "Q1",
+    "mdpi",
+    ""
+   ],
+   null
+  ],
+  "9919281353306676": [
+   [
+    "Colloids and Interfaces"
+   ],
+   [
+    "3.8",
+    "Q2",
+    "mdpi",
+    ""
+   ],
+   null
+  ]
+ }
+}

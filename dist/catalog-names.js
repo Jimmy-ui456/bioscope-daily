@@ -8,3 +8,63 @@ for (const id of ["42992131","42528712","41465255","39942099","38441000","389264
 for (const id of ["42212981","42208693","42269767","41740945","42535688","41891349","42406360","41615187","42200817","42025121","41599383","41304500","41599138","40868480","42108609","39761137","40327581","37564382","40957858","39305780","39509031","39051631","36879772","37064495","37539504","32886641","36059041","31564933","35597913","31309600","37341076","18644604","34698412","32607303","34440919","32054160","34813665","25778648","34424558","32728572","33934478","33934472","26843137","36432693","29448500","32431136","29316174","30593844","29382233","26964343","30057663","28255462","20448269","20061726","27648003","26126241","32272541","15460980","19695474","21808576","22171682","22783416","11834338","19766688","19875347","21786113","11817109","20391955","17121065","18376651","9256900","17301721","6731996","2004404","1391892","8511887","685313","9695205","9524624","7672999","3439795","2905277","2141362","6501166","14099673"]) terms.set(id, [...(terms.get(id) || []), 'panthenol']);
 for (const id of ["14552180"]) terms.set(id, [...(terms.get(id) || []), 'd--panthenol']);
 export const indexedNames = paper => paper.source === 'MED' && terms.get(paper.pmid);
+
+// An original paper and its published discussion have the same translated
+// title. PubMed confirms CommentIn and CommentOn, and separate page numbers.
+export const discussion = { about: '17682950', comment: '18345588' };
+const letters = new Set(["42257438","36877818","33624487","33300752","18345588","12220290"]);
+const linked = new Map(Object.entries({
+  "10.1097/ico.0000000000004210": "42257438",
+  "10.1080/09546634.2023.2187658": "36877818",
+  "10.1046/j.1525-1470.2002.01051.x": "12220290"
+}));
+export const pubmedForDoi = doi => linked.get(doi);
+export const publicationRole = id => id === discussion.comment ? '文献评论' : letters.has(id) ? '期刊来信' : '';
+
+// PubMed's [tiab] also searches supplied keywords. Keep the evidence
+// separate from actual abstracts, titles and the controlled substance index.
+const keywords = new Map(Object.entries({
+  "22073065": [
+    "dexpanthenol"
+  ],
+  "24117747": [
+    "d-panthenol",
+    "dexpanthenol"
+  ],
+  "24300997": [
+    "d-panthenol"
+  ],
+  "27264289": [
+    "81-13-0",
+    "d-panthenol",
+    "dexpanthenol"
+  ],
+  "28095635": [
+    "81-13-0",
+    "dexpanthenol"
+  ],
+  "30998081": [
+    "dexpanthenol"
+  ],
+  "33300752": [
+    "d-panthenol"
+  ],
+  "33624487": [
+    "d-panthenol"
+  ],
+  "33990899": [
+    "dexpanthenol"
+  ],
+  "34982507": [
+    "dexpanthenol"
+  ]
+}));
+terms.set('2080639', ['d-pantothenyl alcohol']);
+terms.set('18644604', ['d(+)-panthenol', 'panthenol']);
+const substance = new Map([['20296102', ['dexpanthenol']]]);
+export function evidenceField(id, term) {
+  if (keywords.get(id)?.includes(term)) return 'PubMed 关键词';
+  if (substance.get(id)?.includes(term)) return 'PubMed 物质名';
+  return '来源摘要';
+}
+for (const [id, names] of [...keywords, ...substance]) terms.set(id, [...new Set([...(terms.get(id) || []), ...names])]);

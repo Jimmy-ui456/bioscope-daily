@@ -1,7 +1,8 @@
 // Volumes contain public metadata, not JavaScript. The signed reader
 // supplies their hashes and lengths, never an arbitrary download URL.
-import { validPublicationDate } from './core.js?v=0.2.147';
-import { findPublicationNotice } from './publication-notices.js?v=0.2.147';
+import { pubmedForDoi, indexedNames } from './catalog-names.js?v=0.2.148';
+import { validPublicationDate } from './core.js?v=0.2.148';
+import { findPublicationNotice } from './publication-notices.js?v=0.2.148';
 
 const formatError = () => Error('扩展题录校验未通过。');
 const integer = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
@@ -122,20 +123,22 @@ class Entry {
   get titleText() { return this.#column.normalized[this.#index]; }
   get texts() {
     const term = this.#column.metadata.get(this.#index)?.[2];
-    return term ? [this.titleText, '', '', '', '', term] : [this.titleText, '', '', ''];
+    if (term) return [this.titleText, '', '', '', '', term];
+    const indexed = indexedNames(this);
+    return indexed ? [this.titleText, '', '', '', '', ...indexed] : [this.titleText, '', '', ''];
   }
   get distinctFrom() { return this.#column.metadata.get(this.#index)?.[3]; }
   get doi() { return this.#column.dois[this.#index] || null; }
-  get pmid() { return this.#column.med[this.#index] || null; }
+  get pmid() { return this.#column.med[this.#index] || pubmedForDoi(this.doi) || null; }
   get pmcid() { return this.#column.pmc[this.#index] || null; }
   get date() { return this.#column.dates[this.#index]; }
   get publishedAt() { return this.date; }
   get year() { return this.date.slice(0, 4); }
   get journal() { return this.#column.venues[this.#column.indices[this.#index]]; }
   get authors() { return this.#column.authors?.[this.#index] || ''; }
-  get provider() { return this.pmid ? 'europepmc' : this.sourceId ? 'doaj' : 'crossref'; }
-  get source() { return this.pmid ? 'MED' : undefined; }
-  get sourceId() { return this.pmid || this.#column.metadata.get(this.#index)?.[1]; }
+  get provider() { return this.source ? 'europepmc' : this.sourceId ? 'doaj' : 'crossref'; }
+  get source() { return this.#column.med[this.#index] ? 'MED' : undefined; }
+  get sourceId() { return this.#column.med[this.#index] || this.#column.metadata.get(this.#index)?.[1]; }
   get abstract() { return ''; }
 }
 

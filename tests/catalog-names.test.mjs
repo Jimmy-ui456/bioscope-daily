@@ -8,7 +8,7 @@ import extra from '../dist/catalog-extension.js';
 import base from '../dist/catalog-pack.js';
 import { decodeCatalog } from '../dist/library-catalog.js';
 
-const aliases = ['D-泛醇', 'D泛醇', '右泛醇', 'D-泛酰醇', 'Ｄ－泛醇', 'd‑泛醇', 'D−泛醇', 'dexPanthenol', 'D panthenol', '81-13-0'];
+const aliases = ['D-泛醇', 'D泛醇', '右泛醇', 'D-泛酰醇', 'Ｄ－泛醇', 'd‑泛醇', 'D−泛醇', 'dexPanthenol', 'D panthenol', 'D-pantothenyl alcohol', 'D(+)-panthenol', '81-13-0'];
 const papers = ['Dexpanthenol', 'D‐panthenol', 'panthenol', 'DL-panthenol', 'pantothenic acid', 'D-泛酸', '泛醇', 'and panthenol', 'dexpanthenolamine', 'L-panthenol', '81-13-01', 'control'].map((title, i) =>
   ({ id: 'art' + i, title, abstract: i === 11 ? 'D-panthenol' : '', publishedAt: '2025-01-01', topics: [] }));
 test('D-specific aliases match compounds in the same citation and preserve literal limits', () => {
@@ -54,6 +54,19 @@ test('local name evidence is not a title, a bilingual abstract or a separate art
   const topic = { name: 'demo', phrases: ['D-泛醇'], bilingual: true };
   assert(personalCatalogScope(records, {topic}).includes(indexed));
   assert(!personalCatalogScope(records, {topic}, true).includes(indexed));
+});
+test('a specific nutrient or amino acid does not match another name by suffix or digit prefix', () => {
+  const titles = ['Vitamin B1 intake', 'Vitamin B12 and vitamin B-12', 'L-leucine use', 'isoleucine',
+    'Phenylalanine and L-alanine', 'Phenylalanine', '维生素B12', '异亮氨酸', '亮氨酸与异亮氨酸', '高丝氨酸'];
+  const items = titles.map((title, i) => ({ id:'control' + i, title, topics:[], publishedAt:'2025-01-01' }));
+  const rows = items.map(paper => ({ paper, section:'current', texts:[paper.title.toLowerCase(), '', '', ''] }));
+  for (const [query, expected] of [['维生素B1',[0]],['维生素B12',[1,6]],['亮氨酸',[2,8]],['丙氨酸',[4]],['丝氨酸',[]]]) {
+    const results = catalogSearch(rows, {query}).papers;
+    assert.deepEqual(results.map(r => rows.indexOf(r)), expected);
+    const topic = { name:'sample', phrases:[query], bilingual:true };
+    assert.deepEqual(personalCatalogScope(rows, {topic}).map(r => rows.indexOf(r)), expected);
+  }
+  assert.deepEqual(readingSearchResults(items, 'vitamin B1').papers, [items[0]]);
 });
 test('only public term or title queries expand on supported online sources', () => {
   const ep = onlineQuery({title:'D-泛醇',journal:'D-泛醇',author:'D-泛醇'}).query;

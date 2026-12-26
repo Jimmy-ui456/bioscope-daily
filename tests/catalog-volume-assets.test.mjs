@@ -27,7 +27,9 @@ test('public library ships exactly the verified data blocks referenced by the re
   assert.equal(distinct.size, journals.contributions);
   assert.equal(journalCoverage('unknown-venue'), '');
   const expected = new Set();
-  for (const block of [journals, nlm, ...manifest.blocks.flatMap(b => [b.entries, b.authors])]) {
+  assert.equal(manifest.fallback.version, '0.2.147');
+  assert.equal(volumeLibrary(manifest.fallback).count, 33182);
+  for (const block of [journals, nlm, ...[...manifest.blocks, ...manifest.fallback.blocks].flatMap(b => [b.entries, b.authors])]) {
     assert.match(block.hash, /^[a-f0-9]{64}$/);
     const file = block.hash + '.bin';
     assert(!expected.has(file), 'reused block ' + file);
