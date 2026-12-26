@@ -1,4 +1,4 @@
-import { PAGE, WORD_BITS, ID_BITS, fingerprint, words, identifierKey, lookup, citationAt } from './history-codec.js?v=0.2.148';
+import { PAGE, WORD_BITS, ID_BITS, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.148';
 import { readVolume } from './catalog-volumes.js?v=0.2.148';
 import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.148';
 import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.148';
@@ -39,7 +39,7 @@ function clause(raw) {
     // The same predicate is applied to the original title, including
     // punctuation, after the inverted index has selected candidates.
     return { terms, all: [coli ? '@coli' : product.specific ? '@d-panthenol' : '@panthenol'],
-      check: p => pattern.test(p.title.normalize('NFKC')) };
+      check: p => pattern.test(evidenceText(p.title)) || p.evidence?.some(t => pattern.test(evidenceText(t))) };
   }
   if (group) return { terms, all: ['@alias:' + group[0]], check: p => phrase(p.title, tokens, terms) };
   if (quoted) return { terms, all: tokens[0], check: p => phrase(p.title, tokens, terms) };
@@ -52,7 +52,8 @@ function clause(raw) {
 export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '' }) {
   const fields = [query, within].map(q => q.trim()).filter(Boolean);
   if (!fields.length) throw Error('请输入题名词、DOI、PMID 或 PMCID。');
-  const parts = fields.flatMap(q => searchIdentifier(q) || /^".+"$/u.test(q) ? [q] : q.split(/\s+(?:\+|AND)\s+/iu));
+  const parts = fields.flatMap(q => searchIdentifier(q) || /^".+"$/u.test(q) ? [q] :
+    q.replace(/(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ').split(/\s+(?:[+＋]|AND)\s+/iu));
   if (parts.some(q => !searchIdentifier(q) && !/^".+"$/u.test(q) && /(?:^|\s)(?:OR|NOT)(?:\s|$)|\w+:/iu.test(q))) {
     throw Error('复杂逻辑和字段检索请切换到高级检索。');
   }
@@ -64,7 +65,7 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
   }
   const venue = words(journal).join(' ');
   return { clauses, highlights: markSearchTerms(clauses.flatMap(c => c.terms)),
-    min: +(fromYear || 1900) * 10000 + 101, max: +(toYear || 2099) * 10000 + 1231,
+    min: +(fromYear || 1900) * 10000, max: +(toYear || 2099) * 10000 + 1231,
     match: p => clauses.every(c => c.check(p)) && (!venue || words(p.journal).join(' ').includes(venue)) };
 }
 
@@ -117,11 +118,14 @@ export async function openHistory(manifest, options = {}) {
           const paper = citationAt(data, pos, venues);
           const date = data[4][pos % PAGE];
           if (date < plan.min) { at = candidates.length; break; }
-          if (!validPublicationDate(paper.publishedAt)) throw Error('历史日期校验失败。');
+          if (!/^\d{4}$/.test(paper.publishedAt) && !validPublicationDate(paper.publishedAt)) throw Error('历史日期校验失败。');
           if (date <= plan.max && plan.match(paper) && !publicationNotice(paper)?.withdrawn) {
             const item = catalogCitation(paper);
-            if (!item || item.title !== paper.title || item.pmid !== paper.pmid) throw Error('题录标识校验失败。');
-            results.push({ paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', ''] });
+            if (!item || item.title !== paper.title || (item.pmid || null) !== paper.pmid ||
+              (paper.doi && item.doi !== paper.doi)) throw Error('题录标识校验失败。');
+            const evidence = paper.evidence.filter(term => plan.clauses.some(c => !c.id &&
+              !c.check({ ...paper, evidence: [] }) && c.check({ ...paper, title: '', evidence: [term] })));
+            results.push({ paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', '', '', ...evidence], evidence });
           }
           at++;
         }

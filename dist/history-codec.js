@@ -3,6 +3,7 @@
 export const PAGE = 1024;
 export const WORD_BITS = 11;
 export const ID_BITS = 10;
+export const evidenceText = text => text.normalize('NFKC').replace(/[‐‑‒–—−]/gu, '-');
 export function fingerprint(text) {
   let value = 2166136261;
   for (let i = 0; i < text.length; i++) value = Math.imul(value ^ text.charCodeAt(i), 16777619);
@@ -64,12 +65,13 @@ export function lookup(bytes, key, count, identifier = false) {
 
 export function citationAt(columns, position, venues) {
   const n = position % PAGE;
-  const [ids, pmcs, dois, titles, dates, journals] = columns;
+  const [ids, pmcs, dois, titles, dates, journals, extra] = columns;
   const date = String(dates[n]);
   const [journal, issn] = venues[journals[n]] || [];
-  if (!journal || !titles[n] || !ids[n] || !/^\d{8}$/.test(date)) throw invalid();
-  return { pmid: String(ids[n]), pmcid: pmcs[n] ? 'PMC' + pmcs[n] : null, doi: dois[n] || null,
+  const [provider, source, sourceId, evidence = []] = extra?.[n] || ['europepmc', 'MED', String(ids[n])];
+  if (typeof journal !== 'string' || !titles[n] || (!ids[n] && !extra?.[n]) || !/^\d{8}$/.test(date)) throw invalid();
+  return { pmid: ids[n] ? String(ids[n]) : null, pmcid: pmcs[n] ? 'PMC' + pmcs[n] : null, doi: dois[n] || null,
     title: titles[n], journal, issn, year: date.slice(0, 4),
-    publishedAt: date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6),
-    source: 'MED', sourceId: String(ids[n]), provider: 'europepmc', authors: '', abstract: '' };
+    publishedAt: date.endsWith('0000') ? date.slice(0, 4) : date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6),
+    source, sourceId, provider, authors: '', abstract: '', evidence };
 }

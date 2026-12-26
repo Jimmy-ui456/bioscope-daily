@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { hash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
-import { PAGE, WORD_BITS, ID_BITS, fingerprint, words, identifierKey } from '../dist/history-codec.js';
+import { PAGE, WORD_BITS, ID_BITS, fingerprint, words, identifierKey, evidenceText } from '../dist/history-codec.js';
 import { productName, bilingualGroups, compoundText } from '../dist/search-terms.js';
 import { coliName } from '../dist/reader.js';
 
@@ -129,13 +129,20 @@ export async function buildHistory(rows, output, scratch, progress = () => {}) {
   const names = [], venues = new Map(), pages = [];
   let size = 0, lastDate = Infinity, firstDate;
   let columns = Array.from({ length: 6 }, () => []);
+  let exceptions = {};
   function page() {
     if (!columns[0].length) return;
-    pages.push({ ...pack(columns), newest: columns[4][0], oldest: columns[4].at(-1) });
+    const payload = Object.keys(exceptions).length ? [...columns, exceptions] : columns;
+    pages.push({ ...pack(payload), newest: columns[4][0], oldest: columns[4].at(-1) });
     columns = columns.map(() => []);
+    exceptions = {};
   }
-  for await (const [pmid, pmc, doi, title, date, journal, issn] of rows) {
-    assert(size < stride && date <= lastDate && date >= 19000101 && pmid > 0 && journal && title);
+  for await (const [pmid, pmc, doi, title, date, journal, issn, extra] of rows) {
+    assert(size < stride && date <= lastDate && date >= 19000000 && (pmid > 0 || (extra && (doi || pmc))) && typeof journal === 'string' && title);
+    if (extra) {
+      assert(Array.isArray(extra) && extra.length === 4 && Array.isArray(extra[3]));
+      exceptions[size % PAGE] = extra;
+    }
     firstDate ??= date;
     lastDate = date;
     const key = journal + '\0' + issn;
@@ -143,13 +150,15 @@ export async function buildHistory(rows, output, scratch, progress = () => {}) {
     const row = [pmid, pmc || 0, doi || '', title, date, venues.get(key)];
     for (let i = 0; i < row.length; i++) columns[i].push(row[i]);
     const keys = titlePostings(title);
-    const normalized = title.normalize('NFKC');
-    if (specific.test(normalized)) keys.add(fingerprint('@d-panthenol'));
-    if (family.test(normalized)) keys.add(fingerprint('@panthenol'));
-    if (coliName.test(normalized)) keys.add(fingerprint('@coli'));
+    for (const field of [title, ...(extra?.[3] || [])]) {
+      const normalized = evidenceText(field);
+      if (specific.test(normalized)) keys.add(fingerprint('@d-panthenol'));
+      if (family.test(normalized)) keys.add(fingerprint('@panthenol'));
+      if (coliName.test(normalized)) keys.add(fingerprint('@coli'));
+    }
     assert(keys.size);
     for (const k of keys) word.add(k, size);
-    identifier.add(identifierKey('pmid', pmid), size);
+    if (pmid) identifier.add(identifierKey('pmid', pmid), size);
     if (pmc) identifier.add(identifierKey('pmcid', 'PMC' + pmc), size);
     if (doi) identifier.add(identifierKey('doi', doi), size);
     if (++size % PAGE === 0) page();

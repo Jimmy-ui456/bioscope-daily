@@ -45,6 +45,7 @@ test('historical title/identifier search reads only verified buckets and pages',
     assert.deepEqual(await run(alias), d);
   }
   assert.deepEqual(await run('D-泛醇 + 大肠杆菌'), ['3100000']);
+  assert.deepEqual(await run('D-泛醇+大肠杆菌'), ['3100000']);
   assert.deepEqual(await run('D-panthenol', { within: 'Escherichia coli' }), ['3100000']);
   assert.deepEqual(await run('赖氨酸', { within: '大肠杆菌' }), ['3100006']);
   assert.deepEqual(await run('维生素B1'), ['3100004']);
@@ -77,6 +78,28 @@ test('historical title/identifier search reads only verified buckets and pages',
   assert.equal(entry.doi, '10.1234/abc-1');
   corrupt = info.pages[0].hash;
   assert.ok((await (await archive.search({ query: '3100000' })).next()).error);
+});
+
+test('retain year-only sources, links and non-title evidence without guessing a date or journal', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'bioscope-history-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const rows = [
+    [33523616, 0, '', 'Multivitamin therapy review', 20201015, '', '', ['europepmc', 'MED', '33523616', ['dexpanthenol']]],
+    [0, 0, '10.1234/test', 'Synthesis of D(+)‐panthenol', 19770000, 'Chemical reports', '', ['crossref', '', '', []]],
+  ];
+  const { manifest } = await buildHistory(rows, join(root, 'volumes'), join(root, 'work'));
+  const request = async url => new Response(readFileSync(join(root, 'volumes', basename(url.pathname))));
+  const archive = await openHistory(manifest, { request, storage: null });
+  const both = await (await archive.search({ query: 'D-泛醇' })).next();
+  assert.ifError(both.error);
+  assert.equal(both.results.length, 2);
+  assert.deepEqual(both.results[0].evidence, ['dexpanthenol']);
+  assert.equal(both.results[0].paper.journal, '');
+  const one = await (await archive.search({ query: '10.1234/test', fromYear: '1977', toYear: '1977' })).next();
+  const citation = exportCitation(one.results[0]);
+  assert.equal(citation.date, '1977');
+  assert.equal(citation.pmid, '');
+  assert.match(citation.url, /doi\.org\/10\.1234\/test/);
 });
 
 test('reject malformed postings, invalid dates and unsupported query syntax', () => {
