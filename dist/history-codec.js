@@ -20,6 +20,27 @@ export function identifierKey(kind, value) {
 
 const invalid = () => Error('历史索引与题录不一致，请重新加载。');
 
+// A frequent word can occur in millions of titles. A bit per paper keeps
+// its decoded set below 2 MiB, even for the largest supported edition.
+export class DenseIds {
+  constructor(count) {
+    this.bits = new Uint32Array(Math.ceil(count / 32));
+    this.length = 0;
+  }
+  add(id) { this.bits[id >>> 5] |= 1 << (id & 31); this.length++; }
+  has(id) { return Boolean(this.bits[id >>> 5] & (1 << (id & 31))); }
+  *positions(start = 0) {
+    for (let i = start >>> 5; i < this.bits.length; i++) {
+      let word = this.bits[i];
+      while (word) {
+        const position = i * 32 + 31 - Math.clz32(word & -word);
+        if (position >= start) yield position;
+        word &= word - 1;
+      }
+    }
+  }
+}
+
 // Each word has a list of monotonically increasing row numbers. Identifier
 // buckets contain single rows and can have repeated keys after hashing.
 export function lookup(bytes, key, count, identifier = false) {
@@ -50,12 +71,15 @@ export function lookup(bytes, key, count, identifier = false) {
         for (let i = 0; i < size; i++) read();
         continue;
       }
-      const ids = new Uint32Array(size);
+      const dense = size > Math.ceil(count / 32);
+      const ids = dense ? new DenseIds(count) : new Uint32Array(size);
       let id = 0;
       for (let i = 0; i < size; i++) {
-        id += read();
-        if (id >= count || (i && id <= ids[i - 1])) throw invalid();
-        ids[i] = id;
+        const delta = read();
+        id += delta;
+        if (id >= count || (i && !delta)) throw invalid();
+        if (dense) ids.add(id);
+        else ids[i] = id;
       }
       return ids;
     }

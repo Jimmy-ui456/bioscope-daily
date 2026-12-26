@@ -1,4 +1,4 @@
-import { PAGE, WORD_BITS, ID_BITS, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.148';
+import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.148';
 import { readVolume } from './catalog-volumes.js?v=0.2.148';
 import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.148';
 import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.148';
@@ -8,6 +8,16 @@ import { validPublicationDate, publicationNotice } from './core.js?v=0.2.148';
 const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
 
 function intersect(a, b) {
+  if (a instanceof DenseIds && b instanceof DenseIds) {
+    const out = new DenseIds(a.bits.length * 32);
+    for (let i = 0; i < a.bits.length; i++) {
+      let word = out.bits[i] = a.bits[i] & b.bits[i];
+      while (word) { out.length++; word &= word - 1; }
+    }
+    return out;
+  }
+  if (a instanceof DenseIds) return b.filter(id => a.has(id));
+  if (b instanceof DenseIds) return a.filter(id => b.has(id));
   const out = new Uint32Array(Math.min(a.length, b.length));
   let i = 0, j = 0, n = 0;
   while (i < a.length && j < b.length) {
@@ -97,10 +107,13 @@ export async function openHistory(manifest, options = {}) {
       candidates = candidates ? intersect(candidates, hits) : hits;
       if (!candidates.length) break;
     }
-    let at = 0, loaded = -1, data;
-    while (at < candidates.length && info.pages[Math.floor(candidates[at] / PAGE)].oldest > plan.max) at++;
+    let loaded = -1, data, start = 0;
+    while (start < info.pages.length && info.pages[start].oldest > plan.max) start++;
+    const ids = candidates instanceof DenseIds ? candidates.positions(start * PAGE) : candidates.values();
+    let pos = ids.next().value;
+    while (pos < start * PAGE) pos = ids.next().value;
     function more() {
-      return at < candidates.length && info.pages[Math.floor(candidates[at] / PAGE)].newest >= plan.min;
+      return pos !== undefined && info.pages[Math.floor(pos / PAGE)].newest >= plan.min;
     }
     async function next(limit = 10, maxPages = 12) {
       const results = [];
@@ -108,7 +121,7 @@ export async function openHistory(manifest, options = {}) {
       try {
         while (more() && results.length < limit) {
           signal?.throwIfAborted();
-          const pos = candidates[at], page = Math.floor(pos / PAGE);
+          const page = Math.floor(pos / PAGE);
           if (page !== loaded) {
             if (fetched >= maxPages) break;
             data = await readVolume(info.pages[page], { ...options, signal });
@@ -117,7 +130,7 @@ export async function openHistory(manifest, options = {}) {
           }
           const paper = citationAt(data, pos, venues);
           const date = data[4][pos % PAGE];
-          if (date < plan.min) { at = candidates.length; break; }
+          if (date < plan.min) { pos = undefined; break; }
           if (!/^\d{4}$/.test(paper.publishedAt) && !validPublicationDate(paper.publishedAt)) throw Error('历史日期校验失败。');
           if (date <= plan.max && plan.match(paper) && !publicationNotice(paper)?.withdrawn) {
             const item = catalogCitation(paper);
@@ -127,7 +140,7 @@ export async function openHistory(manifest, options = {}) {
               !c.check({ ...paper, evidence: [] }) && c.check({ ...paper, title: '', evidence: [term] })));
             results.push({ paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', '', '', ...evidence], evidence });
           }
-          at++;
+          pos = ids.next().value;
         }
       } catch (error) {
         signal?.throwIfAborted();

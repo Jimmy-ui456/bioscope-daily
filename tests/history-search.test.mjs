@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 import { buildHistory } from '../scripts/build-history.mjs';
 import { openHistory, historyQuery } from '../dist/history-search.js';
-import { PAGE, lookup } from '../dist/history-codec.js';
+import { PAGE, lookup, DenseIds } from '../dist/history-codec.js';
 import { exportCitation } from '../dist/catalog-export.js';
 
 test('historical title/identifier search reads only verified buckets and pages', async t => {
@@ -50,6 +50,8 @@ test('historical title/identifier search reads only verified buckets and pages',
   assert.deepEqual(await run('赖氨酸', { within: '大肠杆菌' }), ['3100006']);
   assert.deepEqual(await run('维生素B1'), ['3100004']);
   assert.deepEqual(await run('亮氨酸'), []);
+  assert.deepEqual(await run('yeast AND transcriptomics', { within: 'study 33' }), ['3100033']);
+  assert.deepEqual(await run('yeast AND isoleucine'), ['3100005']);
   assert.deepEqual(await run('D-泛醇', { journal: 'other' }), []);
   paths.length = 0;
   assert.deepEqual(await run('右泛醇', { toYear: '1960' }), [d[2]]);
@@ -78,6 +80,16 @@ test('historical title/identifier search reads only verified buckets and pages',
   assert.equal(entry.doi, '10.1234/abc-1');
   corrupt = info.pages[0].hash;
   assert.ok((await (await archive.search({ query: '3100000' })).next()).error);
+});
+
+test('frequent words use a bit per row and preserve numeric order across word boundaries', () => {
+  const ids = lookup(Uint8Array.of(0, 6, 0, 1, 30, 1, 31, 1), 0, 100);
+  assert.ok(ids instanceof DenseIds);
+  assert.deepEqual([...ids.positions()], [0, 1, 31, 32, 63, 64]);
+  assert.deepEqual([...ids.positions(31)], [31, 32, 63, 64]);
+  assert.equal(ids.bits.byteLength, 16);
+  assert.equal(ids.has(64), true);
+  assert.equal(ids.has(65), false);
 });
 
 test('retain year-only sources, links and non-title evidence without guessing a date or journal', async t => {
