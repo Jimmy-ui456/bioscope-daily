@@ -45,6 +45,8 @@ import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewR
 import { withBioAITopic } from './bio-ai.js?v=0.2.148';
 import { productName, shortFormExpansion } from './search-terms.js?v=0.2.148';
 import { createAbstractReader } from './catalog-abstract.js?v=0.2.148';
+import historyEdition from './history-info.js?v=0.2.148';
+import { historyPanel } from './history-panel.js?v=0.2.148';
 import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.148';
 import { catalogAccess, catalogFromHash, catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, personalCatalogScope, savedCatalogScope, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.148';
 import { noticeMarkup } from './publication-notices.js?v=0.2.148';
@@ -991,7 +993,7 @@ async function loadCatalog() {
   catalogExtension = more;
   catalogRows = rows && more ? rows.concat(more) : rows || more;
   catalogState = rows && more && earlierPapers && discovery && discovery.history !== null ? 'ready' : 'failed';
-  if (state.view === 'library' && archiveStatus === 'idle' && navigator.connection?.saveData !== true) loadVolumes();
+  if (state.view === 'library' && !quickCatalog && archiveStatus === 'idle' && navigator.connection?.saveData !== true) loadVolumes();
   else if (state.view === 'library') render();
 }
 let authorDataPromise;
@@ -1402,8 +1404,8 @@ function catalogCard(row, highlights, index) {
   const item = catalogItem(row);
   if (!item) return '';
   catalogVisible.push(item);
-  const terms = row.texts.slice(5).filter(term => term && highlights.some(h => String(h?.text || h).toLowerCase() === term));
-  const evidence = terms.length && !catalogFilters.titleOnly
+  const terms = row.evidence || row.texts.slice(5).filter(term => term && highlights.some(h => String(h?.text || h).toLowerCase() === term));
+  const evidence = terms.length && (row.evidence || !catalogFilters.titleOnly)
     ? '<span class="help">' + esc([...new Set(terms.map(t => evidenceField(item.pmid, t)))].join('、')) + '含 ' + esc(terms.join('、')) + '</span>' : '';
   const counterpart = item.pmid === discussion.about ? discussion.comment : item.pmid === discussion.comment ? discussion.about : '';
   const link = counterpart && '<a class="help" href="https://pubmed.ncbi.nlm.nih.gov/' + counterpart +
@@ -1481,7 +1483,17 @@ function similarTitlePage(view, partial) {
   </section>`;
 }
 
+let quickCatalog = Boolean(historyEdition);
+const historyReader = historyEdition && historyPanel({
+  edition: historyEdition, esc, card: catalogCard, remote: () => archiveRemote, download, notify: toast,
+  render: () => { if (state.view === 'library' && quickCatalog) render(); },
+});
 function catalogPage() {
+  if (quickCatalog && !catalogOrigin) {
+    catalogVisible = [];
+    catalogPageRows = [];
+    return historyReader.markup();
+  }
   if (catalogState === 'idle') queueMicrotask(loadCatalog);
   const loading = ['idle', 'loading'].includes(catalogState);
   if (loading) return (catalogOrigin ? catalogOriginPanel() : '') + '<div class="reading-status" role="status">正在载入约 5 MB 的基础题录，随后分卷补充扩展题录。可先返回研究雷达。</div>';
@@ -1519,6 +1531,7 @@ function catalogPage() {
     <span>第 ${catalogPageNumber} / ${last} 页</span>
     <button class="button small" data-action="catalog-next" ${catalogPageNumber === last ? 'disabled' : ''}>下一页</button></nav>` : '';
   return `<section class="catalog">
+    ${historyReader && !catalogOrigin ? '<button type="button" class="button small" data-action="history-open">历史快搜 · ' + historyEdition.size.toLocaleString('en-US') + ' 条题录</button>' : ''}
     ${banner}${volumePanel()}
     ${catalogOrigin ? catalogOriginPanel(total, partial) : ''}
     <form id="catalog-form" ${catalogOrigin && !catalogOrigin.refine ? 'hidden' : ''}>
@@ -1576,6 +1589,8 @@ function catalogPage() {
   </section>`;
 }
 function runCatalog(fields, remember = false, onlyNew = '') {
+  if (quickCatalog) historyReader.stop();
+  quickCatalog = false;
   catalogRelated = null;
   if (catalogFilters.query !== (fields.query || '') || catalogFilters.within !== (fields.within || '') ||
       onlyNew !== catalogOnlyNew) catalogOrder = 'date';
@@ -2917,6 +2932,7 @@ function flushReadingRender() {
 }
 function navigate(view, { reset = true, reuseDiscovery = false, personal = 'manage', readingList = false } = {}) {
   if (state.view === 'library' && view !== 'library') {
+    if (quickCatalog) historyReader.stop();
     catalogRelated = null;
     catalogAbstracts.reset();
     restoreCatalog();
@@ -3377,6 +3393,27 @@ document.addEventListener('click', async event => {
     case 'volume-pause': archiveJob?.abort(); break;
     case 'volume-load': await loadVolumes(); break;
     case 'volume-remote': await loadVolumes(true); break;
+    case 'history-classic':
+      if (quickCatalog) runCatalog(historyReader.fields);
+      break;
+    case 'history-open': {
+      if (!historyReader || catalogOrigin || catalogExportJob) break;
+      const form = $('#catalog-form');
+      const fields = form ? Object.fromEntries(new FormData(form)) : {};
+      const { query = '', within = '', fromYear = '', toYear = '', journal = '' } = fields;
+      quickCatalog = true;
+      catalogAbstracts.reset();
+      if (archiveJob) archiveJob.abort();
+      if (query || within) await historyReader.run({ query, within, fromYear, toYear, journal });
+      else render();
+      $('#catalog-query')?.focus();
+      break;
+    }
+    case 'history-more': if (quickCatalog) await historyReader.run(); break;
+    case 'history-retry': if (quickCatalog) await historyReader.retry(); break;
+    case 'history-cancel': if (quickCatalog) { historyReader.stop(); render(); } break;
+    case 'history-csv':
+    case 'history-ris': if (quickCatalog) await historyReader.exportRows(target.dataset.action.slice(8)); break;
     case 'catalog-retry-missing':
     case 'catalog-retry': await loadCatalog(); break;
     case 'catalog-scope':
@@ -3739,6 +3776,7 @@ document.addEventListener('input', event => {
   const form = event.target.form;
   if (event.target.id === 'catalog-save-name') catalogSaveName = event.target.value;
   if (form?.id === 'catalog-form') catalogDraft = { ...catalogFormFields(form), advanced: $('#catalog-advanced').open };
+  if (form?.id === 'history-form') historyReader.draft(Object.fromEntries(new FormData(form)), $('#history-limits').open);
   if (form?.id === 'catalog-form' && catalogExportJob && catalogFormChanged()) catalogExportJob.abort();
 });
 document.addEventListener('toggle', event => {
@@ -3755,6 +3793,20 @@ document.addEventListener('submit', event => {
   if (event.target.id === 'catalog-save-form') {
     event.preventDefault();
     saveCatalogWatch();
+    return;
+  }
+  if (event.target.id === 'history-form' && quickCatalog) {
+    event.preventDefault();
+    catalogAbstracts.reset();
+    const form = event.target;
+    const fields = Object.fromEntries(new FormData(form));
+    historyReader.draft(fields, $('#history-limits').open);
+    historyReader.run(fields).then(() => {
+      const status = $('#history-status')?.parentElement;
+      if (status && status.getBoundingClientRect().bottom > innerHeight - 160 && !$('#history-form :focus-visible:not([type="submit"])')) {
+        status.scrollIntoView({ block: 'start' });
+      }
+    });
     return;
   }
   if (event.target.id === 'catalog-form') {
@@ -4093,6 +4145,7 @@ if (linkedPaper && linkedPaper.status !== 'found') {
 }
 const linkedSearch = !state.reportId && !linkedPaper && catalogFromHash(location.hash);
 if (linkedSearch) {
+  quickCatalog = false;
   history.replaceState(history.state, '', '#library');
   catalogFilters = { ...catalogDefaults, ...linkedSearch };
 }
