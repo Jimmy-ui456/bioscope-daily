@@ -48,6 +48,28 @@ test('historical title/identifier search reads only verified buckets and pages',
   };
   const archive = await openHistory(manifest, { request, storage: null });
   assert.equal(archive.size, PAGE + 1);
+  assert.equal(paths.length, 1);
+  const emptyPage = await (await archive.search({ query: 'impossibleword' })).next();
+  assert.ifError(emptyPage.error);
+  assert.equal(emptyPage.results.length, 0);
+  assert.ok(!paths.some(url => url.href.includes(info.venues.hash)));
+  const limited = await archive.search({ query: '右泛醇' });
+  paths.length = 0;
+  const partial = await limited.next(3, 1);
+  assert.ifError(partial.error);
+  assert.equal(partial.results.length, 2);
+  assert.equal(partial.more, true);
+  assert.equal(paths.length, 2); // first page and shared journal table
+  assert.equal((await limited.next(1)).results.length, 1);
+  assert.equal(paths.length, 3);
+  const small = await archive.search({ query: '右泛醇' });
+  paths.length = 0;
+  assert.equal((await small.next(1)).results.length, 1);
+  assert.equal(paths.length, 1);
+  assert.equal((await small.next(1)).results.length, 1);
+  assert.equal(paths.length, 1);
+  assert.equal((await small.next(1)).results.length, 1);
+  assert.equal(paths.length, 2);
   await openHistory(manifest, { request, storage: null, remote: true });
   assert.equal(paths.at(-1).origin, 'https://jimmy-ui456.github.io');
   assert.ok(paths.at(-1).pathname.startsWith('/bioscope-daily/hist/'));

@@ -85,7 +85,7 @@ export async function openHistory(manifest, options = {}) {
   if (info.format !== 1 || !Number.isInteger(info.size) || info.size < 1 || info.size > 2 ** 24 ||
       info.pages.length !== Math.ceil(info.size / PAGE) || info.words.length !== 2 ** WORD_BITS ||
       info.identifiers.length !== 2 ** ID_BITS) throw Error('历史索引版本不兼容。');
-  const venues = await readVolume(info.venues, options);
+  let venues;
   async function search(filters, signal) {
     const plan = historyQuery(filters);
     const opts = { ...options, signal, binary: true };
@@ -110,24 +110,58 @@ export async function openHistory(manifest, options = {}) {
     }
     let loaded = -1, data, start = 0;
     while (start < info.pages.length && info.pages[start].oldest > plan.max) start++;
-    const ids = candidates instanceof DenseIds ? candidates.positions(start * PAGE) : candidates.values();
-    let pos = ids.next().value;
-    while (pos < start * PAGE) pos = ids.next().value;
+    const dense = candidates instanceof DenseIds ? candidates.positions(start * PAGE) : null;
+    let offset = 0;
+    const advance = () => dense ? dense.next().value : candidates[offset++];
+    let pos = advance();
+    while (pos < start * PAGE) pos = advance();
     function more() {
       return pos !== undefined && info.pages[Math.floor(pos / PAGE)].newest >= plan.min;
     }
+    async function readBatch(page, wanted, budget) {
+      // At most one hit per position. Only read pages needed even if
+      // every candidate matches. Keep dense scans and data savers lazy.
+      const pages = new Set([page]);
+      const width = dense || globalThis.navigator?.connection?.saveData ? 1 : 3;
+      for (let n = 1; n < Math.min(width, wanted) && pages.size < budget; n++) {
+        const id = candidates[offset + n - 1];
+        if (id === undefined) break;
+        const following = Math.floor(id / PAGE);
+        if (info.pages[following].newest < plan.min) break;
+        pages.add(following);
+      }
+      const entries = [...pages].map(i => info.pages[i]);
+      const needTable = !venues;
+      if (needTable) entries.push(info.venues);
+      // Consume in publication order so a later error keeps the verified prefix.
+      const blocks = await Promise.allSettled(entries.map(entry => readVolume(entry, { ...options, signal })));
+      signal?.throwIfAborted();
+      if (needTable) {
+        const table = blocks.pop();
+        if (table.status === 'rejected') throw table.reason;
+        venues = table.value;
+      }
+      return new Map([...pages].map((key, i) => [key, blocks[i]]));
+    }
     async function next(limit = 10, maxPages = 12) {
       const results = [];
+      let batch = new Map();
       let fetched = 0;
       try {
         while (more() && results.length < limit) {
           signal?.throwIfAborted();
           const page = Math.floor(pos / PAGE);
           if (page !== loaded) {
-            if (fetched >= maxPages) break;
-            data = await readVolume(info.pages[page], { ...options, signal });
+            if (!batch.size) {
+              if (fetched >= maxPages) break;
+              batch = await readBatch(page, limit - results.length, maxPages - fetched);
+              fetched += batch.size;
+            }
+            const block = batch.get(page);
+            batch.delete(page);
+            if (block.status === 'rejected') throw block.reason;
+            data = block.value;
             loaded = page;
-            fetched++;
           }
           const paper = citationAt(data, pos, venues);
           const date = data[4][pos % PAGE];
@@ -141,7 +175,7 @@ export async function openHistory(manifest, options = {}) {
               !c.check({ ...paper, evidence: [] }) && c.check({ ...paper, title: '', evidence: [term] })));
             results.push({ paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', '', '', ...evidence], evidence });
           }
-          pos = ids.next().value;
+          pos = advance();
         }
       } catch (error) {
         signal?.throwIfAborted();
