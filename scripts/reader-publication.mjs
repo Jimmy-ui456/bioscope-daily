@@ -34,7 +34,9 @@ async function initialize(key, config) {
 
 export async function authorizeReader(root, key) {
   const { names, info, bytes } = await buildReader(root);
-  const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'dist'], { cwd: root, encoding: 'utf8' }).split('\0'));
+  // The signed code bundle only contains top-level reader assets. Listing
+  // every nested data shard can exceed the child process output buffer.
+  const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', ':(glob)dist/*'], { cwd: root, encoding: 'utf8' }).split('\0'));
   if (names.some(name => !tracked.has('dist/' + name))) throw new Error('有未纳入版本管理的页面资源，请先核对。');
   const config = join(root, 'config');
   const proof = { ...info, signature: sign(null, signatureInput(info), await readFile(key)).toString('base64') };

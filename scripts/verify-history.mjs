@@ -62,12 +62,12 @@ function auditBucket(data, bin, bits, size, visit, identifiers) {
   }
 }
 
-export function verifyHistory(manifest, directory) {
+export function verifyHistory(manifest, directory, { published = false } = {}) {
   const files = new Set();
   let bytes = 0;
   function read(entry, binary = false) {
     assert(/^[0-9a-f]{64}$/.test(entry.hash) && entry.bytes > 0 && entry.bytes <= 8000000);
-    const buffer = readFileSync(join(directory, entry.hash + '.bin'));
+    const buffer = readFileSync(join(directory, published ? entry.hash.slice(0, 2) : '', entry.hash + '.bin'));
     assert.equal(buffer.length, entry.bytes);
     assert.equal(hash('sha256', buffer, 'hex'), entry.hash);
     if (!files.has(entry.hash)) bytes += buffer.length;
@@ -151,7 +151,7 @@ export function verifyHistory(manifest, directory) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { default: edition } = await import('../dist/history-info.js');
   assert(edition, 'No history edition in this build');
-  const audit = verifyHistory(edition.manifest, fileURLToPath(new URL('../dist/volumes/', import.meta.url)));
+  const audit = verifyHistory(edition.manifest, fileURLToPath(new URL('../dist/history/', import.meta.url)), { published: true });
   assert.equal(audit.size, edition.size);
   console.log(audit);
 }

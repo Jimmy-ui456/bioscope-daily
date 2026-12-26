@@ -80,6 +80,7 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
 }
 
 export async function openHistory(manifest, options = {}) {
+  options = { ...options, history: true };
   const info = await readVolume(manifest, options);
   if (info.format !== 1 || !Number.isInteger(info.size) || info.size < 1 || info.size > 2 ** 24 ||
       info.pages.length !== Math.ceil(info.size / PAGE) || info.words.length !== 2 ** WORD_BITS ||

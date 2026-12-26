@@ -72,9 +72,11 @@ async function fetchBlock(request, url, signal, reload) {
   return get('reload');
 }
 
-export async function readVolume(entry, { signal, request = fetch, remote = false, retry = false, storage, binary = false } = {}) {
+export async function readVolume(entry, { signal, request = fetch, remote = false, retry = false, storage, binary = false, history = false } = {}) {
   if (!digestOk(entry)) throw formatError();
-  const url = new URL(entry.hash + '.bin', remote ? publicDirectory : directory);
+  const base = remote ? publicDirectory : directory;
+  const folder = history ? new URL('../history/' + entry.hash.slice(0, 2) + '/', base) : base;
+  const url = new URL(entry.hash + '.bin', folder);
   const timeout = new AbortController();
   const stop = () => timeout.abort();
   signal?.throwIfAborted();
