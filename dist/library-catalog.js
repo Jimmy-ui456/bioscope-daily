@@ -1,15 +1,15 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.149';
-import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.149';
-import { compileReaderQuery } from './reader-query.js?v=0.2.149';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.149';
-import { onlineCitation } from './online-search.js?v=0.2.149';
-import { mergeVolumes } from './catalog-volumes.js?v=0.2.149';
-import { indexedNames } from './catalog-names.js?v=0.2.149';
-import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.149';
-import { phraseOffset } from './reading-hit.js?v=0.2.149';
-import { localTopicPredicate } from './local-topics.js?v=0.2.149';
-import directoryInfo from './catalog-directory-info.js?v=0.2.149';
-import journalNames from './catalog-journals.js?v=0.2.149';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.150';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.150';
+import { compileReaderQuery } from './reader-query.js?v=0.2.150';
+import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.150';
+import { onlineCitation } from './online-search.js?v=0.2.150';
+import { mergeVolumes } from './catalog-volumes.js?v=0.2.150';
+import { indexedNames } from './catalog-names.js?v=0.2.150';
+import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.150';
+import { phraseOffset } from './reading-hit.js?v=0.2.150';
+import { localTopicPredicate } from './local-topics.js?v=0.2.150';
+import directoryInfo from './catalog-directory-info.js?v=0.2.150';
+import journalNames from './catalog-journals.js?v=0.2.150';
 
 // A public example can point to a local search. Only two simple terms
 // are accepted. Never import reader state, actions or remote addresses.
