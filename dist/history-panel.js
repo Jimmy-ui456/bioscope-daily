@@ -1,5 +1,5 @@
-import { historyQuery, openHistory } from './history-search.js?v=0.2.148';
-import { catalogFile } from './catalog-export.js?v=0.2.148';
+import { historyQuery, openHistory } from './history-search.js?v=0.2.149';
+import { catalogFile } from './catalog-export.js?v=0.2.149';
 
 export function historyPanel({ edition, esc, render, card, remote, download, notify, open = openHistory }) {
   let index, cursor, active, busy = false, message = '', failure = false, more = false;
