@@ -9,9 +9,9 @@ export const RECOMMENDATION_PAGE_SIZE = 8;
 export function recommendationFeed(papers, votes, matches, options, page, topicsOnly, reading) {
   const ranked = rankRecommendations(papers, votes, matches, options);
   const positive = votes.some(v => v.choice > 0) || options.picks?.length || options.bookmarks?.length;
+  const negative = votes.filter(v => v.choice < 0);
+  const denied = new Set(negative.map(v => v.id));
   const reference = () => {
-    const negative = votes.filter(v => v.choice < 0);
-    const denied = new Set(negative.map(v => v.id));
     const priority = row => row.topicNames.length && row.score >= 0 && !options.isRead?.(row.paper)
       && !denied.has(recommendationId(row.paper));
     const prior = rankRecommendations(papers, negative, matches, {
@@ -20,12 +20,12 @@ export function recommendationFeed(papers, votes, matches, options, page, topics
     });
     return { prior, priority };
   };
-  const result = recommendationPage(ranked, page, topicsOnly, reading, positive ? reference : null);
+  const result = recommendationPage(ranked, page, topicsOnly, reading, positive ? reference : null, denied);
   return { ...result, candidateCount: ranked.length };
 }
 
 // Filter after ranking so votes, exclusions and explanations stay identical.
-export function recommendationPage(ranked, page, topicsOnly, reading = null, reference = null) {
+export function recommendationPage(ranked, page, topicsOnly, reading = null, reference = null, denied = null) {
   const matches = ranked.filter(row => row.topicNames.length);
   let pool = topicsOnly ? matches : ranked;
   const bilingual = reading?.isBilingual ? pool.filter(row => reading.isBilingual(row.paper)) : null;
@@ -38,8 +38,18 @@ export function recommendationPage(ranked, page, topicsOnly, reading = null, ref
     if (reading.progress === 'unread') rows = unread;
     if (reading.progress === 'read') rows = read;
   }
-  const shown = reference && rows.length > RECOMMENDATION_PAGE_SIZE && page > 0
-    ? balancedPage(rows, page, reference) : mixSearchResults(rows, page);
+  // Keep explicit dislikes reachable after the other eligible papers.
+  // Split before blending so topic and search slots cannot promote them again.
+  const deferred = [];
+  const preferred = !denied?.size ? rows : rows.filter(row => {
+    if (!denied.has(recommendationId(row.paper))) return true;
+    deferred.push(row);
+    return false;
+  });
+  const shown = reference && preferred.length > RECOMMENDATION_PAGE_SIZE && page > 0
+    ? balancedPage(preferred, page, reference) : mixSearchResults(preferred, page);
+  const space = page * RECOMMENDATION_PAGE_SIZE - shown.length;
+  if (space > 0 && deferred.length) shown.push(...deferred.slice(0, space));
   return { shown, topicCount: matches.length, remaining: rows.length - shown.length, ...(counts ? { counts } : {}),
     ...(bilingual ? { bilingualCount: bilingual.length } : {}) };
 }

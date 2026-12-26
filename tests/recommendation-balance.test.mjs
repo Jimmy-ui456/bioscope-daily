@@ -19,6 +19,31 @@ const keywords = (papers, weight) => searchScores(papers, {
   items: [{ term: 'keyword', at: now }], weight,
 }, {}, now);
 
+test('a dislike moves the same publication behind other choices without removing it or breaking pagination', () => {
+  const pool = Array.from({ length: 19 }, (_, i) =>
+    make('p' + i, i % 2 ? 'Minerals' : 'Transport keyword', i ? 18 : 21));
+  pool[0].doi = '10.1234/Article';
+  const vote = { id: 'doi:10.1234/article', title: pool[0].title, choice: -1 };
+  const matches = new Map(pool.map(p => [p.id, ['Topic']]));
+  const reading = { progress: 'unread', isRead: p => p.id === 'p1' };
+  const feed = (votes, page) => recommendationFeed(pool, votes, matches, {
+    searches: keywords(pool, 3), bookmarks: [source], isRead: reading.isRead,
+  }, page, true, reading);
+  const original = feed([like], Infinity);
+  const all = feed([like, vote], Infinity);
+  assert.equal(ids(original.shown)[0], 'p0');
+  assert.equal(ids(all.shown).at(-1), 'p0');
+  assert.deepEqual(ids(all.shown).sort(), ids(original.shown).sort());
+  assert.deepEqual(all.counts, original.counts);
+  for (const n of [1, 2, 3]) {
+    const part = feed([like, vote], n);
+    assert.deepEqual(ids(part.shown), ids(all.shown).slice(0, n * 8));
+    assert.equal(part.remaining, all.shown.length - part.shown.length);
+  }
+  assert.deepEqual(ids(feed([like], Infinity).shown), ids(original.shown));
+  assert.deepEqual(ids(recommendationFeed(pool.slice(0, 1), [vote], matches, {}, 1, true).shown), ['p0']);
+});
+
 test('a single outside like still promotes matches without displacing the entire first eight', () => {
   const pool = Array.from({ length: 26 }, (_, i) => make('p' + i, i < 12 ? 'Minerals' : 'Transport feedback'));
   const feed = (votes, options = {}, page = 1) =>

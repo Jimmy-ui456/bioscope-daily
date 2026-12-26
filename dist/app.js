@@ -2205,7 +2205,7 @@ function recommendationsPage() {
         <button type="button" class="tab ${recommendationTopicsOnly ? '' : 'active'}" data-action="recommendation-all" aria-controls="recommendation-list" aria-pressed="${!recommendationTopicsOnly}">全部推荐</button>
         <button type="button" id="recommendation-topics" class="tab ${recommendationTopicsOnly ? 'active' : ''}" data-action="recommendation-topics" aria-controls="recommendation-list" aria-pressed="${recommendationTopicsOnly}">只看本机主题<span class="reader-tab-count">${topicCount}</span></button>
       </div></div>` : '';
-  return `<section class="settings-panel recommendation-page">${catchup ? catchupHeader(true) : current ? shortlistToggle() : ''}<p>${topicNote}「喜欢」和「不喜欢」优先于精选、收藏和检索。偏好仅在本机生效，可随时撤回。</p>
+  return `<section class="settings-panel recommendation-page">${catchup ? catchupHeader(true) : current ? shortlistToggle() : ''}<p>${topicNote}「喜欢」和「不喜欢」优先于精选、收藏和检索。${catchup ? '' : '标为「不喜欢」的论文排在本次推荐末尾。'}偏好仅在本机生效，可随时撤回。</p>
     ${archiveNote}${interestControls(prefs, impact)}
     ${recommendationVotes.length ? `<details id="recommendation-votes"><summary id="recommendation-votes-summary">管理已标记偏好（${recommendationVotes.length} 条）</summary><ul>${recommendationVotes.map(vote => `<li>${esc(vote.title)} · ${vote.choice === 1 ? '喜欢' : '不喜欢'} <button class="button small" data-action="clear-recommendation-vote" data-vote-id="${esc(vote.id)}">撤回</button></li>`).join('')}</ul></details>` : ''}
     ${topicFilter}${languageFilter}${progressTabs}${catchup ? shortlistUndoButton() : ''}
