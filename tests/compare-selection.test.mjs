@@ -1,9 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canCompare, comparisonBookmark, comparisonById, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
+import { comparisonReferences } from '../dist/comparison.js';
 const p=(id, extra={})=>({id,title:`Paper ${id} synthetic biology`,abstract:`Abstract ${id}`,url:`https://doi.org/10.1234/${id}`,doi:`10.1234/${id}`,...extra});
 test('qualification and safe URL allowlist',()=>{assert.equal(canCompare(p('a')),true); for(const url of ['http://doi.org/x','https://evil.org/x','https://doi.org.evil/x','javascript:alert(1)']) assert.equal(canCompare(p('x',{url})),false); assert.equal(canCompare(p('x',{abstract:''})),false); assert.equal(canCompare(p('x',{isRetraction:true})),false);});
 test('toggle states, limit, and overlap',()=>{let picks=[]; for(const id of ['a','b','c']) {const r=toggleComparison(picks,p(id)); assert.equal(r.status,'added'); picks=r.picks;} assert.equal(toggleComparison(picks,p('d')).status,'full'); assert.equal(toggleComparison(picks,p('a')).status,'removed'); assert.equal(toggleComparison([p('a')],p('x',{doi:'10.1234/a'})).status,'duplicate'); assert.equal(toggleComparison([],{}).status,'invalid');});
+test('comparison keeps the exact source first, with direct DOI and PMC links only for matching records', () => {
+  const record = 'https://europepmc.org/article/MED/12345678';
+  const doi = 'https://doi.org/10.1234/a';
+  const full = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC88000/';
+  const article = p('a', { source: 'MED', sourceId: '12345678', pmid: '12345678', pmcid: 'PMC88000',
+    url: record, catalogPreview: true });
+  const links = paper => Array.from(comparisonReferences(paper, String).matchAll(/href="([^"]+)"/g), m => m[1]);
+  const html = comparisonReferences(article, String);
+  assert.match(html, /来源题录/);
+  assert.deepEqual(links(article), [record, doi, full]);
+  assert.equal((html.match(/target="_blank" rel="noopener noreferrer"/g) || []).length, 3);
+  assert.deepEqual(links({ ...article, pmcid:null }), [record, doi]);
+  assert.deepEqual(links({ ...article, doi:null }), [record, full]);
+  const local = { ...article, catalogPreview:false, collection:'Europe PMC', url:doi };
+  const correction = p('notice', { source:'MED', sourceId:'43170028', pmid:'43170028',
+    doi:'10.3389/fpls.2026.2044500', url:'https://doi.org/10.3389/fpls.2026.2044500' });
+  assert.match(comparisonReferences(correction, String), /核对公告/);
+  assert.deepEqual(links(local), [doi, full]);
+  assert.deepEqual(links({ ...local, collection:'PubMed' }), [doi, full]);
+  assert.deepEqual(links({ ...local, collection:'Import' }), [doi]);
+  const pmc = { ...article, source:'PMC', sourceId:article.pmcid, url:'https://europepmc.org/article/PMC/PMC88000' };
+  assert.deepEqual(links(pmc), [pmc.url, doi, full]);
+  assert.deepEqual(links({ ...pmc, pmcid:'PMC999' }), [pmc.url]);
+  for (const edit of [{ pmid:'456' }, { sourceId:'1234' }, { source:'PPR' }, { publishedDoi:'10.1234/b' },
+    { pmcid: 'PMC1234/extra' }, { version: 2 }, { isPreprint:true }, { publicationType:'preprint' },
+    { doi:'10.1234/a?track=1' }, { doi:'10.1234/a/../b' }, { doi:'10.1234/b#c' }, { doi:'10.1234/%2e%2e' }]) {
+    assert.deepEqual(links({ ...article, ...edit }), [record]);
+  }
+  for (const url of [record + '?tracking=1','https://europepmc.org/article/MED/765','https://doi.org/10.1234/b']) {
+    assert.deepEqual(links({ ...article, url }), [url]);
+  }
+});
+
 test('only the exact source version can remain selected', () => {
   const a = p('a'), b = p('b',{version:1}), c = p('c');
   for (const edit of [{id:'copy'}, {version:2}, {abstract:'changed'}, {title:'changed'}, {isRetraction:true},

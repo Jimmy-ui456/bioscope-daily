@@ -1,11 +1,33 @@
 import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.164';
-import { publicationNotice } from './core.js?v=0.2.164';
+import { cleanDoi, publicationNotice } from './core.js?v=0.2.164';
+import { recordLinks } from './paper-navigation.js?v=0.2.164';
 import { noticeMarkup } from './publication-notices.js?v=0.2.164';
+
+function comparisonLinks(paper, notice) {
+  const { source, sourceId, url, catalogPreview } = paper;
+  const record = url === 'https://europepmc.org/article/' + source + '/' + sourceId;
+  const announcement = notice?.items.some(item => item.type === 'ErratumFor' || item.type === 'RetractionOf');
+  const links = [[url, record ? '来源题录' : announcement ? '核对公告' : '核对原文']];
+  if (notice?.hold || paper.version || paper.publishedDoi || paper.isPreprint || paper.publicationType === 'preprint') return links;
+  const doi = cleanDoi(paper.doi);
+  if (paper.doi && (!doi || doi.length > 350 || !/^[a-z0-9+._;()/-]+$/.test(doi) ||
+      doi.split('/').some(part => !part || part === '.' || part === '..'))) return links;
+  const original = doi && 'https://doi.org/' + doi;
+  if (catalogPreview ? !record : !record && original !== url) return links;
+  const { pubmed, pmc } = recordLinks(catalogPreview ? { ...paper, collection: 'Europe PMC' } : paper);
+  if (!pubmed && !pmc) return links;
+  if (catalogPreview && original) links.push([original, 'DOI']);
+  if (pmc) links.push([pmc, 'PMC 全文入口']);
+  return links;
+}
 
 export function comparisonReferences(paper, esc) {
   if (!canCompare(paper)) return '';
-  return `<a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">核对原文 ↗</a>` +
-    noticeMarkup(publicationNotice(paper), esc);
+  const notice = publicationNotice(paper);
+  const links = comparisonLinks(paper, notice).map(([url, label]) =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`);
+  const sources = links.length === 1 ? links[0] : `<div class="compare-links">${links.join('')}</div>`;
+  return sources + noticeMarkup(notice, esc);
 }
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.

@@ -134,6 +134,9 @@
 .compare-column+.compare-column{border-left:1px solid #d6e1cf}
 .compare-head{border-bottom:1px solid #dce6d7;padding-bottom:12px;font-size:13px;color:#466648}
 .compare-head h3{font-size:17px;line-height:1.45;color:#142f25;margin:9px 0}
+.compare-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:4px 0 8px}
+.compare-links a{display:inline-flex;align-items:center;min-height:28px}
+.compare-head .compare-links~[data-compare-save]{margin-left:0}
 .compare-head a,.compare-head button{color:#2f5b3b;text-decoration:underline;text-underline-offset:3px;background:none;font:inherit;cursor:pointer;border:0}
 .compare-head button{margin-left:16px;padding:7px}
 .compare-head [data-compare-save]{padding:6px 10px;margin-left:10px;border:1px solid #87a67a;border-radius:6px;color:#244b23;background:#edf5e9;text-decoration:none;font-weight:600}
