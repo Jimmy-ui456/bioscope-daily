@@ -4199,7 +4199,10 @@ $('#paper-dialog').addEventListener('close', () => {
 });
 $('#paper-dialog').addEventListener('click', event => { if (event.target === $('#paper-dialog')) { const rect = event.target.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close(); } });
 window.addEventListener('hashchange', () => {
-  const search = readerReady && catalogFromHash(location.hash);
+  // Startup reads the latest hash before its first render. An earlier render
+  // would let a reader start exporting against the temporary library.
+  if (!readerReady) return;
+  const search = catalogFromHash(location.hash);
   if (search) {
     restoreCatalog();
     history.replaceState(history.state, '', '#library');

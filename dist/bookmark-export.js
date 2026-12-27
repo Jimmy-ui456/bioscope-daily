@@ -155,7 +155,7 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
     }
   }
   function markup() {
-    if (source && !unchanged()) reset();
+    if (source && !unchanged()) reset(changed);
     const button = (key, text, style = '') => '<button type="button" class="button small ' + style +
       '" data-action="shelf-' + key + '">' + text + '</button>';
     const available = result?.rows.length;

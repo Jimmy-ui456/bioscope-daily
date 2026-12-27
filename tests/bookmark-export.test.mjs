@@ -126,6 +126,21 @@ test('a failed or cancelled lookup cannot produce a silent partial download', as
   await assert.rejects(sample({ lookup:async()=>({results:[row],error:Error('interrupted')}) }).run(), /interrupted/);
 });
 
+test('replacing the library during a check explains the interruption and lets readers retry', async () => {
+  const state = { bookmarks: [citation.id], current: [{ ...article, id: citation.id }], online: [], earlier: [], extras: [] };
+  const panel = createBookmarkExport({ snapshot: () => state, render() {}, progress() {}, esc: text => text,
+    readEarlier: async () => [], download: () => assert.fail('unexpected download') });
+  const pending = panel.check();
+  state.current = [...state.current];
+  assert.match(panel.markup(), /已变化.*重新核对/);
+  await pending;
+  assert.match(panel.markup(), /已变化.*重新核对/);
+  assert.doesNotMatch(panel.markup(), /shelf-(ris|csv|stop)/);
+  await panel.check();
+  assert.match(panel.markup(), /shelf-ris/);
+  assert.doesNotMatch(panel.markup(), /已变化/);
+});
+
 test('stale or cancelled bookmark checks do not leave an export button or start a download', async () => {
   const current = [{ ...article, id:citation.id, title:'A study <&>', authors:'Writer A',
     publishedAt:'1992-03-04', abstract:'Text', collection:'Europe PMC' }];
