@@ -70,6 +70,19 @@ const searchRows = new WeakMap();
 export const coliAlias = /^(?:大肠杆菌|大肠埃希(?:氏)?菌|escherichia coli|e\.?\s*coli)$/iu;
 export const coliName = /(?:大肠杆菌|大肠埃希(?:氏)?菌|\b(?:escherichia\s+coli|e\.?\s*coli)\b)/iu;
 
+// Only split two complete, known names. Keep title phrases, identifiers
+// and internal signs such as D-(+)-panthenol intact in every search view.
+export function pairedNames(raw) {
+  if (raw.length > 512 || raw.includes('"') || !coliName.test(raw)) return [raw];
+  const text = raw.replace(/\s+/gu, ' ');
+  for (const split of text.matchAll(/ ?[+＋] ?| /gu)) {
+    const a = text.slice(0, split.index), b = text.slice(split.index + split[0].length);
+    const other = coliAlias.test(a) ? b : coliAlias.test(b) ? a : '';
+    if (other && bilingualExpansion(other)) return [a, b];
+  }
+  return [raw];
+}
+
 function searchableText(value) {
   return (typeof value === 'string' || typeof value === 'number' ? String(value) : '')
     .normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -135,6 +148,7 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
   if (!raw) return { papers: papers.slice() };
   const id = searchIdentifier(raw);
   if (id) return { papers: papers.filter(matchIdentifier(id)) };
+  const parts = pairedNames(raw);
   let needsText = false, invalidField = false;
   const matchTerm = (value, quoted) => {
     const field = !quoted && /^(?:TIAB|题名摘要)\s*[:：]\s*(.*)$/isu.exec(value);
@@ -160,13 +174,22 @@ export function readingSearchResults(papers, query, catalog = {}, { suggestBilin
       }
       return false;
     };
+    if (parts.length === 2) {
+      const names = [term, ...bilingualExpansion(term).terms.map(searchableText)];
+      return (_, row, hits) => {
+        const found = names.find(t => row.titleAbstract.some(field =>
+          phraseOffset(field, t, true) >= 0 && compoundText(field, t)));
+        if (found && hits) hits.push(found);
+        return Boolean(found);
+      };
+    }
     return (_, row, hits) => {
       const ok = shortSearchTerm(term) ? inTitleAbstract(row, term) : fieldMatch(row.text, term);
       if (ok && hits) hits.push(term);
       return ok;
     };
   };
-  const { test, error, compound } = compileReaderQuery(raw, matchTerm, { traceAlternatives: titleFirst });
+  const { test, error, compound } = compileReaderQuery(parts.join(' AND '), matchTerm, { traceAlternatives: titleFirst });
   if (error) return { papers: [], error };
   if (invalidField) return { papers: [], error: '请在 TIAB: 后输入完整的题名或摘要词组。' };
   const expansion = suggestBilingual && !compound && !productName(raw) && offeredExpansion(raw);

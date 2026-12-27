@@ -1,7 +1,7 @@
 import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.153';
 import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.153';
 import { compileReaderQuery } from './reader-query.js?v=0.2.153';
-import { titleAbstractFields, coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.153';
+import { titleAbstractFields, coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.153';
 import { onlineCitation } from './online-search.js?v=0.2.153';
 import { mergeVolumes } from './catalog-volumes.js?v=0.2.153';
 import { indexedNames } from './catalog-names.js?v=0.2.153';
@@ -429,7 +429,8 @@ function compileField(raw, titleEvidence = false) {
   const identifier = catalogIdentifier(input);
   if (identifier) return { identifier, test: matchIdentifier(identifier) };
   let invalid = false;
-  const compiled = compileReaderQuery(input.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : expandPluses(part)).join(''), (word, quoted) => {
+  const expression = pairedNames(input).join(' AND ');
+  const compiled = compileReaderQuery(expression.split(/("[^"]*")/u).map((part, i) => i % 2 ? part : expandPluses(part)).join(''), (word, quoted) => {
     if (!quoted && /^HAS\s*[:：]\s*PMC$/iu.test(word)) return paper => Boolean(paperPmcid(paper));
     const meta = !quoted && /^(author|auth|au|作者|journal|期刊)\s*[:：]\s*(.*)$/isu.exec(word);
     if (meta) {

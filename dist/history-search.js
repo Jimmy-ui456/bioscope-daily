@@ -1,6 +1,6 @@
 import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.153';
 import { readVolume } from './catalog-volumes.js?v=0.2.153';
-import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.153';
+import { coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.153';
 import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.153';
 import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.153';
 import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.153';
@@ -58,19 +58,6 @@ function clause(raw, titleOnly) {
     const present = new Set(words(p.title));
     return tokens[0].every(t => present.has(t));
   } };
-}
-
-// Interpret a single field like the two inputs only when both complete names
-// are known. Preserve ordinary title words, quoted phrases and internal '+'.
-function pairedNames(raw) {
-  if (raw.includes('"') || !coliName.test(raw)) return [raw];
-  const text = raw.replace(/\s+/gu, ' ');
-  for (const split of text.matchAll(/ ?[+＋] ?| /gu)) {
-    const a = text.slice(0, split.index), b = text.slice(split.index + split[0].length);
-    const other = coliAlias.test(a) ? b : coliAlias.test(b) ? a : '';
-    if (other && (productName(other) || aliasGroup(other))) return [a, b];
-  }
-  return [raw];
 }
 
 export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '', titleOnly = false }) {

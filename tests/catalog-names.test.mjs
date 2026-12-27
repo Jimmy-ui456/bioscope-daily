@@ -23,6 +23,33 @@ test('D-specific aliases match compounds in the same citation and preserve liter
   assert.deepEqual(readingSearchResults(papers, '"D-泛醇"').papers, []);
   assert.equal(readingSearchResults(papers, 'D-泛醇 AND NOT control').papers.length, 2);
 });
+test('a known name and organism in one field share evidence within the same paper', () => {
+  const papers = [
+    { title: 'Lycopene evidence', abstract: 'Compared with Escherichia coli.' },
+    { title: 'Lycopene alone', journal: 'E. coli' },
+    { title: 'E. coli article', authors: 'Lycopene' },
+    { title: 'E. coli and vitamin B12' },
+    { title: 'E. coli and isoleucine' },
+    { title: 'Dexpanthenol and E. coli' },
+    { title: 'DL-panthenol and E. coli' },
+    { title: 'Antimicrobial effects in E. coli' },
+  ].map((paper, i) => ({ id: 'test-' + i, publishedAt: '2025-01-01', topics: [], ...paper }));
+  const records = catalogIndex({ current: papers }).records;
+  for (const query of ['番茄红素 大肠杆菌', 'lycopene +大肠杆菌', 'Escherichia coli＋ 番茄红素']) {
+    const result = readingSearchResults(papers, query, {}, { locate: true, titleFirst: true });
+    assert.deepEqual(result.papers, [papers[0]]);
+    assert.equal(result.matchedTerms(papers[0]).length, 2);
+    assert.deepEqual(catalogSearch(records, { query }).papers.map(row => row.paper), [papers[0]]);
+    assert.equal(catalogSearch(records, { query, titleOnly: true }).papers.length, 0);
+  }
+  assert.deepEqual(readingSearchResults(papers, '右泛醇 E. coli').papers, [papers[5]]);
+  for (const query of ['"番茄红素 大肠杆菌"', '维生素 B1 E. coli', '亮氨酸 大肠杆菌', '微生物 大肠杆菌']) {
+    assert.deepEqual(readingSearchResults(papers, query).papers, [], query);
+  }
+  assert.deepEqual(readingSearchResults(papers, 'lycopene AND NOT 大肠杆菌').papers, [papers[1]]);
+  assert.deepEqual(catalogSearch(records, { query: '"番茄红素 大肠杆菌"' }).papers, []);
+});
+
 test('local name evidence is not a title, a bilingual abstract or a separate article', async () => {
   const original = await decodeCatalog(base);
   const additions = await decodeCatalogExtension(extra);
@@ -46,6 +73,9 @@ test('local name evidence is not a title, a bilingual abstract or a separate art
   const combined = find('D-泛醇', { within: '大肠杆菌' }).papers;
   assert(combined.includes(indexed));
   assert.deepEqual(find('D-泛醇 + E. coli').papers, combined);
+  assert.deepEqual(find('D-泛醇 大肠杆菌').papers, combined);
+  assert.deepEqual(find('大肠杆菌＋ 右泛醇').papers, combined);
+  assert.deepEqual(find('E. coli D-(+)-panthenol').papers, combined);
   assert.deepEqual(find('D-泛醇 AND Escherichia coli').papers, combined);
   assert(!find('D-泛醇 AND NOT 大肠杆菌').papers.includes(indexed));
   assert(!find('D-泛醇', { within: 'E. coli', titleOnly: true }).papers.includes(indexed));
