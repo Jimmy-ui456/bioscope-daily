@@ -57,7 +57,7 @@ export function exportCitation({ paper, section, archivePosition }, bylines, ski
 }
 
 function citationRis(p) {
-  const names = p.source === 'Europe PMC'
+  const names = p.source === 'Europe PMC' || (p.source === 'PubMed' && !p.authors.includes(';'))
     ? authorsOf({ authors: p.authors, collection: p.source })
     : p.authors.split(/;\s*/u).map(name => name.trim()).filter(Boolean);
   return risRecord([

@@ -7,6 +7,20 @@ import { reportRis } from '../dist/report-ris.js';
 const { reports, currentTitle } = JSON.parse(readFileSync(new URL('./fixtures/report-ris-editions.json', import.meta.url), 'utf8'));
 const edition = date => reports.find(report => report.date === date);
 
+test('only unambiguous PubMed surname and initials lists become separate RIS creators', () => {
+  const names = (authors, collection = 'PubMed') => reportRis({ papers: [{ collection, authors }] })
+    .split('\r\n').filter(line => line.startsWith('AU  - ')).map(line => line.slice(6));
+  assert.deepEqual(names('Félix ÉM, van der Meer R, O’Connor B, Stewart CN Jr'),
+    ['Félix,ÉM', 'van der Meer,R', 'O’Connor,B', 'Stewart,CN Jr']);
+  assert.deepEqual(names('Wong MK'), ['Wong,MK']);
+  assert.deepEqual(names('Regional Study A'), ['Regional Study A']);
+  for (const text of ['Zhang, Wei', 'Lee S, Wang, Wei', 'Study Group A, Lee S', 'Survey Consortium, UK, Lee S', 'Li A, A. Smith']) {
+    assert.deepEqual(names(text), [text]);
+  }
+  assert.deepEqual(names('Lee S, Wong M', 'Other'), ['Lee S, Wong M']);
+  assert.deepEqual(names('作者信息未提供'), []);
+});
+
 test('RIS uses the frozen public edition even where the shared library title differs', () => {
   const doi = '10.1016/j.ymben.2026.102577';
   const report = edition('2026-11-09');

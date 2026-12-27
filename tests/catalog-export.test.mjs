@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { catalogFile, exportCitation } from '../dist/catalog-export.js';
 import { catalogIndex, catalogSearch, unpackRow } from '../dist/library-catalog.js';
 
+test('PubMed summaries and saved online records keep author order without guessing at other sources', async () => {
+  const values = async (source, authors) => {
+    const paper = { ...live.paper, ...source, authors };
+    const { file } = await catalogFile([{ section: 'current', paper }], { format: 'ris' });
+    return (await file.text()).split('\r\n').filter(s => s.startsWith('AU  - ')).map(s => s.slice(6));
+  };
+  const pubmed = { collection: 'PubMed' };
+  assert.deepEqual(await values(pubmed, 'Lee S, García JM'), ['Lee,S', 'García,JM']);
+  assert.deepEqual(await values({ provider: 'pubmed', collection: '' }, 'Lee S, García JM'), ['Lee,S', 'García,JM']);
+  assert.deepEqual(await values(pubmed, 'Lee S, Research Team A'), ['Lee S, Research Team A']);
+  assert.deepEqual(await values(pubmed, 'Li, Ming; Park, J'), ['Li, Ming', 'Park, J']);
+  assert.deepEqual(await values({ collection: 'Other' }, 'Lee S, García JM'), ['Lee S, García JM']);
+});
+
 const live = {
   section: 'current', paper: { title: 'A, "quoted" title', authors: 'García AJ, Lee L', collection: 'Europe PMC',
     journal: 'Journal', pmid: '12345678', pmcid: 'PMC123456', publishedAt: '2024-02-29',

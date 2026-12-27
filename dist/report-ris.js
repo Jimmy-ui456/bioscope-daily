@@ -12,6 +12,15 @@ export function fieldText(value, limit) {
 export function authorsOf(paper) {
   const text = fieldText(paper.authors, 32000);
   if (!text || text === '作者信息未提供') return [];
+  if (paper.collection === 'PubMed') {
+    // Both PubMed readers join ESummary names with ", ". Preserve the
+    // whole byline if a comma may belong to a person or an organization.
+    const names = text.split(', ');
+    if (names.length > 500 ||
+        /\b(?:group|consortium|collaborators?|committee|team|network|university|institute|department|study|trial|society|foundation)\b/iu.test(text)) return [text];
+    const parts = names.map(name => /^(\p{L}[\p{L}\p{M}'’ -]*) (\p{Lu}{1,4}(?: (?:Jr|Sr|II|III|IV))?)$/u.exec(name));
+    return parts.every(Boolean) ? parts.map(([, family, initials]) => `${family},${initials}`) : [text];
+  }
   const fromEuropePmc = paper.collection === 'Europe PMC';
   // Europe PMC's authorString lists authors separated by commas.
   return (fromEuropePmc ? text.split(',') : [text]).slice(0, 500).map(value => {
