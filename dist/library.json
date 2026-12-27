@@ -1,8 +1,218 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2026-12-26T03:03:43.021Z",
+  "fetchedAt": "2026-12-27T02:36:36.790Z",
   "papers": [
+    {
+      "id": "doi:10.1021/acssynbio.6c00388",
+      "title": "5'-UTR Spacer Randomization and Translational Coupling Enable Tunable Protein Production in Cupriavidus necator.",
+      "abstract": "Cupriavidus necator is an attractive platform for sustainable biomanufacturing due to its ability to assimilate one-carbon feedstocks, such as CO2 and formate. While transcriptional regulation in this organism is well established, strategies for tuning translation remain limited. Here, we adapt a translational coupling system (TARSyn) to link protein production to antibiotic resistance in C. necator, enabling the growth-based selection of variants with different translation efficiencies. We constructed a focused library by randomizing six nucleotides between the Shine-Dalgarno sequence and the start codon, defining a theoretical sequence space of 4096 (46) variants. Following liquid cultivation, the recovered population exhibited a 70-fold dynamic range in msfGFP fluorescence, which was used as a proxy for the translation initiation efficiency. Translational coupling to an antibiotic resistance marker yielded populations with higher median msfGFP fluorescence in screening campaigns conducted under selective pressure, both in liquid culture and on agar plates. Sequence analysis of selected variants revealed a correlation between spacer motifs and improved translational efficiency. Importantly, relative expression levels were preserved across fructose- and formate-dependent regimes, indicating robustness across metabolic states. Overall, this work establishes translational coupling as a practical screening strategy in C. necator and highlights 5'-UTR spacer engineering as a simple approach for fine-tuning protein production in a non-model microbial chassis.",
+      "authors": "Tomasini S, Kabuth K, Arora K, Persson VC, Orsi E.",
+      "journal": "ACS synthetic biology",
+      "doi": "10.1021/acssynbio.6c00388",
+      "pmid": "43242586",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43242586",
+      "url": "https://doi.org/10.1021/acssynbio.6c00388",
+      "publishedAt": "2026-12-26",
+      "discoveredAt": "2026-12-27T02:36:10.186Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/prot.70205",
+      "title": "Crystal Structure of the Essential Escherichia coli Protein YdcD and Assessment of AI-Based Prediction Models.",
+      "abstract": "The essential Escherichia coli protein YdcD has remained structurally and functionally uncharacterized despite being conserved across enterobacteria. Here, we determined the crystal structure of YdcD at 2.0 Å resolution, revealing a compact β-sandwich architecture consistent with the double-wing fold family. The experimentally determined structure was then used to compare five recent AI-based protein structure prediction methods-AlphaFold2, AlphaFold3, ESMFold, OmegaFold, and RoseTTAFold2. All predictors reproduced the overall β-sandwich framework of YdcD, although differences were observed in loop conformations and terminal regions. Among the models examined, AlphaFold3 showed the closest agreement with the experimental structure, as indicated by its high confidence scores and smaller per-residue Cα deviations across much of the sequence. In molecular-replacement calculations using the untrimmed models, AlphaFold2 and AlphaFold3 yielded correct rank-1 solutions, whereas no correct placement was identified among the solutions retained for ESMFold, OmegaFold, or RoseTTAFold2. Confidence-based trimming improved the molecular-replacement statistics of the AlphaFold2 and AlphaFold3 models and recovered correct rank-1 placements for selected ESMFold, OmegaFold, and RoseTTAFold2 variants, although the effective trimming threshold differed among the predictors. These results indicate that molecular-replacement performance depends not only on overall structural similarity but also on local model accuracy and search-model preparation. Structural comparison with the DNA-binding protein MotA indicated that, despite sharing the double-wing fold framework, YdcD does not display the extended basic surface typical of nucleic-acid-binding double-wing proteins. The biological role of YdcD therefore remains to be clarified. Taken together, this study provides the first experimental structure of YdcD and offers a comparative assessment of contemporary AI-based prediction tools using an experimentally validated model. These results contribute to ongoing evaluation of the applicability of AI-generated models in crystallographic workflows and provide a structural basis for future functional studies of YdcD.",
+      "authors": "Kamata K, Takahashi K, Kawamura Y, Mizutani K, Ishimoto N, Park SY, Tame JRH.",
+      "journal": "Proteins",
+      "doi": "10.1002/prot.70205",
+      "pmid": "43242574",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43242574",
+      "url": "https://doi.org/10.1002/prot.70205",
+      "publishedAt": "2026-12-26",
+      "discoveredAt": "2026-12-27T02:36:10.069Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acs.analchem.6c06763",
+      "title": "Deep-Learning-Enhanced 1D 1H NMR with HSQC-Guided Lineshape Correction for Minute-Scale Metabolic Monitoring in Living Cells.",
+      "abstract": "Real-time monitoring of metabolic dynamics in living cells is essential for understanding cellular regulation, yet three-dimensional cell culture systems introduce magnetic field inhomogeneity that severely broadens 1H NMR resonances. This forces a trade-off between rapid but poorly resolved one-dimensional (1D) 1H spectra and high-resolution two-dimensional (2D) 1H-13C heteronuclear single quantum coherence (HSQC) experiments requiring tens of minutes per measurement, precluding minute-scale kinetic studies. To overcome this limitation, we developed a method coupling 1D NOESY-presat (noesygppr1d) spectroscopy with a previously developed deep-learning lineshape-transfer algorithm (RH-Unet). Trained at the first time point of each experiment, RH-Unet maps Gaussian-like 2D HSQC metabolite signatures to the broadened Lorentzian peak shapes of 1D spectra; non-negative least-squares deconvolution then quantifies metabolites at minute-scale intervals without routine 2D acquisition. Validated in HepG2 and MCF-7 cells (four biological replicates each), well-resolved signals showed strong agreement with 2D HSQC (Pearson r = 0.84-0.999, P < 0.001; mean bias <5%, 95% limits of agreement within ±5%), improving temporal resolution by nearly an order of magnitude. The weakest agreement was observed for the most severely overlapped lipid methylene resonances (δ 1.26 and 1.29 ppm). Applied to palmitic acid (PA) lipotoxicity in HepG2 cells, 900 min continuous monitoring of eight metabolite signals revealed the temporal hierarchy of PA-induced reprogramming: suppressed glucose consumption, rapid lipid methylene accumulation reflecting exogenous PA incorporation, and attenuated choline accumulation indicating disrupted phospholipid metabolism. This integrated AI-NMR platform enables minute-scale metabolic flux analysis in living cells.",
+      "authors": "Xiao X, He S, Liu B, Chai X, Liu C, Liu M, Jiang B, Zhang X.",
+      "journal": "Analytical chemistry",
+      "doi": "10.1021/acs.analchem.6c06763",
+      "pmid": "43242593",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43242593",
+      "url": "https://doi.org/10.1021/acs.analchem.6c06763",
+      "publishedAt": "2026-12-26",
+      "discoveredAt": "2026-12-27T02:36:10.067Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acs.jcim.6c02299",
+      "title": "DynaAllo: Allosteric Site Prediction Using Protein Language Model and Dynamics-Enhanced Graph Learning.",
+      "abstract": "Allosteric sites are key protein regions that mediate long-range functional regulation and serve as important targets for allosteric drug discovery. Accurate identification of these sites is important for understanding protein conformational changes and signaling mechanisms, and for guiding the discovery of potential allosteric modulators. However, many existing computational methods rely on static structures or predefined geometric pockets. This reliance can underuse protein dynamics and limit the detection of transient, cryptic, or atypical allosteric sites. Here, we present DynaAllo, a dynamics-enhanced graph learning framework for residue-level allosteric-site prediction. For each candidate residue, DynaAllo constructs a residue-centered local graph that combines sequence-derived representations from a low-rank adaptation (LoRA)-adapted pretrained language model, local structural context, and multilevel dynamic coupling features from normal-mode analysis (NMA). A Graph Attention Network v2 (GATv2) architecture then classifies each candidate residue as allosteric or nonallosteric. Ablation experiments show that combining sequence, structural, and dynamic information improves predictive performance. On the D24 independent test set, DynaAllo outperforms representative baseline methods across most core metrics, achieving a sensitivity (SEN) of 0.682, an F1-score of 0.528, and a Matthews correlation coefficient (MCC) of 0.513. Distance-to-center (DCC) analysis also shows strong spatial localization performance. These results suggest that DynaAllo reduces reliance on predefined geometric pockets and can identify cryptic or transient allosteric regions that lack prominent static cavities. DynaAllo therefore provides a scalable multimodal tool for analyzing allosteric mechanisms and screening allosteric drug targets.",
+      "authors": "Liu Y, Chen S, Guo D, Liu Y, Lv M.",
+      "journal": "Journal of chemical information and modeling",
+      "doi": "10.1021/acs.jcim.6c02299",
+      "pmid": "43242101",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43242101",
+      "url": "https://doi.org/10.1021/acs.jcim.6c02299",
+      "publishedAt": "2026-12-26",
+      "discoveredAt": "2026-12-27T02:36:10.070Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1080/15257770.2026.2781532",
+      "title": "Identification of a prognostic gene signature associated with neutrophil extracellular traps for predicting sepsis mortality.",
+      "abstract": "Sepsis remains a major cause of mortality in intensive care units, highlighting the need for early prognostic assessment. We investigated transcriptomic features associated with neutrophil extracellular traps (NETs) to predict 28-day mortality in sepsis. NET-associated genes obtained from GeneCards were examined using consensus clustering, weighted gene co-expression network analysis (WGCNA), and differential expression analysis, yielding 159 candidate genes. We compared 113 machine-learning configurations using GSE65682 for model development and four additional cohorts for evaluation. A 25-gene classifier combining the least absolute shrinkage and selection operator (LASSO) with random forest (RF) achieved an apparent training area under the receiver operating characteristic curve (AUC) of 1.000 and external-cohort AUCs of 0.651-0.740 (mean, 0.695). The five-cohort mean AUC of 0.756 was used for model selection; because the external cohorts also informed this selection, their evaluation cannot be considered fully independent validation. Seven genes were prioritized for downstream meta-analysis and single-cell expression analyses, although DAAM2 was not detected in the single-cell dataset. These exploratory findings suggest potential prognostic associations and cellular expression patterns but do not establish direct regulation of NET formation. Independent prospective validation and functional studies are required before clinical application.",
+      "authors": "Zhang T, Dai Q, Wang L.",
+      "journal": "Nucleosides, nucleotides & nucleic acids",
+      "doi": "10.1080/15257770.2026.2781532",
+      "pmid": "43242380",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43242380",
+      "url": "https://doi.org/10.1080/15257770.2026.2781532",
+      "publishedAt": "2026-12-26",
+      "discoveredAt": "2026-12-27T02:36:10.069Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1002/adma.76255",
+      "title": "Programming Living Microrobots: Synthetic Gene Circuits and Modular Assembly for Intelligent Biomedical Microsystems.",
+      "abstract": "The field of microrobots is pursuing an emerging direction that moves beyond simple externally driven systems toward platforms augmented by embedded biological intelligence. Traditional microrobots face fundamental limitations in dynamic adaptation, autonomous decision-making, and precise therapy within complex biological organisms. This review systematically outlines an emerging direction in pursuit of a new paradigm-synthetic gene-mediated modular programming living microrobots-that integrates synthetic biology with micro/nanoengineering. By employing programmable synthetic gene circuits as \"biological processors,\" this approach controls standardized biological modules for on-demand assembly and coordination, toward microsystems capable of sensing, decision-making, and executing complex tasks. This paper thoroughly analyzes the technical core of these systems and their potential for system-level integration, and highlights their prospective revolutionary promise for addressing core challenges across medical fields. Finally, we critically evaluate key challenges in clinical translation through a risk-stratified comparison across different biological chassis and delivery routes, and outline future directions toward autonomous functionality, theranostic integration, modular standardization, and personalized therapeutics. This review provides a comprehensive roadmap for designing and developing next-generation autonomous targeted therapy platforms.",
+      "authors": "Wang H, Feng J, Yu Z, Dou W, Zhou Y.",
+      "journal": "Advanced materials (Deerfield Beach, Fla.)",
+      "doi": "10.1002/adma.76255",
+      "pmid": "43242484",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43242484",
+      "url": "https://doi.org/10.1002/adma.76255",
+      "publishedAt": "2026-12-26",
+      "discoveredAt": "2026-12-27T02:36:10.162Z",
+      "topics": [
+        "synthetic"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.biortech.2026.136553",
+      "title": "Development of a deep learning-guided dual-enzyme system for efficient glutathione synthesis.",
+      "abstract": "The cell-free synthesis of glutathione (GSH) is limited by enzyme performance and the cost of ATP supply; therefore, both the GSH-synthesis enzyme and the energy-regeneration module are crucial to cascade performance. In this study, we propose EzMiner, an enzyme-screening method combining EITLEM-Kinetics outputs with homology searching, sequence clustering and phylogenetic-diversity analysis. Eight natural bifunctional glutathione synthetase (GshF) homologues and ten polyphosphate kinase (PPK) homologues were selected for experimental validation. HpGshF showed the highest GSH-production efficiency among the tested GshF enzymes and was selected as the GSH-synthesis module. PePPK obtained through screening showed more than 50-fold higher activity than the reference enzyme, whereas PsPPK was selected as the ATP-regeneration module because of its high soluble expression, high thermal stability and cascade compatibility. Repeated short-timescale classical molecular dynamics simulations indicated that the activity of HpGshF was consistent with stronger coupling between activation and condensation geometries, particularly in the second reaction step, while PsPPK showed favourable substrate proximity, Mg 2+ coordination and electrostatic-cage features. Following optimization, the HpGshF-PsPPK cascade yielded 108.2 mM GSH and 5.7 mM oxidized glutathione (GSSG) after 6 h in a 100-mL reaction, corresponding to a combined molar yield of 92.0%. This study links kinetic prediction, experimental validation, conformational interpretation and bioprocess performance, providing a modular strategy for ATP-dependent green synthesis.",
+      "authors": "Ji F, Shen X, Cui Z, Chen B, Yang J, Tan T.",
+      "journal": "Bioresource technology",
+      "doi": "10.1016/j.biortech.2026.136553",
+      "pmid": "43241803",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43241803",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136553",
+      "publishedAt": "2026-12-25",
+      "discoveredAt": "2026-12-27T02:36:10.071Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.envpol.2026.129821",
+      "title": "Environmental phenol mixture exposure and gestational diabetes mellitus: statistical mediation by plasma metabolites and prediction using interpretable machine learning.",
+      "abstract": "Environmental phenols, including bisphenols, benzophenones, and antimicrobial agents, are widely used in consumer products, yet their associations with gestational diabetes mellitus (GDM) and the underlying metabolic mechanisms remain poorly understood. We conducted a nested case-control study of 162 GDM cases and 324 matched controls. Serum concentrations of 16 phenols were quantified and plasma untargeted metabolomics was performed using samples collected before 16 weeks of gestation. Individual and mixture associations between serum phenols and GDM were evaluated using logistic regression, Bayesian kernel machine regression (BKMR), and weighted quantile sum (WQS) regression. Statistical mediation by plasma metabolites was explored, and interpretable extreme gradient boosting (XGBoost) models were developed for GDM prediction. In fully adjusted logistic regression models, each ln-unit increase in BPA (OR = 1.50, 95% CI: 1.18, 1.93), BP-1 (OR = 1.33, 95% CI: 1.13, 1.58), 4-OH-BP (OR = 1.45, 95% CI: 1.17, 1.79), and TCS (OR = 1.24, 95% CI: 1.06, 1.45) was associated with higher GDM odds, with significant dose-response trends. BKMR and WQS regression supported a positive mixture-GDM association and identified 4-OH-BP and BP-1 as important contributors (OR WQS = 2.41, 95% CI: 1.37, 4.22). In the metabolomic analyses, arginine biosynthesis was significantly enriched among the 35 candidate metabolites (FDR = 0.001), and 20 metabolites subsequently met the criteria for statistical mediation, with mediated proportions of 4.0% to 12.9%. For GDM prediction, adding serum phenols to traditional risk factors improved the validation AUC of the XGBoost model from 0.566 to 0.694 (DeLong P = 0.010). Two exploratory models containing traditional risk factors and three selected metabolites, without or with serum phenols, yielded validation AUCs of 0.875 and 0.886, respectively. These findings suggest early-pregnancy serum phenols, particularly benzophenone-type compounds, are associated with elevated GDM risk and plasma metabolic alterations, and that phenol exposure may improve early risk prediction.",
+      "authors": "Lu R, Cai W, Zhang Q, Zhao S, Mu J, Heng Y, Dai Y, Wen J, Hu L.",
+      "journal": "Environmental pollution (Barking, Essex : 1987)",
+      "doi": "10.1016/j.envpol.2026.129821",
+      "pmid": "43241873",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43241873",
+      "url": "https://doi.org/10.1016/j.envpol.2026.129821",
+      "publishedAt": "2026-12-25",
+      "discoveredAt": "2026-12-27T02:36:10.070Z",
+      "topics": [
+        "metabolic",
+        "microbial",
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
     {
       "id": "doi:10.1080/14737159.2026.2785571",
       "title": "From fusion to signature: machine learning in the molecular diagnosis of B-cell precursor acute lymphoblastic leukemia.",
@@ -21,6 +231,32 @@
         "bioai"
       ],
       "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.ab.2026.116336",
+      "title": "GRADIENT BOOSTING-ENABLED BI-CORE THZ PHOTONIC CRYSTAL FIBER FOR RAPID SARS-COV-2 BIOSENSING.",
+      "abstract": "A novel bi-core photonic crystal fiber (PCF) is designed as a terahertz (THz) biosensing platform to evaluate the detection performance for SARS-CoV-2 Spike receptor-binding domain (RBD) protein and nucleoprotein. The sensing mechanism relies on changes in modal coupling caused by variations in the target analyte's refractive index. Numerical investigation of this proposed fiber using the finite element method (FEM) evaluates analyte refractive-index variations and their influence on the effective index difference, coupling length, transmittance, and sensing sensitivity. Sensitivities of 1-1.25 THz/RIU are obtained for Spike RBD, while values ranging from 1.1428-4 THz/RIU are achieved for nucleoprotein. The rectangular-conical hybrid cladding provides enhanced modal confinement and coupling efficiency, while supporting reduced sensing lengths and greater fabrication tolerance. To overcome the computational expense associated with repeated FEM simulations, a Gradient Boosting Regression (GBR) surrogate model is developed, with frequency and analyte refractive index serving as input variables for predicting the effective refractive-index difference. An RZ value of 0.99992 is obtained and mean absolute percentage error (MAPE) of approximately 0.83%, demonstrating close agreement with unseen sensing characteristics. The predicted effective-index difference is subsequently employed to determine the coupling length, demonstrating the feasibility of machine-learning-assisted PCF analysis for rapid and efficient biomedical sensing.",
+      "authors": "Deepa KR, Padma S, Ayyanar N, Govindasamy M.",
+      "journal": "Analytical biochemistry",
+      "doi": "10.1016/j.ab.2026.116336",
+      "pmid": "43241871",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43241871",
+      "url": "https://doi.org/10.1016/j.ab.2026.116336",
+      "publishedAt": "2026-12-25",
+      "discoveredAt": "2026-12-27T02:36:10.070Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -82,6 +318,60 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.biotechadv.2026.109146",
+      "title": "Metabolic reprogramming of engineered bacteria for high-level production of flavonoids.",
+      "abstract": "Flavonoids are high-value natural bioactive products with wide industrial and pharmaceutical applications and excellent antioxidant, anti-inflammatory and anti-tumor activities. Systems metabolic engineering of bacterial cell factories enables their efficient, eco-friendly and cost-effective biosynthesis. This review summarizes recent advances in producing typical flavonoids and derivatives using bacterial chassis, and elaborates core engineering strategies, including strengthening core precursor supply, balancing cofactor metabolism, optimizing and adapting biosynthetic pathways, eliminating endogenous competitive branches, alleviating product transport limitation and enhancing toxicity tolerance, and establishing dynamic metabolic regulation circuits. Key bottlenecks, including heterologous enzyme-host incompatibility, global metabolic flux imbalance, excessive intermediate accumulation, endogenous product degradation and insufficient mining of cryptic competitive nodes, are dissected, and corresponding optimization solutions are summarized. We also discuss novel synthesis paradigms: glycosylation, multi-strain co-culture, in vitro enzymatic catalysis and non-model bacterial chassis. Finally, we envision integrating semi-rational enzyme engineering, machine learning, lifespan engineering and biosensor-based dynamic regulation to break technical barriers and achieve large-scale industrial green biomanufacturing of flavonoids.",
+      "authors": "Cao SA, Peng SX, Wei TK, Hua L, Wu N, Xu Q, Shi TQ, Huang H.",
+      "journal": "Biotechnology advances",
+      "doi": "10.1016/j.biotechadv.2026.109146",
+      "pmid": "43241846",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43241846",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109146",
+      "publishedAt": "2026-12-25",
+      "discoveredAt": "2026-12-27T02:36:10.071Z",
+      "topics": [
+        "metabolic",
+        "microbial",
+        "bioai"
+      ],
+      "type": "综述",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.neuro.2026.103629",
+      "title": "Shared and metal‑specific candidate mechanisms linking five toxic metals to age‑related hearing loss: an integrative study combining network toxicology, machine learning, and in vitro experiments.",
+      "abstract": "Exposure to toxic metals and the metalloid arsenic (Pb, Cd, Cr, Hg, As) has been epidemiologically linked to accelerated age‑related hearing loss (ARHL), yet the underlying molecular mechanisms remain unclear. Here, we integrated network toxicology, machine learning, and in vitro experiments to identify candidate pathways through which these five agents may contribute to ARHL. By intersecting metal‑associated human protein targets with ARHL susceptibility genes, we identified thousands of common targets significantly enriched in inflammatory responses, phosphoinositide 3-kinase (PI3K)-Akt, and transcriptional dysregulation. Protein-protein interaction network analysis prioritised hub genes within the metal-associated target sets. Using mouse cochlear transcriptomic data, ten machine learning algorithms were used to prioritise metal-specific candidate genes; discrimination was compared across a held-out cohort and an independent-source cohort, and leave-one-dataset-out cross-validation provided a leakage-free performance estimate. Of the 57 prioritised genes, 48 (84.2%) were annotated in Comparative Toxicogenomics Database (CTD)-curated chemical-gene interactions; because the same database contributed to candidate definition, this is a concordance check rather than independent validation. Transcriptional profiling in HEI-OC1 auditory hair cells provided the experimental arm of the study. Immune infiltration analysis identified ten differentially infiltrated subsets among 28 (nine increased and T helper 2 (Th2) cells decreased), indicating selective rather than global immune activation; correlations between the prioritised genes and immune subsets were exploratory. In vitro, HEI‑OC1 auditory hair cells exposed to graded concentrations of each metal exhibited dose‑dependent viability reduction. qPCR profiling of 35 computationally prioritised genes confirmed metal‑specific transcriptional programs: Pb uniquely activated oxidative stress and DNA damage‑related pathways; Cd, Hg, and As commonly induced inflammatory and endoplasmic reticulum (ER) stress axes; while Cr predominantly suppressed AP‑1 and cytoskeletal regulators. These findings suggest that these agents may contribute to ARHL through shared pathways, particularly inflammation and PI3K-AKT signaling, together with metal-distinct modulation of stress responses (oxidative stress, ER stress and DNA damage). Because the transcriptomic datasets contain no metal-exposure information and the cell experiments involve no ageing, the computational layers generate and prioritise cantidate hypotheses rather than establishing that metals accelerate hearing loss or the mechanism involved.",
+      "authors": "Zhao M, Li S, Wang Y, Zhang Z, Wang Y, Liu Z, Yin J, Zhou Y.",
+      "journal": "Neurotoxicology",
+      "doi": "10.1016/j.neuro.2026.103629",
+      "pmid": "43241860",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43241860",
+      "url": "https://doi.org/10.1016/j.neuro.2026.103629",
+      "publishedAt": "2026-12-25",
+      "discoveredAt": "2026-12-27T02:36:10.070Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1515/jpm-2026-0276",
       "title": "The therapeutic potential of Magnolol in preeclampsia based on bioinformatics, network pharmacology, and machine learning analyses.",
       "abstract": "Objectives To investigate the potential role and molecular mechanisms of Magnolol, a natural compound, in preeclampsia (PE). Methods This study consisted of two distinct parts. First, integrated bioinformatics, network pharmacology, and machine learning were employed to identify the targets of Magnolol in PE. The binding affinity of Magnolol with the core target was further verified through molecular docking and molecular dynamics simulation. Second, in vitro experiments were conducted using a hypoxia/reoxygenation (H/R) cellular injury model on human placental trophoblast cells to validate the computational predictions. The effects of Magnolol and its core target were evaluated through Cell Counting Kit-8 (CCK-8) assays, western blot analysis, flow cytometry, quantitative reverse transcription polymerase chain reaction (qRT-PCR), and oxidative stress marker kits. Results In the in silico analysis, 37 overlapping targets of Magnolol and PE were identified, enriched in PI3K-Akt and MAPK signaling pathways. Machine learning screened ADAMTS5 as the core candidate target with significant upregulation in PE samples. Molecular docking showed stable Magnolol-ADAMTS5 binding (affinity=-7.5 kcal/mol), further validated by molecular dynamics simulation. In the in vitro validation, Magnolol reversed H/R-induced viability decline and ADAMTS5 upregulation in HTR-8/SVneo cells. It also inhibited H/R-triggered apoptosis, elevated IL-6, TNF-α and MDA levels, and restored reduced SOD and GSH-Px activities; ADAMTS5 overexpression markedly abrogated these protective effects. Conclusions This study reveals that Magnolol mitigates H/R injury in placental trophoblast cells by targeting ADAMTS5 to suppress inflammatory responses and oxidative stress, providing new theoretical support for Magnolol as a potential therapeutic agent for PE.",
@@ -95,6 +385,32 @@
       "url": "https://doi.org/10.1515/jpm-2026-0276",
       "publishedAt": "2026-12-25",
       "discoveredAt": "2026-12-26T03:03:16.927Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.bbi.2026.107360",
+      "title": "Using conversational artificial intelligence to dissect the psychoneuroimmunology of social safety and threat.",
+      "abstract": "Human health is profoundly shaped by the quality of our social environments, yet the mechanisms through which social experiences become biologically embedded remain poorly understood. Social Safety Theory (SST) proposes that perceived social safety and threat influence health through neuroendocrine and immune pathways, but it remains unclear which features of social interaction engage these pathways. Here, we argue that conversational artificial intelligence (AI) provides a powerful experimental tool to address this mechanistic gap. Synthetic agents offer the potential to systematically vary core social signals, including responsiveness, reciprocity, empathic cues, agency, and multimodal information, while holding other features of the interaction relatively constant. This controllability creates a unique opportunity to identify which social signals are necessary or sufficient to generate perceived safety or threat and to engage downstream biological responses. Building on SST, we propose a psychoneuroimmunological framework linking experimentally controlled features of synthetic social interaction to neuroendocrine and immune processes and derive testable hypotheses concerning perceived humanness, social-signal strength, and multimodal embodiment. By enabling the causal decomposition of social interaction, conversational AI could help reveal what makes an interaction biologically social and clarify the mechanisms linking social disconnection to health.",
+      "authors": "Packheiser J, Elsenbruch S, Engler H, Scheele D.",
+      "journal": "Brain, behavior, and immunity",
+      "doi": "10.1016/j.bbi.2026.107360",
+      "pmid": "43241811",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43241811",
+      "url": "https://doi.org/10.1016/j.bbi.2026.107360",
+      "publishedAt": "2026-12-25",
+      "discoveredAt": "2026-12-27T02:36:10.071Z",
       "topics": [
         "bioai"
       ],
@@ -763,42 +1079,6 @@
       "collection": "Europe PMC"
     },
     {
-      "id": "epmc:PMC:PMC13896472",
-      "title": "Synthetic biology for equity: a cautiously critical perspective",
-      "abstract": "Synthetic biology has potential applications in food production, healthcare, agriculture, and environmental management, but technical progress alone does not ensure equitable outcomes. Who benefits, who bears the costs, and who can shape innovation depends on decisions about research priorities, infrastructure, ownership, production, and participation. This Perspective examines the contribution of ethics by design to these decisions, with a focus on the Global South. It argues that ethical reflection in research must be supported by material resources and meaningful opportunities for affected groups to influence innovation. The cases of semi-synthetic artemisinin and QS-21 illustrate how changes in production raise questions about livelihoods, biodiversity, Indigenous knowledge, and benefit sharing beyond the laboratory. Collaborative ethics and anticipatory governance can help address these concerns, provided that responsibilities are assigned and commitments can be monitored and enforced. An equity assessment should ask what scientific and productive capacity remains locally, who controls biological resources and data, and whether affected groups can shape, revise, or reject proposed arrangements. Ethics by design can support equity when these concerns influence decisions throughout the innovation process.",
-      "authors": "Corecha D, Vilaça M.",
-      "journal": "Frontiers in genetics",
-      "doi": "10.3389/fgene.2026.2007623",
-      "pmid": "43236165",
-      "pmcid": "PMC13896472",
-      "source": "PMC",
-      "sourceId": "PMC13896472",
-      "url": "https://europepmc.org/article/PMC/PMC13896472",
-      "publishedAt": "2026-12-24",
-      "discoveredAt": "2026-12-25T03:09:42.121Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "文献记录",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC",
-      "abstractSource": {
-        "provider": "Europe PMC",
-        "pmid": "43236165",
-        "pmcid": "PMC13896472",
-        "doi": "10.3389/fgene.2026.2007623",
-        "authors": "Corecha D, Vilaça M.",
-        "publishedAt": "2026-12-09",
-        "license": "cc by",
-        "sourceFingerprint": "d227f70a-1393"
-      }
-    },
-    {
       "id": "doi:10.1016/j.nbt.2026.12.009",
       "title": "The stressful life of a microbial chassis - how microbial stress impacts the development and success of a bioprocess.",
       "abstract": "In biotechnological applications, cells face osmotic and pH stress, temperature shifts, oxygen or nutrient limitation, fluctuations in substrate availability, toxic substrates and products, mechanical forces, and the metabolic burden of engineered pathways. These conditions challenge the cellular homeostasis and compromise growth, viability, product quality, or production performance. Therefore, stress tolerance and process robustness are central criteria for selecting and developing microbial cell factories. Here we review microbial stress as both a major obstacle and a potential resource for bioprocess development. First, we discuss how stress responses redirect energy, redox cofactors, expression levels, and metabolic flux away from production. We then outline complementary approaches to improve chassis robustness: screening naturally tolerant microbial diversity, targeted engineering of membrane composition, regulatory networks, and stress-response modules. In specific settings the application of mild stress can also elicit tolerance to further process related stress, and stimulate higher product formation. Finally, we outline how stress can be used to trigger the activation of silent biosynthetic gene clusters for the production of natural products (secondary metabolites, specialized products). Overall, we conclude that microbial stress should not be regarded solely as a source of process failure. Integrating stress physiology into host selection, strain engineering, and bioreactor operation can enable more reliable, efficient, and sustainable bioprocesses. This is calling for a deep understanding of stress biology and genetic regulation of chassis strains, and deeper insights into the spatiotemporal occurrence of stressors in large-scale bioreactors.",
@@ -880,7 +1160,7 @@
     {
       "id": "doi:10.1016/j.ymben.2026.102602",
       "title": "A genome-mined and engineered promoter-5'UTR toolkit enables programmable metabolic regulation for multi-product biosynthesis in Bacillus amyloliquefaciens.",
-      "abstract": "Limited availability of high-precision regulatory elements has long constrained metabolic rewiring of Bacillus amyloliquefaciens, a generally recognized as safe (GRAS) industrial chassis valued for its robust protein secretion, broad-spectrum substrate utilization, and environmental tolerance. To overcome this, we systematically characterized an endogenous promoter-5'-untranslated region (PUTR) toolbox comprising 66 elements, including graded constitutive, stress-responsive, and time-dynamic promoters featuring early-attenuation, mid-phase maintenance, or late-stage upregulation. By applying rational 5'-UTR design to optimize Shine-Dalgarno sequence complementarity, mRNA folding free energy, and genome-wide nucleotide distribution, we increased the activity of the hybrid promoter C0 (PUTR 9-87 C-T) by 946% compared to the parental (PUTR yabR ) element. Subsequent chimeric assembly of the -35 and -10 core regions yielded the high-activity variant C1-3, which reached a relative fluorescence intensity of 1.04 × 10 6 . The PUTR toolbox spans 2.9 orders of magnitude, with expression levels ranging from 1.5 × 10 2 to 1.2 × 10 5 , while the integration of engineered variants expands the total dynamic range to four orders of magnitude. This system demonstrates consistent target-protein independence and cross-species portability. We validated the platform by driving the biosynthesis of three distinct molecules, achieving titers of 357.43 mg/L for ergothioneine, 4.07 g/L for hyaluronic acid, and 38.90 mg/L for bovine lactoferrin. This plug-and-play toolkit effectively mitigates multidimensional bottlenecks in gene regulation, thereby establishing B. amyloliquefaciens as a highly programmable chassis for advanced biomanufacturing.",
+      "abstract": "Limited availability of high-precision regulatory elements has long constrained metabolic rewiring of Bacillus amyloliquefaciens, a generally recognized as safe (GRAS) industrial chassis valued for its robust protein secretion, broad-spectrum substrate utilization, and environmental tolerance. To overcome this, we systematically characterized an endogenous promoter-5'-untranslated region (PUTR) toolbox comprising 66 elements, including graded constitutive, stress-responsive, and time-dynamic promoters featuring early-attenuation, mid-phase maintenance, or late-stage upregulation. By applying rational 5'-UTR design to optimize Shine-Dalgarno sequence complementarity, mRNA folding free energy, and genome-wide nucleotide distribution, we increased the activity of the hybrid promoter C0 (P 9-87 C-T) by 946% compared to the parental (PUTR yabR ) element. Subsequent chimeric assembly of the -35 and -10 core regions yielded the high-activity variant C1-3, which reached a relative fluorescence intensity of 1.04 × 10 6 . The PUTR toolbox spans 2.9 orders of magnitude, with expression levels ranging from 1.5 × 10 2 to 1.2 × 10 5 , while the integration of engineered variants expands the total dynamic range to four orders of magnitude. This system demonstrates consistent target-protein independence and cross-species portability. We validated the platform by driving the biosynthesis of three distinct molecules, achieving titers of 357.43 mg/L for ergothioneine, 4.07 g/L for hyaluronic acid, and 38.90 mg/L for bovine lactoferrin. This plug-and-play toolkit effectively mitigates multidimensional bottlenecks in gene regulation, thereby establishing B. amyloliquefaciens as a highly programmable chassis for advanced biomanufacturing.",
       "authors": "Qiu Y, Duan W, Li Y, Chen M, Li Z, Zhang Z, Li S, Lei P, Xu H.",
       "journal": "Metabolic engineering",
       "doi": "10.1016/j.ymben.2026.102602",
@@ -2575,13 +2855,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 188,
+        "count": 247,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014545",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014545/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.335Z",
+        "fetchedAt": "2026-12-27T02:36:36.054Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -2595,9 +2875,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.1128/msystems.00908-26",
@@ -3280,13 +3560,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 131,
+        "count": 153,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015020",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015020/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.470Z",
+        "fetchedAt": "2026-12-27T02:36:36.194Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -3300,9 +3580,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.64898/2026.12.18.775253",
@@ -4273,13 +4553,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 236,
+        "count": 273,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015027",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015027/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.576Z",
+        "fetchedAt": "2026-12-27T02:36:36.291Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -4293,9 +4573,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.64898/2026.12.13.773641",
@@ -7127,13 +7407,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 175,
+        "count": 198,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0364138",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0364138/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.676Z",
+        "fetchedAt": "2026-12-27T02:36:36.398Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -7147,9 +7427,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.1038/s41592-026-03411-4",
@@ -7412,13 +7692,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 130,
+        "count": 139,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0364263",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0364263/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.776Z",
+        "fetchedAt": "2026-12-27T02:36:36.506Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -7432,9 +7712,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.1016/j.canlet.2026.219043",
@@ -8236,13 +8516,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 213,
+        "count": 230,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015024",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015024/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.876Z",
+        "fetchedAt": "2026-12-27T02:36:36.612Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -8256,9 +8536,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.1016/j.mcpro.2026.101730",
@@ -8546,13 +8826,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 418,
+        "count": 434,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015015",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015015/format/json",
-        "fetchedAt": "2026-12-26T03:03:42.973Z",
+        "fetchedAt": "2026-12-27T02:36:36.722Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2026-12",
@@ -8566,9 +8846,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2026-12-26T03:03:42.204Z"
+        "checkedAt": "2026-12-27T02:36:35.879Z"
       },
-      "downloadRefreshLastAttemptAt": "2026-12-26T03:03:42.204Z"
+      "downloadRefreshLastAttemptAt": "2026-12-27T02:36:35.879Z"
     },
     {
       "id": "doi:10.4103/aam.aam_590_26",
@@ -13206,314 +13486,19 @@
       "license": null,
       "version": null,
       "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1007/s10822-026-00995-z",
-      "title": "SMarT-CEEA: novel rational design strategy for enzymes applied to CALB engineering.",
-      "abstract": "Enzyme engineering remains a central challenge in synthetic biology and green catalysis. Despite recent advances in computational and experimental techniques in protein engineering, enzyme engineering still depends on traditional strategies such as directed evolution and suffers from large screening scales, long cycles, and limited accuracy. Here, we propose a Computational Enzyme Engineering Strategy Marked by TorchANI (SMarT-CEEA). By integrating conventional physics-based conformation space sampling and neural network potential-based interaction energy prediction, SMarT-CEEA exhibits high efficiency in screening for high-activity enzyme mutants. SMarT-CEEA was benchmarked on Candida antarctica lipase B (CALB) and its known twelve mutants and successfully distinguished experimentally validated high-activity mutants and low-activity ones. Compared with geometry-only catalytic evaluation, this strategy demonstrated superior qualitative predictive accuracy in the case of CALB and its twelve mutants, suggesting that SMarT-CEEA has the potential to enable rapid, cost-effective enzyme activity prediction.",
-      "authors": "Wang Y, Zhu L, Sun X, Zhao Y, Kong C.",
-      "journal": "Journal of computer-aided molecular design",
-      "doi": "10.1007/s10822-026-00995-z",
-      "pmid": "43170861",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43170861",
-      "url": "https://doi.org/10.1007/s10822-026-00995-z",
-      "publishedAt": "2026-12-11",
-      "discoveredAt": "2026-12-13T09:59:56.315Z",
-      "topics": [
-        "synthetic",
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.ijpharm.2026.127772",
-      "title": "Spore-based drug targeting systems: biological self-encapsulation for controlled therapeutic delivery.",
-      "abstract": "The development of efficient targeted delivery systems remains a major challenge, especially in hypoxic, necrotic, and inaccessible disease microenvironments, including those associated with solid tumours, chronic infections, and gastrointestinal disorders. Conventional delivery platforms, like liposomes and polymeric nanoparticles, are often limited by poor tissue penetration, premature drug release, and insufficient site-specific targeting. Spore-forming bacteria have recently emerged as promising biological delivery vehicles owing to their intrinsic resistance to harsh physiological conditions, programmable germination, and selective activation within disease-specific microenvironments. This review highlights the potential of bacterial spores as living drug-targeting platforms that protect therapeutic payloads and enable controlled, stimuli-responsive release. It further details the mechanisms of spore-mediated encapsulation, including sporulation-driven structural organisation, passive adsorption, and active intracellular biosynthesis of therapeutic agents. Special emphasis is placed on germination-induced delivery mechanisms that respond to environmental factors such as hypoxia and nutrient availability, while recognising that these cues provide preferential rather than universally selective or predictable activation. They have therapeutic potential, as highlighted by several applications, including tumour-targeted therapy, gastrointestinal drug delivery, microbiome modulation, and infection control. A critical comparison of spore-based delivery platforms with conventional nanocarriers, in terms of stability, targetability, payload capacity, and clinical translation, is also discussed. Despite these advantages, there are certain challenges to clinical implementation. In summary, spore-based biological delivery systems are a next-generation platform that combines sensing, protection, and controlled release into a single adaptive system. Innovations in synthetic biology, systems engineering, and precision medicine are expected to continue accelerating the clinical translation of spore-based delivery systems into patient-specific therapeutic strategies.",
-      "authors": "Sajeev D, Shenoy PA, Bharath Prasad AS, Nayak UY.",
-      "journal": "International journal of pharmaceutics",
-      "doi": "10.1016/j.ijpharm.2026.127772",
-      "pmid": "43172591",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43172591",
-      "url": "https://doi.org/10.1016/j.ijpharm.2026.127772",
-      "publishedAt": "2026-12-11",
-      "discoveredAt": "2026-12-13T09:59:56.315Z",
-      "topics": [
-        "synthetic",
-        "metabolic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.64898/2026.12.10.772892",
-      "title": "Valorizing biodiesel-derived crude glycerol through a thermoacidophilic archaeal cell factory",
-      "abstract": "ABSTRACT Industrial side streams generated under harsh conditions may provide particularly suitable feedstocks for extremophilic cell factories. Here, we show that an acidic glycerol-rich stream from biodiesel processing supports high biomass formation and recombinant protein production in the thermoacidophilic archaeon Sulfolobus acidocaldarius after limited conditioning. Controlled repetitive-batch cultivation identified micronutrient availability as an important process parameter, with zinc availability contributing to growth limitation at high biomass concentrations. We further established a glycerol-responsive promoter that couples recombinant protein production directly to substrate utilization and demonstrated production of active archaeal enzymes β-galactosidase and trehalose glycosyltransferring synthase. Beyond recombinant proteins, the high biomass formation on glycerol provides a basis for valorizing distinctive archaeal products, including membrane-spanning tetraether lipids and valuable metabolites such as compatible solutes. Our findings link biodiesel side-stream valorization and thermoacidophilic archaeal biotechnology and illustrate how matching feedstock properties, extremophile physiology, process conditions, and distinctive products can open biotechnological opportunities complementary to established microbial cell factories. TECHNOLOGY READINESS The biotechnological potential of Sulfolobus acidocaldarius lies in matching industrial feedstocks with its thermoacidophilic physiology and the production of distinctive high-value biomolecules. The acidic glycerol-rich side stream generated during biodiesel production provides a suitable example: its properties are compatible with the cultivation conditions of S. acidocaldarius, allowing utilization after limited conditioning. The high biomass formation supported by glycerol is particularly attractive for biomass-associated products such as archaeal tetraether lipids (TELs), which are promising components of stable lipid-based delivery systems. In parallel, feedstock-compatible expression systems enable crude glycerol to support recombinant protein production. The glycerol-responsive Pglyc promoter directly couples expression to substrate utilization without requiring an additional inducer, whereas the pentose-inducible Para system provides independent control over protein production. Successful production of active heterologous archaeal enzymes and validation of crude glycerol utilization in laboratory-scale bioreactors support a technology readiness level of 3–4 (TRL 3–4). Building on established genetic tools and larger-scale cultivation technologies, S. acidocaldarius offers opportunities for developing specialized archaeal cell factories that complement conventional bacterial and yeast production hosts. Its cellular environment may be particularly advantageous for producing archaeal proteins that are often difficult to obtain functionally in mesophilic organisms. The transition from batch to continuous cultivation in laboratory-scale bioreactors represents an important step towards sustained production at high cell densities and subsequent process intensification. Future efforts could combine optimized cultivation and expression strategies with metabolic engineering to enable, for example, the production of TELs with tailored molecular compositions, extremozymes, and valuable metabolites such as compatible solutes, potentially facilitating integrated biomass valorization. Further process development will focus on improving productivity, adapting cultivation to variable industrial feedstocks and establishing efficient product recovery. Ultimately, the combination of feedstock compatibility, extremophile physiology and distinctive products provides a promising foundation for sustainable archaeal biotechnology.",
-      "authors": "Gliszczynska-Schroeder C, Rausch C, Kuschmierz L, Zhou X, Quehenberger J, Düker M, Bräsen C, Spadiut O, Siebers B.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.12.10.772892",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1390888",
-      "url": "https://doi.org/10.64898/2026.12.10.772892",
-      "publishedAt": "2026-12-11",
-      "discoveredAt": "2026-12-12T12:20:10.359Z",
-      "topics": [
-        "microbial",
-        "metabolic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.64898/2026.12.08.772173",
-      "title": "Boil-sterilizable robust miniprotein condensates programmed by orthogonal interactions for intracellular delivery",
-      "abstract": "Biomolecular condensates are attractive programable soft materials, but they face a fundamental trap: shared structural and binding interactions couple cargo release to condensate dissolution, rendering condensates too fragile for sterilization, storage and redeployment. Here we resolve this trade-off by designing STAND (Sterilize-And-Deliver) miniproteins with an orthogonal interaction architecture. Aromatic interactions create a stable scaffold, while tunable electrostatics control reversible cargo exchange without compromising condensate integrity. STAND condensates remain functional after boiling, drying-rehydration, and repeated freeze–thaw cycling, enabling a boil-to-sterilize-and-deliver workflow that preserves delivery activity after bacterial decontamination. STANDs outperform benchmark protein delivery reagents under both standard and heat-stress conditions, with 15-fold greater efficiency post-desiccation. In vivo, STAND delivers intact protein into NeuN⁺ spinal cord neurons, a refractory target for macromolecular delivery. Sequence scrambling reveals that composition and charge density more than precise residue order dictate activity, defining a generalizable design grammar for robust condensate carriers, with broad potential to advance intracellular delivery, neurotherapeutics, and synthetic biology.",
-      "authors": "Ou Y, Li S, Liu G, Wang R, Zhou R, Wang G.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.12.08.772173",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1390073",
-      "url": "https://doi.org/10.64898/2026.12.08.772173",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-11T12:02:25.591Z",
-      "topics": [
-        "synthetic"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.64898/2026.12.08.772188",
-      "title": "EasyClone-Dh: Establishing Debaryomyces hansenii as a Chassis for Synthetic Biology and Industrial Bioproduction",
-      "abstract": "Debaryomyces hansenii is a halotolerant, non-pathogenic yeast with broad substrate utilization and the capacity to grow in media containing up to 25% NaCl, making it a promising chassis for sustainable industrial bioproduction. However, the development of D. hansenii as a microbial cell factory has been limited by a scarcity of reliable gene-engineering tools. Here, we present EasyClone-Dh, a USER-cloning friendly vector set for CRISPR/Cas9 CUG -assisted marker-free integration of heterologous genes into defined genomic loci of D. hansenii . We identified and characterised seven integration sites (IS1 - IS7), one on each chromosome, that support stable fluorescent protein production without a measurable fitness cost to the host. We further validated the toolkit by expressing five spectrally distinct fluorescent proteins - mVenus, sYFP2, mKate2, mTurquoise, and yeGFP - and characterised their output by flow cytometry and microscopy. Finally, we have engineered a betaxanthin producing D. hansenii and thus demonstrated that EasyClone-Dh supports construction and integration of multi-enzymatic pathways. In conclusion, our plasmid set provides a robust tool for accelerated engineering of D. hansenii as a chassis for heterologous pathway expression and sustainable industrial bioproduction.",
-      "authors": "Hoch-Schneider EE, Larsen UL, Saltepe B, Soni A, Jensen MK, Mortensen UH, Jensen ED, Strucko T.",
-      "journal": "预印本平台",
-      "doi": "10.64898/2026.12.08.772188",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1390134",
-      "url": "https://doi.org/10.64898/2026.12.08.772188",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-11T12:02:25.591Z",
-      "topics": [
-        "synthetic",
-        "microbial"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1002/bab.70228",
-      "title": "Engineered Microbial Co-Cultures for Flavonoid Biosynthesis: Pathway Partitioning, Population Control, and Potential Application.",
-      "abstract": "Flavonoids are high-value plant polyphenols used in foods, pharmaceuticals, cosmetics, and functional materials, but plant extraction is constrained by low abundance, seasonal variability, and difficult purification. Engineered microbial production offers renewable carbon use and intracellular cofactor regeneration, although monocultures become increasingly burdened as pathways are extended to cytochrome P450-dependent hydroxylation, glycosylation, methylation, and anthocyanin formation. Microbial co-cultures distribute these functions among specialized strains and permit metabolic flux to be tuned through population composition. This critical scoping review evaluates direct flavonoid co-culture studies published through 2026 and distinguishes them from adjacent monoculture, cell-free, and prospective evidence. Quantitative advances include two-strain systems for flavanone and methylated-flavonoid production, a four-strain anthocyanin polyculture, a mutualistic consortium for genistein biosynthesis, dynamic quorum-sensing-based population control, and a modular platform capable of producing 12 flavonoids and 36 glycosides. The analysis identifies four conditions required for a defensible pathway partition: measurable intermediate transport, reduced intracellular burden, compatible module kinetics, and stable population control. Persistent limitations include incomplete transport data, plasmid and population instability, discontinuous strain-specific monitoring, scarce pilot-scale validation, and uncertain downstream and economic advantages. Mechanistic models, Bayesian optimization, soft sensors, and digital-twin concepts are evaluated according to the strength of available evidence. Co-culture should, therefore, be selected for complex products only when gains in yield, productivity, product selectivity, robustness, or recovery outweigh additional monitoring and scale-up costs.",
-      "authors": "Quyen PT, Thuan NH.",
-      "journal": "Biotechnology and applied biochemistry",
-      "doi": "10.1002/bab.70228",
-      "pmid": "43168120",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43168120",
-      "url": "https://doi.org/10.1002/bab.70228",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-12T12:20:10.359Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.biotechadv.2026.109132",
-      "title": "From metabolic versatility to microbial chassis development: Engineering Rhodopseudomonas palustris for biotechnology.",
-      "abstract": "Rhodopseudomonas palustris is a metabolically versatile bacterium capable of switching between phototrophic and chemotrophic growth modes in response to environmental conditions. It can utilize diverse substrates, including carbohydrates, organic acids, alcohols, and lignin-derived aromatic compounds, providing opportunities for renewable-resource utilization and biomanufacturing. However, exploiting this metabolic flexibility for predictable production requires more than expanding its substrate range; it also requires coordinated control of gene expression, metabolic pathways, and cellular resource allocation. This review examines the metabolic basis of substrate utilization in R. palustris and evaluates how its physiological capabilities have been exploited for the biosynthesis of value-added products and environmental applications, including wastewater treatment, bioremediation, agriculture, and aquaculture. Particular attention is given to the engineering strategies underlying product biosynthesis, the genetic and genome-engineering tools available for strain construction, and emerging approaches for regulating gene expression and metabolic activity. The current limitations in genetic manipulation, metabolic control, and cultivation optimization are critically discussed. Finally, we highlight the need to integrate genetic engineering, quantitative metabolic analysis, and cultivation control to translate the native metabolic versatility of R. palustris into a more programmable and predictable microbial chassis for biomanufacturing.",
-      "authors": "Yang G, Ding S, Yi W, Leng A, Jiang Y, Xin F, Jiang W, Jiang M.",
-      "journal": "Biotechnology advances",
-      "doi": "10.1016/j.biotechadv.2026.109132",
-      "pmid": "43166845",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43166845",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109132",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-11T06:45:02.920Z",
-      "topics": [
-        "microbial",
-        "metabolic"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1128/aem.01833-26",
-      "title": "Integrated metabolic engineering of Yarrowia lipolytica for de novo production of neoxanthin.",
-      "abstract": "Neoxanthin is a valuable antioxidant and anti-inflammatory xanthophyll, yet its heterologous production in microbes has been hindered by low titers and limited scalability. Here, we report a multi-level strategy for de novo neoxanthin biosynthesis in the oleaginous yeast Yarrowia lipolytica . First, to overcome the identified substrate-enzyme separation, we targeted a β-carotene hydroxylase and zeaxanthin epoxidase fusion to the endoplasmic reticulum. This strategy, combined with fed-batch fermentation, enhanced substrate channeling and enabled the successful biosynthesis of neoxanthin in a 3 L bioreactor, achieving a titer of 8.92 mg/L. Second, shake-flask screening revealed that supplementation with 20 mg/L salicylic acid further boosted carbon flux toward xanthophylls, increasing neoxanthin titer by 43.3% (0.53 mg/L vs. 0.37 mg/L) over the untreated control. Notably, this phytohormone also suppressed hyphal formation, a key morphological constraint during fermentation. Finally, integrating these approaches with high-cell-density fermentation achieved a peak neoxanthin content of 0.56 mg/g DCW and a titer of 117.1 mg/L, representing 34.6% and 18.5% improvements in content and titer over the SA-free control, respectively. This work establishes the first de novo biosynthesis of neoxanthin in Y. lipolytica and demonstrates that concerted engineering of compartmentalization, metabolic regulation, and bioprocess control is an effective strategy for multi-enzyme pathways. Importance The valuable antioxidant neoxanthin is naturally produced only in plants and algae, and producing it in microbes has been challenging. This study establishes the first de novo microbial platform for neoxanthin using the engineered yeast Yarrowia lipolytica . To overcome a key bottleneck of substrate-enzyme separation, we designed an enzyme fusion targeted to the endoplasmic reticulum, thereby improving metabolic efficiency. Furthermore, we discovered that the plant hormone salicylic acid not only boosts neoxanthin biosynthesis but also suppresses undesirable yeast hyphal growth, a major constraint in fermentation. Integrating these strategies enabled high neoxanthin production. This work provides a scalable route to neoxanthin and a reference for microbial production of other complex natural products.",
-      "authors": "Phung NV, Wang X, Fan Y, Jiang E, Wang H, Liu L, Wang S, Li F.",
-      "journal": "Applied and environmental microbiology",
-      "doi": "10.1128/aem.01833-26",
-      "pmid": "43164626",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43164626",
-      "url": "https://doi.org/10.1128/aem.01833-26",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-11T06:45:02.920Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1002/btpr.88579",
-      "title": "Linking process conditions to product quality: A predictive perfusion workflow for early CHO development.",
-      "abstract": "The increasing adoption of perfusion-based biomanufacturing process has created a need for scalable, predictive models that support both process intensification and cell line development. Scale-down models are traditionally established to facilitate process scale-up to manufacturing scale. In contrast, the objective of this work was to develop a low-volume scale-down perfusion model that reproduces process-development conditions and enables the early identification of clones best suited for perfusion manufacturing processes. To achieve this, a robust mock-perfusion scale-down model was developed using TubeSpin® operated in a mock-continuous mode without instrumental monitoring. Cell bleeding strategies were implemented to maintain controlled viable cell concentrations throughout culture, while multiple medium exchange strategies were evaluated to determine optimal cell-specific perfusion rates (CSPR). To assess the model's predictive capability, the optimized process was scaled up to a 10 L WAVE bioreactor where comparable cell growth and productivity profiles were observed between scales. Collectively, the results demonstrate that this low-volume perfusion model is an efficient strategy for accelerating perfusion process development while enabling early-stage clone selection under process-relevant culture conditions representative of those established for subsequent manufacturing-scale implementation.",
-      "authors": "Aurand LL, Aspinion P, Bernard P, Mahé A, Fagète S.",
-      "journal": "Biotechnology progress",
-      "doi": "10.1002/btpr.88579",
-      "pmid": "43168117",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43168117",
-      "url": "https://doi.org/10.1002/btpr.88579",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-12T12:20:10.359Z",
-      "topics": [
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.20944/preprints202610.2540.v4",
-      "title": "Mechanistic Hypothesis on Engineered Maternal Cells and Selective Dosage Compensation in Trisomy 21",
-      "abstract": "Postnatal dynamic gene-dosage intervention for trisomy 21 (Down syndrome) has long been trapped in a dual bottleneck. Patient-derived autologous trisomic cells exhibit three-dimensional nuclear architectural introversion, nuclear lamina depletion, premature senescence, and aberrant secretion of pro-inflammatory, mitochondrial DNA (mtDNA)-rich \"mitovesicles,\" making them unsuitable as robust long-term autologous biomanufacturing chassis. Conversely, off-the-shelf allogeneic extracellular vesicles (EVs), lipid nanoparticles (LNPs), and viral vectors face accelerated blood clearance (ABC) or adaptive immune neutralization under the repeated dosing regimens required for lifelong chronic pathology. In nature, maternal microchimeric cells cross the placenta to persist long-term in offspring tissues and help sustain immune tolerance toward non-inherited maternal antigens (NIMAs). This biological precedent raises an independently testable question: can cells and engineered vesicles from a healthy diploid mother open a new channel for chronic dosage normalization in trisomy 21 that combines secretory homeostasis with immune compatibility? Addressing this question, we present T21-DoseSwitch as a proposed maternal-cell-based epigenetic dosage compensation research system (a working system name rather than a finalized single protein), decomposing local engineered-protein activity, maternal manufacturing and delivery feasibility, mother–offspring paired immunological gain, and XIST chromosome-wide extension into four independently falsifiable modules. Building on the v3 theoretical framework, this v4 edition introduces nano-geometric loading calculations, stochastic kinetic simulations across 200,000 post-mitotic neurons, empirical Ensembl GRCh38 human promoter variation audits, and a zero-shot boundary audit using an open single-cell foundation model, establishing six quantitative and manufacturing criteria: 1. Defining the \"leveraging pre-existing tolerance\" boundary and locking in DNA-free manufacturing: Conditional depletion experiments in vivo demonstrate that depleting live LysM+CD11c+ maternal microchimeric cells abolishes NIMA tolerance. Accordingly, we do not claim that acellular maternal EVs can induce tolerance de novo; rather, we cautiously test whether, in recipients retaining a pre-existing tolerance baseline (confirmed via pre-enrollment MLR–ELISPOT screening), DNA-free engineered maternal tolerogenic monocyte-derived dendritic cells (tolDCs) or HLA-G/PD-L1-reinforced mesenchymal stromal cells (MSCs) can attenuate clearance during repeated dosing. 2. Resolving shell–core immunological incompatibility and re-anchoring engineered proteins and de novo design: Although the EV lipid bilayer shields against extracellular pre-existing anti-Cas9 antibodies, it cannot prevent intracellular MHC class I presentation of degraded bacterial peptides and subsequent CD8+ T-cell clearance. We retain the original T21-DoseSwitch-P (dCas9–KRAB + gRNA) as a T-cell-free in vitro benchmark (P1), establish a CHARM-inspired compact epigenetic memory architecture as an independent candidate reference (P2), and frame de novo computational design of sequence-specific DNA-binding proteins as an explicit open scientific challenge. 3. Unifying 21q population genetics with empirical Ensembl GRCh38 promoter audits to rank priority targets: In the 88.5%–93.2% of trisomy 21 cases arising from maternal meiotic nondisjunction, \"paternal-only, maternal-absent\" SNPs across the 21q euchromatic arm (33.6 Mb) have an expected density of 0.5π (2,192–3,068 strict SpCas9 NGG sites; ~100% arm-wide coverage under neutrality), substantially lowering theoretical on-target risk in maternal producer cells under specific targeting rules. However, coverage within a narrow ±500 bp core promoter window drops to 6.3%–8.7% at arm-average GC = 41% (9.7%–13.4% at GC = 60%), and MII isodisomy harbors an unconditional peak 14.81% (child-only 2:1 blind-selection conditional risk equal to allele frequency p) maternal heterozygosity trap; pure MII isodisomy carrying maternal recessive pathogenic variants constitutes an explicit exclusion boundary for sequence-dependent homolog selection. Empirical Ensembl GRCh38 queries (1000 Genomes Phase 3, MAF ≥ 1%) across TSS ±5 kb of six core genes identified 375 common variants; restricting to ±1 kb core promoter pure SNPs revealed that IFNAR1 (28 SNPs; nearest 15 bp) and IFNAR2 (20 SNPs; nearest 75 bp) exhibit 2.5–4.0× higher allele-distinguishable density than DYRK1A (8), APP (7), RCAN1 (7), and SON (7). 4. Quantifying the 100 nm exosome physical ceiling, co-arrival limits, and post-mitotic neuron repeat-dosing kinetics: Joint probability P(A ∩ B) analysis shows that split two-vector delivery is restricted to in vitro troubleshooting, while even single-particle co-encapsulation faces a 30% theoretical single-dose integration ceiling at ηint = 30%, falling short of the upper half of the 30%–50% hypothetical functional-disomy discussion band. Nano-geometric accounting shows a 100.0 nm maternal exosome (45.0 nm lumen radius) can physically accommodate ~165–212 compact 3.5 nm epigenetic editors, whereas a 17 kb XIST dsDNA donor spans 5,780.0 nm in contour length (64.2× the lumen diameter). Stochastic 12-dose simulations across 200,000 non-dividing neurons (low non-viral nuclear entry λ = 1.2 copies/cell, catalytic threshold K ≥ 3) demonstrate that high-retention single-cargo epigenetic editing (interval retention r = 0.92) accumulates steadily to 58.09% (analytical 58.17%; steady-state 63.14%), low-retention transient repression (r = 0.50) plateaus by dose 4 at 21.47% (analytical 21.51%), and budget-split dual-cargo XIST reaches only 3.65% integration (analytical 3.67%) while permanently destroying at least 49.80% (analytical 49.91%) of target sites via NHEJ (13.6× destruction-to-success ratio; ~54.0% if unintegrated co-arrivals are included). 5. Auditing target-selection boundaries of a single-cell foundation model (CellGemma E4B): In zero-shot K562 CRISPRi testing, stripping the DNMT1 control and 139 pan-background genes shared across ≥4/7 perturbations exposed resting-cell zero-baseline sign inversions (ctrl_expr = 0.000) for downstream IFNAR1/2 interferon genes and K562 erythroid lineage artifacts for RCAN1; thus CellGemma outputs are explicitly excluded as anti-inflammatory efficacy evidence. However, SON was the sole target predicting self-knockdown (-SON, LFC = -0.638) alongside histone and splicing-core collapse, flagging a narrow safety window that deprioritizes SON behind IFNAR1/2 and DYRK1A. 6. Establishing an open computational and wet-lab falsification protocol: All computational scripts and data logs are released openly, accompanied by explicit kill-switch thresholds for unexecuted 3D co-folding and maternal HLA linker scanning, true trisomy 21 brain snRNA-seq perturbation, and three decisive wet-lab parameters (single-dose nuclear copy number λ, interval methylation retention r, and repeat-dose maternal EV clearance curves).",
-      "authors": "Zhang W.",
-      "journal": "预印本平台",
-      "doi": "10.20944/preprints202610.2540.v4",
-      "pmid": null,
-      "pmcid": null,
-      "source": "PPR",
-      "sourceId": "PPR1389347",
-      "url": "https://doi.org/10.20944/preprints202610.2540.v4",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-11T12:02:27.198Z",
-      "topics": [
-        "microbial",
-        "bioai"
-      ],
-      "type": "预印本",
-      "status": "预印本 · 未经同行评审",
-      "isPreprint": true,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.jbiosc.2026.11.008",
-      "title": "Metabolic engineering of Photobacterium sp. LN01 for high-titer poly(3-hydroxybutyrate-co-4-hydroxybutyrate) production from sucrose and glycerol.",
-      "abstract": "Poly(3-hydroxybutyrate-co-4-hydroxybutyrate) (P3HB4HB) is a valuable bioplastic, yet its industrial production is limited by reliance on costly 4-hydroxybutyrate (4HB) precursors. Here, we engineered the halophilic Photobacterium sp. LN01 for de novo P3HB4HB synthesis from sucrose or glycerol without exogenous 4HB analogs. We constructed a convergent pathway by introducing a sucD-4hbD module, deleting three native succinate-semialdehyde dehydrogenase genes (gabD1-3) to reduce competing precursor consumption, and integrating 2-oxoglutarate decarboxylase (ogdA) as an alternative route for succinate semialdehyde formation. Among the chromosomal configurations evaluated, strain A3hO showed the greatest 4HB incorporation while retaining high polymer accumulation. During 48 h of sucrose fed-batch fermentation in a 15-L bioreactor, A3hO accumulated 111.01 g/L P3HB4HB containing 9.50 mol% 4HB. This combination of pathway and process engineering establishes Photobacterium sp. LN01 as an efficient chassis for high-titer, 4HB-analog-free P3HB4HB biomanufacturing.",
-      "authors": "Huo K, Li ZJ.",
-      "journal": "Journal of bioscience and bioengineering",
-      "doi": "10.1016/j.jbiosc.2026.11.008",
-      "pmid": "43167156",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43167156",
-      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.008",
-      "publishedAt": "2026-12-10",
-      "discoveredAt": "2026-12-11T06:45:02.920Z",
-      "topics": [
-        "metabolic",
-        "microbial"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
     }
   ],
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 138,
+      "hitCount": 133,
       "count": 100,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 69,
-      "count": 69,
+      "hitCount": 68,
+      "count": 68,
       "truncated": false
     },
     {
@@ -13524,13 +13509,13 @@
     },
     {
       "topic": "生物 + AI",
-      "hitCount": 1635,
+      "hitCount": 1575,
       "count": 96,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "requests": 0
   },
   "receipts": {
@@ -22542,11 +22527,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2026-12-26T03:03:43.021Z",
+    "lastRunAt": "2026-12-27T02:36:36.790Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/51887673296"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/52045211296"
     },
     "downloadRefresh": {
       "supported": 7,
@@ -22560,17 +22545,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2026-12-26T03:03:43.064Z"
+    "completedAt": "2026-12-27T02:36:36.848Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-11-27",
-    "through": "2026-12-26",
+    "from": "2026-11-28",
+    "through": "2026-12-27",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 7204,
+        "hits": 7056,
         "received": 20,
         "eligible": 4,
         "fresh": 3,
@@ -22581,21 +22566,21 @@
             "title": "sbol-rs: A Rust SDK and CLI for the Synthetic Biology Open Language (SBOL)"
           },
           {
-            "doi": "10.54097/maptbx42",
-            "date": "2026-11-27",
-            "title": "Synthetic Biology Strategies for Sustainable Succinic Acid Production from Food-Industry By-products"
-          },
-          {
             "doi": "10.24925/turjaf.v14i12.3710-3724.9335",
             "date": "2026-12-15",
             "title": "Recent Advances in Biomass Valorization for Biotechnology: Integration of Synthetic Biology, Artificial Intelligence and Circular Bio-Economy"
+          },
+          {
+            "doi": "10.54254/2753-8818/2027.ad40141",
+            "date": "2026-12-15",
+            "title": "Research Progress in Programmable Biosensors Driven by Cell-Free Synthetic Biology"
           }
         ]
       },
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 32683,
+        "hits": 32535,
         "received": 20,
         "eligible": 0,
         "fresh": 0,
@@ -22604,7 +22589,7 @@
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 34,
+        "hits": 33,
         "received": 20,
         "eligible": 2,
         "fresh": 2,
@@ -22624,7 +22609,7 @@
       {
         "id": "bioai",
         "status": "ok",
-        "hits": 26772,
+        "hits": 26455,
         "received": 20,
         "eligible": 1,
         "fresh": 1,
