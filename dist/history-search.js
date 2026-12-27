@@ -6,6 +6,7 @@ import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.152';
 import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.152';
 
 const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
+const aliasGroup = text => aliases.get(text.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' '));
 
 function intersect(a, b) {
   if (a instanceof DenseIds && b instanceof DenseIds) {
@@ -39,7 +40,7 @@ function clause(raw, titleOnly) {
   const product = productName(raw);
   const coli = coliAlias.test(raw);
   const quoted = /^"(.+)"$/u.exec(raw);
-  const group = aliases.get(raw.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' '));
+  const group = aliasGroup(raw);
   const terms = quoted ? [quoted[1]] : coli ? ['Escherichia coli', 'E. coli', 'Ecoli', '大肠杆菌', '大肠埃希菌', '大肠埃希氏菌']
     : product?.terms || group || [raw];
   const tokens = terms.map(words).filter(a => a.length);
@@ -59,12 +60,25 @@ function clause(raw, titleOnly) {
   } };
 }
 
+// Interpret a single field like the two inputs only when both complete names
+// are known. Preserve ordinary title words, quoted phrases and internal '+'.
+function pairedNames(raw) {
+  if (raw.includes('"') || !coliName.test(raw)) return [raw];
+  const text = raw.replace(/\s+/gu, ' ');
+  for (const split of text.matchAll(/ ?[+＋] ?| /gu)) {
+    const a = text.slice(0, split.index), b = text.slice(split.index + split[0].length);
+    const other = coliAlias.test(a) ? b : coliAlias.test(b) ? a : '';
+    if (other && (productName(other) || aliasGroup(other))) return [a, b];
+  }
+  return [raw];
+}
+
 export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '', titleOnly = false }) {
   const fields = [query, within].map(q => q.trim()).filter(Boolean);
   if (!fields.length) throw Error('请输入题名词、DOI、PMID 或 PMCID。');
   const parts = fields.flatMap(q => searchIdentifier(q) || /^".+"$/u.test(q) ? [q] :
-    q.replace(/(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ').split(/\s+(?:[+＋]|AND)\s+/iu));
-  if (parts.some(q => !searchIdentifier(q) && !/^".+"$/u.test(q) && /(?:^|\s)(?:OR|NOT)(?:\s|$)|\w+:/iu.test(q))) {
+    q.replace(/(?<=[\p{L}\p{N}])[+＋](?=[\p{L}\p{N}])/gu, ' AND ').split(/\s+(?:[+＋]|AND)\s+/iu).flatMap(pairedNames));
+  if (parts.some(q => !searchIdentifier(q) && !/^".+"$/u.test(q) && !productName(q) && /(?:^|\s)(?:OR|NOT)(?:\s|$)|\w+:/iu.test(q))) {
     throw Error('复杂逻辑和字段检索请切换到高级检索。');
   }
   const clauses = parts.map(part => clause(part, titleOnly));

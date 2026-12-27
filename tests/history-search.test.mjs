@@ -85,6 +85,9 @@ test('historical title/identifier search reads only verified buckets and pages',
   }
   assert.deepEqual(await run('D-泛醇 + 大肠杆菌'), ['3100000']);
   assert.deepEqual(await run('D-泛醇+大肠杆菌'), ['3100000']);
+  assert.deepEqual(await run('D-泛醇 大肠杆菌'), ['3100000']);
+  assert.deepEqual(await run('大肠埃希氏菌＋ 赖氨酸'), ['3100006']);
+  assert.deepEqual(await run('右旋泛醇 E. coli', { toYear: '1960' }), []);
   assert.deepEqual(await run('D-panthenol', { within: 'Escherichia coli' }), ['3100000']);
   assert.deepEqual(await run('赖氨酸', { within: '大肠杆菌' }), ['3100006']);
   assert.deepEqual(await run('维生素B1'), ['3100004']);
@@ -157,6 +160,32 @@ test('retain year-only sources, links and non-title evidence without guessing a 
   assert.equal(citation.date, '1977');
   assert.equal(citation.pmid, '');
   assert.match(citation.url, /doi\.org\/10\.1234\/test/);
+});
+
+test('only recognize an implicit pair at an unambiguous name boundary', () => {
+  const keys = (query, within) => historyQuery({ query, within }).clauses.map(c => c.all || c.id);
+  for (const name of ['D-泛醇', '右泛醇', 'D-(+)-panthenol', 'D-pantothenyl alcohol', '81-13-0',
+    'CAS: 81-13-0', '维生素 B2', 'lactic acid', '番茄红素']) {
+    for (const organism of ['大肠杆菌', '大肠埃希菌', 'E. coli', 'E.coli', 'Escherichia coli']) {
+      for (const separator of [' ', '　', ' +', '＋ ', ' + ', '+']) {
+        assert.deepEqual(keys(name + separator + organism), keys(name, organism));
+        assert.deepEqual(keys(organism + separator + name), keys(organism, name));
+      }
+    }
+  }
+  const title = 'Escherichia coli', evidence = ['Dexpanthenol'];
+  const opts = { query: '右泛醇 E. coli' };
+  assert.equal(historyQuery(opts).match({ title, evidence }), true);
+  assert.equal(historyQuery({ ...opts, titleOnly: true }).match({ title, evidence }), false);
+  assert.equal(historyQuery(opts).match({ title: 'DL-panthenol in E. coli' }), false);
+  for (const query of ['"D-泛醇 大肠杆菌"', 'DL-panthenol E. coli', 'NAD+ E. coli',
+    'other words E. coli', 'D-泛醇 E. coli more', 'E. coli', 'D-(+)-panthenol']) {
+    assert.equal(keys(query).length, 1, query);
+  }
+  assert.deepEqual(keys('https://doi.org/10.1234/AB+C'), [{ kind: 'doi', value: '10.1234/ab+c' }]);
+  assert.throws(() => keys('CAS: 12345 E. coli'));
+  assert.throws(() => keys('D-泛醇 OR E. coli'));
+  assert.throws(() => keys('D-泛醇 NOT 大肠杆菌'));
 });
 
 test('reject malformed postings, invalid dates and unsupported query syntax', () => {
