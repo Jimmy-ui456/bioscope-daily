@@ -4,11 +4,50 @@ import { historyPanel } from '../dist/history-panel.js';
 
 const row = title => ({ paper: { title, pmid: '123456', source: 'MED', sourceId: '123456', publishedAt: '2001-10-03',
   year: '2001', journal: 'Test journal', provider: 'europepmc' }, section: 'archive' });
-function panel(open, download = () => {}) {
+function panel(open, download = () => {}, current = () => []) {
   return historyPanel({ edition: { size: 1000, through: '2026-12-26', manifest: {} },
-    open, download, esc: s => s.replaceAll('<', '&lt;'), render() {}, remote: () => false, notify() {},
+    open, download, current, esc: s => s.replaceAll('<', '&lt;'), render() {}, remote: () => false, notify() {},
     card: r => '<article>' + r.paper.title + '</article>' });
 }
+
+test('an exact current identifier works offline with original metadata and the same journal and year limits', async () => {
+  const paper = { ...row('Fresh article').paper, id: 'epmc:MED:123456', collection: 'Europe PMC',
+    doi: '10.1234/abc', pmcid: 'PMC987654', url: 'https://pubmed.ncbi.nlm.nih.gov/123456/',
+    authors: 'Taylor B', abstract: 'Private export sentinel' };
+  let calls = 0, current = [paper];
+  const files = [];
+  const ui = panel(async () => { calls++; throw Error('offline'); }, f => files.push(f), () => current);
+  for (const query of ['PMID:123456', '123456', 'pmc987654', 'https://doi.org/10.1234/ABC']) {
+    await ui.run({ query, fromYear: '2001', toYear: '2001', journal: 'test', titleOnly: true });
+    assert.match(ui.markup(), /近期库/);
+    assert.match(ui.markup(), /Fresh article/);
+    assert.doesNotMatch(ui.markup(), /继续查找|不含署名/);
+  }
+  assert.equal(calls, 0);
+  await ui.exportRows('ris');
+  const ris = await files[0].text();
+  assert.match(ris, /10\.1234\/abc/);
+  assert.match(ris, /Taylor/);
+  assert.doesNotMatch(ris, /Private export sentinel/);
+  for (const extra of [{ fromYear: '2002' }, { toYear: '2000' }, { journal: 'Different' }, { within: 'unrelated' }]) {
+    await ui.run({ query: '123456', ...extra });
+    assert.doesNotMatch(ui.markup(), /Fresh article/);
+  }
+  assert.equal(calls, 4);
+  current = [paper, { ...paper, pmid: '123457', sourceId: '123457', id: 'epmc:MED:123457' }];
+  await ui.run({ query: '10.1234/abc' });
+  assert.equal(calls, 5);
+  assert.doesNotMatch(ui.markup(), /Fresh article/);
+  current = [{ ...paper, sourceId: '654321' }];
+  await ui.run({ query: 'PMID:123456' });
+  assert.doesNotMatch(ui.markup(), /Fresh article/);
+  assert.equal(calls, 6);
+  current = [{ ...paper, isRetraction: true }];
+  await ui.run({ query: '123456' });
+  assert.doesNotMatch(ui.markup(), /Fresh article|history-ris/);
+  assert.match(ui.markup(), /撤稿/);
+  assert.equal(calls, 6);
+});
 
 test('switching catalogs keeps unsupported filters visible and clears stale results for blank input', async () => {
   const queries = [];

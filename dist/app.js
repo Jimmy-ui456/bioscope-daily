@@ -1486,6 +1486,7 @@ function similarTitlePage(view, partial) {
 let quickCatalog = Boolean(historyEdition);
 const historyReader = historyEdition && historyPanel({
   edition: historyEdition, esc, card: catalogCard, remote: () => archiveRemote, download, notify: toast,
+  current: () => state.papers,
   render: () => { if (state.view === 'library' && quickCatalog) render(); },
 });
 function catalogPage() {

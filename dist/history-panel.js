@@ -1,7 +1,7 @@
-import { historyQuery, openHistory } from './history-search.js?v=0.2.151';
+import { historyQuery, openHistory, recentIdentifier } from './history-search.js?v=0.2.151';
 import { catalogFile } from './catalog-export.js?v=0.2.151';
 
-export function historyPanel({ edition, esc, render, card, remote, download, notify, open = openHistory }) {
+export function historyPanel({ edition, esc, render, card, remote, download, notify, current = () => [], open = openHistory }) {
   let index, cursor, active, busy = false, message = '', failure = false, more = false;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let classic = {};
@@ -40,8 +40,15 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     render();
     try {
       if (!cursor) {
-        try { historyQuery(filters); }
+        let plan;
+        try { plan = historyQuery(filters); }
         catch (error) { message = error.message; return; }
+        const local = recentIdentifier(plan, current());
+        if (local) {
+          if (local.row) rows = [local.row];
+          message = local.withdrawn ? '近期库中该编号有撤稿标记，已收起历史副本。' : '近期库 · 编号精确匹配 1 条';
+          return;
+        }
         index ||= await open(edition.manifest, { remote: remote(), signal: job.signal });
         job.signal.throwIfAborted();
         if (index.size !== edition.size) { index = null; throw Error('edition'); }
@@ -84,12 +91,13 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<label>起始年份<input inputmode="numeric" name="fromYear" maxlength="4" value="' + field('fromYear') + '"></label>' +
       '<label>截止年份<input inputmode="numeric" name="toYear" maxlength="4" value="' + field('toYear') + '"></label>' +
       '<label>刊名或缩写<input type="search" name="journal" maxlength="125" value="' + field('journal') + '"></label></div></details>' +
-      '<p>按发表日期排序 · 收录截至 ' + esc(edition.through) + ' · 检索词留在本机</p>' +
+      '<p>历史题录截至 ' + esc(edition.through) + ' · 编号优先查近期库 · 检索词留在本机</p>' +
       '<details class="history-help"><summary>检索范围和匹配方式</summary><p>按需下载索引和题录。匹配题名、编号及部分已核实的别名线索。多词同时匹配，英文双引号限定短语。' +
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
       '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(message) + '</span>' +
       (busy ? action('cancel', '停止') : failure ? action('retry', '重试') : '') +
-      (rows.length ? '<span>导出已显示的 ' + rows.length + ' 条（不含署名） ' + action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
+      (rows.length ? '<span>' + (rows[0].section === 'current' ? '导出近期题录 ' : '导出已显示的 ' + rows.length + ' 条（不含署名） ') +
+        action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
       '</div>' + (rows.length ? '<p class="history-criteria">当前结果 · ' +
         [filters.query, filters.within, filters.titleOnly && '仅查题名', filters.journal, filters.fromYear && filters.fromYear + ' 年起', filters.toYear && '至 ' + filters.toYear + ' 年'].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
       '<div id="catalog-cards" aria-busy="' + busy + '">' + cards + '</div>' +
@@ -97,9 +105,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
   async function exportRows(format) {
     try {
+      const recent = rows[0]?.section === 'current';
       const { file, count } = await catalogFile(rows.slice(), { format });
-      download(file, 'BioScope-history-' + count + '.' + format);
-      notify('已生成 ' + count + ' 条题录，不含署名。');
+      download(file, (recent ? 'BioScope-current-' : 'BioScope-history-') + count + '.' + format);
+      notify(recent ? '已导出近期题录。' : '已生成 ' + count + ' 条题录，不含署名。');
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {

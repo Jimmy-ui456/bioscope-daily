@@ -2,8 +2,8 @@ import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, 
 import { readVolume } from './catalog-volumes.js?v=0.2.151';
 import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.151';
 import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.151';
-import { catalogCitation } from './library-catalog.js?v=0.2.151';
-import { validPublicationDate, publicationNotice } from './core.js?v=0.2.151';
+import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.151';
+import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.151';
 
 const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
 
@@ -77,6 +77,28 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
   return { clauses, highlights: markSearchTerms(clauses.flatMap(c => c.terms)),
     min: +(fromYear || 1900) * 10000, max: +(toYear || 2099) * 10000 + 1231,
     match: p => clauses.every(c => c.check(p)) && (!venue || words(p.journal).join(' ').includes(venue)) };
+}
+
+// The daily feed can be newer than the archive. Check uniqueness before the
+// regular catalog collapses duplicate work keys, and keep its original card.
+export function recentIdentifier(plan, papers) {
+  if (plan.clauses.length !== 1 || !plan.clauses[0].id) return;
+  const { kind, value } = plan.clauses[0].id;
+  const matches = papers.filter(p => {
+    if (kind === 'doi') return cleanDoi(p.doi) === value;
+    if (kind === 'pmcid') return paperPmcid(p) === value;
+    return (p.pmid || (p.source === 'MED' && p.sourceId)) === value;
+  });
+  if (matches.length !== 1) return;
+  const [paper] = matches;
+  if (paper.source === 'MED' && paper.sourceId && paper.pmid && paper.sourceId !== paper.pmid) return;
+  if (paper.source === 'PMC' && paper.sourceId && canonicalPmcid(paper.sourceId) !== paperPmcid(paper)) return;
+  if (isRetracted(paper)) return { withdrawn: true };
+  if (!validPublicationDate(paper.publishedAt)) return;
+  const day = Number(paper.publishedAt.replaceAll('-', ''));
+  if (day < plan.min || day > plan.max || !plan.match({ ...paper, [kind]: value })) return;
+  const row = catalogIndex({ current: papers }).records.find(r => r.paper === paper);
+  if (row) return { row };
 }
 
 export async function openHistory(manifest, options = {}) {
