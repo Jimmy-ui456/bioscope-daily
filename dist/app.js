@@ -48,6 +48,7 @@ import { productName, shortFormExpansion } from './search-terms.js?v=0.2.161';
 import { createAbstractReader } from './catalog-abstract.js?v=0.2.161';
 import historyEdition from './history-info.js?v=0.2.161';
 import { historyPanel } from './history-panel.js?v=0.2.161';
+import { createBookmarkExport } from './bookmark-export.js?v=0.2.161';
 import { suggestHistory } from './history-search.js?v=0.2.161';
 import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.161';
 import { catalogAccess, catalogFromHash, catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, personalCatalogScope, savedCatalogScope, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.161';
@@ -1666,12 +1667,24 @@ function earlierPage() {
     <div id="feed-list" tabindex="-1">${feedList(results)}</div>
     </section><aside class="aside" aria-label="往期文献概览">${topicPanel(results.base)}</aside></div>`;
 }
+function exportableShelf() {
+  if (state.view !== 'bookmarks' || protectedStorageKeys.has('bookmarks') || protectedStorageKeys.has('onlineCitations')) return null;
+  try {
+    if (browserStorage.getItem(storageKey + 'bookmarks') !== paperReferenceRaw.bookmarks ||
+        browserStorage.getItem(storageKey + 'onlineCitations') !== onlineCitationsRaw) return null;
+  } catch { return null; }
+  return { bookmarks: state.bookmarks, online: onlineCitations, current: state.papers, earlier: cachedEarlierPapers(),
+    extras: (discovery?.items || []).concat(discovery?.history || []) };
+}
+const bookmarkExport = createBookmarkExport({
+  edition: historyEdition, remote: () => archiveRemote, snapshot: exportableShelf, download, esc,
+  readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },
+  render: () => { if (state.view === 'bookmarks') render(); },
+  progress: text => { const status = $('#shelf-check-status'); if (status) status.textContent = text; },
+});
 function bookmarksPage() {
   const results = readerResults();
-  const entry = bookmarkCount() ? `<div class="topic-catalog-entry shelf-entry">
-    <button id="shelf-catalog" class="button small dark" data-action="shelf-catalog">在总库查收藏</button>
-    <p class="help">带入顶部检索词，在本机合并筛选站内和在线收藏，可导出匹配题录。</p>
-  </div>` : '';
+  const entry = bookmarkCount() ? bookmarkExport.markup() : '';
   const localTools = onlineCitations.length && !state.bookmarks.length ? '' : tabs(results.base) + readerTools(results);
   return `<div class="content-grid"><section><div class="section-head"><div class="section-title">留给稍后的阅读 <span class="en">SAVED PAPERS</span></div><span class="minor">保存在当前浏览器</span></div>${entry}${earlierNotice()}${localTools}<div id="feed-list">${feedList(results)}</div><div id="online-saved">${onlineSavedContent()}</div></section>${aside()}</div>`;
 }
@@ -2959,6 +2972,7 @@ function setMenuOpen(open, { returnFocus = true } = {}) {
 }
 let paintWebRelease;
 function render({ keepScroll = true, preserveFocus = true } = {}) {
+  if (state.view !== 'bookmarks' || !bookmarkCount()) bookmarkExport.reset();
   pendingReadingRender = false;
   const scroll = window.scrollY;
   const previousFocus = preserveFocus ? focusSnapshot($('#app')) : null;
@@ -3391,6 +3405,10 @@ document.addEventListener('click', async event => {
       $('#title-first')?.focus({ preventScroll: true });
       break;
     case 'personal-catalog': case 'journal-catalog': case 'shelf-catalog': openPersonalCatalog(target); break;
+    case 'shelf-check': await bookmarkExport.check(); break;
+    case 'shelf-stop': bookmarkExport.stop(); break;
+    case 'shelf-ris': await bookmarkExport.save('ris'); break;
+    case 'shelf-csv': await bookmarkExport.save('csv'); break;
     case 'catalog-origin-back': returnFromCatalog(); break;
     case 'catalog-refine': refineCatalog(!catalogOrigin.refine); break;
     case 'catalog-unrestrict':
