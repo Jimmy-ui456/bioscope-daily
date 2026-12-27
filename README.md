@@ -1,10 +1,12 @@
-# 生研观察 BioScope · v0.2.154
+# 生研观察 BioScope · v0.2.155
 
 ## 文献总库
 
 [试查 D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol) · [同时限定大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol&within=E.%20coli) · [选择期刊来源](https://jimmy-ui456.github.io/bioscope-daily/#sources)
 
-[打开历史快搜](https://jimmy-ui456.github.io/bioscope-daily/#library)可查 **9,410,782 条历史题录**。输入产品名、题名词、DOI、PMID 或 PMC 编号，可在第二栏限定菌种，再按发表年份或刊名缩小范围。先显示按日期排列的前三条，点击“继续查找”可查看更多。点题名核对原始来源，点“收藏”保存到当前浏览器。
+[打开历史快搜](https://jimmy-ui456.github.io/bioscope-daily/#library)可查 **9,410,782 条历史题录**。输入产品名、题名词、DOI、PMID 或 PMC 编号，可在第二栏限定菌种，再按发表年份或刊名缩小范围。先显示按日期排列的前三条，首次点击“继续查找”通常可看到前十条。浏览器启用省流量模式时会分小批读取。点题名核对来源，点“收藏”保存到当前浏览器。
+
+近期或往期的论文详情保留“阅读原文”。当编号与来源记录相符时，也可以点 PMID 核对 PubMed 题录，或点 PMCID 前往 PubMed Central。第三方页面的访问条件由相应网站决定。
 
 在首页或文献总库的一栏输入 `D-泛醇 大肠杆菌` 或 `E. coli 右泛醇`，可同时查两个条件。词表能完整识别两端名称时，支持空格、加号和前后互换。近期阅读器在同一篇的题名和摘要中查找。历史快搜可用英文双引号限定题名短语。
 

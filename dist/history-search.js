@@ -1,9 +1,9 @@
-import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.154';
-import { readVolume } from './catalog-volumes.js?v=0.2.154';
-import { coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.154';
-import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.154';
-import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.154';
-import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.154';
+import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.155';
+import { readVolume } from './catalog-volumes.js?v=0.2.155';
+import { coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.155';
+import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.155';
+import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.155';
+import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.155';
 
 const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
 const aliasGroup = text => aliases.get(text.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' '));
