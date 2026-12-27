@@ -1702,6 +1702,7 @@ function exportableShelf() {
 }
 const bookmarkExport = createBookmarkExport({
   edition: historyEdition, remote: () => archiveRemote, snapshot: exportableShelf, download, esc,
+  exportByline: catalogAbstracts.exportByline,
   readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },
   render: () => { if (state.view === 'bookmarks') render(); },
   progress: text => { const status = $('#shelf-check-status'); if (status) status.textContent = text; },

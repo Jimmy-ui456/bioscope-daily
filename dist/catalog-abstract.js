@@ -1,5 +1,5 @@
 import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.168';
-import { API_URL, canonicalPmcid, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.168';
+import { API_URL, canonicalPmcid, cleanDoi, isRetracted, paperPmcid, plainText, publicationNotice } from './core.js?v=0.2.168';
 import { medBylineNames, onlineCitation } from './online-search.js?v=0.2.168';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
@@ -161,6 +161,16 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
         item.authors || item.authorString || (item.provider && item.provider !== 'europepmc')) return item;
     return { ...item, authors: result.byline };
   }
+  // A saved citation may omit identifiers present in the archive. Check
+  // those against the already verified source before borrowing its byline.
+  function exportByline(item, paper) {
+    const enriched = forBookmark(item);
+    if (enriched === item || publicationNotice(paper)) return '';
+    const result = results.get(identity(item));
+    if (result.pmid !== paper.pmid || (result.doi && result.doi !== cleanDoi(paper.doi)) ||
+        (result.pmcid && result.pmcid !== paperPmcid(paper))) return '';
+    return enriched.authors;
+  }
   function markup(item) {
     if (!abstractQuery(item)) return '';
     const key = identity(item), active = open.has(key), result = results.get(key);
@@ -227,5 +237,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, stop, reset, comparable, citationFor, forBookmark };
+  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline };
 }

@@ -212,6 +212,11 @@ test('only an intact MED author list can fill an empty bookmark from the exact v
   const [paper] = reader.comparable();
   const direct = reader.forBookmark(item);
   assert.equal(direct.authors, authorString);
+  assert.equal(reader.exportByline(item, item), authorString);
+  for (const change of [{ pmid: '123' }, { doi: '10.4444/other' }, { pmcid: 'PMC999' }]) {
+    assert.equal(reader.exportByline(item, { ...item, ...change }), '');
+  }
+  assert.equal(reader.exportByline({ ...item, title: 'Other' }, item), '');
   assert.equal(item.authors, undefined);
   assert.equal(direct.abstract, undefined);
   assert.equal(direct.authorList, undefined);

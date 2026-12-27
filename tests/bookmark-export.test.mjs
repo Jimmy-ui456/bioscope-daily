@@ -86,6 +86,26 @@ test('a saved MED byline fills the matching archive export only, in order, witho
   assert.ok((await csv.file.text()).includes(authors));
 });
 
+test('a verified preview can supply an export byline without extra lookups or writes to a saved paper', async () => {
+  const original = JSON.stringify([citation, article]);
+  const authors = 'Smith AB, Sato M.';
+  const task = sample({ exportByline: (item, paper) => item === citation && paper === article ? authors : '' });
+  const result = await task.run();
+  assert.equal(result.rows[0].fromPreviewByline, true);
+  assert.ok(!result.rows[0].fromShelfByline);
+  assert.equal(result.rows[0].paper.authors, authors);
+  assert.deepEqual(task.calls, ['PMID:12345678']);
+  assert.equal(JSON.stringify([citation, article]), original);
+  const invalid = await sample({ exportByline: () => 'et al.' }).run();
+  assert.equal(invalid.rows[0].paper.authors, '');
+  const conflict = onlineCitation({ ...article, doi: null, authors: 'Lee Y.' });
+  const mixed = await sample({ online: [citation, conflict], exportByline: () => authors }).run();
+  assert.equal(mixed.rows[0].paper.authors, '');
+  const other = onlineCitation({ ...article, doi: '10.1234/different' });
+  const disputed = await sample({ online: [citation, other], exportByline: item => item === citation ? authors : '' }).run();
+  assert.equal(disputed.rows[0].paper.authors, '');
+});
+
 test('skip ambiguous saved names, competing lists and foreign sources, preserving an existing indexed byline', async () => {
   const saved = { ...citation, authors: 'Taylor RT.' };
   for (const change of [{ authors: 'Taylor RT, et al.' }, { authors: 'Taylor RT, Partial' },

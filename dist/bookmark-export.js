@@ -29,20 +29,24 @@ function agrees(item, row) {
   return savedCatalogScope([row], { online: [item] }).rows.length === 1;
 }
 
-function withSavedByline(row, online) {
+function withSavedByline(row, online, exportByline) {
   const paper = row.paper;
   if (row.section !== 'archive' || paper.authors || paper.provider !== 'europepmc' || paper.source !== 'MED' ||
       !/^[1-9]\d{0,11}$/.test(paper.pmid) || paper.sourceId !== paper.pmid || preprint(paper) || paper.version) return row;
-  const candidates = online.filter(item => item.source === 'MED' && item.sourceId === paper.pmid && item.authors);
+  const matching = online.filter(item => item.source === 'MED' && item.sourceId === paper.pmid);
+  const candidates = matching.map(item => item.authors || !exportByline ? item :
+    { ...item, authors: exportByline(item, paper) }).filter(item => item.authors);
   const authors = candidates[0]?.authors;
   if (!medBylineNames(authors).length || candidates.some(item => item.authors !== authors ||
       (item.provider && item.provider !== 'europepmc') || !agrees(item, row))) return row;
-  return { ...row, fromShelfByline: true, paper: { ...paper, authors } };
+  const fromShelfByline = matching.some(item => item.authors);
+  if (!fromShelfByline && matching.some(item => !agrees(item, row))) return row;
+  return { ...row, fromShelfByline, fromPreviewByline: !fromShelfByline, paper: { ...paper, authors } };
 }
 
 // Reuse loaded records before requesting a single identifier shard. The
 // caller provides the search cursor, never an endpoint accepting a shelf.
-export async function matchBookmarks({ current, earlier, extras, bookmarks, online, lookup, signal, progress }) {
+export async function matchBookmarks({ current, earlier, extras, bookmarks, online, lookup, signal, progress, exportByline }) {
   signal.throwIfAborted();
   const { records, companions } = catalogIndex({ current, earlier, extras });
   const local = savedCatalogScope(records, { bookmarks }, companions);
@@ -68,7 +72,7 @@ export async function matchBookmarks({ current, earlier, extras, bookmarks, onli
     else {
       const keys = uniqueKeys(hit.paper);
       if (!keys.some(k => seen.has(k))) {
-        rows.push(withSavedByline(hit, online));
+        rows.push(withSavedByline(hit, online, exportByline));
         for (const k of keys) seen.add(k);
       }
     }
@@ -78,7 +82,7 @@ export async function matchBookmarks({ current, earlier, extras, bookmarks, onli
   return { rows, total, missing, merged: total - missing - rows.length };
 }
 
-export function createBookmarkExport({ edition, remote, snapshot, readEarlier, render, progress, download, esc }) {
+export function createBookmarkExport({ edition, remote, snapshot, readEarlier, render, progress, download, esc, exportByline }) {
   let job, source, result, message = '';
   const unchanged = () => {
     const now = snapshot();
@@ -119,7 +123,7 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
         message = '正在核对收藏 ' + n + ' / ' + total + '…';
         progress(message);
       }
-      const run = earlier => matchBookmarks({ ...input, earlier, signal, lookup, progress: update });
+      const run = earlier => matchBookmarks({ ...input, earlier, signal, lookup, progress: update, exportByline });
       let checked = await run(input.earlier || []);
       if (checked.missing && !input.earlier) {
         signal.throwIfAborted();
@@ -132,10 +136,14 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       const count = checked.rows.length;
       const absent = checked.rows.filter(row => !exportCitation(row).authors).length;
       const savedNames = checked.rows.filter(row => row.fromShelfByline).length;
-      result = checked;
+      const previewNames = checked.rows.filter(row => row.fromPreviewByline).length;
+      const canRecheck = absent && checked.rows.some(row => row.section === 'archive' &&
+        row.paper.source === 'MED' && !row.paper.authors);
+      result = { ...checked, canRecheck };
       message = [checked.total + ' 条收藏匹配 ' + count + ' 篇', checked.merged && '合并同文 ' + checked.merged + ' 条',
         checked.missing && '未匹配 ' + checked.missing + ' 条，不导出', savedNames && savedNames + ' 篇署名取自收藏',
-        absent && absent + ' 篇缺少署名'].filter(Boolean).join(' · ');
+        previewNames && previewNames + ' 篇署名取自本页已核实的在线摘要，仅用于本次导出',
+        absent && absent + ' 篇缺少署名', canRecheck && '查看可用的在线摘要后，可重新核对署名'].filter(Boolean).join(' · ');
     } catch {
       if (!signal.aborted) message = '核对未完成，请重试。原收藏未变。';
     } finally {
@@ -162,6 +170,7 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
     return '<div class="topic-catalog-entry shelf-entry">' +
       (job ? button('stop', '停止核对') : available ? button('ris', '导出 RIS', 'dark') + button('csv', '导出 CSV')
         : button('check', '核对全部收藏并导出', 'dark')) +
+      (available && result.canRecheck ? button('check', '重新核对') : '') +
       '<button id="shelf-catalog" class="button small" data-action="shelf-catalog">综合筛选</button>' +
       '<p class="help">按编号核对全部收藏，按需下载公开索引。综合筛选可带入顶部检索词，范围限原题录库。</p>' +
       '<div id="shelf-check-status" role="status">' + esc(message) + '</div>' +
