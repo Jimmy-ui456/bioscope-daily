@@ -39,6 +39,43 @@ test('public publisher evidence is independent, traceable and keyed by unique na
   assert.equal(lookup({journal:'Nature',publicationType:'preprint'}), undefined);
 });
 
+test('publisher metrics keep the verification day separate from the article and reporting years', () => {
+  for (const [journal, score, year] of [
+    ['Trends Biotechnol', '16.6', 0],
+    ['Plant Physiol Biochem', '6.2', 0],
+    ['Crit Rev Biotechnol', '8.7', 2025],
+    ['ACS Appl Bio Mater', '5.6', 0],
+    ['ACS Sens', '10.9', 0],
+    ['J Exp Bot', '6.5', 2025],
+    ['ACS Biomater Sci Eng', '6.0', 0],
+    ['Small', '11.9', 0],
+    ['Plant Physiol', '8.2', 2025],
+    ['Nat Prod Rep', '12.5', 2025],
+  ]) {
+    const paper = { journal, publishedAt: '1988' };
+    const match = lookup(paper);
+    assert.equal(match?.entries[0].value, score, journal);
+    assert.equal(match.entries[0].year, year);
+    const line = metric(paper);
+    assert.ok(line.includes('公开资料核对日期 2026-12-27'));
+    assert.ok(line.includes(year ? year + ' 年' : '发布页未注明统计年'));
+    assert.match(summary(line), /1988/);
+    assert.doesNotMatch(summary(line), /中科院/);
+    if (journal !== 'Crit Rev Biotechnol') assert.doesNotMatch(summary(line), /JCR/);
+  }
+  assert.match(metric(current), /公开资料核对日期 2026-12-26/);
+});
+
+test('only the best JCR quartile disclosed by the publisher appears on the matched serial', () => {
+  const paper = { issn: '0738-8551', journal: 'Critical reviews in biotechnology' };
+  const line = metric(paper);
+  assert.match(summary(line), /IF 8\.7.*JCR Q1/);
+  assert.match(line, /出版社列出的最高 JCR 分区/);
+  assert.match(line, /https:\/\/www\.tandfonline\.com\/journals\/ibty20\/about-this-journal/);
+  assert.equal(lookup({ ...paper, issn: '0167-7799' }), undefined);
+  assert.equal(lookup({ ...paper, isPreprint: true }), undefined);
+});
+
 test('journal row folds absent fields and separates publication dates, rank methods, DOI and letters', () => {
   const line = metric(current);
   assert.match(summary(line), /Front\. Microbiol\..+2025.+Europe PMC.+IF .+JCR Q1/);

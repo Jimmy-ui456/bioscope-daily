@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { nlmJournals } from '../dist/journal-directory.js';
 import nlm from '../dist/catalog-nlm-info.js';
 import { publicationKey, journalIssn } from '../dist/journal-key.js';
+import { validPublicationDate } from '../dist/core.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const data = JSON.parse(read('config/journal-disclosures.json'));
@@ -30,8 +31,9 @@ function reference(code) {
   if (refs.has(code)) return refs.get(code);
   assert(Object.hasOwn(data.sources, code));
   const ref = data.sources[code];
-  const [origin, year, href] = ref;
-  assert(origin && Number.isInteger(year) && (year === 0 || (year >= 2000 && year <= +data.asOf.slice(0, 4))));
+  const [origin, year, href, , checkedAt = data.asOf] = ref;
+  assert(validPublicationDate(checkedAt), 'Invalid disclosure date ' + code);
+  assert(origin && Number.isInteger(year) && (year === 0 || (year >= 2000 && year <= +checkedAt.slice(0, 4))));
   const link = new URL(href);
   assert(link.protocol === 'https:' && !link.username && !link.password);
   refs.set(code, sources.length);

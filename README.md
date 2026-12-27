@@ -34,7 +34,7 @@
 
 点开文献上方的期刊行，可以核对指标年份、学科、来源和 DOI。蓝色为题录来源，绿色为 IF，橙色为 JCR 分区，紫色为中科院分区。不同指标分开核实。预印本、刊名无法确认或缺少来源的字段不显示评分。期刊指标不能用来判断单篇论文的质量。
 
-本期核对 529 种期刊，其中 515 种有 IF、389 种有 JCR 分区、15 种有中科院分区，范围有重叠。来源包括 [Frontiers](https://www.frontiersin.org/about/impact)、[MDPI](https://www.mdpi.com/about/journals/wos)、[Nature Portfolio](https://www.nature.com/nature-portfolio/about-journals/journal-metrics) 等公开页面。MDPI 的分区取其公布的最高分区，其他口径以展开后的披露为准。指标统计年份、论文发表年份与核对日期可能不同。
+本期核对 539 种期刊，其中 525 种有 IF、390 种有 JCR 分区、15 种有中科院分区，范围有重叠。来源包括 [Frontiers](https://www.frontiersin.org/about/impact)、[MDPI](https://www.mdpi.com/about/journals/wos)、[Nature Portfolio](https://www.nature.com/nature-portfolio/about-journals/journal-metrics) 等公开页面。MDPI 与 [Taylor & Francis](https://www.tandfonline.com/journals/ibty20/about-this-journal) 的分区取其公布的最高分区，其他口径以展开后的披露为准。指标统计年份、论文发表年份与核对日期可能不同。
 
 [信源管理](https://jimmy-ui456.github.io/bioscope-daily/#sources)可下载空白模板，按 NLM 刊源核对并导入自己有权使用的期刊表。每刊一行，填 ISSN 或唯一刊名、年份和至少一项指标。导入后同一项优先显示带有“本机”标记的数据，清除个人表即可恢复。表格仅存于当前浏览器，不随个人收藏导出。清理站点数据前请自行保留源文件。
 

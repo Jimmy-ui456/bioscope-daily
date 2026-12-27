@@ -33,8 +33,8 @@ function publisher(row, index) {
   const data = index === 2 ? row?.[6] : row?.[5];
   const value = data?.[index === 1 ? 1 : 0];
   if (!value) return;
-  const [source, year, url, note] = facts.sources[data[2]];
-  return { value, year, source, url, note, subject: data[index === 2 ? 1 : 3] };
+  const [source, year, url, note, checkedAt = facts.asOf] = facts.sources[data[2]];
+  return { value, year, source, url, note, checkedAt, subject: data[index === 2 ? 1 : 3] };
 }
 
 export function journalLookup(table = []) {
@@ -78,7 +78,8 @@ export function journalLine(paper, origin, esc, lookup) {
     esc([metricDetail(v), v.source].join(' · ')) + '">' + esc(metricLabel(i, v.value)) + (v.local ? ' · 本机' : '') + '</span>' : '').join('');
   const evidence = entries.map((v, i) => {
     if (!v) return '';
-    const ref = v.local ? esc(v.source) : '<a href="' + esc(v.url) + '"' + external + '>' + esc(v.source) + ' ↗</a>';
+    const ref = v.local ? esc(v.source) : '<a href="' + esc(v.url) + '"' + external + '>' + esc(v.source) +
+      ' ↗</a> · 公开资料核对日期 ' + esc(v.checkedAt);
     return '<div><strong>' + esc(metricLabel(i, v.value)) + '</strong>　' + esc(metricDetail(v)) + ' · ' + ref + '</div>';
   }).join('');
   const missing = keys.filter((_, i) => !entries[i]);
@@ -95,8 +96,7 @@ export function journalLine(paper, origin, esc, lookup) {
     (role ? '<span class="metric-chip metric-role">' + esc(role) + '</span>' : '') +
     '<span class="metric-caret" aria-hidden="true">⌄</span><span class="metric-sr">展开期刊与出处</span></summary>' +
     '<div class="metric-detail">' + serial + evidence +
-    (evidence ? '<div>指标反映期刊整体表现。统计年可能与发文年份不同。' +
-      (entries.some(v => v && !v.local) ? '公开资料核对日期 ' + facts.asOf + '。' : '') + '</div>' : '') +
+    (evidence ? '<div>指标反映期刊整体表现。统计年可能与发文年份不同。</div>' : '') +
     (hint ? '<div>' + esc(hint) + '</div>' : '') +
     '<div>' + (date ? '发表 ' + esc(date) + '　' : '') + doiLink + '</div>' +
     (printing ? '' : '<button type="button" class="paper-action" data-action="metrics-settings">管理本机期刊表</button>') +

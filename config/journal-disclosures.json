@@ -1,6 +1,76 @@
 {
  "asOf": "2026-12-26",
  "sources": {
+  "tibtech": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/science/journal/01677799",
+   "",
+   "2026-12-27"
+  ],
+  "ppb": [
+   "Elsevier · ScienceDirect",
+   0,
+   "https://www.sciencedirect.com/science/journal/09819428",
+   "",
+   "2026-12-27"
+  ],
+  "critbiotech": [
+   "Taylor & Francis",
+   2025,
+   "https://www.tandfonline.com/journals/ibty20/about-this-journal",
+   "出版社列出的最高 JCR 分区",
+   "2026-12-27"
+  ],
+  "acsabm": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/acsabm",
+   "",
+   "2026-12-27"
+  ],
+  "acssens": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/journal/ascefj",
+   "",
+   "2026-12-27"
+  ],
+  "jxb": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/jxb/pages/journal-level-metrics",
+   "",
+   "2026-12-27"
+  ],
+  "acsbiomat": [
+   "ACS Publications",
+   0,
+   "https://pubs.acs.org/acsbiomaterials",
+   "",
+   "2026-12-27"
+  ],
+  "small": [
+   "Wiley",
+   0,
+   "https://onlinelibrary.wiley.com/journal/16136829",
+   "",
+   "2026-12-27"
+  ],
+  "plphys": [
+   "Oxford Academic",
+   2025,
+   "https://academic.oup.com/plphys/pages/about",
+   "",
+   "2026-12-27"
+  ],
+  "natprodrep": [
+   "Royal Society of Chemistry",
+   2025,
+   "https://www.rsc.org/publishing/journals/natural-product-reports",
+   "",
+   "2026-12-27"
+  ],
   "mdpi": [
    "MDPI",
    2025,
@@ -321,6 +391,106 @@
   ]
  },
  "journals": {
+  "8310903": [
+   [],
+   [
+    "16.6",
+    "",
+    "tibtech",
+    ""
+   ],
+   null
+  ],
+  "8502408": [
+   [],
+   [
+    "12.5",
+    "",
+    "natprodrep",
+    ""
+   ],
+   null
+  ],
+  "8505177": [
+   [],
+   [
+    "8.7",
+    "Q1",
+    "critbiotech",
+    ""
+   ],
+   null
+  ],
+  "9882449": [
+   [],
+   [
+    "6.2",
+    "",
+    "ppb",
+    ""
+   ],
+   null
+  ],
+  "9882906": [
+   [],
+   [
+    "6.5",
+    "",
+    "jxb",
+    ""
+   ],
+   null
+  ],
+  "101235338": [
+   [],
+   [
+    "11.9",
+    "",
+    "small",
+    ""
+   ],
+   null
+  ],
+  "101654670": [
+   [],
+   [
+    "6.0",
+    "",
+    "acsbiomat",
+    ""
+   ],
+   null
+  ],
+  "101669031": [
+   [],
+   [
+    "10.9",
+    "",
+    "acssens",
+    ""
+   ],
+   null
+  ],
+  "101729147": [
+   [],
+   [
+    "5.6",
+    "",
+    "acsabm",
+    ""
+   ],
+   null
+  ],
+  "0401224": [
+   [],
+   [
+    "8.2",
+    "",
+    "plphys",
+    ""
+   ],
+   null
+  ],
   "0026251": [
    [
     "Scientia Pharmaceutica"
