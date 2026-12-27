@@ -1,10 +1,12 @@
-# 生研观察 BioScope · v0.2.152
+# 生研观察 BioScope · v0.2.153
 
 ## 文献总库
 
 [试查 D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol) · [同时限定大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol&within=E.%20coli) · [选择期刊来源](https://jimmy-ui456.github.io/bioscope-daily/#sources)
 
 [打开历史快搜](https://jimmy-ui456.github.io/bioscope-daily/#library)可查 **9,410,782 条历史题录**。输入产品名、题名词、DOI、PMID 或 PMC 编号，可在第二栏限定菌种，再按发表年份或刊名缩小范围。先显示按日期排列的前三条，点击“继续查找”可查看更多。点题名核对原始来源，点“收藏”保存到当前浏览器。
+
+也可以在一栏输入 `D-泛醇 大肠杆菌` 或 `E. coli 右泛醇`。当快搜能完整识别词表中的名称和大肠杆菌别名时，空格或加号连接的两个条件与分栏检索等效。英文双引号限定题名短语。
 
 单独输入 DOI、PMID 或 PMC 编号时，快搜优先查已载入的近期库。若编号唯一、通过年份和刊名筛选且题录有效，就显示近期原卡片，不用下载历史分片。近期命中单独标明，不增加历史库计数。RIS 和 CSV 仅导出已显示的题录，近期记录保留已知署名，历史分片不含署名。
 
