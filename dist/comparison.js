@@ -1,4 +1,12 @@
 import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.164';
+import { publicationNotice } from './core.js?v=0.2.164';
+import { noticeMarkup } from './publication-notices.js?v=0.2.164';
+
+export function comparisonReferences(paper, esc) {
+  if (!canCompare(paper)) return '';
+  return `<a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">核对原文 ↗</a>` +
+    noticeMarkup(publicationNotice(paper), esc);
+}
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
 export function createComparison({ papers, reading, source, esc, notify, bookmark, save }) {
@@ -60,7 +68,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       const info = [source(paper), paper.publishedAt, paper.isPreprint || paper.publicationType === 'preprint' ? '预印本' : '', paper.provider && paper.version ? 'v' + paper.version : ''].filter(Boolean).join(' · ');
       return `<article class="compare-column ${i === active ? 'is-active' : ''}" id="compare-item-${i}">
         <div class="compare-head"><span>${letters[i]} · ${esc(info)}</span>
-          <h3>${esc(title)}</h3><a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">核对原文 ↗</a>
+          <h3>${esc(title)}</h3>${comparisonReferences(paper, esc)}
           <button type="button" data-compare-save="${i}" aria-label="${label}论文 ${letters[i]}"${saved ? ' disabled' : ''}>${label}</button>
           <button type="button" data-compare-remove="${i}" aria-label="移出对读：论文 ${letters[i]}">移出对读</button>
           <div class="help" role="status" data-save-status></div></div>

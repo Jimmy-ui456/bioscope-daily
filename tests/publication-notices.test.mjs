@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import register from '../dist/publication-register.js';
 import { noticeMarkup } from '../dist/publication-notices.js';
+import { comparisonReferences } from '../dist/comparison.js';
 import { isRetracted, publicationNotice, holdFromRecommendations, reportMarkdown } from '../dist/core.js';
 import { catalogIndex, catalogSearch, catalogWithdrawal } from '../dist/library-catalog.js';
 import { catalogFile, exportCitation } from '../dist/catalog-export.js';
@@ -18,6 +19,19 @@ const row = id => {
 };
 const corrected = row('35718767'), withdrawn = row('34292991'), concern = row('20356753');
 const correction = row('43170028'), retractionNotice = row('43187335');
+
+test('comparison retains each source and the direction of confirmed publication notices', () => {
+  for (const item of [corrected, correction, row('42985421'), concern]) {
+    const paper = { ...item, abstract: 'Original abstract' };
+    const markup = comparisonReferences(paper, String);
+    assert.ok(markup.includes('href="' + item.url + '"'));
+    const notice = publicationNotice(paper);
+    assert.ok(markup.includes(noticeMarkup(notice, String)));
+    assert.equal((markup.match(/class="publication-notice/g) || []).length, 1);
+  }
+  assert.equal(comparisonReferences({ ...withdrawn, abstract: 'Unavailable' }, String), '');
+  assert.equal(comparisonReferences({ ...corrected, abstract: 'Text', url:'https://example.org/a' }, String), '');
+});
 
 test('publication register has unique identifiers, safe targets and explicit direction', () => {
   const used = new Set();
