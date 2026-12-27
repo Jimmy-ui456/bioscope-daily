@@ -37,7 +37,7 @@ import volumeInfo from './catalog-volume-info.js?v=0.2.165';
 import { volumeLibrary, readVolume } from './catalog-volumes.js?v=0.2.165';
 import { catalogBatches, catalogFile } from './catalog-export.js?v=0.2.165';
 import { alternativeVersion, pairedPreprints, versionFor } from './catalog-versions.js?v=0.2.165';
-import { prepareCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.165';
+import { prepareCatalogArrivals, recentCatalogMatches, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.165';
 import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.165';
 import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.165';
 import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.165';
@@ -781,20 +781,29 @@ function catalogRadarNotice() {
   if (!through || !list.length || catalogWatches.problem) return '';
   if (watchRadarCache?.current !== state.papers || watchRadarCache.through !== through ||
       watchRadarCache.list !== list || watchRadarCache.translations !== translations) {
-    const pending = list.filter(item => ['', 'current'].includes(item.filters.section) && item.checkedAt &&
-      Date.parse(item.checkedAt) < Date.parse(through));
-    const unique = new Set();
-    if (pending.length) {
-      const { records } = catalogIndex({ current: state.papers, translations });
-      const arrivals = prepareCatalogArrivals(records);
-      for (const item of pending) {
-        for (const row of arrivals(item, through)?.papers || []) unique.add(row.paper);
-      }
-    }
-    watchRadarCache = { current: state.papers, through, list, translations, count: unique.size };
+    const matches = recentCatalogMatches({ current: state.papers, through, list, translations });
+    watchRadarCache = { current: state.papers, through, list, translations, matches };
   }
-  return watchRadarCache.count ? `<button class="catalog-watch-radar" data-action="catalog-watch-open">
-    ${watchRadarCache.count} 篇近期新收录符合已保存的检索 · 查看</button>` : '';
+  const count = watchRadarCache.matches.length;
+  if (!count) return '';
+  const open = $('#catalog-recent')?.open;
+  return `<details id="catalog-recent" ${open ? 'open' : ''}>
+    <summary class="catalog-watch-radar" id="catalog-recent-toggle">${count} 篇近期新增符合已存检索</summary>
+    <div id="catalog-recent-matches">${open ? catalogRecentList() : ''}</div>
+  </details>`;
+}
+
+function catalogRecentList() {
+  if (watchRadarCache.markup) return watchRadarCache.markup;
+  const rows = watchRadarCache.matches.map(({ paper, names }) => `<li><div>
+    <button type="button" data-paper="${esc(paper.id)}" data-recent-match>${esc(paper.title)}</button>
+    <span>匹配 ${esc(names.join('、'))}</span>
+    <small>收录于 ${esc(formatReaderTime(paper.discoveredAt))}（北京时间）</small>
+  </div></li>`).join('');
+  watchRadarCache.markup = `<ul class="catalog-watch-list${watchRadarCache.matches.length <= 6 ? ' show-all' : ''}">${rows}</ul>
+    <p>打开论文可阅读和收藏，不会标为已核对。</p>
+    <button class="button small" data-action="catalog-watch-open">管理检索与核对往期（载入经典总库）</button>`;
+  return watchRadarCache.markup;
 }
 
 function catalogWatchSummary() {
@@ -817,6 +826,9 @@ function paintCatalogWatches(message) {
   catalogSaveMessage = message;
   catalogWatchOpen = true;
   render();
+  focusCatalogWatches();
+}
+function focusCatalogWatches() {
   $('#catalog-saved summary')?.focus({ preventScroll: true });
   $('#catalog-saved')?.scrollIntoView({ block: 'nearest' });
 }
@@ -835,8 +847,12 @@ function handleCatalogWatch(action, target) {
   const name = target.dataset.name;
   const item = catalogWatches.items.find(p => p.name === name);
   if (action === 'open') {
+    if (quickCatalog) historyReader.stop();
+    quickCatalog = false;
+    catalogRelated = null;
     catalogWatchOpen = true;
     navigate('library');
+    focusCatalogWatches();
     return;
   }
   if (action === 'apply' || action === 'new') {
@@ -1008,6 +1024,7 @@ async function loadCatalog() {
   catalogState = rows && more && earlierPapers && discovery && discovery.history !== null ? 'ready' : 'failed';
   if (state.view === 'library' && !quickCatalog && archiveStatus === 'idle' && navigator.connection?.saveData !== true) loadVolumes();
   else if (state.view === 'library') render();
+  if (first && state.view === 'library' && catalogWatchOpen) focusCatalogWatches();
 }
 let authorDataPromise;
 function needsArchiveBylines(row) {
@@ -2989,12 +3006,14 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   comparison.refresh();
   const healthMarkup = collectionStatusMarkup();
   const detailsOpen = $('#collection-health-details')?.open;
+  const recentScroll = keepScroll && $('#catalog-recent[open] ul')?.scrollTop;
   const votesOpen = state.view === 'recommendations' && $('#recommendation-votes')?.open;
   const interestsOpen = state.view === 'recommendations' && $('#interest-controls')?.open;
   $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search" ${state.view === 'library' ? 'hidden' : ''}>${icon('search', 14)}<input id="search" type="search" placeholder="${personalTopicMode === 'results' ? '在本主题内继续检索' : '论文、关键词、DOI / PMID / PMCID'}" aria-label="${personalTopicMode === 'results' ? '在本主题内继续检索' : '搜索已载入文献的题名、关键词、DOI、PMID或PMCID'}" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="web-release" class="web-release" hidden><span role="status"></span><button type="button" class="button dark small"></button><button type="button" class="button small">稍后</button></div><div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, library: catalogPage, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: personalTopicPage, sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   updateOnlineConditionsNote();
   paintWebRelease?.();
   if (detailsOpen) $('#collection-health-details').open = true;
+  if (recentScroll) $('#catalog-recent[open] ul')?.scrollTo(0, recentScroll);
   const votes = $('#recommendation-votes');
   if (votesOpen && votes) votes.open = true;
   if (interestsOpen && $('#interest-controls')) $('#interest-controls').open = true;
@@ -3881,6 +3900,11 @@ document.addEventListener('input', event => {
   if (form?.id === 'catalog-form' && catalogExportJob && catalogFormChanged()) catalogExportJob.abort();
 });
 document.addEventListener('toggle', event => {
+  if (event.target.id === 'catalog-recent' && event.target.isConnected) {
+    const panel = $('#catalog-recent-matches');
+    if (!event.target.open) panel.replaceChildren();
+    else if (!panel.firstChild) panel.innerHTML = catalogRecentList();
+  }
   if (event.target.id === 'periodical-browser' && event.target.isConnected) periodicals.toggle(event.target);
   if (event.target.id === 'catalog-saved' && event.target.isConnected) catalogWatchOpen = event.target.open;
 }, true);

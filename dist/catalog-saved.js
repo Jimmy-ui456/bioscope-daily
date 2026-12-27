@@ -1,4 +1,4 @@
-import { catalogSearch, catalogDefaults } from './library-catalog.js?v=0.2.165';
+import { catalogSearch, catalogDefaults, catalogIndex } from './library-catalog.js?v=0.2.165';
 import { snapshotTime } from './snapshot-coverage.js?v=0.2.165';
 
 export const SEARCH_WATCH_LIMIT = 30;
@@ -137,6 +137,23 @@ export function prepareCatalogArrivals(records) {
     }
     return catalogSearch(windows.get(key), item.filters);
   };
+}
+
+// The overview compares only the public recent snapshot. Overlapping searches
+// share a result, but readers can still see which saved conditions matched it.
+export function recentCatalogMatches({ current, translations, list, through }) {
+  const pending = list.filter(item => ['', 'current'].includes(item.filters.section) && item.checkedAt &&
+    Date.parse(item.checkedAt) < Date.parse(through));
+  if (!pending.length) return [];
+  const arrivals = prepareCatalogArrivals(catalogIndex({ current, translations }).records);
+  const matches = new Map();
+  for (const item of pending) {
+    for (const { paper } of arrivals(item, through)?.papers || []) {
+      if (!matches.has(paper)) matches.set(paper, { paper, names: [] });
+      matches.get(paper).names.push(item.name);
+    }
+  }
+  return [...matches.values()].sort((a, b) => Date.parse(b.paper.discoveredAt) - Date.parse(a.paper.discoveredAt));
 }
 
 export function catalogSavedPanel({ store, summary, open, message, draft, esc, time, active }) {

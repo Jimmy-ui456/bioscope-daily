@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalogDefaults, catalogIndex } from '../dist/library-catalog.js';
-import { catalogWatchStore, prepareCatalogArrivals } from '../dist/catalog-saved.js';
+import { catalogWatchStore, prepareCatalogArrivals, recentCatalogMatches } from '../dist/catalog-saved.js';
 
 const before = '2026-12-20T01:56:58.873Z', after = '2026-12-21T02:08:10.194Z';
 const filters = { ...catalogDefaults, query: 'AI', within: 'climate', titleOnly: true, journal: 'Science',
@@ -94,4 +94,24 @@ test('comparison uses the discovery interval, excludes undated sources and respe
   assert.equal(get('', null), null);
   assert.equal(get('', after, before), null);
   assert.equal(get('', before, null), null);
+});
+
+test('recent reminders list each matching current paper once and keep the matching saved names', () => {
+  const entry = (id, changes = {}) => ({ id, title: 'AI and climate', abstract: 'Text', publishedAt: '2021-01-01',
+    journal: 'Science', authors: 'Li M', topics: [], discoveredAt: after, ...changes });
+  const current = [entry('first'), entry('second', { title: 'AI only' }), entry('old', { discoveredAt: before }),
+    entry('withdrawn', { isRetraction: true }), entry('undated', { discoveredAt: '' })];
+  const watch = (name, section, query, checkedAt = before) =>
+    ({ name, filters: { ...catalogDefaults, titleOnly: true, query, section }, checkedAt });
+  const list = [watch('climate <&>', '', 'climate'), watch('AI', 'current', 'AI'), watch('past', 'earlier', 'AI'),
+    watch('archive', 'archive', 'AI'), watch('no start', '', 'AI', null), watch('read', '', 'AI', after)];
+  const initial = JSON.stringify(list);
+  const matches = recentCatalogMatches({ current, list, through: after });
+  assert.deepEqual(matches.map(({ paper, names }) => [paper.id, names]), [
+    ['first', ['climate <&>', 'AI']], ['second', ['AI']],
+  ]);
+  assert.equal(matches[0].paper, current[0]);
+  assert.deepEqual(recentCatalogMatches({ current, list, through: before }), []);
+  assert.deepEqual(recentCatalogMatches({ current, list, through: null }), []);
+  assert.equal(JSON.stringify(list), initial);
 });
