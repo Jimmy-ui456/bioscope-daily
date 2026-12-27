@@ -69,3 +69,15 @@ test('RIS omits invalid identifiers and dates and handles empty reports', () => 
   assert.equal(output, 'TY  - GEN\r\nTI  - Record\r\nER  - \r\n');
   assert.equal(reportRis({ papers: [] }), '');
 });
+
+test('RIS uses a report’s own confirmed PMCID and omits conflicting, malformed or unverified references', () => {
+  const med = { collection: 'Europe PMC', source: 'MED', pmid: '123', sourceId: '123', pmcid: 'pmc456' };
+  const pmc = { collection: 'Europe PMC', source: 'PMC', sourceId: 'PMC789' };
+  const text = paper => reportRis({ papers: [paper] });
+  assert.match(text(med), /N1  - PMID: 123\r\nN1  - PMCID: PMC456\r\n/);
+  assert.match(text(pmc), /N1  - PMCID: PMC789\r\n/);
+  for (const record of [
+    { ...pmc, pmcid: 'PMC123' }, { ...pmc, pmcid: 'PMC789/v1' }, { ...med, pmid: '999' },
+    { ...med, isPreprint: true }, { ...med, pmcid: 'PMC456\nAU  - fake' }, { pmcid: 'PMC456' },
+  ]) assert.doesNotMatch(text(record), /PMCID|fake/);
+});

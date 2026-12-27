@@ -1,5 +1,6 @@
 import { noticeNotes } from './publication-notices.js?v=0.2.156';
-import { cleanDoi, publicationNotice, validPublicationDate } from './core.js?v=0.2.156';
+import { cleanDoi, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.156';
+import { recordLinks } from './paper-navigation.js?v=0.2.156';
 
 const LINE_BREAK = '\r\n';
 
@@ -49,6 +50,7 @@ function paperRis(paper) {
   const preprint = paper.isPreprint === true || paper.source === 'PPR' || paper.type === '预印本';
   const type = preprint ? 'MANSCPT' : ['期刊论文', '综述'].includes(paper.type) ? 'JOUR' : 'GEN';
   const venue = fieldText(paper.journal, 1000);
+  const pmcid = !preprint && recordLinks(paper).pmc ? paperPmcid(paper) : null;
   const fields = [
     ['TY', type],
     ['TI', fieldText(paper.title, 4000)],
@@ -61,6 +63,7 @@ function paperRis(paper) {
     ['N1', preprint ? 'Preprint' : ''],
     ...noticeNotes(publicationNotice(paper)).map(text => ['N1', text]),
     ['N1', typeof paper.pmid === 'string' && /^\d{1,20}$/.test(paper.pmid) ? `PMID: ${paper.pmid}` : ''],
+    ['N1', pmcid && 'PMCID: ' + pmcid],
   ];
   return risRecord(fields);
 }
