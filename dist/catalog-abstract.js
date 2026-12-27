@@ -1,5 +1,6 @@
 import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.160';
 import { API_URL, canonicalPmcid, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.160';
+import { onlineCitation } from './online-search.js?v=0.2.160';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
@@ -131,6 +132,10 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
   function comparable() {
     return Array.from(results.values(), result => result.preview).filter(Boolean);
   }
+  function citationFor(paper) {
+    if (!paper?.catalogPreview) return;
+    for (const result of results.values()) if (result.preview === paper) return result.citation;
+  }
   function markup(item) {
     if (!abstractQuery(item)) return '';
     const key = identity(item), active = open.has(key), result = results.get(key);
@@ -178,6 +183,8 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.delete(key);
     results.delete(key);
     result.preview = preview(item, result);
+    // Save the source citation only. Never persist the fetched text or the temporary selection ID.
+    if (result.preview) result.citation = onlineCitation(item);
     results.set(key, result);
     while (results.size > 40) {
       const stale = [...results.keys()].find(k => !open.has(k));
@@ -191,5 +198,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, reset, comparable };
+  return { markup, activate, reset, comparable, citationFor };
 }

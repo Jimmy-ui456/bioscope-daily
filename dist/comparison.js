@@ -1,7 +1,7 @@
 import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.160';
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
-export function createComparison({ papers, reading, source, esc, notify }) {
+export function createComparison({ papers, reading, source, esc, notify, bookmark, save }) {
   const dialog = document.getElementById('compare-dialog');
   const bar = document.getElementById('compare-strip');
   const show = document.getElementById('compare-open');
@@ -55,11 +55,15 @@ export function createComparison({ papers, reading, source, esc, notify }) {
       const use = secondary && translation?.abstractZh?.trim();
       const title = use ? translation.titleZh : paper.title;
       const text = use ? translation.abstractZh : paper.abstract;
+      const saved = bookmark(paper).status === 'saved';
+      const label = saved ? '已收藏' : '收藏';
       const info = [source(paper), paper.publishedAt, paper.isPreprint || paper.publicationType === 'preprint' ? '预印本' : '', paper.provider && paper.version ? 'v' + paper.version : ''].filter(Boolean).join(' · ');
       return `<article class="compare-column ${i === active ? 'is-active' : ''}" id="compare-item-${i}">
         <div class="compare-head"><span>${letters[i]} · ${esc(info)}</span>
           <h3>${esc(title)}</h3><a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">核对原文 ↗</a>
-          <button type="button" data-compare-remove="${i}" aria-label="移除论文 ${letters[i]}">移除</button></div>
+          <button type="button" data-compare-save="${i}" aria-label="${label}论文 ${letters[i]}"${saved ? ' disabled' : ''}>${label}</button>
+          <button type="button" data-compare-remove="${i}" aria-label="移出对读：论文 ${letters[i]}">移出对读</button>
+          <div class="help" role="status" data-save-status></div></div>
         <div class="compare-text"><strong>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
           ${translation?.sourceNote ? `<p class="source-note">${esc(translation.sourceNote)}</p>` : ''}
           <p class="compare-abstract">${esc(text)}</p>
@@ -87,7 +91,19 @@ export function createComparison({ papers, reading, source, esc, notify }) {
     const target = event.target.closest('button');
     if (!target) return;
     if (target.id === 'compare-close') return dialog.close();
-    if (target.id === 'compare-language') {
+    if (target.hasAttribute('data-compare-save')) {
+      refresh();
+      if (!dialog.open || target.disabled) return;
+      const paper = picks[Number(target.dataset.compareSave)];
+      if (!paper) return;
+      const error = save(paper);
+      target.closest('.compare-head').querySelector('[data-save-status]').textContent = error || '已存入我的收藏。';
+      if (!error) {
+        target.textContent = '已收藏';
+        target.setAttribute('aria-label', '已收藏：' + paper.title);
+        target.disabled = true;
+      }
+    } else if (target.id === 'compare-language') {
       secondary = !secondary;
       paint();
       dialog.querySelector('#compare-language').focus();

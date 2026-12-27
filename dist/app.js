@@ -26,6 +26,7 @@ import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onl
 import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote } from './recommendations.js?v=0.2.160';
 import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.160';
 import { createComparison } from './comparison.js?v=0.2.160';
+import { comparisonBookmark } from './compare-selection.js?v=0.2.160';
 import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.160';
 import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.160';
 import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.160';
@@ -1677,6 +1678,7 @@ function bookmarksPage() {
 
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
+  bookmark: comparisonShelf, save: saveComparedPaper,
   papers: () => state.papers.concat(earlierPapers || [], discovery?.items || [], discovery?.history || [], catalogAbstracts.comparable()),
   reading: p => p.catalogPreview ? {} : readingAvailability(p, translations),
   source: p => p.catalogPreview ? 'Europe PMC · ' + p.source + ' ' + p.sourceId
@@ -1939,6 +1941,40 @@ async function submitOnline(fields) {
     }
   }
 }
+function comparisonShelf(paper) {
+  const citation = paper.catalogPreview ? catalogAbstracts.citationFor(paper) : paper.provider ? onlineCitation(paper) : null;
+  const resolve = paperReferenceLookup('bookmarks');
+  const local = savedPaperSignals(state.papers, earlierIndex, state.bookmarks, [], resolve).bookmarks;
+  const bookmarks = state.bookmarks.filter(id => !resolve(id));
+  return comparisonBookmark(paper, { citation, local, bookmarks, online: onlineCitations, bound: boundPaperIds('bookmarks') });
+}
+function saveComparedPaper(paper) {
+  const target = comparisonShelf(paper);
+  if (target.status === 'saved') return '';
+  if (target.status === 'conflict') return '编号与已有收藏重合，请先到我的收藏核对原记录。';
+  if (target.status !== 'available') return '原题录已更新，请重新核对后收藏。';
+  if (target.citation) {
+    const error = writeOnlineShelf(target.citation.id, target.citation);
+    if (error) return error;
+  } else {
+    const references = togglePaperReference(state.bookmarks, paper.id, paperReferenceLookup('bookmarks'));
+    if (references.length !== state.bookmarks.length + 1) return '无法核对本机题录，请重新查找。';
+    const status = savePaperReferences('bookmarks', references);
+    if (status !== 'saved') return referenceSaveMessage('bookmarks', status);
+  }
+  render({ preserveFocus: false });
+  return '';
+}
+function writeOnlineShelf(id, citation) {
+  if (protectedStorageKeys.has('onlineCitations')) return '在线收藏受保护，请先处理本机数据恢复提示。';
+  if (citation && onlineCitations.length >= ONLINE_SAVE_LIMIT) return '在线收藏已达 200 条，请先取消一条。';
+  const items = citation ? [...onlineCitations, citation] : onlineCitations.filter(item => item.id !== id);
+  const result = persistOnlineCitations(browserStorage, items, onlineCitationsRaw, storageKey);
+  if (result.status !== 'saved') return result.status === 'changed' ? '在线收藏已在其他页面更改，请刷新后重试。' : '浏览器未能保存，在线收藏未更改。';
+  onlineCitationsRaw = result.raw;
+  onlineCitations = items;
+  return '';
+}
 function toggleOnlineCitation(id) {
   const savedIndex = onlineCitations.findIndex(item => item.id === id);
   const saved = savedIndex >= 0;
@@ -1947,13 +1983,8 @@ function toggleOnlineCitation(id) {
   const selected = list?.find(item => item.id === id);
   const citation = fromDiscovery ? onlineCitation(selected) : selected;
   if (!saved && !citation) return;
-  if (protectedStorageKeys.has('onlineCitations')) { toast('在线收藏受保护，请先处理本机数据恢复提示。'); return; }
-  if (!saved && onlineCitations.length >= ONLINE_SAVE_LIMIT) { toast('在线收藏已达 200 条，请先取消一条。'); return; }
-  const items = saved ? onlineCitations.filter(item => item.id !== id) : [...onlineCitations, citation];
-  const result = persistOnlineCitations(browserStorage, items, onlineCitationsRaw, storageKey);
-  if (result.status !== 'saved') { toast(result.status === 'changed' ? '在线收藏已在其他页面更改，请刷新后重试。' : '浏览器未能保存，在线收藏未更改。'); return; }
-  onlineCitationsRaw = result.raw;
-  onlineCitations = items;
+  const error = writeOnlineShelf(id, saved ? null : citation);
+  if (error) { toast(error); return; }
   if (state.view === 'online') {
     updateOnlineResults();
     updateBookmarkNav();

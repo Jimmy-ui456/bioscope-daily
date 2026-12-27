@@ -1,5 +1,6 @@
 import { isRetracted, cleanDoi, paperPmcid } from './core.js?v=0.2.160';
 import { discoveryKeys } from './discovery.js?v=0.2.160';
+import { savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.160';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
 export function canCompare(paper) {
   if (!paper || typeof paper !== 'object' || ['id','title','abstract'].some(k => typeof paper[k] !== 'string' || !paper[k].trim()) || isRetracted(paper)) return false;
@@ -36,6 +37,19 @@ function same(a, b) {
 export function comparisonById(papers, id) {
   const matches = papers.filter(p => p?.id === id);
   if (matches.length && matches.every(p => canCompare(p) && same(p, matches[0]))) return matches[0];
+}
+// Resolve the original source independently of which search is still visible.
+export function comparisonBookmark(paper, { citation, bookmarks, online, local = [], bound }) {
+  const remote = Boolean(paper?.catalogPreview || paper?.provider);
+  if (!canCompare(paper) || (remote && !citation)) return { status: 'unavailable' };
+  const record = remote ? { ...paper, id: citation.id } : paper;
+  const known = local.concat(online);
+  if ((!remote && bound?.has(paper.id)) ||
+      savedCatalogScope([{ paper: record }], { bookmarks, online: known }).rows.length) return { status: 'saved' };
+  // A shared identifier with inconsistent metadata is not permission to replace it.
+  const keys = new Set(workKeys(record));
+  if (known.some(item => workKeys(item).some(key => keys.has(key)))) return { status: 'conflict' };
+  return { status: 'available', citation: remote ? citation : null };
 }
 export function refreshComparison(picks, current) {
   const rows = Array.isArray(current) ? current : [];

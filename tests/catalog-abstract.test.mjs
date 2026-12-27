@@ -153,6 +153,22 @@ test('mismatched, missing, flagged and corrected records cannot enter the compar
   }
 });
 
+test('a verified preview can be saved from a later search only as its original public citation', async () => {
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () => json(origin) });
+  await open(reader, { ...item, privateNote: 'local only' });
+  const [paper] = reader.comparable();
+  reader.reset();
+  const citation = reader.citationFor(paper);
+  assert.equal(citation.id, item.id);
+  assert.equal(citation.title, item.title);
+  assert.equal(citation.sourceId, item.sourceId);
+  assert.equal(citation.url, 'https://europepmc.org/article/MED/123456');
+  assert.equal(citation.abstract, undefined);
+  assert.equal(citation.privateNote, undefined);
+  assert.equal(reader.citationFor({ ...paper, title: 'Another paper' }), undefined);
+  assert.equal(reader.citationFor(undefined), undefined);
+});
+
 test('an evicted preview cannot survive as a stale comparison or acquire another record’s text', async () => {
   let count = 0;
   const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () =>
@@ -165,4 +181,5 @@ test('an evicted preview cannot survive as a stale comparison or acquire another
   }
   assert.equal(reader.comparable().length, 40);
   assert.deepEqual(refreshComparison([first], reader.comparable()), []);
+  assert.equal(reader.citationFor(first), undefined);
 });
