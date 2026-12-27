@@ -1,8 +1,8 @@
 // Volumes contain public metadata, not JavaScript. The signed reader
 // supplies their hashes and lengths, never an arbitrary download URL.
-import { pubmedForDoi, indexedNames } from './catalog-names.js?v=0.2.158';
-import { validPublicationDate } from './core.js?v=0.2.158';
-import { findPublicationNotice } from './publication-notices.js?v=0.2.158';
+import { pubmedForDoi, indexedNames } from './catalog-names.js?v=0.2.159';
+import { validPublicationDate } from './core.js?v=0.2.159';
+import { findPublicationNotice } from './publication-notices.js?v=0.2.159';
 
 const formatError = () => Error('扩展题录校验未通过。');
 const integer = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
