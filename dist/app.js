@@ -956,8 +956,9 @@ let catalogDraft = null, catalogBylines = null, bylineCount = 0, extensionByline
 let bylineStatus = 'idle', bylineAttempt = 0;
 const catalogPageSize = 20;
 const catalogAbstracts = createAbstractReader({
-  esc, notify: toast,
+  esc, notify: toast, compare: p => comparison.button(p),
   repaint(item, focus) {
+    if (!focus) comparison.refresh();
     if (state.view !== 'library' || !catalogVisible.some(p => p.id === item.id && p.title === item.title)) return;
     const box = [...document.querySelectorAll('#catalog-cards .catalog-abstract')].find(el => el.dataset.id === item.id);
     if (!box) return;
@@ -1676,9 +1677,10 @@ function bookmarksPage() {
 
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
-  papers: () => state.papers.concat(earlierPapers || [], discovery?.items || [], discovery?.history || []),
-  reading: p => readingAvailability(p, translations),
-  source: p => DISCOVERY_SOURCES[p.provider] || paperCollectionLabel(p), esc, notify: toast,
+  papers: () => state.papers.concat(earlierPapers || [], discovery?.items || [], discovery?.history || [], catalogAbstracts.comparable()),
+  reading: p => p.catalogPreview ? {} : readingAvailability(p, translations),
+  source: p => p.catalogPreview ? 'Europe PMC · ' + p.source + ' ' + p.sourceId
+    : DISCOVERY_SOURCES[p.provider] || paperCollectionLabel(p), esc, notify: toast,
 });
 const discoveryFilters = { provider: 'all', topic: 'all', query: '', abstractsOnly: false, progress: 'all', limit: 8 };
 

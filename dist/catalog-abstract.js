@@ -1,5 +1,5 @@
 import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.158';
-import { API_URL, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.158';
+import { API_URL, canonicalPmcid, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.158';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
@@ -26,6 +26,8 @@ export function abstractQuery(item) {
 
 function matchesId(item, row) {
   if (!validId(row?.source, row?.id)) return false;
+  if (row.source === 'MED' && row.pmid && row.pmid !== row.id) return false;
+  if (row.source === 'PMC' && ((row.pmcid && row.pmcid !== row.id) || (item.pmcid && item.pmcid !== row.id))) return false;
   if (item.source && (item.source !== row.source || item.sourceId !== row.id)) return false;
   if (item.pmid && (row.source !== 'MED' || row.pmid !== item.pmid || row.id !== item.pmid)) return false;
   if (item.pmcid && row.pmcid && row.pmcid !== item.pmcid) return false;
@@ -61,7 +63,10 @@ export function verifyCatalogAbstract(item, data) {
   const abstract = plainText(row.abstractText);
   if (!abstract) return { status: 'missing', ...details };
   const authors = typeof row.authorString === 'string' ? plainText(row.authorString) : '';
+  const doi = cleanDoi(row.doi);
   return { status: 'ready', ...details, abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
+    doi: validDoi(doi) ? doi : null, pmcid: canonicalPmcid(row.pmcid), pmid: validId('MED', row.pmid) ? row.pmid : null,
+    isPreprint: row.source === 'PPR' || Boolean(row.pubTypeList?.pubType?.some(type => /^preprint$/i.test(type))),
     source: row.source, id: row.id, url: 'https://europepmc.org/article/' + row.source + '/' + row.id };
 }
 
@@ -104,12 +109,28 @@ const messages = {
   failed: '未能读取在线摘要，可重试或打开原文。',
   loading: '正在向 Europe PMC 请求这篇文献…',
 };
-const identity = item => JSON.stringify([item.id, item.doi, item.pmid, item.pmcid, item.source, item.sourceId, item.title]);
+const identity = item => JSON.stringify([item.id, item.doi, item.pmid, item.pmcid, item.source, item.sourceId,
+  item.title, item.publishedAt, item.isPreprint, item.publicationType]);
 
 // The cache never leaves this tab and stays separate from the local search
 // index, backups, user profiles, the online shelf and translation inputs.
-export function createAbstractReader({ esc, repaint, notify, fetchImpl, timeout = 16000 }) {
+export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl, timeout = 16000 }) {
   const open = new Set(), pending = new Map(), results = new Map();
+  let serial = 0;
+  function preview(item, result) {
+    // The comparison dialog has no notice panel. Keep any record with an
+    // update, correction or other warning in its original context.
+    if (result.status !== 'ready' || result.notice || publicationNotice(item)) return;
+    const paper = { id: 'epmc-preview:' + ++serial, catalogPreview: true, title: item.title,
+      source: result.source, sourceId: result.id, doi: result.doi,
+      pmid: result.source === 'MED' ? result.id : result.pmid, pmcid: result.source === 'PMC' ? result.id : result.pmcid,
+      publishedAt: item.publishedAt, isPreprint: result.isPreprint || item.isPreprint === true || item.publicationType === 'preprint',
+      url: result.url, abstract: result.abstract };
+    if (!publicationNotice(paper)) return paper;
+  }
+  function comparable() {
+    return Array.from(results.values(), result => result.preview).filter(Boolean);
+  }
   function markup(item) {
     if (!abstractQuery(item)) return '';
     const key = identity(item), active = open.has(key), result = results.get(key);
@@ -123,7 +144,8 @@ export function createAbstractReader({ esc, repaint, notify, fetchImpl, timeout 
     const extra = additions?.length ? noticeMarkup({ ...result.notice, items: additions }, esc) : '';
     if (status !== 'ready') return close + extra + '<span class="preview-note" role="status">' + messages[status] + '</span>' +
       (['failed', 'limited'].includes(status) ? button('retry', '重试') : '');
-    return close + extra + '<div class="catalog-abstract-body"><p class="preview-note" role="status">原文摘要 · <a href="' +
+    const pick = result.preview && compare ? compare(result.preview) : '';
+    return close + extra + pick + '<div class="catalog-abstract-body"><p class="preview-note" role="status">原文摘要 · <a href="' +
       esc(result.url) + '" target="_blank" rel="noopener noreferrer">Europe PMC · ' + esc(result.source + ' ' + result.id) +
       ' ↗</a></p>' + (result.authors ? '<p class="paper-meta">' + esc(result.authors) + '</p>' : '') +
       '<p class="original-abstract" dir="auto">' + esc(result.abstract) + '</p></div>';
@@ -155,6 +177,7 @@ export function createAbstractReader({ esc, repaint, notify, fetchImpl, timeout 
     if (controller !== pending.get(key)) return;
     pending.delete(key);
     results.delete(key);
+    result.preview = preview(item, result);
     results.set(key, result);
     while (results.size > 40) {
       const stale = [...results.keys()].find(k => !open.has(k));
@@ -168,5 +191,5 @@ export function createAbstractReader({ esc, repaint, notify, fetchImpl, timeout 
     pending.clear();
     open.clear();
   }
-  return { markup, activate, reset };
+  return { markup, activate, reset, comparable };
 }

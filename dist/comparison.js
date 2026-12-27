@@ -1,4 +1,4 @@
-import { canCompare, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.158';
+import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.158';
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
 export function createComparison({ papers, reading, source, esc, notify }) {
@@ -36,7 +36,7 @@ export function createComparison({ papers, reading, source, esc, notify }) {
     }
   }
   function select(control) {
-    const row = papers().find(p => p.id === control.dataset.compareId);
+    const row = comparisonById(papers(), control.dataset.compareId);
     const result = toggleComparison(picks, row);
     if (result.status === 'full') return notify('已选满 3 篇，可先移除一篇。');
     if (result.status === 'duplicate') return notify('已选同一篇文献或相关版本。');

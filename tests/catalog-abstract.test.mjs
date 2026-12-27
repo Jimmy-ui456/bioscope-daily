@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abstractQuery, createAbstractReader, requestCatalogAbstract, verifyCatalogAbstract } from '../dist/catalog-abstract.js';
+import { canCompare, refreshComparison, toggleComparison } from '../dist/compare-selection.js';
 
 const item = { id: 'doi:10.4444/item', title: 'A verified article — with two parts.', pmid: '123456', doi: '10.4444/item',
   source: 'MED', sourceId: '123456', pmcid: 'PMC123456', url: 'https://example.invalid/' };
@@ -105,4 +106,63 @@ test('an old response after cancel or a search change cannot replace a new resul
   assert.ok(requests[2].signal.aborted);
   requests[2].resolve(json(origin)); await p3;
   assert.doesNotMatch(reader.markup(item), /One &amp; two/);
+});
+
+test('a contradictory source number cannot enter a preview through a DOI match', () => {
+  const doiOnly = { doi: item.doi, title: item.title };
+  for (const edit of [{ pmid: '7777' }, { source: 'PMC', id: 'PMC999' }]) {
+    assert.equal(verifyCatalogAbstract(doiOnly, response({ ...origin, ...edit })).status, 'unverified');
+  }
+});
+
+test('only verified previews can be selected across searches without storing the text on the citation', async () => {
+  let calls = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, compare: p => 'pick-' + p.id,
+    fetchImpl: async () => { calls++; return json(origin); } });
+  assert.doesNotMatch(reader.markup(item), /pick-/);
+  const citation = { ...item, publishedAt: '1990', privateNote: 'do not copy' };
+  await open(reader, citation);
+  const [preview] = reader.comparable();
+  assert.match(reader.markup(citation), /pick-/);
+  assert.doesNotMatch(reader.markup({ ...citation, publishedAt: '2019' }), /pick-/);
+  assert.doesNotMatch(reader.markup({ ...citation, isPreprint: true }), /pick-/);
+  assert.ok(canCompare(preview));
+  assert.notEqual(preview.id, item.id);
+  assert.equal(preview.url, 'https://europepmc.org/article/MED/123456');
+  assert.equal(preview.abstract, 'One & two.');
+  assert.equal(preview.publishedAt, '1990');
+  assert.equal(preview.privateNote, undefined);
+  assert.equal(citation.abstract, undefined);
+  reader.reset();
+  assert.doesNotMatch(reader.markup(citation), /pick-/);
+  assert.deepEqual(refreshComparison([preview], reader.comparable()), [preview]);
+  assert.deepEqual(refreshComparison([preview], [{ ...preview, sourceId: '7777' }]), []);
+  await open(reader, citation);
+  assert.equal(calls, 1);
+  assert.equal(toggleComparison([preview], { ...item, abstract: 'Local abstract', url: 'https://doi.org/10.4444/item' }).status, 'duplicate');
+});
+
+test('mismatched, missing, flagged and corrected records cannot enter the comparison', async () => {
+  for (const edit of [{ title: 'Different title' }, { abstractText: '' }, { isRetracted: true },
+    { commentCorrectionList: { commentCorrection: [{ type: 'ErratumIn', source: 'MED', id: '123457' }] } }]) {
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {}, compare: () => 'pick-me',
+      fetchImpl: async () => json({ ...origin, ...edit }) });
+    await open(reader);
+    assert.deepEqual(reader.comparable(), []);
+    assert.doesNotMatch(reader.markup(item), /pick-me/);
+  }
+});
+
+test('an evicted preview cannot survive as a stale comparison or acquire another record’s text', async () => {
+  let count = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () =>
+    json({ ...origin, id: String(++count), pmid: String(count), doi: '10.4444/' + count, title: 'Record ' + count }) });
+  let first;
+  for (let i = 1; i <= 41; i++) {
+    await open(reader, { id: 'test-' + i, pmid: String(i), title: 'Record ' + i });
+    if (i === 1) first = reader.comparable()[0];
+    reader.reset();
+  }
+  assert.equal(reader.comparable().length, 40);
+  assert.deepEqual(refreshComparison([first], reader.comparable()), []);
 });

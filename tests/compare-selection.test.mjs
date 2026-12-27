@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canCompare, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonById, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
 const p=(id, extra={})=>({id,title:`Paper ${id} synthetic biology`,abstract:`Abstract ${id}`,url:`https://doi.org/10.1234/${id}`,doi:`10.1234/${id}`,...extra});
 test('qualification and safe URL allowlist',()=>{assert.equal(canCompare(p('a')),true); for(const url of ['http://doi.org/x','https://evil.org/x','https://doi.org.evil/x','javascript:alert(1)']) assert.equal(canCompare(p('x',{url})),false); assert.equal(canCompare(p('x',{abstract:''})),false); assert.equal(canCompare(p('x',{isRetraction:true})),false);});
 test('toggle states, limit, and overlap',()=>{let picks=[]; for(const id of ['a','b','c']) {const r=toggleComparison(picks,p(id)); assert.equal(r.status,'added'); picks=r.picks;} assert.equal(toggleComparison(picks,p('d')).status,'full'); assert.equal(toggleComparison(picks,p('a')).status,'removed'); assert.equal(toggleComparison([p('a')],p('x',{doi:'10.1234/a'})).status,'duplicate'); assert.equal(toggleComparison([],{}).status,'invalid');});
@@ -12,4 +12,19 @@ test('only the exact source version can remain selected', () => {
   }
   assert.deepEqual(refreshComparison([a,b,c],[{...c},{...a}]),[a,c]);
   assert.equal(canCompare(p('x',{url:'https://doi.org:8443/x'})),false);
+});
+
+test('short titles sharing a PMC identifier or a single archive record count as one paper', () => {
+  for (const extra of [{ pmcid: 'PMC3124' }, { source: 'PPR', sourceId: 'PPR3124' }]) {
+    const a = p('a', { title: 'Brief report', ...extra });
+    const b = p('b', { title: 'Another title', ...extra });
+    assert.equal(toggleComparison([a], b).status, 'duplicate');
+  }
+});
+test('an ambiguous selection never silently switches between a preview and a local record', () => {
+  const a = p('same-id'), b = { ...a, catalogPreview: true, abstract: 'Online abstract' };
+  assert.equal(comparisonById([a, b], a.id), undefined);
+  assert.deepEqual(refreshComparison([b], [a, b]), []);
+  assert.equal(comparisonById([a, { ...a }], a.id), a);
+  assert.equal(comparisonById([b], b.id), b);
 });
