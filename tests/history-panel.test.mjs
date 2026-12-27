@@ -4,11 +4,77 @@ import { historyPanel } from '../dist/history-panel.js';
 
 const row = title => ({ paper: { title, pmid: '123456', source: 'MED', sourceId: '123456', publishedAt: '2001-10-03',
   year: '2001', journal: 'Test journal', provider: 'europepmc' }, section: 'archive' });
-function panel(open, download = () => {}, current = () => []) {
+function panel(open, download = () => {}, current = () => [], options = {}) {
   return historyPanel({ edition: { size: 1000, through: '2026-12-26', manifest: {} },
     open, download, current, esc: s => s.replaceAll('<', '&lt;'), render() {}, remote: () => false, notify() {},
-    card: r => '<article>' + r.paper.title + '</article>' });
+    card: r => '<article>' + r.paper.title + '</article>', ...options });
 }
+
+const older = { ...row('Older article').paper, id: 'doi:10.1234/older', collection: 'Europe PMC',
+  doi: '10.1234/older', pmcid: 'PMC5678', url: 'https://pubmed.ncbi.nlm.nih.gov/123456/',
+  authors: 'García É, Lee R', abstract: 'Never exported' };
+function emptyIndex(visit = () => {}) {
+  return async () => ({ size: 1000, async search() {
+    visit();
+    return { async next() { return { results: [], more: false }; } };
+  } });
+}
+
+test('only an exhausted single identifier lookup loads earlier metadata, then reuses its original card', async () => {
+  let cached = null, reads = 0, searches = 0;
+  const files = [];
+  const ui = panel(emptyIndex(() => searches++), (file, name) => files.push({ file, name }), undefined, {
+    earlier: () => cached, readEarlier: async () => { reads++; return cached = [older]; },
+  });
+  await ui.run({ query: 'ecology' });
+  await ui.run({ query: 'PMID:123456', within: 'ecology' });
+  assert.equal(reads, 0);
+  for (const query of ['PMID:123456', 'pmc5678', 'https://doi.org/10.1234/OLDER']) {
+    await ui.run({ query, fromYear: '2001', toYear: '2001', journal: 'test' });
+    assert.match(ui.markup(), /往期库 · 编号精确匹配 1 条/);
+    assert.match(ui.markup(), /Older article/);
+    assert.doesNotMatch(ui.markup(), /不含署名|继续查找/);
+  }
+  assert.equal(reads, 1);
+  assert.equal(searches, 3);
+  await ui.exportRows('ris');
+  assert.match(files[0].name, /earlier-1\.ris/);
+  assert.match(await files[0].file.text(), /AU  - García,É/);
+  for (const other of [{ fromYear: '2002' }, { journal: 'another' }]) {
+    await ui.run({ query: '123456', ...other });
+    assert.doesNotMatch(ui.markup(), /Older article/);
+  }
+  cached = [older, { ...older, id: 'duplicate' }];
+  await ui.run({ query: '123456' });
+  assert.doesNotMatch(ui.markup(), /Older article/);
+  cached = [{ ...older, isRetraction: true }];
+  await ui.run({ query: '123456' });
+  assert.match(ui.markup(), /撤稿/);
+  assert.doesNotMatch(ui.markup(), /Older article|history-ris/);
+});
+
+test('an earlier failure can retry without another archive query and a stopped read never replaces a new query', async () => {
+  let searches = 0, reads = 0, release;
+  const ui = panel(emptyIndex(() => searches++), undefined, undefined, { readEarlier: async () => {
+    if (++reads === 1) return null;
+    if (reads === 2) return [older];
+    return new Promise(resolve => { release = resolve; });
+  } });
+  await ui.run({ query: '123456' });
+  assert.match(ui.markup(), /往期.*重试/);
+  await ui.retry();
+  assert.match(ui.markup(), /Older article/);
+  assert.equal(searches, 1);
+  const previous = ui.run({ query: '123456' });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(typeof release, 'function');
+  ui.stop();
+  await ui.run({ query: 'ecology' });
+  release([older]);
+  await previous;
+  assert.doesNotMatch(ui.markup(), /Older article|history-ris/);
+  assert.equal(ui.fields.query, 'ecology');
+});
 
 test('an exact current identifier works offline with original metadata and the same journal and year limits', async () => {
   const paper = { ...row('Fresh article').paper, id: 'epmc:MED:123456', collection: 'Europe PMC',
@@ -67,6 +133,60 @@ test('switching catalogs keeps unsupported filters visible and clears stale resu
   assert.doesNotMatch(ui.markup(), /Earlier article|继续查找|已显示|仅在综合检索中生效/);
   assert.match(ui.markup(), /value="Nature"/);
   assert.equal(ui.fields.author, '');
+});
+
+test('only the confirmed PMC shell and article pair can resolve to one earlier abstract', async () => {
+  const article = { ...older, type: '期刊论文' };
+  const shell = { ...article, source: 'PMC', sourceId: 'PMC5678', id: 'epmc:PMC:PMC5678',
+    pmid: null, doi: null, abstract: '', title: 'Older article.' };
+  let cached = [shell, article];
+  const ui = panel(emptyIndex(), undefined, undefined, { earlier: () => cached });
+  await ui.run({ query: 'PMC5678' });
+  assert.match(ui.markup(), /<article>Older article<\/article>/);
+  for (const change of [{ journal: 'Different' }, { isRetraction: true }, { abstract: 'Other abstract' }, { title: 'Comment' }]) {
+    cached = [{ ...shell, ...change }, article];
+    await ui.run({ query: 'PMC5678' });
+    assert.doesNotMatch(ui.markup(), /<article>|history-ris/);
+  }
+});
+
+test('retry and continuation must finish before falling back to earlier metadata', async () => {
+  let visits = 0, reads = 0;
+  const ui = panel(async () => ({ size: 1000, search: async () => ({
+    async next() {
+      visits++;
+      if (visits === 1) return { results: [], more: true, error: Error('interrupted') };
+      return { results: [], more: visits === 2 };
+    },
+  }) }), undefined, undefined, { readEarlier: async () => { reads++; return [older]; } });
+  await ui.run({ query: '123456' });
+  await ui.retry();
+  assert.equal(reads, 0);
+  await ui.run();
+  assert.equal(reads, 1);
+  assert.match(ui.markup(), /Older article/);
+});
+
+test('an archive hit avoids an earlier download, and data saver requires an explicit check after a miss', async t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'navigator', original);
+    else delete globalThis.navigator;
+  });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: true } } });
+  let reads = 0;
+  const ui = panel(async () => ({ size: 1000, search: async filters => ({
+    async next() { return { results: filters.query === '123456' ? [] : [row('Archive article')], more: false }; },
+  }) }), undefined, undefined, { readEarlier: async () => { reads++; return [older]; } });
+  await ui.run({ query: '765432' });
+  assert.match(ui.markup(), /Archive article/);
+  assert.doesNotMatch(ui.markup(), /核对往期编号/);
+  await ui.run({ query: '123456' });
+  assert.equal(reads, 0);
+  assert.match(ui.markup(), /核对往期编号/);
+  await ui.run();
+  assert.equal(reads, 1);
+  assert.match(ui.markup(), /Older article/);
 });
 
 test('query validation happens before requesting any data and drafts stay local', async () => {

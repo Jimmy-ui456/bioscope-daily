@@ -1,8 +1,10 @@
 import { historyQuery, openHistory, recentIdentifier } from './history-search.js?v=0.2.157';
 import { catalogFile } from './catalog-export.js?v=0.2.157';
 
-export function historyPanel({ edition, esc, render, card, remote, download, notify, current = () => [], open = openHistory }) {
+export function historyPanel({ edition, esc, render, card, remote, download, notify,
+  current = () => [], earlier = () => null, readEarlier, open = openHistory }) {
   let index, cursor, active, busy = false, message = '', failure = false, more = false;
+  let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let classic = {};
   function stop() {
@@ -17,6 +19,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
   function reset(input) {
     stop();
+    fallback = pendingEarlier = null;
     filters = draft = { ...input };
     expanded ||= Boolean(input.fromYear || input.toYear || input.journal);
     rows = [];
@@ -30,6 +33,30 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     reset(shared);
     render();
   }
+  function exact(plan, papers, section = 'current') {
+    const result = recentIdentifier(plan, papers, section);
+    if (!result) return false;
+    if (result.row) rows = [result.row];
+    message = (section === 'earlier' ? '往期库' : '近期库') +
+      (result.withdrawn ? '中该编号有撤稿标记，已收起历史副本。' : ' · 编号精确匹配 1 条');
+    return true;
+  }
+  async function checkEarlier(job) {
+    message = '历史题录未命中，正在核对往期编号…';
+    render();
+    // Another view may have completed the shared request during this search.
+    const papers = earlier() || await readEarlier();
+    job.signal.throwIfAborted();
+    if (!papers) {
+      failure = true;
+      message = '往期库暂时无法读取，请重试。';
+      return;
+    }
+    if (!exact(pendingEarlier, current()) && !exact(pendingEarlier, papers, 'earlier')) {
+      message = '近期、往期和历史题录未找到匹配。请核对编号与筛选条件。';
+    }
+    pendingEarlier = null;
+  }
   async function run(input) {
     if (busy && !input) return;
     if (input) reset(input);
@@ -39,15 +66,16 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     message = '正在查找匹配的题录…';
     render();
     try {
+      if (pendingEarlier) return await checkEarlier(job);
       if (!cursor) {
         let plan;
         try { plan = historyQuery(filters); }
         catch (error) { message = error.message; return; }
-        const local = recentIdentifier(plan, current());
-        if (local) {
-          if (local.row) rows = [local.row];
-          message = local.withdrawn ? '近期库中该编号有撤稿标记，已收起历史副本。' : '近期库 · 编号精确匹配 1 条';
-          return;
+        if (exact(plan, current())) return;
+        if (plan.clauses.length === 1 && plan.clauses[0].id) {
+          const cached = earlier();
+          if (cached && exact(plan, cached, 'earlier')) return;
+          if (!cached && readEarlier) fallback = plan;
         }
         index ||= await open(edition.manifest, { remote: remote(), signal: job.signal });
         job.signal.throwIfAborted();
@@ -62,8 +90,17 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       const page = await cursor.next(!rows.length ? 3 : reachTen ? 7 : 6, 9);
       job.signal.throwIfAborted();
       rows.push(...page.results);
+      if (rows.length) fallback = null;
       more = page.more;
       if (page.error) throw page.error;
+      if (!rows.length && !more && fallback) {
+        pendingEarlier = fallback;
+        fallback = null;
+        cursor = null;
+        if (!globalThis.navigator?.connection?.saveData) return await checkEarlier(job);
+        message = '历史题录未命中。省流量模式下，可按需读取往期库。';
+        return;
+      }
       message = rows.length ? (more ? '已显示 ' : '共找到 ') + rows.length + ' 条' + (more ? '，可继续查找' : '')
         : more ? '当前批次没有符合条件的题录，后面还有候选。' : '没有找到匹配的历史题录。可减少限定词，或在综合检索中查摘要。';
     } catch {
@@ -94,12 +131,12 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<label>起始年份<input inputmode="numeric" name="fromYear" maxlength="4" value="' + field('fromYear') + '"></label>' +
       '<label>截止年份<input inputmode="numeric" name="toYear" maxlength="4" value="' + field('toYear') + '"></label>' +
       '<label>刊名或缩写<input type="search" name="journal" maxlength="125" value="' + field('journal') + '"></label></div></details>' +
-      '<p>历史题录截至 ' + esc(edition.through) + ' · 编号优先查近期库 · 检索词留在本机</p>' +
+      '<p>历史题录截至 ' + esc(edition.through) + ' · 单个编号也查近期与往期 · 检索词留在本机</p>' +
       '<details class="history-help"><summary>检索范围和匹配方式</summary><p>按需下载索引和题录。匹配题名、编号及部分已核实的别名线索。多词同时匹配，英文双引号限定短语。' +
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
       '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(message) + '</span>' +
-      (busy ? action('cancel', '停止') : failure ? action('retry', '重试') : '') +
-      (rows.length ? '<span>' + (rows[0].section === 'current' ? '导出近期题录 ' : '导出已显示的 ' + rows.length + ' 条（不含署名） ') +
+      (busy ? action('cancel', '停止') : failure ? action('retry', '重试') : pendingEarlier ? action('more', '核对往期编号') : '') +
+      (rows.length ? '<span>' + (rows[0].section === 'earlier' ? '导出往期题录 ' : rows[0].section === 'current' ? '导出近期题录 ' : '导出已显示的 ' + rows.length + ' 条（不含署名） ') +
         action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
       '</div>' + (rows.length ? '<p class="history-criteria">当前结果 · ' +
         [filters.query, filters.within, filters.titleOnly && '仅查题名', filters.journal, filters.fromYear && filters.fromYear + ' 年起', filters.toYear && '至 ' + filters.toYear + ' 年'].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
@@ -108,16 +145,16 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
   async function exportRows(format) {
     try {
-      const recent = rows[0]?.section === 'current';
+      const section = rows[0]?.section;
       const { file, count } = await catalogFile(rows.slice(), { format });
-      download(file, (recent ? 'BioScope-current-' : 'BioScope-history-') + count + '.' + format);
-      notify(recent ? '已导出近期题录。' : '已生成 ' + count + ' 条题录，不含署名。');
+      download(file, 'BioScope-' + (section === 'archive' ? 'history' : section) + '-' + count + '.' + format);
+      notify(section === 'earlier' ? '已导出往期题录。' : section === 'current' ? '已导出近期题录。' : '已生成 ' + count + ' 条题录，不含署名。');
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
     enter, run, stop, markup, exportRows,
     draft(value, showLimits) { draft = { ...value }; expanded = showLimits; },
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
-    retry() { return cursor ? run() : run(filters); },
+    retry() { return cursor || pendingEarlier ? run() : run(filters); },
   };
 }

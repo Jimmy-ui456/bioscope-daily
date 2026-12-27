@@ -2,7 +2,7 @@ import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, 
 import { readVolume } from './catalog-volumes.js?v=0.2.157';
 import { coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.157';
 import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.157';
-import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.157';
+import { catalogCitation, catalogIndex, readablePapers } from './library-catalog.js?v=0.2.157';
 import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.157';
 
 const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
@@ -89,7 +89,7 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
 
 // The daily feed can be newer than the archive. Check uniqueness before the
 // regular catalog collapses duplicate work keys, and keep its original card.
-export function recentIdentifier(plan, papers) {
+export function recentIdentifier(plan, papers, section = 'current') {
   if (plan.clauses.length !== 1 || !plan.clauses[0].id) return;
   const { kind, value } = plan.clauses[0].id;
   const matches = papers.filter(p => {
@@ -97,15 +97,18 @@ export function recentIdentifier(plan, papers) {
     if (kind === 'pmcid') return paperPmcid(p) === value;
     return (p.pmid || (p.source === 'MED' && p.sourceId)) === value;
   });
-  if (matches.length !== 1) return;
-  const [paper] = matches;
+  // The reader already verifies an empty PMC shell against its MED article.
+  // A shared identifier alone is not enough to choose between versions.
+  const unique = kind === 'pmcid' && matches.length === 2 ? readablePapers(matches) : matches;
+  if (unique.length !== 1) return;
+  const [paper] = unique;
   if (paper.source === 'MED' && paper.sourceId && paper.pmid && paper.sourceId !== paper.pmid) return;
   if (paper.source === 'PMC' && paper.sourceId && canonicalPmcid(paper.sourceId) !== paperPmcid(paper)) return;
   if (isRetracted(paper)) return { withdrawn: true };
   if (!validPublicationDate(paper.publishedAt)) return;
   const day = Number(paper.publishedAt.replaceAll('-', ''));
   if (day < plan.min || day > plan.max || !plan.match({ ...paper, [kind]: value })) return;
-  const row = catalogIndex({ current: papers }).records.find(r => r.paper === paper);
+  const row = catalogIndex({ [section]: papers }).records.find(r => r.paper === paper);
   if (row) return { row };
 }
 

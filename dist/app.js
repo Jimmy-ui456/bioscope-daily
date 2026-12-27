@@ -1491,9 +1491,16 @@ function similarTitlePage(view, partial) {
 }
 
 let quickCatalog = Boolean(historyEdition);
+function cachedEarlierPapers() {
+  if (earlierStatus !== 'ready') return null;
+  paperReferenceLookup('bookmarks');
+  return earlierIndex?.papers;
+}
 const historyReader = historyEdition && historyPanel({
   edition: historyEdition, esc, card: catalogCard, remote: () => archiveRemote, download, notify: toast,
   current: () => state.papers,
+  earlier: cachedEarlierPapers,
+  readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },
   render: () => { if (state.view === 'library' && quickCatalog) render(); },
 });
 function showHistory(fields) {
