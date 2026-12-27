@@ -1,6 +1,6 @@
-import { isValidPaper } from './core.js?v=0.2.161';
-import { sharedLibraryPapers } from './backup.js?v=0.2.161';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.161';
+import { isValidPaper } from './core.js?v=0.2.162';
+import { sharedLibraryPapers } from './backup.js?v=0.2.162';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.162';
 
 // Only a snapshot the reader accepted as its current library can supply the
 // next validator. A discarded response cannot advance a global ETag.

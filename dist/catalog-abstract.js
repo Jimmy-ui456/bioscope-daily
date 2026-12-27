@@ -1,6 +1,6 @@
-import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.161';
-import { API_URL, canonicalPmcid, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.161';
-import { onlineCitation } from './online-search.js?v=0.2.161';
+import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.162';
+import { API_URL, canonicalPmcid, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.162';
+import { onlineCitation } from './online-search.js?v=0.2.162';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
