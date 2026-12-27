@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 import { join, basename } from 'node:path';
 import { buildHistory } from '../scripts/build-history.mjs';
 import { verifyHistory } from '../scripts/verify-history.mjs';
-import { openHistory, historyQuery } from '../dist/history-search.js';
+import { openHistory, historyQuery, suggestHistory } from '../dist/history-search.js';
 import { PAGE, lookup, DenseIds } from '../dist/history-codec.js';
 import { exportCitation } from '../dist/catalog-export.js';
 
@@ -186,6 +186,21 @@ test('only recognize an implicit pair at an unambiguous name boundary', () => {
   assert.throws(() => keys('CAS: 12345 E. coli'));
   assert.throws(() => keys('D-泛醇 OR E. coli'));
   assert.throws(() => keys('D-泛醇 NOT 大肠杆菌'));
+});
+
+test('the reader only offers the history shortcut for supported unfiltered lookups', () => {
+  for (const raw of ['D-泛醇', '右旋泛醇', 'PMID:12345', 'PMC123456', '10.1234/ab+c', '12345678', '番茄红素']) {
+    assert.equal(suggestHistory(raw), true);
+    assert.equal(suggestHistory(raw, { hasMatches: true }), false);
+    assert.equal(suggestHistory(raw, { filtered: true }), false);
+  }
+  for (const raw of ['D-泛醇 大肠杆菌', 'E. coli +番茄红素']) {
+    assert.equal(suggestHistory(raw, { hasMatches: true }), true);
+    assert.equal(suggestHistory(raw, { filtered: true }), false);
+  }
+  for (const raw of ['', ' ', 'author:Lee', 'yeast OR bacteria', 'TIAB:yeast', '"D-泛醇"', 'NAD+ E. coli', 'x'.repeat(513)]) {
+    assert.equal(suggestHistory(raw), false, raw);
+  }
 });
 
 test('reject malformed postings, invalid dates and unsupported query syntax', () => {

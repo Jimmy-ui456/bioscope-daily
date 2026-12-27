@@ -47,6 +47,7 @@ import { productName, shortFormExpansion } from './search-terms.js?v=0.2.153';
 import { createAbstractReader } from './catalog-abstract.js?v=0.2.153';
 import historyEdition from './history-info.js?v=0.2.153';
 import { historyPanel } from './history-panel.js?v=0.2.153';
+import { suggestHistory } from './history-search.js?v=0.2.153';
 import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.153';
 import { catalogAccess, catalogFromHash, catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, personalCatalogScope, savedCatalogScope, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.153';
 import { noticeMarkup } from './publication-notices.js?v=0.2.153';
@@ -423,10 +424,16 @@ function hasReaderConditions() { return activeReaderLabels().length || state.top
 function scopePreview(results) {
   if (state.view !== 'overview' || !state.search.trim() || results.error) return '';
   const toggle = `<button class="reader-expand" id="scope-preview-toggle" data-action="scope-preview" aria-expanded="${scopePreviewOpen}" aria-controls="scope-counts">${scopePreviewOpen ? '收起跨库结果' : '查看三库命中数'}</button>`;
-  const useCatalog = !results.papers.length && (productName(state.search) || (!activeReaderLabels().length && state.topic === 'all' && state.filter === 'all'));
+  const filtered = activeReaderLabels().length > 0 || state.topic !== 'all' || state.filter !== 'all';
+  const useCatalog = !results.papers.length && (productName(state.search) || !filtered);
   const label = useCatalog ? '近期没有匹配，按回车查总库' + (productName(state.search) ? '及英文别名' : '')
     : '用同一检索词查文献总库' + (catalogEdition ? ' · ' + esc(catalogEdition) : '');
-  return `${toggle}<button class="reader-expand" data-action="catalog-from-reader">${label}</button><div id="scope-counts" aria-live="polite" aria-atomic="true">${scopePreviewOpen ? scopeCounts(results) : ''}</div>`;
+  const quick = historyEdition && suggestHistory(state.search, { filtered, hasMatches: Boolean(results.papers.length) });
+  const actions = quick
+    ? `<button type="button" class="reader-expand" data-action="history-from-reader">历史快搜</button>
+       <button type="button" class="reader-expand" data-action="catalog-from-reader">综合检索${useCatalog ? ' · 回车' : ''}</button>`
+    : `<button class="reader-expand" data-action="catalog-from-reader">${label}</button>`;
+  return `<div class="reader-scopes">${actions}${toggle}</div><div id="scope-counts" aria-live="polite" aria-atomic="true">${scopePreviewOpen ? scopeCounts(results) : ''}</div>`;
 }
 function discoveryDateNote() {
   const current = snapshotTime(libraryMeta?.fetchedAt);
@@ -1489,6 +1496,16 @@ const historyReader = historyEdition && historyPanel({
   current: () => state.papers,
   render: () => { if (state.view === 'library' && quickCatalog) render(); },
 });
+function showHistory(fields) {
+  if (!historyReader || catalogOrigin || catalogExportJob) return;
+  quickCatalog = true;
+  catalogPendingInterest = false;
+  catalogAbstracts.reset();
+  archiveJob?.abort();
+  const search = historyReader.enter(fields);
+  if (state.view !== 'library') navigate('library');
+  return search;
+}
 function catalogPage() {
   if (quickCatalog && !catalogOrigin) {
     catalogVisible = [];
@@ -3353,6 +3370,9 @@ document.addEventListener('click', async event => {
     case 'catalog-watch-open': case 'catalog-watch-apply': case 'catalog-watch-new':
     case 'catalog-watch-delete': case 'catalog-watch-reload': case 'catalog-watch-undo': case 'catalog-watch-mark':
       handleCatalogWatch(target.dataset.action.slice('catalog-watch-'.length), target); break;
+    case 'history-from-reader':
+      if (state.view === 'overview') await showHistory({ query: state.search.trim() });
+      break;
     case 'catalog-from-reader': runCatalog({ query: state.search.trim() }, true); break;
     case 'catalog-alternate': {
       if (catalogFormChanged()) { toast('请先提交改动后的检索条件。'); break; }
@@ -3398,14 +3418,9 @@ document.addEventListener('click', async event => {
       if (quickCatalog) runCatalog(historyReader.fields);
       break;
     case 'history-open': {
-      if (!historyReader || catalogOrigin || catalogExportJob) break;
       const form = $('#catalog-form');
-      const fields = form ? catalogFormFields(form) : {};
-      quickCatalog = true;
-      catalogAbstracts.reset();
-      if (archiveJob) archiveJob.abort();
-      await historyReader.enter(fields);
-      $('#catalog-query')?.focus();
+      await showHistory(form ? catalogFormFields(form) : {});
+      if (state.view === 'library' && quickCatalog) $('#catalog-query')?.focus();
       break;
     }
     case 'history-more': if (quickCatalog) await historyReader.run(); break;

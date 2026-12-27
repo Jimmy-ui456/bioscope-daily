@@ -87,6 +87,7 @@
 @media(max-width:580px){.interest-options label,.interest-options select,.interest-terms .button{min-height:40px}}
 .reader-summary>div{min-width:0}
 .reader-expand{display:block;max-width:100%;margin-top:7px;padding:6px 10px;border:1px solid #c8d8b7;background:#f3f7ec;border-radius:6px;color:#37512a;text-align:left;font-size:12px;line-height:1.6;overflow-wrap:anywhere;cursor:pointer}
+.reader-scopes{display:flex;flex-wrap:wrap;gap:0 7px}
 .reader-expand strong{display:inline-block;margin-left:3px;color:#294a19}
 .reader-expand:hover{background:#e6eedc}
 @media(max-width:760px){.reader-expand{min-height:40px}}

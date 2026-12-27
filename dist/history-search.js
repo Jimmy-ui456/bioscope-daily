@@ -60,6 +60,13 @@ function clause(raw, titleOnly) {
   } };
 }
 
+export function suggestHistory(input, { filtered = false, hasMatches = false } = {}) {
+  const raw = input.trim();
+  if (filtered || !raw || raw.length > 512) return false;
+  if (pairedNames(raw).length === 2) return true;
+  return !hasMatches && Boolean(productName(raw) || aliasGroup(raw) || searchIdentifier(raw) || /^[1-9]\d{4,11}$/u.test(raw));
+}
+
 export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '', titleOnly = false }) {
   const fields = [query, within].map(q => q.trim()).filter(Boolean);
   if (!fields.length) throw Error('请输入题名词、DOI、PMID 或 PMCID。');
