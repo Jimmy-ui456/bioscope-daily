@@ -1,7 +1,7 @@
-import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.167';
-import { cleanDoi, publicationNotice } from './core.js?v=0.2.167';
-import { recordLinks } from './paper-navigation.js?v=0.2.167';
-import { noticeMarkup } from './publication-notices.js?v=0.2.167';
+import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.168';
+import { cleanDoi, publicationNotice } from './core.js?v=0.2.168';
+import { recordLinks } from './paper-navigation.js?v=0.2.168';
+import { noticeMarkup } from './publication-notices.js?v=0.2.168';
 
 function comparisonLinks(paper, notice) {
   const { source, sourceId, url, catalogPreview } = paper;
