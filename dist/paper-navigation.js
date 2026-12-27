@@ -1,6 +1,21 @@
 import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.154';
 import { sharedRecordIdentity } from './report-comparison.js?v=0.2.154';
-import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted } from './core.js?v=0.2.154';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted, verifiedAbstractPmid } from './core.js?v=0.2.154';
+
+export function recordLinks(paper) {
+  const links = { pubmed: null, pmc: null };
+  if (!paper || paper.isPreprint || (paper.doi && !cleanDoi(paper.doi))) return links;
+  const med = ['Europe PMC', 'PubMed'].includes(paper.collection) && paper.source === 'MED' &&
+    typeof paper.pmid === 'string' && /^[1-9]\d{0,11}$/u.test(paper.pmid) && paper.sourceId === paper.pmid;
+  const pmcid = paperPmcid(paper);
+  const archive = paper.collection === 'Europe PMC' && paper.source === 'PMC' &&
+    pmcid && pmcid === canonicalPmcid(paper.sourceId);
+  if ((!med && !archive) || (paper.pmcid && (!pmcid || canonicalPmcid(paper.pmcid) !== pmcid))) return links;
+  const pmid = med ? paper.pmid : verifiedAbstractPmid(paper);
+  if (pmid) links.pubmed = 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/';
+  if (pmcid && /^PMC[1-9]\d{0,11}$/u.test(pmcid)) links.pmc = 'https://pmc.ncbi.nlm.nih.gov/articles/' + pmcid + '/';
+  return links;
+}
 
 function paperIdentity(value) {
   if (typeof value !== 'string' || value.length > 2004 || /[\p{Cc}\p{Cf}]/u.test(value)) return null;

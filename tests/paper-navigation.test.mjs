@@ -1,7 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { indexSharedRecords } from '../dist/report-comparison.js';
-import { incomingPaperNavigation, resolveSharedPaper, sharedPaperLocation, consumePaperLocation } from '../dist/paper-navigation.js';
+import { incomingPaperNavigation, resolveSharedPaper, sharedPaperLocation, consumePaperLocation, recordLinks } from '../dist/paper-navigation.js';
+
+test('direct record links use the stated source and never a DOI suffix or an arbitrary URL', () => {
+  const med = { collection: 'Europe PMC', source: 'MED', sourceId: '43075947', pmid: '43075947',
+    doi: '10.1039/d6cs01016d', url: 'https://doi.org/10.1039/d6cs01016d' };
+  const pubmed = 'https://pubmed.ncbi.nlm.nih.gov/43075947/';
+  const archive = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC123456/';
+  assert.deepEqual(recordLinks(med), { pubmed, pmc: null });
+  assert.deepEqual(recordLinks({ ...med, collection: 'PubMed', pmcid: 'pmc123456' }), { pubmed, pmc: archive });
+  assert.deepEqual(recordLinks({ collection: 'Europe PMC', source: 'PMC', sourceId: 'PMC123456' }),
+    { pubmed: null, pmc: archive });
+  for (const fields of [{ sourceId: '1' }, { source: 'PPR' }, { collection: 'Import' }, { isPreprint: true },
+    { pmcid: 'PMC123/path' }, { sourceId: '001', pmid: '001' }, { pmid: null }, { doi: 'invalid' },
+    { sourceId: '1?token=x', pmid: '1?token=x' }, { source: 'PMC', sourceId: 'PMC123456', pmcid: 'PMC765432' }]) {
+    assert.deepEqual(recordLinks({ ...med, ...fields }), { pubmed: null, pmc: null });
+  }
+  assert.equal(recordLinks({ ...med, source: 'PMC', sourceId: 'PMC123456' }).pubmed, null);
+});
 
 const site = 'https://example.org/bioscope/?report=old&context=private#daily';
 // Identifiers captured from actual shared snapshot records. They survive library rotation here.

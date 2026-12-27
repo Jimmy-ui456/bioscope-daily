@@ -16,7 +16,7 @@ import { evidenceContext } from './evidence.js?v=0.2.154';
 import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.154';
 import { searchPreferences, catalogInterest, interestLabel, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.154';
 import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.154';
-import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion } from './paper-navigation.js?v=0.2.154';
+import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion, recordLinks } from './paper-navigation.js?v=0.2.154';
 import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.154';
 import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.154';
 import { manualCollectionOutcome } from './manual-collection.js?v=0.2.154';
@@ -3191,6 +3191,16 @@ function showPaper(id, opener) {
   }
   showPaperRecord(p, { opener, terms });
 }
+function recordIdentifiers(paper) {
+  const links = recordLinks(paper);
+  function line(label, value, href) {
+    if (!value) return '';
+    const text = label + ' ' + esc(value);
+    const site = label === 'PMID' ? 'PubMed' : 'PubMed Central';
+    return href ? `<br><a class="record-link" href="${href}" aria-label="${site} · ${text}（新窗口）" target="_blank" rel="noopener noreferrer">${text} ↗</a>` : '<br>' + text;
+  }
+  return line('PMID', paper.pmid, links.pubmed) + line('PMCID', paperPmcid(paper), links.pmc);
+}
 function paperDialogActions(paper, readOnly) {
   const original = `<a class="button dark" href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">阅读原文 ${icon('external', 13)}</a>`;
   if (readOnly) return original;
@@ -3238,9 +3248,8 @@ function showPaperRecord(p, { readOnly = false, opener = null, terms = null } = 
   ].filter(Boolean).join(' · ') : '';
   const abstractCredit = abstractPmid ? ` · <a href="https://europepmc.org/article/MED/${abstractPmid}" target="_blank" rel="noopener noreferrer">摘要来自 Europe PMC</a>${details ? ' · ' + details : ''}` : '';
   const reading = readingAvailability(p, translations);
-  const pmcid = paperPmcid(p);
   const hit = visibleHit(p, reading, terms);
-  dialog.innerHTML = `<div class="dialog-inner"><div class="dialog-header"><div class="tags">${p.topics.map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><button class="icon-button" data-action="close-dialog" aria-label="关闭论文详情">${icon('close', 20)}</button></div><h2 class="dialog-title" id="dialog-title">${paperHeading(p, reading, hit)}</h2>${badges.line(p, paperCollectionLabel(p))}${noticeMarkup(publicationNotice(p), esc)}${dialogReadOnly ? '<p class="help">共享文献 · 只读</p>' : ''}${isEarlier(p) || (dialogReadOnly && p.lastSeenAt) ? `<p class="help">${earlierLabel(p)}。最新版本和状态请核对原文。</p>` : ''}<div class="dialog-authors">${esc(p.authors)}</div><dl class="detail-meta"><div><dt>期刊 / 平台</dt><dd>${esc(p.journal)}</dd></div><div><dt>发表日期</dt><dd>${shortDate(p.publishedAt)}</dd></div><div><dt>DOI / 论文标识</dt><dd>${esc(p.doi || '接口未提供 DOI')}${p.pmid ? `<br>PMID ${esc(p.pmid)}` : ''}${pmcid ? `<br>PMCID ${esc(pmcid)}` : ''}</dd></div><div><dt>文献状态 / 阅读范围</dt><dd>${esc(paperStatusLabel(p))}<br>${reading.label}</dd></div></dl>${downloadDetails(p)}${companionDetails(p, preview)}${reading.hasAbstract ? `<section class="detail-section"><h3>${icon('book', 15)}摘要</h3>${paperAbstract(p, reading, false, hit)}${interpretationBlock(p, reading)}</section>` : paperAbstract(p, reading, false, hit)}${isRetracted(p) ? '<div class="detail-tip">这篇文献有撤稿相关记录，可打开原文查看公告。</div>' : ''}<div class="dialog-actions">${paperDialogActions(p, dialogReadOnly)}</div><div id="dialog-status" class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="detail-source">${icon('globe', 12)}来源：${paperCollectionLabel(p)}${abstractCredit} · 文献库收录于 ${shortDate(discoveryDay(p))}（北京）</div></div>`;
+  dialog.innerHTML = `<div class="dialog-inner"><div class="dialog-header"><div class="tags">${p.topics.map(topicTag).join('')}<span class="tag ${p.isPreprint || isRetracted(p) ? 'warn' : 'outline'}">${esc(isRetracted(p) ? '撤稿相关' : p.type)}</span></div><button class="icon-button" data-action="close-dialog" aria-label="关闭论文详情">${icon('close', 20)}</button></div><h2 class="dialog-title" id="dialog-title">${paperHeading(p, reading, hit)}</h2>${badges.line(p, paperCollectionLabel(p))}${noticeMarkup(publicationNotice(p), esc)}${dialogReadOnly ? '<p class="help">共享文献 · 只读</p>' : ''}${isEarlier(p) || (dialogReadOnly && p.lastSeenAt) ? `<p class="help">${earlierLabel(p)}。最新版本和状态请核对原文。</p>` : ''}<div class="dialog-authors">${esc(p.authors)}</div><dl class="detail-meta"><div><dt>期刊 / 平台</dt><dd>${esc(p.journal)}</dd></div><div><dt>发表日期</dt><dd>${shortDate(p.publishedAt)}</dd></div><div><dt>DOI / 论文标识</dt><dd>${esc(p.doi || '接口未提供 DOI')}${recordIdentifiers(p)}</dd></div><div><dt>文献状态 / 阅读范围</dt><dd>${esc(paperStatusLabel(p))}<br>${reading.label}</dd></div></dl>${downloadDetails(p)}${companionDetails(p, preview)}${reading.hasAbstract ? `<section class="detail-section"><h3>${icon('book', 15)}摘要</h3>${paperAbstract(p, reading, false, hit)}${interpretationBlock(p, reading)}</section>` : paperAbstract(p, reading, false, hit)}${isRetracted(p) ? '<div class="detail-tip">这篇文献有撤稿相关记录，可打开原文查看公告。</div>' : ''}<div class="dialog-actions">${paperDialogActions(p, dialogReadOnly)}</div><div id="dialog-status" class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="detail-source">${icon('globe', 12)}来源：${paperCollectionLabel(p)}${abstractCredit} · 文献库收录于 ${shortDate(discoveryDay(p))}（北京）</div></div>`;
   dialog.showModal();
   if (opener?.dataset.action === 'locate-hit') {
     const match = $('mark.reading-hit', dialog);
