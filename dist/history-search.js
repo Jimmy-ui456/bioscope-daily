@@ -1,9 +1,9 @@
-import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.151';
-import { readVolume } from './catalog-volumes.js?v=0.2.151';
-import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.151';
-import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.151';
-import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.151';
-import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.151';
+import { PAGE, WORD_BITS, ID_BITS, DenseIds, fingerprint, words, identifierKey, lookup, citationAt, evidenceText } from './history-codec.js?v=0.2.152';
+import { readVolume } from './catalog-volumes.js?v=0.2.152';
+import { coliAlias, coliName, searchIdentifier } from './reader.js?v=0.2.152';
+import { productName, bilingualGroups, compoundText, markSearchTerms } from './search-terms.js?v=0.2.152';
+import { catalogCitation, catalogIndex } from './library-catalog.js?v=0.2.152';
+import { canonicalPmcid, cleanDoi, isRetracted, paperPmcid, validPublicationDate, publicationNotice } from './core.js?v=0.2.152';
 
 const aliases = new Map(bilingualGroups().flatMap(group => group.map(term => [term.toLowerCase(), group])));
 

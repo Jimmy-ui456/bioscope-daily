@@ -1,10 +1,12 @@
-# 生研观察 BioScope · v0.2.151
+# 生研观察 BioScope · v0.2.152
 
 ## 文献总库
 
 [试查 D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol) · [同时限定大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol&within=E.%20coli) · [选择期刊来源](https://jimmy-ui456.github.io/bioscope-daily/#sources)
 
-[打开历史快搜](https://jimmy-ui456.github.io/bioscope-daily/#library)可查 **9,410,782 条历史题录**。输入产品名、题名词、DOI、PMID 或 PMC 编号，可在第二栏限定菌种，再按发表年份或刊名缩小范围。先显示按日期排列的前三条，点击“继续查找”可查看更多。点题名核对原始来源，点“收藏”保存到当前浏览器。导出的 RIS 和 CSV 只含已显示的题录，不含署名。
+[打开历史快搜](https://jimmy-ui456.github.io/bioscope-daily/#library)可查 **9,410,782 条历史题录**。输入产品名、题名词、DOI、PMID 或 PMC 编号，可在第二栏限定菌种，再按发表年份或刊名缩小范围。先显示按日期排列的前三条，点击“继续查找”可查看更多。点题名核对原始来源，点“收藏”保存到当前浏览器。
+
+单独输入 DOI、PMID 或 PMC 编号时，快搜优先查已载入的近期库。若编号唯一、通过年份和刊名筛选且题录有效，就显示近期原卡片，不用下载历史分片。近期命中单独标明，不增加历史库计数。RIS 和 CSV 仅导出已显示的题录，近期记录保留已知署名，历史分片不含署名。
 
 快搜首次读取约 0.54 MB 的目录，找到了候选题录才读取约 0.37 MB 的刊名表。索引与题录分片按检索词和显示条数读取，地址中不含检索词。多词默认同时匹配，英文双引号限定短语。部分产品名和菌种还有原摘要、PubMed 关键词或物质名的证据，页面单独标明。
 
