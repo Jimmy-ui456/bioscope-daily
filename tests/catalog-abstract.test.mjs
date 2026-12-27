@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { abstractQuery, createAbstractReader, requestCatalogAbstract, verifyCatalogAbstract } from '../dist/catalog-abstract.js';
+import { abstractQuery, canReopenAbstract, createAbstractReader, requestCatalogAbstract, verifyCatalogAbstract } from '../dist/catalog-abstract.js';
 import { canCompare, refreshComparison, toggleComparison } from '../dist/compare-selection.js';
 
 const item = { id: 'doi:10.4444/item', title: 'A verified article — with two parts.', pmid: '123456', doi: '10.4444/item',
@@ -11,6 +11,38 @@ const response = (...rows) => ({ hitCount: rows.length, resultList: { result: ro
 const json = (...rows) => Response.json(response(...rows));
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const open = (reader, citation = item) => reader.activate(citation, 'open');
+
+test('only an original Europe PMC MED or PMC bookmark can reopen from the shelf', () => {
+  const med = { ...item, url: 'https://europepmc.org/article/MED/123456' };
+  const pmc = { ...med, pmid: null, source: 'PMC', sourceId: med.pmcid, url: 'https://europepmc.org/article/PMC/PMC123456' };
+  assert.equal(canReopenAbstract(med), true);
+  assert.equal(canReopenAbstract(pmc), true);
+  assert.equal(canReopenAbstract({ ...med, doi: null, id: 'epmc:MED:123456' }), true);
+  for (const value of [undefined, {}, item, { ...pmc, pmcid: 'PMC800' }, ...[
+    { title: '' }, { source: 'PPR' }, { sourceId: '154' }, { sourceId: '123456&extra' },
+    { pmid: '678' }, { id: 'doi:10.4444/other' }, { url: med.url + '?extra' },
+    { doi: 'malformed' }, { provider: 'pubmed' }, { version: 2 }, { isPreprint: true },
+    { publicationType: 'preprint' }, { abstract: 'Already available' }, { isRetraction: true }
+  ].map(edit => ({ ...med, ...edit }))]) assert.equal(canReopenAbstract(value), false);
+});
+
+test('removing a saved paper cancels just its pending request and does not retain the late result', async () => {
+  const waits = [], signals = [];
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async (url, { signal }) => {
+    signals.push(signal);
+    return new Promise(resolve => waits.push(resolve));
+  } });
+  const other = { ...item, id:'doi:10.4444/other', doi:'10.4444/other', pmid:'54321', sourceId:'54321', title:'Other' };
+  const first = open(reader), second = open(reader, other);
+  reader.stop(item);
+  assert.deepEqual(signals.map(signal => signal.aborted), [true,false]);
+  waits[0](json(origin));
+  waits[1](json({ ...origin, doi:other.doi, pmid:other.pmid, id:other.pmid, title:other.title }));
+  await Promise.all([first,second]);
+  assert.deepEqual(reader.comparable().map(p => p.pmid), [other.pmid]);
+  assert.doesNotMatch(reader.markup(item), /original-abstract|展开在线摘要/);
+  assert.match(reader.markup(other), /original-abstract/);
+});
 
 test('an explicit online preview sends only validated identifiers, with no reader or account information', async () => {
   assert.equal(abstractQuery(item), 'SRC:MED AND EXT_ID:123456');

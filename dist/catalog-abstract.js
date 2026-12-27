@@ -25,6 +25,15 @@ export function abstractQuery(item) {
   return validDoi(doi) ? 'DOI:"' + doi + '"' : null;
 }
 
+// Only offer the original provider's public record on the saved shelf.
+// A DOI found on a different service is not a reason to contact Europe PMC.
+export function canReopenAbstract(item) {
+  if (!['MED', 'PMC'].includes(item?.source) || (item.provider && item.provider !== 'europepmc') ||
+      item.abstract || item.version || item.isPreprint || item.publicationType === 'preprint' || !abstractQuery(item)) return false;
+  const citation = onlineCitation(item);
+  return Boolean(citation && citation.id === item.id && citation.url === item.url);
+}
+
 function matchesId(item, row) {
   if (!validId(row?.source, row?.id)) return false;
   if (row.source === 'MED' && row.pmid && row.pmid !== row.id) return false;
@@ -171,13 +180,17 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
       ' ↗</a></p>' + (result.authors ? '<p class="paper-meta">' + esc(result.authors) + '</p>' : '') +
       '<p class="original-abstract" dir="auto">' + esc(result.abstract) + '</p></div>';
   }
+  function stop(item) {
+    const key = identity(item);
+    open.delete(key);
+    pending.get(key)?.abort();
+    pending.delete(key);
+  }
   async function activate(item, action) {
     if (!abstractQuery(item)) return;
     const key = identity(item);
     if (action === 'close') {
-      open.delete(key);
-      pending.get(key)?.abort();
-      pending.delete(key);
+      stop(item);
       repaint(item, true);
       return;
     }
@@ -214,5 +227,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, reset, comparable, citationFor, forBookmark };
+  return { markup, activate, stop, reset, comparable, citationFor, forBookmark };
 }

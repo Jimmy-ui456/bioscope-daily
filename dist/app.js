@@ -45,7 +45,7 @@ import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingu
 import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.163';
 import { withBioAITopic } from './bio-ai.js?v=0.2.163';
 import { productName, shortFormExpansion } from './search-terms.js?v=0.2.163';
-import { createAbstractReader } from './catalog-abstract.js?v=0.2.163';
+import { canReopenAbstract, createAbstractReader } from './catalog-abstract.js?v=0.2.163';
 import historyEdition from './history-info.js?v=0.2.163';
 import { historyPanel } from './history-panel.js?v=0.2.163';
 import { createBookmarkExport } from './bookmark-export.js?v=0.2.163';
@@ -961,8 +961,11 @@ const catalogAbstracts = createAbstractReader({
   esc, notify: toast, compare: p => comparison.button(p),
   repaint(item, focus) {
     if (!focus) comparison.refresh();
-    if (state.view !== 'library' || !catalogVisible.some(p => p.id === item.id && p.title === item.title)) return;
-    const box = [...document.querySelectorAll('#catalog-cards .catalog-abstract')].find(el => el.dataset.id === item.id);
+    const saved = state.view === 'bookmarks';
+    if (saved ? !onlineCitations.includes(item)
+      : state.view !== 'library' || !catalogVisible.some(p => p.id === item.id && p.title === item.title)) return;
+    const root = saved ? '#online-saved' : '#catalog-cards';
+    const box = [...document.querySelectorAll(root + ' .catalog-abstract')].find(el => el.dataset.id === item.id);
     if (!box) return;
     const keep = focus || box.contains(document.activeElement);
     box.innerHTML = catalogAbstracts.markup(item);
@@ -1825,6 +1828,7 @@ function onlineCitationCards(items, matchedTerms = null, archived = false, extra
     const hit = matchedTerms && readingHit(item, null, matchedTerms(item));
     const details = discoveryAbstractContent(item, hit);
     const longByline = archived && item.authors?.length > 140;
+    const preview = archived || (state.view === 'bookmarks' && saved && canReopenAbstract(item));
     const directions = item.topics?.map(id => topicOf(id).name).join('、');
     return `<article class="paper-card citation-row">${badges.line(item, citationSources[item.provider ?? 'europepmc'])}<h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${matchedText(item.title, 'title', hit)}</a></h3>
       <p class="paper-meta">${esc([longByline ? '' : item.authors, directions, item.previous ? `上次核对 ${item.previous}` : '', !item.abstract && !item.version && !item.publicationType && item.provider !== 'arxiv' ? '题录' : ''].filter(Boolean).join(' · '))}</p>
@@ -1835,7 +1839,7 @@ function onlineCitationCards(items, matchedTerms = null, archived = false, extra
       <div class="citation-actions">${details ? readMarkButton(item, true) : ''}
       ${item.publishedDoi ? `<a class="help" href="https://doi.org/${item.publishedDoi.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener noreferrer">关联期刊 DOI ↗</a>` : versionLink(item)}
       ${item.recordUrl ? `<a class="help" href="${esc(item.recordUrl)}" target="_blank" rel="noopener noreferrer">查看来源题录 ↗</a>` : ''}
-      ${archived ? `<div class="catalog-abstract" data-id="${esc(item.id)}">${catalogAbstracts.markup(item)}</div>` : ''}
+      ${preview ? `<div class="catalog-abstract" data-id="${esc(item.id)}">${catalogAbstracts.markup(item)}</div>` : ''}
       ${archived && item.provider !== 'pubmed' && /^[1-9]\d{0,11}$/.test(item.pmid) ? `<a class="help" href="https://pubmed.ncbi.nlm.nih.gov/${item.pmid}/" target="_blank" rel="noopener noreferrer">PubMed 记录 ↗</a>` : ''}
       ${archived ? pmcEntry(item) : ''}
       ${shelfAliasControl(saved) || `<button type="button" class="button small" data-online-save="${esc(item.id)}" aria-label="${saved ? '取消在线收藏' : '在线收藏'}：${esc(item.title)}">${saved ? '取消收藏' : '收藏'}</button>`}
@@ -1843,7 +1847,10 @@ function onlineCitationCards(items, matchedTerms = null, archived = false, extra
   }).join('');
 }
 function onlineSavedContent() {
-  return onlineCitations.length ? `<section class="settings-panel"><h2>在线文献 · ${onlineCitations.length} 条</h2>${onlineCitationCards(onlineCitations)}</section>` : '';
+  if (!onlineCitations.length) return '';
+  const note = onlineCitations.some(canReopenAbstract)
+    ? '<p class="help">点“在线摘要”后可重新对读。每次只向 Europe PMC 发送所选论文的公开编号，摘要不写入收藏。</p>' : '';
+  return `<section class="settings-panel"><h2>在线文献 · ${onlineCitations.length} 条</h2>${note}${onlineCitationCards(onlineCitations)}</section>`;
 }
 function onlineResults() {
   if (online.status !== 'ready') return online.message;
@@ -1997,8 +2004,10 @@ function toggleOnlineCitation(id) {
   const citation = fromDiscovery ? onlineCitation(selected)
     : state.view === 'library' ? catalogAbstracts.forBookmark(selected) : selected;
   if (!saved && !citation) return;
+  const removed = onlineCitations[savedIndex];
   const error = writeOnlineShelf(id, saved ? null : citation);
   if (error) { toast(error); return; }
+  if (removed && state.view === 'bookmarks') catalogAbstracts.stop(removed);
   if (state.view === 'online') {
     updateOnlineResults();
     updateBookmarkNav();
@@ -3005,6 +3014,7 @@ function flushReadingRender() {
   render();
 }
 function navigate(view, { reset = true, reuseDiscovery = false, personal = 'manage', readingList = false } = {}) {
+  if (state.view === 'bookmarks' && view !== 'bookmarks') catalogAbstracts.reset();
   if (state.view === 'library' && view !== 'library') {
     if (quickCatalog) historyReader.stop();
     catalogRelated = null;
@@ -3431,8 +3441,16 @@ document.addEventListener('click', async event => {
       }
       break;
     case 'catalog-abstract': {
-      if (state.view !== 'library' || !target.closest('#catalog-cards .catalog-abstract')) break;
-      const item = catalogVisible.find(p => p.id === target.dataset.citation);
+      const saved = state.view === 'bookmarks';
+      if (!saved && state.view !== 'library') break;
+      const box = target.closest(saved ? '#online-saved .catalog-abstract' : '#catalog-cards .catalog-abstract');
+      if (!box || box.dataset.id !== target.dataset.citation) break;
+      const item = (saved ? onlineCitations : catalogVisible).find(p => p.id === box.dataset.id);
+      if (saved && !canReopenAbstract(item)) break;
+      if (saved && target.dataset.operation !== 'close' && !exportableShelf()) {
+        toast('收藏已变化或受保护，请先刷新并核对本机记录。');
+        break;
+      }
       if (item) await catalogAbstracts.activate(item, target.dataset.operation);
       break;
     }
