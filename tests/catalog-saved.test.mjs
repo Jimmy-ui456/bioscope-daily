@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalogDefaults, catalogIndex } from '../dist/library-catalog.js';
-import { catalogWatchStore, prepareCatalogArrivals, recentCatalogMatches } from '../dist/catalog-saved.js';
+import { catalogWatchStore, prepareCatalogArrivals, recentCatalogMatches, resumeCatalogArrivals } from '../dist/catalog-saved.js';
 
 const before = '2026-12-20T01:56:58.873Z', after = '2026-12-21T02:08:10.194Z';
 const filters = { ...catalogDefaults, query: 'AI', within: 'climate', titleOnly: true, journal: 'Science',
@@ -94,6 +94,18 @@ test('comparison uses the discovery interval, excludes undated sources and respe
   assert.equal(get('', null), null);
   assert.equal(get('', after, before), null);
   assert.equal(get('', before, null), null);
+});
+
+test('only an unchanged watch can resume review when returning from quick search', () => {
+  const item = { name: 'Review', filters, checkedAt: before };
+  assert.equal(resumeCatalogArrivals(item, { ...filters }), item.name);
+  for (const key of Object.keys(filters)) {
+    assert.equal(resumeCatalogArrivals(item, { ...filters, [key]: catalogDefaults[key] }), '', key);
+  }
+  assert.equal(resumeCatalogArrivals(null, filters), '');
+  assert.equal(resumeCatalogArrivals({ ...item, checkedAt: null }, filters), '');
+  assert.equal(resumeCatalogArrivals({ ...item, filters: { ...filters, section: '' } },
+    { ...filters, section: '' }), 'Review');
 });
 
 test('recent reminders list each matching current paper once and keep the matching saved names', () => {

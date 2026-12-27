@@ -27,8 +27,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     cursor = null;
     message = '';
   }
-  function enter({ author = '', abstracts = false, ...shared }) {
+  function enter({ author = '', abstracts = false, section = '', ...shared }) {
     classic = { author, abstracts };
+    if (section) classic.section = section;
     if (shared.query?.trim() || shared.within?.trim()) return run(shared);
     reset(shared);
     render();
@@ -124,8 +125,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<button class="button dark" type="submit">检索</button></div>' +
       '<div class="catalog-options"><label><input type="checkbox" name="titleOnly"' +
       (draft.titleOnly ? ' checked' : '') + '> 仅查题名</label></div>' +
-      (classic.author || classic.abstracts ? '<p class="history-criteria">' +
-        [classic.author && '作者', classic.abstracts && '仅看站内有摘要'].filter(Boolean).join('、') +
+      (classic.section || classic.author || classic.abstracts ? '<p class="history-criteria">' +
+        [classic.section && '来源范围', classic.author && '作者', classic.abstracts && '仅看站内有摘要'].filter(Boolean).join('、') +
         '条件仅在综合检索中生效，切回后保留。</p>' : '') +
       '<details id="history-limits"' + (expanded ? ' open' : '') + '><summary>发表年份与期刊</summary><div class="catalog-fields">' +
       '<label>起始年份<input inputmode="numeric" name="fromYear" maxlength="4" value="' + field('fromYear') + '"></label>' +

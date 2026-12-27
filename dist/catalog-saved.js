@@ -156,6 +156,12 @@ export function recentCatalogMatches({ current, translations, list, through }) {
   return [...matches.values()].sort((a, b) => Date.parse(b.paper.discoveredAt) - Date.parse(a.paper.discoveredAt));
 }
 
+export function resumeCatalogArrivals(item, fields) {
+  if (!item?.checkedAt || !tracksArrivals(item.filters)) return '';
+  const next = { ...catalogDefaults, ...fields };
+  return Object.keys(catalogDefaults).every(key => next[key] === item.filters[key]) ? item.name : '';
+}
+
 export function catalogSavedPanel({ store, summary, open, message, draft, esc, time, active }) {
   const button = (action, text, extra = '') => `<button type="button" class="button small" data-action="catalog-watch-${action}" ${extra}>${text}</button>`;
   const rows = summary.map(({ item, result, through }) => {
@@ -189,7 +195,7 @@ export function catalogSavedPanel({ store, summary, open, message, draft, esc, t
     ${rows ? `<ul class="catalog-watch-list">${rows}</ul>` : ''}
   </details>${active ? `<div id="catalog-arrivals" tabindex="-1">
     <strong>${esc(active.item.name)} · 仅看新收录</strong>
-    <p>${esc(time(active.item.checkedAt))} 之后至 ${esc(time(active.through))}（北京时间），按收录时间核对。重新提交条件将返回普通检索。</p>
+    <p>${esc(time(active.item.checkedAt))} 之后至 ${esc(time(active.through))}（北京时间），按收录时间核对。从历史快搜切回时，条件不变就能继续核对。更改条件或在此重新提交会返回普通检索。</p>
     ${button('apply', '查看全部命中', 'data-name="' + esc(active.item.name) + '"')}
     ${active.result?.papers.length && !store.problem ? button('mark', '标为已核对', 'data-name="' + esc(active.item.name) + '" data-through="' + esc(active.through) + '"') : ''}
   </div>` : ''}`;

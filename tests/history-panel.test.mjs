@@ -135,6 +135,24 @@ test('switching catalogs keeps unsupported filters visible and clears stale resu
   assert.equal(ui.fields.author, '');
 });
 
+test('a saved source scope survives quick search without filtering the historical index', async () => {
+  const sent = [];
+  const ui = panel(async () => ({ size: 1000, search: async input => {
+    sent.push(input);
+    return { next: async () => ({ results: [], more: false }) };
+  } }));
+  for (const section of ['current', 'earlier', 'extra', 'archive']) {
+    await ui.enter({ query: 'journal', section });
+    assert.deepEqual(sent.at(-1), { query: 'journal' });
+    assert.match(ui.markup(), /来源范围.*仅在综合检索中生效/);
+    ui.draft({ query: 'edited' }, false);
+    assert.equal(ui.fields.section, section);
+  }
+  await ui.enter({ query: '' });
+  assert.ok(!ui.fields.section);
+  assert.doesNotMatch(ui.markup(), /来源范围/);
+});
+
 test('only the confirmed PMC shell and article pair can resolve to one earlier abstract', async () => {
   const article = { ...older, type: '期刊论文' };
   const shell = { ...article, source: 'PMC', sourceId: 'PMC5678', id: 'epmc:PMC:PMC5678',

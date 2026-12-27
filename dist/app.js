@@ -37,7 +37,7 @@ import volumeInfo from './catalog-volume-info.js?v=0.2.166';
 import { volumeLibrary, readVolume } from './catalog-volumes.js?v=0.2.166';
 import { catalogBatches, catalogFile } from './catalog-export.js?v=0.2.166';
 import { alternativeVersion, pairedPreprints, versionFor } from './catalog-versions.js?v=0.2.166';
-import { prepareCatalogArrivals, recentCatalogMatches, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.166';
+import { prepareCatalogArrivals, recentCatalogMatches, resumeCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.166';
 import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.166';
 import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.166';
 import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.166';
@@ -802,7 +802,7 @@ function catalogRecentList() {
   </div></li>`).join('');
   watchRadarCache.markup = `<ul class="catalog-watch-list${watchRadarCache.matches.length <= 6 ? ' show-all' : ''}">${rows}</ul>
     <p>打开论文可阅读和收藏，不会标为已核对。</p>
-    <button class="button small" data-action="catalog-watch-open">管理检索与核对往期（载入经典总库）</button>`;
+    <button class="button small" data-action="catalog-watch-open">管理检索与核对往期（载入综合检索）</button>`;
   return watchRadarCache.markup;
 }
 
@@ -1514,6 +1514,7 @@ function similarTitlePage(view, partial) {
 }
 
 let quickCatalog = Boolean(historyEdition);
+let historyReturnWatch = null;
 function cachedEarlierPapers() {
   if (earlierStatus !== 'ready') return null;
   paperReferenceLookup('bookmarks');
@@ -1528,6 +1529,8 @@ const historyReader = historyEdition && historyPanel({
 });
 function showHistory(fields) {
   if (!historyReader || catalogOrigin || catalogExportJob) return;
+  historyReturnWatch = state.view === 'library' && !quickCatalog && catalogOnlyNew && !catalogFormChanged()
+    ? catalogWatches.items.find(item => item.name === catalogOnlyNew) : null;
   quickCatalog = true;
   catalogPendingInterest = false;
   catalogAbstracts.reset();
@@ -1638,6 +1641,7 @@ function catalogPage() {
 }
 function runCatalog(fields, remember = false, onlyNew = '') {
   if (quickCatalog) historyReader.stop();
+  historyReturnWatch = null;
   quickCatalog = false;
   catalogRelated = null;
   if (catalogFilters.query !== (fields.query || '') || catalogFilters.within !== (fields.within || '') ||
@@ -3520,12 +3524,16 @@ document.addEventListener('click', async event => {
     case 'volume-pause': archiveJob?.abort(); break;
     case 'volume-load': await loadVolumes(); break;
     case 'volume-remote': await loadVolumes(true); break;
-    case 'history-classic':
-      if (quickCatalog) runCatalog(historyReader.fields);
+    case 'history-classic': {
+      if (!quickCatalog) break;
+      const fields = historyReader.fields;
+      const item = catalogWatches.items.includes(historyReturnWatch) ? historyReturnWatch : null;
+      runCatalog(fields, false, resumeCatalogArrivals(item, fields));
       break;
+    }
     case 'history-open': {
       const form = $('#catalog-form');
-      await showHistory(form ? catalogFormFields(form) : {});
+      await showHistory(form ? { ...catalogFormFields(form), section: catalogFilters.section } : {});
       if (state.view === 'library' && quickCatalog) $('#catalog-query')?.focus();
       break;
     }
