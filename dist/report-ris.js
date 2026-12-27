@@ -1,5 +1,5 @@
-import { noticeNotes } from './publication-notices.js?v=0.2.155';
-import { cleanDoi, publicationNotice, validPublicationDate } from './core.js?v=0.2.155';
+import { noticeNotes } from './publication-notices.js?v=0.2.156';
+import { cleanDoi, publicationNotice, validPublicationDate } from './core.js?v=0.2.156';
 
 const LINE_BREAK = '\r\n';
 
