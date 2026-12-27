@@ -56,7 +56,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         job.signal.throwIfAborted();
         cursor = next;
       }
-      const page = await cursor.next(rows.length ? 6 : 3, 9);
+      // Show three immediately. One explicit continuation reaches the first
+      // ten without making readers fetch fifteen to inspect the tenth result.
+      const reachTen = rows.length === 3 && !globalThis.navigator?.connection?.saveData;
+      const page = await cursor.next(!rows.length ? 3 : reachTen ? 7 : 6, 9);
       job.signal.throwIfAborted();
       rows.push(...page.results);
       more = page.more;

@@ -152,7 +152,9 @@ export async function openHistory(manifest, options = {}) {
       // At most one hit per position. Only read pages needed even if
       // every candidate matches. Keep dense scans and data savers lazy.
       const pages = new Set([page]);
-      const width = dense || globalThis.navigator?.connection?.saveData ? 1 : 3;
+      // The first batch reserves one of four requests for the journal table.
+      // Once loaded, its slot can serve a page without raising the peak.
+      const width = dense || globalThis.navigator?.connection?.saveData ? 1 : venues ? 4 : 3;
       for (let n = 1; n < Math.min(width, wanted) && pages.size < budget; n++) {
         const id = candidates[offset + n - 1];
         if (id === undefined) break;

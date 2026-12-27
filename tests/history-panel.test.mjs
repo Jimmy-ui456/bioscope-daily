@@ -84,6 +84,31 @@ test('query validation happens before requesting any data and drafts stay local'
   assert.equal(calls, 2);
 });
 
+test('one continuation can reach ten while data saver and later pages keep their previous limit', async t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'navigator', original);
+    else delete globalThis.navigator;
+  });
+  for (const saveData of [false, true]) {
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData } } });
+    const limits = [];
+    const ui = panel(async () => ({ size: 1000, search: async () => ({
+      async next(limit, budget) {
+        limits.push(limit);
+        assert.equal(budget, 9);
+        return { results: Array.from({ length: limit }, (_, i) => row('Paper ' + limits.length + '-' + i)), more: true };
+      },
+    }) }));
+    await ui.run({ query: 'survey' });
+    assert.deepEqual(limits, [3]);
+    await ui.run();
+    assert.equal(ui.markup().split('<article>').length - 1, saveData ? 9 : 10);
+    await ui.run();
+    assert.deepEqual(limits, [3, saveData ? 6 : 7, 6]);
+  }
+});
+
 test('keep verified results through a partial response and export displayed records only', async () => {
   const saved = [];
   let n = 0;
