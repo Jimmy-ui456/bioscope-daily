@@ -1,6 +1,6 @@
 import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.162';
 import { API_URL, canonicalPmcid, cleanDoi, isRetracted, plainText, publicationNotice } from './core.js?v=0.2.162';
-import { onlineCitation } from './online-search.js?v=0.2.162';
+import { medBylineNames, onlineCitation } from './online-search.js?v=0.2.162';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
@@ -43,6 +43,15 @@ function flagged(row) {
     /^(?:retracted|retraction|withdrawn|correction|corrigendum|erratum|expression of concern)\b/i.test(plainText(row.title));
 }
 
+function confirmedByline(item, row) {
+  if (item.source !== 'MED' || row.id !== row.pmid || (item.pmcid && row.pmcid !== item.pmcid)) return '';
+  const names = medBylineNames(row.authorString);
+  const people = row.authorList?.author;
+  if (!names.length || !Array.isArray(people) || names.length !== people.length) return '';
+  return names.every((name, i) => name === people[i]?.fullName &&
+    name === people[i].lastName + ' ' + people[i].initials) ? row.authorString : '';
+}
+
 export function verifyCatalogAbstract(item, data) {
   const rows = data?.resultList?.result;
   if (!abstractQuery(item) || data?.errCode || !Array.isArray(rows) || rows.length > 3 ||
@@ -66,6 +75,7 @@ export function verifyCatalogAbstract(item, data) {
   const authors = typeof row.authorString === 'string' ? plainText(row.authorString) : '';
   const doi = cleanDoi(row.doi);
   return { status: 'ready', ...details, abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
+    byline: confirmedByline(item, row),
     doi: validDoi(doi) ? doi : null, pmcid: canonicalPmcid(row.pmcid), pmid: validId('MED', row.pmid) ? row.pmid : null,
     isPreprint: row.source === 'PPR' || Boolean(row.pubTypeList?.pubType?.some(type => /^preprint$/i.test(type))),
     source: row.source, id: row.id, url: 'https://europepmc.org/article/' + row.source + '/' + row.id };
@@ -111,7 +121,7 @@ const messages = {
   loading: '正在向 Europe PMC 请求这篇文献…',
 };
 const identity = item => JSON.stringify([item.id, item.doi, item.pmid, item.pmcid, item.source, item.sourceId,
-  item.title, item.publishedAt, item.isPreprint, item.publicationType]);
+  item.title, item.publishedAt, item.isPreprint, item.publicationType, item.version, item.provider]);
 
 // The cache never leaves this tab and stays separate from the local search
 // index, backups, user profiles, the online shelf and translation inputs.
@@ -135,6 +145,12 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
   function citationFor(paper) {
     if (!paper?.catalogPreview) return;
     for (const result of results.values()) if (result.preview === paper) return result.citation;
+  }
+  function forBookmark(item) {
+    const result = item && results.get(identity(item));
+    if (!result?.preview || !result.byline || result.preview.isPreprint || item.version ||
+        item.authors || item.authorString || (item.provider && item.provider !== 'europepmc')) return item;
+    return { ...item, authors: result.byline };
   }
   function markup(item) {
     if (!abstractQuery(item)) return '';
@@ -183,9 +199,9 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.delete(key);
     results.delete(key);
     result.preview = preview(item, result);
-    // Save the source citation only. Never persist the fetched text or the temporary selection ID.
-    if (result.preview) result.citation = onlineCitation(item);
     results.set(key, result);
+    // Save the source citation only. Never persist the fetched text or the temporary selection ID.
+    if (result.preview) result.citation = onlineCitation(forBookmark(item));
     while (results.size > 40) {
       const stale = [...results.keys()].find(k => !open.has(k));
       if (!stale) break;
@@ -198,5 +214,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, reset, comparable, citationFor };
+  return { markup, activate, reset, comparable, citationFor, forBookmark };
 }

@@ -1994,7 +1994,8 @@ function toggleOnlineCitation(id) {
   const fromDiscovery = inPersonalScope('discovery') || state.view === 'sources' || (state.view === 'recommendations' && quickReading);
   const list = state.view === 'library' ? catalogVisible : fromDiscovery ? discovery?.items : online.items;
   const selected = list?.find(item => item.id === id);
-  const citation = fromDiscovery ? onlineCitation(selected) : selected;
+  const citation = fromDiscovery ? onlineCitation(selected)
+    : state.view === 'library' ? catalogAbstracts.forBookmark(selected) : selected;
   if (!saved && !citation) return;
   const error = writeOnlineShelf(id, saved ? null : citation);
   if (error) { toast(error); return; }

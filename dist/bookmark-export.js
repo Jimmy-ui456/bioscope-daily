@@ -3,6 +3,7 @@ import { catalogIndex, savedCatalogScope, workKeys } from './library-catalog.js?
 import { searchIdentifier } from './reader.js?v=0.2.162';
 import { openHistory } from './history-search.js?v=0.2.162';
 import { catalogFile, exportCitation } from './catalog-export.js?v=0.2.162';
+import { medBylineNames } from './online-search.js?v=0.2.162';
 
 function identifier(item) {
   const pmid = item.pmid || (item.source === 'MED' ? item.sourceId : '');
@@ -26,6 +27,17 @@ function agrees(item, row) {
   if (pmid && pmid !== (paper.pmid || (paper.source === 'MED' && paper.sourceId))) return false;
   if (item.pmcid && item.pmcid !== paperPmcid(paper)) return false;
   return savedCatalogScope([row], { online: [item] }).rows.length === 1;
+}
+
+function withSavedByline(row, online) {
+  const paper = row.paper;
+  if (row.section !== 'archive' || paper.authors || paper.provider !== 'europepmc' || paper.source !== 'MED' ||
+      !/^[1-9]\d{0,11}$/.test(paper.pmid) || paper.sourceId !== paper.pmid || preprint(paper) || paper.version) return row;
+  const candidates = online.filter(item => item.source === 'MED' && item.sourceId === paper.pmid && item.authors);
+  const authors = candidates[0]?.authors;
+  if (!medBylineNames(authors).length || candidates.some(item => item.authors !== authors ||
+      (item.provider && item.provider !== 'europepmc') || !agrees(item, row))) return row;
+  return { ...row, fromShelfByline: true, paper: { ...paper, authors } };
 }
 
 // Reuse loaded records before requesting a single identifier shard. The
@@ -56,7 +68,7 @@ export async function matchBookmarks({ current, earlier, extras, bookmarks, onli
     else {
       const keys = uniqueKeys(hit.paper);
       if (!keys.some(k => seen.has(k))) {
-        rows.push(hit);
+        rows.push(withSavedByline(hit, online));
         for (const k of keys) seen.add(k);
       }
     }
@@ -119,9 +131,11 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       if (!unchanged()) { message = changed; return; }
       const count = checked.rows.length;
       const absent = checked.rows.filter(row => !exportCitation(row).authors).length;
+      const savedNames = checked.rows.filter(row => row.fromShelfByline).length;
       result = checked;
       message = [checked.total + ' 条收藏匹配 ' + count + ' 篇', checked.merged && '合并同文 ' + checked.merged + ' 条',
-        checked.missing && '未匹配 ' + checked.missing + ' 条，不导出', absent && absent + ' 篇缺少署名'].filter(Boolean).join(' · ');
+        checked.missing && '未匹配 ' + checked.missing + ' 条，不导出', savedNames && savedNames + ' 篇署名取自收藏',
+        absent && absent + ' 篇缺少署名'].filter(Boolean).join(' · ');
     } catch {
       if (!signal.aborted) message = '核对未完成，请重试。原收藏未变。';
     } finally {

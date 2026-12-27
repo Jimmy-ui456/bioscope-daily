@@ -70,6 +70,54 @@ test('the same DOI cannot silently replace a preprint with a journal article or 
   assert.equal((await sample({ online:[same] }).run()).missing, 0);
 });
 
+test('a saved MED byline fills the matching archive export only, in order, without modifying the shelf or index', async () => {
+  const authors = 'Nguyễn H, O’Brien TM.';
+  const saved = { ...citation, authors };
+  const task = sample({ online:[saved] });
+  const { rows } = await task.run();
+  assert.deepEqual(task.calls, ['PMID:12345678']);
+  assert.equal(rows[0].paper.authors, authors);
+  assert.equal(saved.authors, authors);
+  assert.equal(article.authors, '');
+  const ris = await catalogFile(rows, { format: 'ris' });
+  assert.equal(ris.missingAuthors, 0);
+  assert.deepEqual((await ris.file.text()).match(/^AU  - .+$/gmu), ['AU  - Nguyễn,H','AU  - O’Brien,TM.']);
+  const csv = await catalogFile(rows, { format: 'csv' });
+  assert.ok((await csv.file.text()).includes(authors));
+});
+
+test('skip ambiguous saved names, competing lists and foreign sources, preserving an existing indexed byline', async () => {
+  const saved = { ...citation, authors: 'Taylor RT.' };
+  for (const change of [{ authors: 'Taylor RT, et al.' }, { authors: 'Taylor RT, Partial' },
+    { authors:'Trial Team A.' }, { authors:'Taylor RT.\nAU  - Fake A.' }, { authors:'Taylor RT, '.repeat(200)+'Taylor RT.' },
+    { authors: 'X'.repeat(510)+' T.' }, { source:'AGR' }, { provider:'pubmed' }]) {
+    const { rows } = await sample({ online:[{ ...saved, ...change }] }).run();
+    assert.equal(rows[0]?.paper.authors || '', '');
+  }
+  const duplicates = await sample({ online:[saved,{ ...citation, authors: 'Other W.' }] }).run();
+  assert.equal(duplicates.rows.length, 1);
+  assert.equal(duplicates.rows[0].paper.authors, '');
+  const indexed = { ...row, paper: { ...article, authors: 'Existing A.' } };
+  const result = await sample({ online:[saved], lookup:async()=>({ results:[indexed] }) }).run();
+  assert.equal(result.rows[0].paper.authors, 'Existing A.');
+});
+
+test('a second saved alias can supply a byline only when its own title and identifiers agree', async () => {
+  const donor = onlineCitation({ ...article, doi: null, authors: 'Other W.' });
+  assert.notEqual(donor.id, citation.id);
+  for (const online of [[citation, donor], [donor, citation]]) {
+    const result = await sample({ online }).run();
+    assert.equal(result.merged, 1);
+    assert.equal(result.rows.length, 1);
+    assert.equal(result.rows[0].paper.authors, donor.authors);
+  }
+  for (const change of [{ title: 'Another study' }, { doi: '10.1234/other' }, { pmcid: 'PMC999' }]) {
+    const result = await sample({ online: [citation, { ...donor, ...change }] }).run();
+    assert.equal(result.missing, 1);
+    assert.equal(result.rows[0].paper.authors, '');
+  }
+});
+
 test('a failed or cancelled lookup cannot produce a silent partial download', async () => {
   const other = onlineCitation({ ...article, doi:'10.1234/next', sourceId:'9999999', title:'Another study' });
   const stop = new AbortController();

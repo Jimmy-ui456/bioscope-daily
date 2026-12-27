@@ -169,6 +169,51 @@ test('a verified preview can be saved from a later search only as its original p
   assert.equal(reader.citationFor(undefined), undefined);
 });
 
+test('only an intact MED author list can fill an empty bookmark from the exact verified preview', async () => {
+  const authorString = 'Nguyễn H, O’Brien TM.';
+  const author = [{ fullName: 'Nguyễn H', lastName: 'Nguyễn', initials: 'H' },
+    { fullName: 'O’Brien TM', lastName: 'O’Brien', initials: 'TM' }];
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+    fetchImpl: async () => json({ ...origin, authorString, authorList: { author } }) });
+  assert.equal(reader.forBookmark(item), item);
+  await open(reader);
+  const [paper] = reader.comparable();
+  const direct = reader.forBookmark(item);
+  assert.equal(direct.authors, authorString);
+  assert.equal(item.authors, undefined);
+  assert.equal(direct.abstract, undefined);
+  assert.equal(direct.authorList, undefined);
+  assert.equal(reader.forBookmark({ ...item, authors: 'Already A.' }).authors, 'Already A.');
+  for (const changes of [{ title: 'Other' }, { sourceId: '100' }, { pmcid: 'PMC99' }, { version: 2 },
+    { isPreprint: true }, { provider: 'pubmed' }]) {
+    const other = { ...item, ...changes };
+    assert.equal(reader.forBookmark(other), other);
+  }
+  reader.reset();
+  assert.equal(reader.citationFor(paper).authors, authorString);
+  assert.equal(reader.citationFor(paper).abstract, undefined);
+});
+
+test('do not reconstruct, shorten or reorder an ambiguous byline to fit the saved fields', async () => {
+  const author = { fullName: 'Taylor RT', lastName: 'Taylor', initials: 'RT' };
+  const by = { ...origin, authorString: 'Taylor RT.', authorList: { author: [author] } };
+  for (const changes of [{ authorList: undefined }, { authorString: 'Taylor RT, et al.' },
+    { authorList: { author: [author, author] } }, { authorList: { author: [{ ...author, initials: 'T' }] } },
+    { pubTypeList: { pubType: ['Preprint'] } }, { pmcid: undefined },
+    { authorString: 'Taylor RT, '.repeat(200) + 'Taylor RT.', authorList: { author: Array(201).fill(author) } }]) {
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () => json({ ...by, ...changes }) });
+    await open(reader);
+    assert.equal(reader.forBookmark(item), item);
+    assert.equal(reader.citationFor(reader.comparable()[0])?.authors || '', '');
+  }
+  const authorString = Array(82).fill('Taylor RT').join(', ') + '.';
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () =>
+    json({ ...by, authorString, authorList: { author: Array(82).fill(author) } }) });
+  await open(reader);
+  assert.equal(reader.forBookmark(item).authors, authorString);
+  assert.match(reader.markup(item), /…/);
+});
+
 test('an evicted preview cannot survive as a stale comparison or acquire another record’s text', async () => {
   let count = 0;
   const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () =>
