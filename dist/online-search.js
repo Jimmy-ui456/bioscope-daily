@@ -1,9 +1,9 @@
-import { productName } from './search-terms.js?v=0.2.153';
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.153';
+import { productName } from './search-terms.js?v=0.2.154';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.154';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.153';
-import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.153';
-import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.153';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.154';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.154';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.154';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
