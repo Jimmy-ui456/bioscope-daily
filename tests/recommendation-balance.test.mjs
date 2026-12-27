@@ -19,6 +19,94 @@ const keywords = (papers, weight) => searchScores(papers, {
   items: [{ term: 'keyword', at: now }], weight,
 }, {}, now);
 
+function contextPool() {
+  const first = 'coastal waves coral oxygen plankton current sediment seagrass tides';
+  const second = 'urban traffic bicycle street bridge school lighting highway vehicle';
+  const pool = Array.from({ length: 120 }, (_, i) => ({ ...make('r' + i, 'Other observations', 17), abstract: 'General observations' }));
+  pool[0] = { ...make('r0', 'Cell ocean', 18), abstract: first };
+  pool[1] = { ...make('r1', 'Cell maps', 19), abstract: second };
+  pool[2] = { ...make('r2', 'Cell estimates', 18), abstract: first };
+  pool[3] = { ...make('r3', 'Cell counts', 17), abstract: second };
+  pool[4] = make('r4', 'Fresh', 20);
+  pool[5] = make('r5', 'Latest', 19);
+  return pool;
+}
+
+test('a single common title word with no other abstract evidence can break a day tie, but not pass a newer paper', () => {
+  const pool = contextPool();
+  [pool[1], pool[5]] = [pool[5], pool[1]];
+  const vote = { id: recommendationId(pool[0]), title: pool[0].title, choice: 1 };
+  const before = rankRecommendations(pool, []);
+  assert.ok(ids(before).indexOf('r1') > ids(before).indexOf('r5'));
+  const shown = rankRecommendations(pool, [vote]);
+  const match = shown.find(r => r.paper.id === 'r1');
+  assert.equal(match.rankDay - match.date, 0.5);
+  assert.equal(match.weakTitle, true);
+  assert.deepEqual(match.matched, ['cell']);
+  assert.ok(ids(shown).indexOf('r4') < ids(shown).indexOf('r1'));
+  assert.ok(ids(shown).indexOf('r1') < ids(shown).indexOf('r5'));
+  assert.deepEqual(rankRecommendations(pool, []), before);
+  const down = rankRecommendations(pool, [{ ...vote, choice: -1 }]).find(r => r.paper.id === 'r1');
+  assert.equal(down.rankDay - down.date, -2);
+  const both = rankRecommendations(pool, [vote, { ...vote, id: 'id:elsewhere' }]).find(r => r.paper.id === 'r1');
+  assert.equal(both.rankDay - both.date, 4);
+});
+
+test('keep full weight for corroborated or rare matches and when the abstracts cannot be compared', () => {
+  const pool = contextPool();
+  const vote = { id: recommendationId(pool[0]), title: pool[0].title, choice: 1 };
+  const weight = (index, signal = vote) => {
+    const row = rankRecommendations(pool, [signal]).find(r => r.paper === pool[index]);
+    return row.rankDay - row.date;
+  };
+  assert.equal(weight(2), 2);
+  assert.equal(weight(1, { ...vote, id: 'id:unknown' }), 2);
+  assert.equal(weight(1, { ...vote, title: 'Cell survey' }), 2);
+  pool[1].abstract += ' ocean';
+  pool[3].abstract += ' ocean';
+  assert.equal(weight(1), 2);
+  pool[1].abstract = 'Only a short description';
+  assert.equal(weight(1), 2);
+  pool[1].abstract = '';
+  assert.equal(weight(1), 2);
+  pool[1].abstract = pool[3].abstract.replace(' ocean', '');
+  assert.equal(weight(1), 0.5);
+  pool[3].title = 'Other observations';
+  assert.equal(weight(1), 2);
+  pool[1].title = 'Cell ocean';
+  assert.equal(weight(1), 4);
+});
+
+test('recompute abstract evidence when an equally sized candidate pool changes or a source becomes ambiguous', () => {
+  const pool = contextPool();
+  const vote = { id: recommendationId(pool[0]), title: pool[0].title, choice: 1 };
+  const weak = list => rankRecommendations(list, [vote]).find(r => r.paper.id === 'r1').weakTitle;
+  assert.equal(weak(pool), true);
+  const next = pool.slice();
+  next[3] = make('other', 'Cell counts');
+  assert.equal(weak(next), undefined);
+  assert.equal(weak(pool), true);
+  next[3] = pool[3];
+  next[6] = { ...pool[0] };
+  assert.equal(weak(next), undefined);
+  assert.equal(weak(pool.slice(0, 99)), undefined);
+  assert.equal(weak(pool), true);
+});
+
+test('count a term once per abstract and skip a pair if the source cannot be checked in full', () => {
+  const pool = contextPool();
+  const vote = { id: recommendationId(pool[0]), title: pool[0].title, choice: 1 };
+  const weak = () => rankRecommendations(pool, [vote]).find(r => r.paper.id === 'r1').weakTitle;
+  for (const i of [0, 1, 6, 7, 8, 9]) pool[i].abstract += ' valley valley';
+  assert.equal(weak(), undefined);
+  pool[10].abstract += ' valley';
+  assert.equal(weak(), true);
+  pool[0].abstract = pool[0].abstract.padEnd(5000, ' ');
+  assert.equal(weak(), true);
+  pool[0].abstract += 'x';
+  assert.equal(weak(), undefined);
+});
+
 test('a dislike moves the same publication behind other choices without removing it or breaking pagination', () => {
   const pool = Array.from({ length: 19 }, (_, i) =>
     make('p' + i, i % 2 ? 'Minerals' : 'Transport keyword', i ? 18 : 21));

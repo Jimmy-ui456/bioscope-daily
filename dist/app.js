@@ -2227,8 +2227,9 @@ function recommendationsPage() {
     ${archiveNote}${interestControls(prefs, impact)}
     ${recommendationVotes.length ? `<details id="recommendation-votes"><summary id="recommendation-votes-summary">管理已标记偏好（${recommendationVotes.length} 条）</summary><ul>${recommendationVotes.map(vote => `<li>${esc(vote.title)} · ${vote.choice === 1 ? '喜欢' : '不喜欢'} <button class="button small" data-action="clear-recommendation-vote" data-vote-id="${esc(vote.id)}">撤回</button></li>`).join('')}</ul></details>` : ''}
     ${topicFilter}${languageFilter}${progressTabs}${catchup ? shortlistUndoButton() : ''}
-    <div id="recommendation-list">${shown.map(({ paper, score, bookmarkDays, pickDays, search, matched, date, topicNames, topicPriority }) => paperCard(paper, [
-      !Number.isFinite(date) ? '发表日期未提供' : score ? `题名相似词：${matched.join('、')} · 阅读偏好${score > 0 ? '提高' : '降低'}优先级`
+    <div id="recommendation-list">${shown.map(({ paper, score, bookmarkDays, pickDays, search, matched, date, topicNames, topicPriority, weakTitle }) => paperCard(paper, [
+      !Number.isFinite(date) ? '发表日期未提供' : weakTitle ? `题名只匹配常见词 ${matched[0]} · 略微提高优先级`
+        : score ? `题名相似词：${matched.join('、')} · 阅读偏好${score > 0 ? '提高' : '降低'}优先级`
         : search ? searchReason(search) : pickDays ? `与精选题名相似：${matched.join('、')}`
           : bookmarkDays ? `与收藏题名相似：${matched.join('、')}` : topicNames.length ? '' : '按发表时间排序',
       topicNames.length ? (topicPriority ? '未读优先 · ' : '') + '匹配本机主题：' + topicNames.join('、') : '',

@@ -288,6 +288,47 @@ function feedbackPapers(signals, sources) {
   return found;
 }
 
+// Count each word once per eligible abstract. Reuse just the last pool,
+// without keeping discarded papers alive or caching any personal feedback.
+let lastContext;
+function abstractContext(candidates) {
+  if (lastContext?.size === candidates.length && candidates.every(({ paper }, index) => {
+    const row = lastContext.rows.get(paper);
+    return row?.index === index && row.text === paper.abstract;
+  })) return lastContext.rows;
+  const rows = new WeakMap(), counts = new Map();
+  candidates.forEach(({ paper }, index) => {
+    const text = paper.abstract;
+    const words = new Set(typeof text === 'string' && text.length <= 5000 ? text.toLowerCase().match(/\b[a-z]{4,}\b/g) : []);
+    for (const word of words) counts.set(word, (counts.get(word) || 0) + 1);
+    rows.set(paper, { index, text, words });
+  });
+  for (const { paper } of candidates) {
+    const { words } = rows.get(paper);
+    for (const word of words) if (counts.get(word) < 2 || counts.get(word) > candidates.length / 20) words.delete(word);
+  }
+  lastContext = { size: candidates.length, rows };
+  return rows;
+}
+
+// Don't weaken the vote if either abstract is missing, there is additional
+// evidence in the titles or abstracts, or the source is ambiguous.
+function weakTitleMatch(candidates) {
+  const records = new Map();
+  for (const { id, paper } of candidates) records.set(id, records.has(id) ? null : paper);
+  let context;
+  return (signal, paper, common) => {
+    const source = records.get(signal.id);
+    if (typeof source?.title !== 'string' || signal.title !== source.title.slice(0, 300) || !source.abstract || !paper.abstract) return false;
+    context ??= abstractContext(candidates);
+    const a = context.get(source).words, b = context.get(paper).words;
+    if (a.size < 8 || b.size < 8) return false;
+    for (const word of a) if (word !== common && b.has(word)) return false;
+    const corroborates = (title, other) => recommendationTerms(title).some(word => word !== common && other.has(word));
+    return !corroborates(source.title, b) && !corroborates(paper.title, a);
+  };
+}
+
 export function rankRecommendations(papers, votes, topicMatches = new Map(),
   { bookmarks = [], picks = [], searches = new Map(), catalog = {}, knownPapers = [], isRead = () => false } = {}) {
   const excluded = excludedRecommendationIds(papers, knownPapers, bookmarks, picks);
@@ -313,6 +354,7 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(),
     ? withSearchFeedback(searches, candidates, feedback, feedbackPapers(feedback, [picks, bookmarks, papers, knownPapers]), catalog)
     : searches;
   const rareLimit = Math.max(2, candidates.length / 40);
+  let weakMatch;
   const ranked = candidates.map(({ paper, id, terms }, index) => {
     const overlaps = new Map();
     for (const term of terms) for (const signal of signals.get(term)) {
@@ -343,10 +385,17 @@ export function rankRecommendations(papers, votes, topicMatches = new Map(),
     const bookmarkDays = weak && !pickBoost ? savedDays : 0;
     const search = weak && !pickBoost && !bookmarkDays ? weightedSearches.get(paper.id) : null;
     const matched = score > 0 ? positive : score < 0 ? negative : pickBoost ? picked : saved;
-    const rankDay = date + 2 * bounded + bookmarkDays + pickBoost + (search?.days || 0) + Math.min(6, 3 * topicNames.length);
     // Within an exact date and score tie, prefer more specific evidence.
-    const broad = score > 0 && positive.size === 1 && frequencies.get(positive.values().next().value) > rareLimit;
+    const single = score > 0 && positive.size === 1 ? positive.values().next().value : null;
+    const broad = single && frequencies.get(single) > rareLimit;
+    let weakTitle = false;
+    if (broad && score === 1 && overlaps.size === 1 && candidates.length >= 100 && candidates.length <= 1000) {
+      weakMatch ??= weakTitleMatch(candidates);
+      weakTitle = weakMatch(overlaps.keys().next().value, paper, single);
+    }
+    const rankDay = date + (weakTitle ? 0.5 : 2 * bounded) + bookmarkDays + pickBoost + (search?.days || 0) + Math.min(6, 3 * topicNames.length);
     return { paper, index, score: bounded, bookmarkDays, date, rankDay, ...(broad ? { broad } : {}),
+      ...(weakTitle ? { weakTitle } : {}),
       ...(pickBoost ? { pickDays: pickBoost } : {}), ...(search ? { search } : {}),
       matched: [...matched].slice(0, 4), topicNames };
   }).sort((a, b) => (b.rankDay - a.rankDay) || breakTie(a, b));
