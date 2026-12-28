@@ -1,7 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canCompare, comparisonBookmark, comparisonById, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
-import { comparisonReferences } from '../dist/comparison.js';
+import { comparisonReferences, populationSentence } from '../dist/comparison.js';
+
+test('population cue preserves one original sentence and favors recruitment over context', () => {
+  const self = 'Methods: We recruited 74 older adults from four towns (n = 74).';
+  const s = 'The pilot followed 20 participants.  ' + self + '\nThe ages differed between groups.';
+  assert.equal(populationSentence(s), self);
+  assert.equal(populationSentence('Methods We used data from the UK Biobank cohort.'), 'Methods We used data from the UK Biobank cohort.');
+  const twins = 'Our team recruited ten pairs of twins, including five pairs from Boston.';
+  assert.equal(populationSentence(twins), twins);
+  const location = 'We enrolled 40 participants with scores <5 & ages >35.';
+  assert.equal(populationSentence(location), location);
+});
+
+test('population cue is optional and skips broad background, simulations and future samples', () => {
+  for (const s of [
+    'Abstract Seasonal changes affect over 2 million people each year.',
+    'Methods We simulated a cohort of 60 adults using digital twins.',
+    'A systematic review included 72 studies and 350 participants.',
+    'Methods We plan to recruit 150 patients from two centers.',
+    'Health outcomes among adults varied by location.',
+    'These observations need to be validated in larger cohorts.',
+    'The cohort will be expanded to include 60 children.',
+    'Results Thirty patients improved and 19 patients recovered.',
+    'Methods We collected data from ' + 'several sites '.repeat(55) + 'and 50 children.',
+    'We enrolled 24 women. ' + 'x'.repeat(16000),
+    null, {}, 123, '', '   '
+  ]) assert.equal(populationSentence(s), '');
+});
+
+test('unsupported sentence segmentation leaves the abstract alone', () => {
+  const segmenter = Intl.Segmenter;
+  try {
+    Intl.Segmenter = undefined;
+    assert.equal(populationSentence('We included 38 participants from two sites.'), '');
+    Intl.Segmenter = class { constructor() { throw new Error('unavailable'); } };
+    assert.equal(populationSentence('We included 38 participants from two sites.'), '');
+  } finally { Intl.Segmenter = segmenter; }
+});
+
 const p=(id, extra={})=>({id,title:`Paper ${id} synthetic biology`,abstract:`Abstract ${id}`,url:`https://doi.org/10.1234/${id}`,doi:`10.1234/${id}`,...extra});
 test('qualification and safe URL allowlist',()=>{assert.equal(canCompare(p('a')),true); for(const url of ['http://doi.org/x','https://evil.org/x','https://doi.org.evil/x','javascript:alert(1)']) assert.equal(canCompare(p('x',{url})),false); assert.equal(canCompare(p('x',{abstract:''})),false); assert.equal(canCompare(p('x',{isRetraction:true})),false);});
 test('toggle states, limit, and overlap',()=>{let picks=[]; for(const id of ['a','b','c']) {const r=toggleComparison(picks,p(id)); assert.equal(r.status,'added'); picks=r.picks;} assert.equal(toggleComparison(picks,p('d')).status,'full'); assert.equal(toggleComparison(picks,p('a')).status,'removed'); assert.equal(toggleComparison([p('a')],p('x',{doi:'10.1234/a'})).status,'duplicate'); assert.equal(toggleComparison([],{}).status,'invalid');});

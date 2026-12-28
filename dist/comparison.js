@@ -3,6 +3,36 @@ import { cleanDoi, publicationNotice } from './core.js?v=0.2.169';
 import { recordLinks } from './paper-navigation.js?v=0.2.169';
 import { noticeMarkup } from './publication-notices.js?v=0.2.169';
 
+// Return only an exact excerpt of the current abstract. Never infer cohort independence.
+const humanGroup = /\b(?:participants|patients|subjects|adults|volunteers|individuals|children|infants|adolescents|people|men|women|twins|boys|girls|mothers|teenagers|students|residents|donors|newborns|athletes)\b/i;
+const groupCount = new RegExp('\\b[1-9][\\d,]*\\s+(?:[a-z][\\w-]{0,20}\\s+){0,3}' + humanGroup.source, 'i');
+const recruitment = /\b(?:recruited|enrolled|enrolment|enrollment|randomi[sz]ed to|aged?\s+[≥≤<>\s]*\d+|n\s*=\s*[\d,]+)\b/i;
+const cohortSource = /\b(?:UK Biobank|NHANES|National Health and Nutrition Examination Survey|The Cancer Genome Atlas|TCGA|ADNI)\b/i;
+const methods = /\b(?:methods?|cohort|included|randomi[sz]ed|collected|studied|analy[sz]ed|examined|recruited|enrolled|screened|obtained|eligible|comprised|comprising|assessed|reviewed|from|using)\b/i;
+export function populationSentence(text) {
+  if (typeof text !== 'string' || text.length > 16000 || !text.trim() ||
+      typeof globalThis.Intl?.Segmenter !== 'function') return '';
+  let sentences;
+  try { sentences = new Intl.Segmenter('en', {granularity: 'sentence'}).segment(text); }
+  catch { return ''; }
+  let best = '', score = 0;
+  for (const {segment} of sentences) {
+    const s = segment.trim();
+    if (s.length < 18 || s.length > 560 ||
+        /\b(?:digital twins?|virtual|simulated|synthetic|hypothetical|meta-analysis|systematic review|previous studies|will be|we plan|we aim|should be|previously reported|estimated prevalence|million|billion|each year|annually|worldwide)\b/i.test(s)) continue;
+    const people = humanGroup.test(s);
+    const count = people && groupCount.test(s);
+    const sampled = people && recruitment.test(s);
+    const method = methods.test(s);
+    const named = method && cohortSource.test(s);
+    if (!count && !sampled && !named) continue;
+    if (!method && /^(?:results?|background|abstract|conclusions?)\b/i.test(s) && !sampled) continue;
+    const weight = 3 * count + 3 * sampled + 2 * named + 2 * method + /^methods?\b/i.test(s);
+    if (weight > score) { score = weight; best = s; }
+  }
+  return best;
+}
+
 function comparisonLinks(paper, notice) {
   const { source, sourceId, url, catalogPreview } = paper;
   const record = url === 'https://europepmc.org/article/' + source + '/' + sourceId;
@@ -37,7 +67,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
   const show = document.getElementById('compare-open');
   const status = document.getElementById('compare-status');
   const clear = document.getElementById('compare-clear');
-  let picks = [], active = 0, secondary = false, lastToggle = null, positions = [];
+  let picks = [], active = 0, secondary = false, lastToggle = null, positions = [], beforeHints = [];
   const selected = id => picks.some(item => item.id === id);
   function button(p) {
     if (!canCompare(p)) return '';
@@ -77,11 +107,15 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
   }
   function paint() {
     positions = [];
-    const rows = picks.map(paper => ({paper, translation: reading(paper).translation}));
+    beforeHints = [];
+    const rows = picks.map(paper => ({
+      paper, translation: reading(paper).translation, cue: secondary ? '' : populationSentence(paper.abstract)
+    }));
+    const hasCues = rows.some(row => row.cue);
     const translated = rows.filter(row => row.translation?.abstractZh?.trim()).length;
     const letters = ['A', 'B', 'C'];
     const tabs = rows.map(({paper},i) => `<button class="button small" type="button" data-compare-tab="${i}" aria-controls="compare-item-${i}" aria-label="${letters[i]} ${esc(paper.title)}" aria-pressed="${i === active}">论文 ${letters[i]}</button>`).join('');
-    const content = rows.map(({paper,translation}, i) => {
+    const content = rows.map(({paper,translation,cue}, i) => {
       const use = secondary && translation?.abstractZh?.trim();
       const title = use ? translation.titleZh : paper.title;
       const text = use ? translation.abstractZh : paper.abstract;
@@ -94,16 +128,22 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
           <button type="button" data-compare-save="${i}" aria-label="${label}论文 ${letters[i]}"${saved ? ' disabled' : ''}>${label}</button>
           <button type="button" data-compare-remove="${i}" aria-label="移出对读：论文 ${letters[i]}">移出对读</button>
           <div class="help" role="status" data-save-status></div></div>
-        <div class="compare-text"><strong>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
+        <div class="compare-text">
+          ${hasCues ? `<div class="compare-cue" id="compare-cue-${i}" hidden>${cue
+            ? `<strong>人群线索 · 摘要原句</strong><blockquote lang="en">${esc(cue)}</blockquote>`
+            : '未定位到人群原句，请核对摘要或原文。'}</div>` : ''}
+          <strong>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
           ${translation?.sourceNote ? `<p class="source-note">${esc(translation.sourceNote)}</p>` : ''}
           <p class="compare-abstract">${esc(text)}</p>
           ${paper.attribution ? `<p class="help">${esc(paper.attribution)} · ${paper.rights === 'cc_by' ? 'CC BY' : 'arXiv 元数据'} · 已整理空白与字符实体</p>` : ''}
         </div></article>`;
     }).join('');
     dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
+      ${hasCues ? `<button type="button" class="button small" id="compare-hints" aria-expanded="false" aria-controls="compare-cue-note ${rows.map((_, i) => 'compare-cue-' + i).join(' ')}">人群线索</button>` : ''}
       ${translated ? `<button type="button" class="button small" id="compare-language" aria-pressed="${secondary}">${secondary ? '显示原文' : '看辅助译文 · ' + translated + ' 篇'}</button>` : ''}
       <button type="button" class="button small" id="compare-close" autofocus>关闭</button></div>
       <div class="compare-tabs" role="group" aria-label="切换论文">${tabs}</div>
+      ${hasCues ? '<p class="compare-cue-note" id="compare-cue-note" hidden>自动定位英文摘要原句，可能误选或遗漏。人群是否重叠请核对原文。</p>' : ''}
       <div class="compare-columns" tabindex="0" role="region" aria-label="所选摘要" style="--papers:${picks.length}">${content}</div>`;
   }
   show.addEventListener('click', () => {
@@ -133,6 +173,18 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
         target.setAttribute('aria-label', '已收藏：' + paper.title);
         target.disabled = true;
       }
+    } else if (target.id === 'compare-hints') {
+      const open = target.getAttribute('aria-expanded') !== 'true';
+      const columns = dialog.querySelector('.compare-columns');
+      if (open) {
+        positions[active] = columns.scrollTop;
+        beforeHints = positions;
+        positions = [];
+      } else positions = beforeHints;
+      target.setAttribute('aria-expanded', String(open));
+      target.textContent = open ? '收起线索' : '人群线索';
+      for (const el of dialog.querySelectorAll('.compare-cue, .compare-cue-note')) el.hidden = !open;
+      columns.scrollTop = positions[active] || 0;
     } else if (target.id === 'compare-language') {
       secondary = !secondary;
       paint();

@@ -146,6 +146,9 @@
 .compare-text{padding:15px 0;font-size:15px;line-height:1.7;color:#19332b}
 .compare-text strong{font-size:13px;color:#496438}
 .compare-abstract{white-space:pre-wrap;margin:8px 0}
+.compare-cue-note{margin:0;padding:8px 16px;font-size:13px;line-height:1.55;color:#3b5432;background:#eef5e9;border-bottom:1px solid #d6e1cf}
+.compare-cue{margin:0 0 16px;border-left:3px solid #84a772;background:#f1f6ec;padding:10px 12px;color:#274531}
+.compare-cue blockquote{margin:4px 0 0;white-space:pre-wrap}
 @media(max-width:800px){#compare-dialog[open]{width:96vw}.compare-column{display:none;padding:12px 16px}.compare-column.is-active{display:block}.compare-tabs{display:flex;padding:10px 12px}.compare-tabs .button{flex:1;min-height:38px}.compare-tools{padding:12px;gap:6px}.compare-tools h2{font-size:16px}.compare-tools .button{min-height:38px}.compare-columns{display:block}.compare-column+.compare-column{border:0}#compare-strip:not([hidden]){padding:8px;gap:6px;font-size:13px}#compare-strip .button{padding:8px 10px}.compare-pick{min-height:34px}}
 @media print{#compare-strip,.compare-pick{display:none!important}}
 .shortlist-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;background:#eff5ec;border:1px solid #dbe7d4;border-radius:10px;margin-bottom:18px}
