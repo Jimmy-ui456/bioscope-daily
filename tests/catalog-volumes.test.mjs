@@ -2,9 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { parseVolume, readVolume, volumeLibrary } from '../dist/catalog-volumes.js';
+import { parseVolume, readVolume, volumeLibrary, deferCatalogVolumes } from '../dist/catalog-volumes.js';
 import { catalogAccess, catalogFromHash, catalogIndex, catalogSearch, catalogCitation, savedCatalogScope } from '../dist/library-catalog.js';
 import { catalogBatches, catalogFile, exportCitation } from '../dist/catalog-export.js';
+
+test('defer automatic volumes on a small page heap without assuming a missing limit is small', () => {
+  const reported = n => ({ memory: { jsHeapSizeLimit: n } });
+  const mib = 1024 ** 2;
+  for (const limit of [254 * mib, 512 * mib, 768 * mib - 1]) {
+    assert.equal(deferCatalogVolumes(false, reported(limit)), 'memory');
+  }
+  for (const limit of [0, -1, null, '1', NaN, Infinity, 768 * mib, 816 * mib, 4096 * mib]) {
+    assert.equal(deferCatalogVolumes(false, reported(limit)), '');
+  }
+  const blocked = { get memory() { throw new Error('unavailable'); } };
+  for (const api of [null, {}, { memory: {} }, blocked]) {
+    assert.equal(deferCatalogVolumes(undefined, api), '');
+    assert.equal(deferCatalogVolumes(true, api), 'saver');
+  }
+  assert.equal(deferCatalogVolumes(true, reported(254 * mib)), 'memory');
+  assert.equal(deferCatalogVolumes(true, reported(4096 * mib)), 'saver');
+});
 
 test('example links can only prefill two plain catalog terms', () => {
   assert.deepEqual(catalogFromHash('#library?q=D-panthenol'), { query: 'D-panthenol', within: '' });

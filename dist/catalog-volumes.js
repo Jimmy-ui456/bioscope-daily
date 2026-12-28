@@ -177,6 +177,17 @@ export function parseVolume(data, count, number, through) {
   return { rows, column };
 }
 
+// The full legacy catalog can retain over 500 MiB of decoded records.
+// Use the optional page limit only to defer automatic loading. The
+// explicit load, pause and retry paths remain available.
+export function deferCatalogVolumes(saveData, timing = globalThis.performance) {
+  try {
+    const limit = timing?.memory?.jsHeapSizeLimit;
+    if (Number.isFinite(limit) && limit > 0 && limit < 768 * 1024 ** 2) return 'memory';
+  } catch { /* Some browsers restrict access to memory information. */ }
+  return saveData === true ? 'saver' : '';
+}
+
 export function volumeLibrary(manifest) {
   const { format, blocks, count, through } = manifest;
   if (format !== 1 || !dateOk(through) || !Array.isArray(blocks) || !integer(blocks.length, 80)

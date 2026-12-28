@@ -34,7 +34,7 @@ import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './
 import { reportRis } from './report-ris.js?v=0.2.190';
 import { createJournalBrowser, journalCoverage, nlmJournals } from './journal-directory.js?v=0.2.190';
 import volumeInfo from './catalog-volume-info.js?v=0.2.190';
-import { volumeLibrary, readVolume } from './catalog-volumes.js?v=0.2.190';
+import { volumeLibrary, readVolume, deferCatalogVolumes } from './catalog-volumes.js?v=0.2.190';
 import { catalogBatches, catalogFile } from './catalog-export.js?v=0.2.190';
 import { alternativeVersion, pairedPreprints, versionFor } from './catalog-versions.js?v=0.2.190';
 import { prepareCatalogArrivals, recentCatalogMatches, resumeCatalogArrivals, catalogFiltersLabel, catalogSavedPanel, catalogWatchStore, tracksArrivals } from './catalog-saved.js?v=0.2.190';
@@ -929,18 +929,24 @@ let archiveRows = [], archiveJob = null, archiveStatus = 'idle', archiveRemote =
 let archiveProgress = '', archiveRefresh = false, archiveAttempt = 0;
 const megabytes = n => Math.ceil(n / 1000000) + ' MB';
 const namesPending = () => (!catalogBylines && catalogBaseRows) || archive.needsAuthors;
+const deferVolumes = () => deferCatalogVolumes(navigator.connection?.saveData);
 const needsNames = row => (!catalogBylines && needsArchiveBylines(row)) || archive.needsByline(row);
 function volumePanel() {
   if (archiveStatus === 'ready') return '';
   const loading = archiveStatus === 'loading';
   const paused = archiveStatus === 'paused';
+  const smallHeap = !loading && deferVolumes() === 'memory';
+  const hint = smallHeap
+    ? '本页内存有限，载入全部分卷可能使页面失去响应。' +
+      (historyReader && !catalogOrigin ? '可先用历史快搜按需查题名和编号。' : '可先查已载入部分。')
+    : '可先查已载入部分。';
   const status = loading ? archiveProgress : archiveStatus === 'failed'
     ? '还有 ' + archive.missing + ' 个分卷未载入。已保留通过校验的题录。'
     : (paused ? '已暂停。' : '') + '扩展题录共 ' + archive.count.toLocaleString('en-US') + ' 条。';
   const remote = archiveStatus === 'failed' && !archiveRemote && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   return `<div class="catalog-volume" data-state="${archiveStatus}">
     <div><strong id="catalog-volume-progress" role="status">${esc(status)}</strong>
-      <span>可先查已载入部分。首次${archiveRemote ? '从 BioScope 官网' : ''}载入约 ${megabytes(archive.bytes)}，检索词留在本机。</span></div>
+      <span>${hint}首次${archiveRemote ? '从 BioScope 官网' : ''}载入约 ${megabytes(archive.bytes)}，检索词留在本机。</span></div>
     <button type="button" class="button small" data-action="${loading ? 'volume-pause' : 'volume-load'}">${loading ? '暂停' : paused ? '继续载入' : '载入扩展题录'}</button>
     ${remote ? '<button type="button" class="button small" data-action="volume-remote">从 BioScope 官网补载</button>' : ''}
   </div>`;
@@ -1046,7 +1052,7 @@ async function loadCatalog() {
   catalogExtension = more;
   catalogRows = rows && more ? rows.concat(more) : rows || more;
   catalogState = rows && more && earlierPapers && discovery && discovery.history !== null ? 'ready' : 'failed';
-  if (state.view === 'library' && !quickCatalog && archiveStatus === 'idle' && navigator.connection?.saveData !== true) loadVolumes();
+  if (state.view === 'library' && !quickCatalog && archiveStatus === 'idle' && !deferVolumes()) loadVolumes();
   else if (state.view === 'library') render();
   if (first && state.view === 'library' && catalogWatchOpen) focusCatalogWatches();
 }
@@ -1592,7 +1598,7 @@ function catalogPage() {
   const review = catalogState === 'review';
   if (review && earlierStatus === 'loading') return '<div class="reading-status" role="status">正在核对近期和往期的收录记录…</div>';
   const loading = ['idle', 'loading'].includes(catalogState);
-  if (loading) return (catalogOrigin ? catalogOriginPanel() : '') + '<div class="reading-status" role="status">正在载入约 5 MB 的基础题录，随后分卷补充扩展题录。可先返回研究雷达。</div>';
+  if (loading) return (catalogOrigin ? catalogOriginPanel() : '') + '<div class="reading-status" role="status">正在载入约 5 MB 的基础题录。可先返回研究雷达。</div>';
   prepareCatalogIndex(review);
   const summary = catalogOrigin ? [] : catalogWatchSummary();
   const active = catalogOnlyNew && summary.find(row => row.item.name === catalogOnlyNew);
