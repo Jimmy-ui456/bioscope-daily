@@ -15,6 +15,7 @@ import { collectCrossrefSupplement } from './crossref-supplement.mjs';
 import { crossrefSupplementView } from '../dist/crossref-supplement.js';
 import { recoverPmcCitations } from './pmc-recovery.mjs';
 import { recoverPubmedAbstracts } from './abstract-recovery.mjs';
+import { preserveFirstDiscovery } from './first-discovery.mjs';
 
 export const PROJECT = fileURLToPath(new URL('../', import.meta.url));
 export async function readJson(file, fallback) { try { return JSON.parse(await readFile(file, 'utf8')); } catch (error) { if (error.code === 'ENOENT') return fallback; throw error; } }
@@ -106,6 +107,12 @@ export async function runPipeline({ root = PROJECT, collect = collectTopic, coll
         else if (pmc.requested) log(`核对 PMC 题录 ${pmc.requested} 条，补回摘要 ${pmc.recovered} 条，同文关联 ${pmc.paired} 对。`);
         papers = pmc.papers;
       }
+    }
+    if (previous.origin === 'live' && Date.parse(previous.fetchedAt) <= new Date(now).getTime()) {
+      let archive;
+      try { archive = await readJson(path.join(root, 'dist/earlier-papers.json'), null); }
+      catch { log('往期记录无法读取，保留近期文献的发现时间。'); }
+      if (archive) papers = preserveFirstDiscovery(papers, archive, previous.fetchedAt);
     }
     papers = papers.map(p => attachEnrichment(p, catalog));
     const publisherRecords = (await readJson(path.join(root, 'config/download-metrics.json'), { records: [] })).records;

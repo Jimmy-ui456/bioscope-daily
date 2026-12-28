@@ -18,6 +18,34 @@ async function project(t) {
 const collected = async () => ({ papers: [paper], hitCount: 1, truncated: false });
 const env = { LLM_BASE_URL: 'https://model.example/v1', LLM_MODEL: 'test-model', LLM_API_KEY: 'test-only-invalid' };
 const now = new Date('2026-10-29T01:00:00Z');
+test('a returning paper keeps its first public discovery and the newly supplied publication metadata', async t => {
+  const root = await project(t);
+  const discoveredAt = '2026-10-22T23:00:00Z', lastSeenAt = '2026-10-23T02:00:00Z';
+  const archive = { version: 1, papers: [{ ...paper, discoveredAt, lastSeenAt,
+    publishedAt: '2026-10-14', title: 'Earlier title', abstract: 'Earlier abstract' }] };
+  const earlier = path.join(root, 'dist/earlier-papers.json');
+  await saveJson(earlier, archive);
+  await saveJson(path.join(root, 'dist/library.json'), { origin: 'live', fetchedAt: '2026-10-28T02:00:00Z', papers: [] });
+  const returning = { ...paper, discoveredAt: now.toISOString() };
+  const refresh = () => runPipeline({ root, now, env: {}, sourceEnv: {}, log: () => {}, fetchMetric: async () => null,
+    collect: async () => ({ papers: [returning], hitCount: 1, truncated: false }) });
+  const result = await refresh();
+  assert.equal(result.papers.length, 1);
+  assert.equal(result.papers[0].discoveredAt, discoveredAt);
+  assert.equal(result.papers[0].publishedAt, returning.publishedAt);
+  assert.equal(result.papers[0].title, returning.title);
+  assert.equal(result.papers[0].abstract, returning.abstract);
+  assert.equal(result.papers[0].lastSeenAt, undefined);
+  assert.deepEqual(await readJson(earlier), archive);
+  assert.equal((await readJson(path.join(root, 'dist/library.json'))).papers[0].discoveredAt, discoveredAt);
+  await writeFile(earlier, '{');
+  assert.equal((await refresh()).papers[0].discoveredAt, discoveredAt);
+
+  // A snapshot from a future clock cannot confirm the archive interval.
+  await saveJson(earlier, archive);
+  await saveJson(path.join(root, 'dist/library.json'), { origin: 'live', fetchedAt: '2026-10-30T02:00:00Z', papers: [] });
+  assert.equal((await refresh()).papers[0].discoveredAt, returning.discoveredAt);
+});
 test('未配置模型仍采集并保存，绝不调用付费模型', async t => {
   const root = await project(t);
   let supplementalCalls = 0;
