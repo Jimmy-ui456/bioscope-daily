@@ -343,6 +343,32 @@ test('an archive hit avoids an earlier download, and data saver requires an expl
   assert.match(ui.markup(), /Older article/);
 });
 
+test('a rejected pasted title can be quoted explicitly, without submitting stale text or dropping filters', async () => {
+  const title = 'Forest diversity across four regions: a climate survey';
+  const input = { query: title, within: 'climate', journal: 'Ecology', toYear: '2024', titleOnly: 'on' };
+  const requests = [];
+  const ui = panel(async () => ({ size: 1000, async search(fields) {
+    requests.push(fields);
+    return { async next() { return { results: [row(title)], more: false }; } };
+  } }));
+  await ui.run(input);
+  assert.match(ui.markup(), /data-action="history-phrase"/);
+  assert.equal(requests.length, 0);
+  assert.equal(ui.titlePhrase({ ...input, query: 'new search' }), '');
+  assert.equal(ui.titlePhrase({ ...input, within: 'title:grass' }), '');
+  ui.draft({ ...input, query: 'new search' });
+  assert.doesNotMatch(ui.markup(), /history-phrase/);
+  const quoted = ui.titlePhrase(input);
+  assert.equal(quoted, '"' + title + '"');
+  await ui.run({ ...input, query: quoted });
+  assert.deepEqual(requests, [{ ...input, query: quoted }]);
+  assert.doesNotMatch(ui.markup(), /history-phrase/);
+  assert.equal(ui.titlePhrase(input), '');
+  await ui.run({ query: 'title: a long title with explicit field syntax' });
+  assert.doesNotMatch(ui.markup(), /history-phrase/);
+  assert.equal(requests.length, 1);
+});
+
 test('query validation happens before requesting any data and drafts stay local', async () => {
   let calls = 0;
   const ui = panel(async () => { calls++; throw Error('offline'); });

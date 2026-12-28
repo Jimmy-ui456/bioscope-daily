@@ -1,4 +1,4 @@
-import { historyQuery, openHistory, recentIdentifier, recentTitles } from './history-search.js?v=0.2.180';
+import { historyQuery, openHistory, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.180';
 import { catalogFile } from './catalog-export.js?v=0.2.180';
 
 const recentBatch = 10;
@@ -9,6 +9,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let recent = null;
+  let phrase = '';
   let classic = {};
   const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
   // An explicit text link needs the same verified manifest regardless of the
@@ -43,6 +44,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     stop();
     fallback = pendingEarlier = null;
     recent = null;
+    phrase = '';
     filters = draft = { ...input };
     expanded ||= Boolean(input.fromYear || input.toYear || input.journal);
     rows = [];
@@ -95,7 +97,11 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       if (!cursor) {
         let plan;
         try { plan = historyQuery(filters); }
-        catch (error) { message = error.message; return; }
+        catch (error) {
+          phrase = retryTitle(filters);
+          message = phrase ? '若粘贴的是论文题名，可按原词序重试。复杂逻辑和字段请用高级检索。' : error.message;
+          return;
+        }
         const papers = current();
         if (exact(plan, papers)) return;
         const matches = recentTitles(plan, papers);
@@ -166,7 +172,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const switcher = recent?.only ? '' : local ? action('archive', '返回历史检索')
       : recent ? action('recent', '查看近期题名 · ' + recent.rows.length + ' 篇') : '';
     const controls = busy ? action('cancel', local ? '停止历史检索' : '停止') : local ? ''
-      : failure ? action('retry', '重试') : pendingEarlier ? action('more', '核对往期编号') : '';
+      : failure ? action('retry', '重试') : pendingEarlier ? action('more', '核对往期编号')
+      : phrase && draft.query === filters.query ? action('phrase', '按题名短语重试') : '';
     const page = local ? recent.shown < recent.rows.length && action('recent', '查看更多近期题名')
       : !busy && !failure && more && action('more', '继续查找');
     const label = local ? '导出已显示的近期题录 ' + visible.length + ' 篇 '
@@ -210,6 +217,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
   return {
     prepare, enter, run, stop, markup, exportRows, showRecent,
+    titlePhrase(input) {
+      return phrase && input.query === filters.query ? retryTitle(input) : '';
+    },
     draft(value, showLimits) { draft = { ...value }; expanded = showLimits; },
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
     retry() { return cursor || pendingEarlier ? run() : run(filters); },

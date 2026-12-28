@@ -3618,6 +3618,15 @@ document.addEventListener('click', async event => {
     case 'history-recent': case 'history-archive':
       if (quickCatalog) historyReader.showRecent(target.dataset.action === 'history-recent');
       break;
+    case 'history-phrase': {
+      const form = quickCatalog && $('#history-form');
+      if (!form) break;
+      const query = historyReader.titlePhrase(Object.fromEntries(new FormData(form)));
+      if (!query) { toast('检索条件已修改，请重新检索。'); break; }
+      form.elements.query.value = query;
+      form.requestSubmit();
+      break;
+    }
     case 'history-more': if (quickCatalog) await historyReader.run(); break;
     case 'history-retry': if (quickCatalog) await historyReader.retry(); break;
     case 'history-cancel': if (quickCatalog) { historyReader.stop(); render(); } break;
