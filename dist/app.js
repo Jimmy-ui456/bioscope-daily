@@ -1957,7 +1957,7 @@ function onlineCitationCards(items, matchedTerms = null, archived = false, extra
 function onlineSavedContent() {
   if (!onlineCitations.length) return '';
   const note = onlineCitations.some(canReopenAbstract)
-    ? '<p class="help">点“在线摘要”后可重新对读。每次只向 Europe PMC 发送所选论文的公开编号，摘要不写入收藏。</p>' : '';
+    ? '<p class="help">点“展开在线摘要”可直接重读。需要联网时只向 Europe PMC 发送所选论文的公开编号，摘要不写入收藏。</p>' : '';
   return `<section class="settings-panel"><h2>在线文献 · ${onlineCitations.length} 条</h2>${note}${onlineCitationCards(onlineCitations)}</section>`;
 }
 function onlineResults() {

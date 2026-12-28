@@ -1,6 +1,7 @@
 import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.192';
 import { API_URL, canonicalPmcid, cleanDoi, isRetracted, paperPmcid, plainText, publicationNotice } from './core.js?v=0.2.192';
 import { medBylineNames, onlineCitation } from './online-search.js?v=0.2.192';
+import { journalIssn } from './journal-key.js?v=0.2.192';
 import { catalogCitation } from './library-catalog.js?v=0.2.192';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
@@ -201,8 +202,29 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     }
     return [];
   }
+  // Reloaded bookmarks use the public MED source number. History also
+  // carries the explicit PMID and sometimes PMCID. Accept only these two
+  // exact shapes, tied to the same verified response in this tab.
+  function compatible(item, result) {
+    const citation = result?.citation;
+    return citation && result.source === 'MED' && result.pmid === result.id &&
+      result.doi === citation.doi && !result.preview.isPreprint && canReopenAbstract(item) &&
+      !publicationNotice(item) && !item.authorString && (!item.authors || item.authors === result.byline) &&
+      item.journal === citation.journal && item.year === citation.year &&
+      // The shelf retains joined serials, but omits a single catalog ISSN.
+      (item.issn === citation.issn || (!citation.issn && item.pmid && item.issn && journalIssn(item.issn) === item.issn));
+  }
+  function cached(item, key, offer = false) {
+    const direct = results.get(key);
+    if (direct || !results.size || item.source !== 'MED') return direct;
+    const matches = [...results.values()].filter(r => r.medSourceId === item.sourceId);
+    if (matches.length !== 1) return;
+    const result = matches[0];
+    // Rendering a button must not contribute authors to an export.
+    if (result.otherViewKey === key && (offer || result.openedBoth) && compatible(item, result)) return result;
+  }
   function forBookmark(item) {
-    const result = item && results.get(identity(item));
+    const result = item && cached(item, identity(item));
     // Longer initials need the source's structured names, which are never stored.
     if (!usableByline(item, result) || item.authors || !medBylineNames(result.byline).length) return item;
     return { ...item, authors: result.byline };
@@ -211,7 +233,7 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
   // those against the already verified source before borrowing its byline.
   function exportByline(item, paper) {
     const key = identity(item);
-    let result = results.get(key);
+    let result = cached(item, key);
     if (!result) {
       // The reader may have opened the preview before saving its public citation.
       const same = [...results.values()].filter(r => r.citationKey === key);
@@ -229,17 +251,17 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
         !paper.pmid || paper.sourceId !== paper.pmid || paper.authors || paper.authorString ||
         paper.version || paper.isPreprint || paper.publicationType === 'preprint' || isRetracted(paper)) return '';
     const item = catalogCitation(paper);
-    const preview = item && results.get(identity(item))?.preview;
+    const preview = item && cached(item, identity(item))?.preview;
     if (!preview || !comparisonRow(preview)?.fromPreviewByline) return '';
     return exportByline(item, paper);
   }
   function markup(item) {
     if (!abstractQuery(item)) return '';
-    const key = identity(item), active = open.has(key), result = results.get(key);
+    const key = identity(item), active = open.has(key), result = cached(item, key, true);
     const status = pending.has(key) ? 'loading' : result?.status;
     const button = (action, text) => '<button type="button" class="button small" data-action="catalog-abstract" data-operation="' +
       action + '" data-citation="' + esc(item.id) + '" aria-expanded="' + active + '">' + text + '</button>';
-    if (!active) return button('open', result?.status === 'ready' ? '展开在线摘要' : '在线摘要');
+    if (!active || !status) return button('open', result?.status === 'ready' ? '展开在线摘要' : '在线摘要');
     const close = button('close', status === 'loading' ? '取消读取' : '收起在线摘要');
     const known = publicationNotice(item)?.items || [];
     const additions = result?.notice?.items.filter(n => !known.some(k => k.type === n.type && k.url === n.url));
@@ -267,7 +289,9 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
       return;
     }
     if (pending.has(key)) return;
-    if (action === 'open' && results.has(key)) {
+    const match = action === 'open' && cached(item, key, true);
+    if (match) {
+      if (match.otherViewKey === key) match.openedBoth = true;
       open.add(key);
       repaint(item, true);
       return;
@@ -288,10 +312,16 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     // Save the source citation only. Never persist the fetched text or the temporary selection ID.
     if (result.preview) result.citation = onlineCitation(forBookmark(item));
     if (result.citation) result.citationKey = identity(result.citation);
+    if (item.source === 'MED') result.medSourceId = item.sourceId;
+    if (compatible(item, result)) {
+      const full = identity({ ...result.citation, pmid: result.pmid, pmcid: result.pmcid });
+      if (key === full) result.otherViewKey = result.citationKey;
+      else if (key === result.citationKey) result.otherViewKey = full;
+    }
     while (results.size > 40) {
-      const stale = [...results.keys()].find(k => !open.has(k));
+      const stale = [...results].find(([k, r]) => !open.has(k) && !(r.openedBoth && open.has(r.otherViewKey)));
       if (!stale) break;
-      results.delete(stale);
+      results.delete(stale[0]);
     }
     repaint(item);
   }

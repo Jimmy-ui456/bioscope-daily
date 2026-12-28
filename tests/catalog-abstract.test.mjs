@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { abstractQuery, canReopenAbstract, createAbstractReader, requestCatalogAbstract, verifyCatalogAbstract } from '../dist/catalog-abstract.js';
 import { canCompare, refreshComparison, toggleComparison } from '../dist/compare-selection.js';
 import { catalogCitation } from '../dist/library-catalog.js';
+import { onlineCitation } from '../dist/online-search.js';
 
 const item = { id: 'doi:10.4444/item', title: 'A verified article — with two parts.', pmid: '123456', doi: '10.4444/item',
   source: 'MED', sourceId: '123456', pmcid: 'PMC123456', url: 'https://example.invalid/' };
@@ -431,6 +432,121 @@ test('do not reconstruct, shorten or reorder an ambiguous byline to fit the save
   await open(reader);
   assert.equal(reader.forBookmark(item).authors, authorString);
   assert.match(reader.markup(item), /…/);
+});
+
+const record = { ...item, provider: 'europepmc', publishedAt: '2008-03-02', year: '2008', journal: 'Journal' };
+const archived = catalogCitation(record);
+const restored = onlineCitation(archived);
+const structured = { ...origin, authorString: 'Lee J.',
+  authorList: { author: [{ fullName: 'Lee J', lastName: 'Lee', initials: 'J' }] } };
+
+test('a verified MED preview crosses between restored bookmarks and history only on explicit open', async () => {
+  for (const [first, second] of [[archived, restored], [restored, archived]]) {
+    let calls = 0;
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+      fetchImpl: async () => { calls++; return json(structured); } });
+    await open(reader, first);
+    const [preview] = reader.comparable();
+    reader.reset();
+    assert.match(reader.markup(second), /展开在线摘要/);
+    assert.doesNotMatch(reader.markup(second), /One &amp; two/);
+    if (first === restored) assert.equal(reader.historyByline(record), '');
+    await open(reader, second);
+    assert.equal(calls, 1);
+    assert.match(reader.markup(second), /One &amp; two/);
+    assert.equal(reader.historyByline(record), structured.authorString);
+    assert.equal(reader.comparable().length, 1);
+    assert.equal(reader.comparable()[0], preview);
+    assert.equal(reader.comparisonRow(preview).paper.authors, structured.authorString);
+    assert(!('abstract' in reader.citationFor(preview)));
+    await reader.activate(second, 'close');
+    assert.doesNotMatch(reader.markup(second), /One &amp; two/);
+    await open(reader, first);
+    assert.equal(calls, 1);
+  }
+});
+
+test('a single archival ISSN may be absent from the restored form, but conflicting serial sets cannot cross', async () => {
+  for (const [serial, other, expected] of [
+    ['2296-861X', undefined, 1], ['0017-5749,1468-3288', '0017-5749,1468-3288', 1],
+    ['0017-5749,1468-3288', '2296-861X,2072-6643', 2], ['2296-861X', '2072-6643', 2],
+    ['malformed', undefined, 2],
+  ]) {
+    const source = { ...archived, issn: serial };
+    const saved = { ...restored, issn: other };
+    for (const [first, second] of [[source, saved], [saved, source]]) {
+      let calls = 0;
+      const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+        fetchImpl: async () => { calls++; return json(structured); } });
+      await open(reader, first);
+      reader.reset();
+      await open(reader, second);
+      assert.equal(calls, expected);
+      assert.equal(first.issn, first === source ? serial : other);
+      assert.equal(second.issn, first === source ? other : serial);
+    }
+  }
+});
+
+test('restored previews do not bridge changed records, alerts, failed reads or ambiguous IDs', async () => {
+  for (const changed of [
+    { title: 'Different title' }, { pmcid: null }, { pmcid: 'PMC5555' }, { doi: null },
+    { publishedAt: '2008-03-03' }, { version: 1 }, { isPreprint: true }, { authors: 'Other J.' },
+    { journal: 'Other journal' }, { year: '2011' }, { url: 'https://example.invalid/' },
+  ]) {
+    let calls = 0;
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+      fetchImpl: async () => { calls++; return json(structured); } });
+    await open(reader, restored);
+    reader.reset();
+    await open(reader, { ...archived, ...changed });
+    assert.equal(calls, 2, JSON.stringify(changed));
+  }
+  for (const row of [{ ...origin, retracted: 'Y' }, { ...origin, pmid: null }, { ...origin, pmcid: null },
+    { ...origin, pubTypeList: { pubType: ['preprint'] } }, null]) {
+    let calls = 0;
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+      fetchImpl: async () => ++calls > 1 ? json(structured) : row ? json(row) : new Response('', { status: 429 }) });
+    await open(reader, restored);
+    reader.reset();
+    await open(reader, archived);
+    assert.equal(calls, 2);
+  }
+  let calls = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+    fetchImpl: async () => { calls++; return json(structured); } });
+  await open(reader, archived);
+  await open(reader, { ...archived, pmcid: null });
+  reader.reset();
+  await open(reader, restored);
+  assert.equal(calls, 3);
+});
+
+test('a preview in the second view remains visible and expires as one of the forty results', async () => {
+  let calls = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async url => {
+    calls++;
+    const id = new URL(url).searchParams.get('query').split(':').at(-1);
+    return json(id === item.pmid ? structured : { ...origin, id, pmid: id, title: 'Record ' + id });
+  } });
+  await open(reader, archived);
+  const [first] = reader.comparable();
+  reader.reset();
+  await open(reader, restored);
+  async function extra(i) {
+    const other = { id: 'other-' + i, pmid: String(i), title: 'Record ' + i };
+    await open(reader, other);
+    reader.stop(other);
+  }
+  for (let i = 1; i <= 40; i++) await extra(i);
+  assert.match(reader.markup(restored), /One &amp; two/);
+  assert.equal(reader.comparable().length, 40);
+  assert.equal(calls, 41);
+  reader.reset();
+  await extra(41);
+  assert.equal(reader.citationFor(first), undefined);
+  await open(reader, restored);
+  assert.equal(calls, 43);
 });
 
 test('an evicted preview cannot survive as a stale comparison or acquire another record’s text', async () => {
