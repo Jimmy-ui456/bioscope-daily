@@ -64,8 +64,34 @@ export function comparisonReferences(paper, esc) {
   return sources + noticeMarkup(notice, esc);
 }
 
+// Exact spellings only. Do not infer shared people, datasets or transitive links.
+export function sharedBylines(lists) {
+  const groups = lists.map(() => []);
+  const known = lists.map(names => new Set(names));
+  for (let i = 0; i < lists.length; i++) {
+    if (known[i].size < 3 || known[i].size !== lists[i].length) continue;
+    for (let j = i + 1; j < lists.length; j++) {
+      if (known[j].size < 3 || known[j].size !== lists[j].length) continue;
+      const names = lists[i].filter(name => known[j].has(name));
+      if (names.length < 3 || names.length * 5 < Math.min(lists[i].length, lists[j].length)) continue;
+      groups[i].push({ index: j, names });
+      groups[j].push({ index: i, names });
+    }
+  }
+  return groups;
+}
+
+function bylineNote(groups, letters, esc) {
+  if (!groups.length) return '';
+  const pairs = groups.map(({ index, names }) => '与 ' + letters[index] + ' 相同 ' + names.length + ' 处');
+  const rows = groups.map(({ index, names }) =>
+    '<p><strong>与 ' + letters[index] + ' 对照</strong><br>' + names.map(name => esc(name)).join(' · ') + '</p>');
+  return '<details class="compare-names"><summary>署名写法 · ' + pairs.join('，') + '</summary>' +
+    '<p>作者可能同名，同一作者也会使用不同数据。请核对原文中的样本或数据来源。</p>' + rows.join('') + '</details>';
+}
+
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
-export function createComparison({ papers, reading, source, esc, notify, bookmark, save, exportRows, download }) {
+export function createComparison({ papers, reading, source, esc, notify, bookmark, save, exportRows, download, names = () => [] }) {
   const dialog = document.getElementById('compare-dialog');
   const bar = document.getElementById('compare-strip');
   const show = document.getElementById('compare-open');
@@ -179,6 +205,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     const hasCues = rows.some(row => row.cue);
     const translated = rows.filter(row => row.translation?.abstractZh?.trim()).length;
     const letters = ['A', 'B', 'C'];
+    const shared = sharedBylines(picks.map(paper => names(paper)));
     const tabs = rows.map(({paper},i) => `<button class="button small" type="button" data-compare-tab="${i}" aria-controls="compare-item-${i}" aria-label="${letters[i]} ${esc(paper.title)}" aria-pressed="${i === active}">论文 ${letters[i]}</button>`).join('');
     const content = rows.map(({paper,translation,cue}, i) => {
       const use = secondary && translation?.abstractZh?.trim();
@@ -197,6 +224,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
           ${hasCues ? `<div class="compare-cue" id="compare-cue-${i}" hidden>${cue
             ? `<strong>人群线索 · 摘要原句</strong><blockquote lang="en">${esc(cue)}</blockquote>`
             : '未定位到人群原句，请核对摘要或原文。'}</div>` : ''}
+          ${bylineNote(shared[i], letters, esc)}
           <strong>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
           ${translation?.sourceNote ? `<p class="source-note">${esc(translation.sourceNote)}</p>` : ''}
           <p class="compare-abstract">${esc(text)}</p>

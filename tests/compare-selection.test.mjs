@@ -1,8 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canCompare, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
-import { comparisonReferences, createComparison, populationSentence } from '../dist/comparison.js';
+import { comparisonReferences, createComparison, populationSentence, sharedBylines } from '../dist/comparison.js';
 import { catalogFile } from '../dist/catalog-export.js';
+
+test('shared name spellings are compared by pair, without transitive overlap or ambiguous duplicates', () => {
+  const first = ['Park, Ina', 'Vale, Olivia', 'Bell, Ada'];
+  const second = ['Grey, Cao', 'Fern, Julie', 'West, Jonas'];
+  const lists = [first, first.toReversed().concat(second), second];
+  const groups = sharedBylines(lists);
+  assert.deepEqual(groups[0], [{ index: 1, names: first }]);
+  assert.deepEqual(groups[1], [{ index: 0, names: first }, { index: 2, names: second }]);
+  assert.deepEqual(groups[2], [{ index: 1, names: second }]);
+  for (const diff of [[], first.slice(0, 2), [...first, first[0]], ['Park, Ian', ...first.slice(1)]]) {
+    assert.deepEqual(sharedBylines([first, diff]), [[], []]);
+  }
+});
+
+test('shared bylines require at least three names and one fifth of the shorter list', () => {
+  const common = ['Ng, Joy', 'Evans, Jenna', 'Li, Aaron'];
+  const names = (n, prefix) => common.concat(Array.from({ length: n - common.length }, (_, i) => prefix + ' ' + i));
+  assert.deepEqual(sharedBylines([names(16, 'A'), names(16, 'B')]), [[], []]);
+  const hit = sharedBylines([names(16, 'A'), names(15, 'B')]);
+  assert.deepEqual(hit[0][0].names, common);
+  assert.deepEqual(hit[1][0].names, common);
+});
 
 test('population cue preserves one original sentence and favors recruitment over context', () => {
   const self = 'Methods: We recruited 74 older adults from four towns (n = 74).';

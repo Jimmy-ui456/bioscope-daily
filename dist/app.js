@@ -1768,6 +1768,7 @@ function bookmarksPage() {
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
   bookmark: comparisonShelf, save: saveComparedPaper, download,
+  names: paper => catalogAbstracts.comparisonNames(paper),
   exportRows: picks => comparisonRows(picks, {
     current: state.origin === 'live' && !state.containsImported ? state.papers : [],
     earlier: earlierPapers || [], extras: (discovery?.items || []).concat(discovery?.history || []),
