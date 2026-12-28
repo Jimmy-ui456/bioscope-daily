@@ -1,15 +1,15 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.170';
-import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.170';
-import { compileReaderQuery } from './reader-query.js?v=0.2.170';
-import { titleAbstractFields, coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.170';
-import { onlineCitation } from './online-search.js?v=0.2.170';
-import { mergeVolumes } from './catalog-volumes.js?v=0.2.170';
-import { indexedNames } from './catalog-names.js?v=0.2.170';
-import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.170';
-import { phraseOffset } from './reading-hit.js?v=0.2.170';
-import { localTopicPredicate } from './local-topics.js?v=0.2.170';
-import directoryInfo from './catalog-directory-info.js?v=0.2.170';
-import journalNames from './catalog-journals.js?v=0.2.170';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.171';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.171';
+import { compileReaderQuery } from './reader-query.js?v=0.2.171';
+import { titleAbstractFields, coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.171';
+import { onlineCitation } from './online-search.js?v=0.2.171';
+import { mergeVolumes } from './catalog-volumes.js?v=0.2.171';
+import { indexedNames } from './catalog-names.js?v=0.2.171';
+import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.171';
+import { phraseOffset } from './reading-hit.js?v=0.2.171';
+import { localTopicPredicate } from './local-topics.js?v=0.2.171';
+import directoryInfo from './catalog-directory-info.js?v=0.2.171';
+import journalNames from './catalog-journals.js?v=0.2.171';
 
 // A public example can point to a local search. Only two simple terms
 // are accepted. Never import reader state, actions or remote addresses.
