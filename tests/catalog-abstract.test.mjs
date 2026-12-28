@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abstractQuery, canReopenAbstract, createAbstractReader, requestCatalogAbstract, verifyCatalogAbstract } from '../dist/catalog-abstract.js';
 import { canCompare, refreshComparison, toggleComparison } from '../dist/compare-selection.js';
+import { catalogCitation } from '../dist/library-catalog.js';
 
 const item = { id: 'doi:10.4444/item', title: 'A verified article — with two parts.', pmid: '123456', doi: '10.4444/item',
   source: 'MED', sourceId: '123456', pmcid: 'PMC123456', url: 'https://example.invalid/' };
@@ -320,6 +321,65 @@ test('initials, ambiguous, incomplete and disallowed author lists do not support
     await open(reader);
     assert.equal(reader.comparable().length, 1);
     assert.deepEqual(reader.comparisonNames(reader.comparable()[0]), []);
+  }
+});
+
+test('direct history exports require the exact MED preview and leave the citation untouched', async () => {
+  const paper = { ...item, publishedAt: '2001-01-02', provider: 'europepmc', authors: '' };
+  const names = [{ fullName: 'Lee J', lastName: 'Lee', initials: 'J' },
+    { fullName: 'Taylor ABCDE', lastName: 'Taylor', initials: 'ABCDE' }];
+  const authorString = 'Lee J, Taylor ABCDE.';
+  let requests = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+    fetchImpl: async () => { requests++; return json({ ...origin, authorString, authorList: { author: names } }); } });
+  assert.equal(reader.historyByline(paper), '');
+  const citation = catalogCitation(paper);
+  await open(reader, citation);
+  assert.equal(reader.historyByline(paper), authorString);
+  await reader.activate(citation, 'close');
+  reader.reset();
+  assert.equal(reader.historyByline(paper), authorString);
+  for (const change of [{ title: 'Different title' }, { pmid: '54321' }, { pmcid: 'PMC987654' },
+    { pmcid: null }, { doi: '10.1234/other' }, { doi: null }, { publishedAt: '2000-02-02' }, { authors: 'Other AB.' },
+    { sourceId: '98765' }, { source: 'PMC' }, { provider: 'pubmed' }, { isPreprint: true },
+    { publicationType: 'preprint' }, { version: 2 }, { isRetraction: true }]) {
+    assert.equal(reader.historyByline({ ...paper, ...change }), '', JSON.stringify(change));
+  }
+  assert.equal(requests, 1);
+  assert.equal(paper.authors, '');
+  assert.equal(citation.authors, '');
+});
+
+test('closed previews stop contributing to history exports when their cache entry expires', async () => {
+  const paper = { ...item, provider: 'europepmc', doi: null, pmcid: null };
+  const person = { fullName: 'Lee J', lastName: 'Lee', initials: 'J' };
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async url => {
+    const id = new URL(url).searchParams.get('query').split(':').at(-1);
+    return json({ ...origin, pmid: id, id, pmcid: null, doi: null,
+      authorString: 'Lee J.', authorList: { author: [person] } });
+  } });
+  for (let i = 0; i <= 40; i++) {
+    const pmid = String(Number(paper.pmid) + i);
+    const next = { ...paper, pmid, sourceId: pmid };
+    assert.equal(reader.historyByline(next), '');
+    const citation = catalogCitation(next);
+    await open(reader, citation);
+    await reader.activate(citation, 'close');
+    assert.equal(reader.historyByline(next), 'Lee J.');
+  }
+  assert.equal(reader.historyByline(paper), '');
+});
+
+test('a visible abstract alone or an inconsistent list cannot supply a history byline', async () => {
+  const paper = { ...item, provider: 'europepmc' };
+  const person = { fullName: 'Lee J', lastName: 'Lee', initials: 'J' };
+  for (const change of [{ authorList: undefined }, { authorString: 'Lee J, et al.' },
+    { authorList: { author: [{ ...person, initials: 'C' }] } }, { isRetracted: 'Y' },
+    { pubTypeList: { pubType: ['preprint'] } }, { abstractText: '' }, { pmcid: 'PMC99999' }]) {
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+      fetchImpl: async () => json({ ...origin, authorString: 'Lee J.', authorList: { author: [person] }, ...change }) });
+    await open(reader, catalogCitation(paper));
+    assert.equal(reader.historyByline(paper), '');
   }
 });
 

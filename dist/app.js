@@ -995,6 +995,11 @@ const catalogAbstracts = createAbstractReader({
   esc, notify: toast, compare: p => comparison.button(p),
   repaint(item, focus) {
     if (!focus) comparison.refresh();
+    const label = quickCatalog && $('#history-export-label');
+    if (label) {
+      const text = historyReader.exportLabel();
+      if (label.textContent !== text) label.textContent = text;
+    }
     const saved = state.view === 'bookmarks';
     if (saved ? !onlineCitations.includes(item)
       : state.view !== 'library' || !catalogVisible.some(p => p.id === item.id && p.title === item.title)) return;
@@ -1546,6 +1551,7 @@ function cachedEarlierPapers() {
 }
 const historyReader = historyEdition && historyPanel({
   edition: historyEdition, esc, card: catalogCard, remote: () => archiveRemote, download, notify: toast,
+  historyByline: catalogAbstracts.historyByline,
   current: () => state.papers,
   earlier: cachedEarlierPapers,
   readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },

@@ -1,6 +1,7 @@
 import { noticeMarkup, onlinePublicationNotice } from './publication-notices.js?v=0.2.185';
 import { API_URL, canonicalPmcid, cleanDoi, isRetracted, paperPmcid, plainText, publicationNotice } from './core.js?v=0.2.185';
 import { medBylineNames, onlineCitation } from './online-search.js?v=0.2.185';
+import { catalogCitation } from './library-catalog.js?v=0.2.185';
 
 const ids = { MED: /^[1-9]\d{0,11}$/, PMC: /^PMC[1-9]\d{0,15}$/, PPR: /^PPR[1-9]\d{0,15}$/,
   AGR: /^[A-Z0-9]{1,32}$/, ETH: /^[1-9]\d{0,15}$/ };
@@ -221,6 +222,17 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
         (result.pmcid && result.pmcid !== paperPmcid(paper))) return '';
     return result.byline;
   }
+  // A history row must have its own exact preview in this tab.
+  // Recheck both the original archive fields and the verified MED response.
+  function historyByline(paper) {
+    if (!results.size || paper?.provider !== 'europepmc' || paper.source !== 'MED' ||
+        !paper.pmid || paper.sourceId !== paper.pmid || paper.authors || paper.authorString ||
+        paper.version || paper.isPreprint || paper.publicationType === 'preprint' || isRetracted(paper)) return '';
+    const item = catalogCitation(paper);
+    const preview = item && results.get(identity(item))?.preview;
+    if (!preview || !comparisonRow(preview)?.fromPreviewByline) return '';
+    return exportByline(item, paper);
+  }
   function markup(item) {
     if (!abstractQuery(item)) return '';
     const key = identity(item), active = open.has(key), result = results.get(key);
@@ -288,5 +300,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline, comparisonRow, comparisonNames };
+  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline, historyByline, comparisonRow, comparisonNames };
 }

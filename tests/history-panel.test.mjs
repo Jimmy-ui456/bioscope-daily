@@ -57,6 +57,57 @@ test('a separate lookup is opt-in, bounded, and never changes ordinary filters o
   assert.match(ui.identifierAction(), /分开查 3 个编号/);
 });
 
+test('quick export rechecks only displayed history citations and counts only their verified bylines', async () => {
+  const files = [], messages = [], older = row('Older example'), newer = freshPaper(2);
+  let ready = false;
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [older], more: false }; } };
+  } }), blob => files.push(blob), () => [newer], {
+    historyByline(paper) {
+      assert.equal(paper, older.paper);
+      return ready ? 'Lee J, Taylor ABCDE.' : '';
+    },
+    notify: message => messages.push(message),
+  });
+  await ui.run({ query: '123456 810002' }, true);
+  assert.match(ui.markup(), /历史题录不含署名/);
+  await ui.exportRows('ris');
+  assert.doesNotMatch(await files[0].text(), /Taylor/);
+  ready = true;
+  assert.match(ui.exportLabel(), /历史题录.*署名 1\/1/);
+  assert.match(ui.markup(), /历史题录.*署名 1\/1/);
+  await ui.exportRows('ris');
+  await ui.exportRows('csv');
+  const ris = await files[1].text();
+  assert.match(ris, /AU  - Lee,J\r?\nAU  - Taylor,ABCDE\./);
+  assert.match(ris, /AU  - García,É/);
+  assert.match(await files[2].text(), /"Lee J, Taylor ABCDE\."/);
+  assert.match(messages.at(-1), /1 条.*署名/);
+  assert.equal(older.paper.authors, undefined);
+  ready = false;
+  assert.doesNotMatch(ui.exportLabel(), /1\/1/);
+  await ui.exportRows('csv');
+  assert.doesNotMatch(await files[3].text(), /Taylor/);
+});
+
+test('ordinary history exports keep missing names empty and never attach them to recent cards', async () => {
+  const files = [], one = row('Older study'), two = row('Another study');
+  Object.assign(two.paper, { sourceId: '987654', pmid: '987654' });
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [one, two], more: false }; } };
+  } }), file => files.push(file), () => [freshPaper(1)], {
+    historyByline: paper => paper.pmid === '123456' ? 'Taylor RT.' : '',
+  });
+  await ui.run({ query: 'study' });
+  assert.match(ui.exportLabel(), /署名 1\/2/);
+  await ui.exportRows('ris');
+  assert.equal(((await files[0].text()).match(/AU  - Taylor/g) || []).length, 1);
+  ui.showRecent(true);
+  assert.doesNotMatch(ui.exportLabel(), /1\/2|历史题录/);
+  await ui.exportRows('ris');
+  assert.doesNotMatch(await files[1].text(), /Taylor/);
+});
+
 test('numbered results preserve order, report aliases once, and export only displayed records', async () => {
   const files = [], searches = [];
   const paper = freshPaper(2);

@@ -5,7 +5,7 @@ import { isRetracted } from './core.js?v=0.2.185';
 const recentBatch = 10;
 
 export function historyPanel({ edition, esc, render, card, remote, download, notify,
-  current = () => [], earlier = () => null, readEarlier, open = openHistory }) {
+  current = () => [], earlier = () => null, readEarlier, historyByline, open = openHistory }) {
   let index, cursor, active, prepared, busy = false, message = '', failure = false, more = false;
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
@@ -275,6 +275,24 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   function visibleRows() {
     return recent?.shown ? recent.rows.slice(0, recent.shown) : rows;
   }
+  function exportView(visible = visibleRows()) {
+    let archived = 0, verified = 0;
+    const records = visible.map(row => {
+      if (row.section !== 'archive') return row;
+      archived++;
+      const authors = historyByline?.(row.paper);
+      if (!authors) return row;
+      verified++;
+      return { ...row, fromPreviewByline: true, paper: { ...row.paper, authors } };
+    });
+    const scope = recent?.earlier ? '往期' : '近期';
+    const note = verified ? '（历史题录已核实署名 ' + verified + '/' + archived + '）'
+      : archived ? '（历史题录不含署名）' : '';
+    const label = separate || archived ? '导出已显示的 ' + visible.length + ' 条' + note
+      : recent?.shown ? '导出已显示的' + scope + '题录 ' + visible.length + ' 篇'
+      : visible[0]?.section === 'earlier' ? '导出往期题录' : '导出近期题录';
+    return { records, verified, label };
+  }
   function markup() {
     const field = key => esc(draft[key] || '');
     const visible = visibleRows();
@@ -295,11 +313,6 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       : phrase && draft.query === filters.query ? action('phrase', '按题名短语重试') : '';
     const page = local ? recent.shown < recent.rows.length && action('recent', '查看更多' + scope + '题名')
       : !busy && !failure && more && action('more', '继续查找');
-    const label = separate ? '导出已显示的 ' + rows.length + ' 条' +
-      (rows.some(r => r.section === 'archive') ? '（历史题录不含署名） ' : ' ')
-      : local ? '导出已显示的' + scope + '题录 ' + visible.length + ' 篇 '
-      : rows[0]?.section === 'earlier' ? '导出往期题录 ' : rows[0]?.section === 'current' ? '导出近期题录 '
-      : '导出已显示的 ' + rows.length + ' 条（不含署名） ';
     return '<section class="catalog history-search">' +
       '<form id="history-form"><div class="catalog-head"><strong>历史快搜 · ' +
       edition.size.toLocaleString('en-US') + ' 条题录</strong>' + action('classic', '综合检索 · 近期、摘要与作者') + '</div>' +
@@ -319,11 +332,12 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<p>历史题录截至 ' + esc(edition.through) + ' · 近期题名单列 · 编号也查近期与往期 · 检索词留在本机</p>' +
       '<details class="history-help"><summary>检索范围和匹配方式</summary><p>按需下载索引和题录。匹配题名、编号及部分已核实的别名线索。多词同时匹配，英文双引号限定短语。' +
       '历史检索完成且没有近期题名匹配时，可点「再查往期题名」，沿用检索条件，按需读取往期库。' +
+      '点「在线摘要」后，快搜导出可带上本页核实的 Europe PMC 署名。未核实的历史署名留空，刷新后需重新核对。' +
       '要查不同文献，可用空格分隔 2 或 3 个 DOI、PMID 或 PMC 号，清空其他条件后点「分开查」。' +
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
       '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(status) + hint + '</span>' +
       switcher + controls +
-      (visible.length ? '<span>' + label +
+      (visible.length ? '<span><span id="history-export-label" aria-live="polite">' + esc(exportView(visible).label) + '</span> ' +
         action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
       '</div>' + (visible.length ? '<p class="history-criteria">当前结果 · ' +
         [filters.query, filters.within, filters.titleOnly && '仅查题名', filters.journal, filters.fromYear && filters.fromYear + ' 年起', filters.toYear && '至 ' + filters.toYear + ' 年'].filter(Boolean).map(esc).join(' · ') + '</p>' : '') +
@@ -332,16 +346,18 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
   async function exportRows(format) {
     try {
-      const visible = visibleRows();
-      const section = separate ? 'identifiers' : visible[0]?.section;
-      const { file, count } = await catalogFile(visible.slice(), { format });
+      const { records, verified } = exportView();
+      const section = separate ? 'identifiers' : records[0]?.section;
+      const { file, count } = await catalogFile(records, { format });
       download(file, 'BioScope-' + (section === 'archive' ? 'history' : section) + '-' + count + '.' + format);
-      notify(section === 'identifiers' ? '已导出 ' + count + ' 条题录。'
+      notify(verified ? '已导出 ' + count + ' 条题录，其中 ' + verified + ' 条历史题录带有本页核实的署名。'
+        : section === 'identifiers' ? '已导出 ' + count + ' 条题录。'
         : section === 'earlier' ? '已导出往期题录。' : section === 'current' ? '已导出近期题录。' : '已生成 ' + count + ' 条题录，不含署名。');
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
     prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction,
+    exportLabel: () => exportView().label,
     titlePhrase(input) {
       return phrase && input.query === filters.query ? retryTitle(input) : '';
     },
