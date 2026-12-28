@@ -147,10 +147,16 @@ export async function openHistory(manifest, options = {}) {
       let hits;
       if (c.id) hits = await find(identifierKey(c.id.kind, c.id.value), true);
       else {
-        for (const term of new Set(c.all)) {
+        // On long titles, try more distinctive words before common ones.
+        // Once only a couple of candidates remain, checking their titles
+        // with plan.match costs less than fetching every other word index.
+        const terms = [...new Set(c.all)];
+        const long = terms.length >= 6;
+        if (long) terms.sort((a, b) => b.length - a.length);
+        for (const term of terms) {
           const result = await find(fingerprint(term), false);
           hits = hits ? intersect(hits, result) : result;
-          if (!hits.length) break;
+          if (!hits.length || (long && hits.length <= 2)) break;
         }
       }
       candidates = candidates ? intersect(candidates, hits) : hits;

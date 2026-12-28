@@ -91,6 +91,19 @@ test('historical title/identifier search reads only verified buckets and pages',
   assert.deepEqual(await run('D-panthenol', { within: 'Escherichia coli' }), ['3100000']);
   assert.deepEqual(await run('赖氨酸', { within: '大肠杆菌' }), ['3100006']);
   assert.deepEqual(await run('维生素B1'), ['3100004']);
+  const longTitle = 'Biofilms and vitamin B1 in microbial communities';
+  paths.length = 0;
+  assert.deepEqual(await run('"' + longTitle + '"'), ['3100004']);
+  assert.equal(paths.length, 2); // one selective word, then the verified citation page
+  paths.length = 0;
+  assert.deepEqual(await run('Biofilms vitamin B1 in microbial communities'), ['3100004']);
+  assert.equal(paths.length, 2);
+  assert.deepEqual(await run('"Biofilms and vitamin B2 in microbial communities"'), []);
+  assert.deepEqual(await run('"Biofilms in vitamin B1 and microbial communities"'), []);
+  assert.deepEqual(await run('Biofilms vitamin B2 in microbial communities'), []);
+  assert.deepEqual(await run('"' + longTitle + '"', { within: 'yeast' }), []);
+  assert.deepEqual(await run('"' + longTitle + '"', { journal: 'other' }), []);
+  assert.deepEqual(await run('"' + longTitle + '"', { toYear: '2001' }), []);
   assert.deepEqual(await run('亮氨酸'), []);
   assert.deepEqual(await run('yeast AND transcriptomics', { within: 'study 33' }), ['3100033']);
   assert.deepEqual(await run('yeast AND isoleucine'), ['3100005']);
