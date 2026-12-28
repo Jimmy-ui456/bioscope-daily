@@ -1,4 +1,5 @@
 import { productName } from './search-terms.js?v=0.2.181';
+import { joinedIssns } from './journal-key.js?v=0.2.181';
 import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.181';
 
 import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.181';
@@ -119,6 +120,9 @@ export function onlineCitation(value) {
   const rawYear = value.year ?? value.pubYear;
   const year = ['string', 'number'].includes(typeof rawYear) ? String(rawYear) : '';
   return { id: doi ? `doi:${doi}` : `epmc:${source}:${sourceId}`, source, sourceId, title, authors, journal, publishedAt,
+    // Keep the whole catalog field. Dropping a conflicting serial here
+    // would let the shelf show a name-only metric after a reload.
+    ...(source === 'MED' && joinedIssns(value.issn) ? { issn: value.issn } : {}),
     ...(source === 'PPR' ? { publicationType: 'preprint' } : {}),
     year: /^\d{4}$/.test(year) ? year : null, doi, url: `https://europepmc.org/article/${source}/${encodeURIComponent(sourceId)}` };
 }

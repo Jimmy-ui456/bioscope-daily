@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onlineDraftFromReader, onlineQuery, onlineRequest, fetchOnlineCitations, onlineCitation, restoreOnlineCitations } from '../dist/online-search.js';
 import { persistOnlineCitations } from '../dist/local-state.js';
+import { journalLookup } from '../dist/journal-badges.js';
 
 const row = { source: 'PPR', id: 'PPR123', title: '<i>Fixture</i>', authorString: 'A B', journalTitle: 'Journal',
   doi: '10.1234/fixture/v1', pubYear: '2026' };
@@ -111,6 +112,29 @@ test('固定 Europe PMC lite 端点，返回首批至多 20 项且精确 DOI 保
   assert.equal(result.items[0].publishedAt, null);
   assert.equal(result.items[0].year, '2026');
 });
+test('历史题录的组合刊号随收藏保留，冲突的三个刊号不会在刷新后退成仅按刊名匹配', () => {
+  const pair = { source: 'MED', sourceId: '43234966', journal: 'Nature', title: 'First article',
+    issn: '0028-0836,1476-4687', abstract: 'not saved', metrics: 'not saved' };
+  const conflict = { source: 'MED', sourceId: '31055928', journal: 'J Agric Food Chem', title: 'Second article',
+    issn: '0021-8561,1090-7165,1520-5118' };
+  const before = onlineCitation({ ...pair, issn: undefined });
+  const saved = persistOnlineCitations({ getItem: () => null, setItem() {} }, [pair, conflict], null);
+  assert.equal(saved.status, 'saved');
+  assert.doesNotMatch(saved.raw, /not saved/);
+  const restored = restoreOnlineCitations(JSON.parse(saved.raw));
+  assert.equal(restored.skipped, 0);
+  assert.deepEqual(restored.items[0], { ...before, issn: pair.issn });
+  assert.equal(restored.items[1].issn, conflict.issn);
+  const lookup = journalLookup();
+  assert.equal(lookup(restored.items[0]).code, '0410462');
+  assert.equal(lookup(restored.items[1]), undefined);
+  assert.deepEqual(restoreOnlineCitations([before]), { items: [before], skipped: 0 });
+  assert.equal(onlineCitation({ ...row, issn: pair.issn }).issn, undefined);
+  for (const issn of [pair.issn + ' ', '0028-0836,0028-0836', '0028-0836,1476-4680', 'not saved', [pair.issn]]) {
+    assert.deepEqual(onlineCitation({ ...pair, issn }), before);
+  }
+});
+
 test('在线收藏保存净化题录并保护更新的原始记录', () => {
   const item = onlineCitation(row);
   assert.equal(onlineCitation({ ...row, id: '..' }), null);
