@@ -1,5 +1,5 @@
 import facts from './journal-facts.js?v=0.2.181';
-import { publicationKey, journalIssn } from './journal-key.js?v=0.2.181';
+import { publicationKey, journalIssn, joinedIssns } from './journal-key.js?v=0.2.181';
 import { publicationRole } from './catalog-names.js?v=0.2.181';
 import { journalTemplate, maxTableBytes, parseJournals, readJournalTable } from './journal-import.js?v=0.2.181';
 
@@ -18,7 +18,9 @@ function lookups(rows) {
   return (name, raw) => {
     const named = byName.get(name);
     if (!raw.length) return named;
-    const codes = raw.map(journalIssn);
+    const joined = raw.length === 1 && joinedIssns(raw[0]);
+    if (joined && (joined.length !== 2 || !named)) return;
+    const codes = joined || raw.map(journalIssn);
     if (!codes.every(Boolean)) return;
     const match = byIssn.get(codes[0]);
     if (!match || (named && named !== match) || codes.some(k => byIssn.get(k) !== match)) return;

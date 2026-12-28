@@ -19,6 +19,28 @@ const metric = p => journalLine(p, 'Europe PMC', esc, lookup);
 const csv = '\ufeffISSN,期刊名,年份,IF,JCR分区,中科院分区,中科院年份,学科,来源\r\n' +
   '1664-302X,Front Microbiol,2024,4.2,Q2,3区,2023,"A, B","<b>""local""</b>"\r\n';
 
+test('an archived ISSN pair needs the matching journal and two distinct verified serials', () => {
+  const ids = ['0028-0836', '1476-4687'];
+  const pair = ids.join(',');
+  const journal = 'Nature';
+  const expected = lookup({ journal, issn: ids });
+  assert.equal(expected.code, '0410462');
+  assert.deepEqual(lookup({ journal, issn: pair }), expected);
+  assert.deepEqual(lookup({ journal, issn: ids.toReversed().join(',') }), expected);
+  for (const change of [
+    { journal: '' }, { journal: 'Different journal' }, { journal: 'Front Microbiol' }, { isPreprint: true },
+    { journalIssn: '1664-302X' }, { source: 'PPR' }, { publicationType: 'preprint' },
+    ...['0028-0836,1664-302X', '0028-0836,0028-0836', '0028-0836,0000-0000', '0028-0836,',
+      '0028-0836,1476-4687,', '0028-0836,1476-4687,1664-302X', '0028-0836, 1476-4687',
+      '0028-0836,1476-4680', '0028-0836,bad'].map(issn => ({ issn })),
+  ]) assert.equal(lookup({ journal, issn: pair, ...change }), undefined);
+  assert.equal(lookup({ journal: 'J Agric Food Chem', issn: '0021-8561,1090-7165,1520-5118' }), undefined);
+  const custom = journalLookup(parseJournals('ISSN,年份,IF\n0028-0836,2024,3.2', journals));
+  assert.deepEqual(custom({ journal, issn: pair }), custom({ journal, issn: ids }));
+  assert.equal(custom({ journal, issn: pair }).entries[0].local, true);
+  assert.equal(custom({ journal, issn: '0028-0836,1664-302X' }), undefined);
+});
+
 test('public publisher evidence is independent, traceable and keyed by unique names or serial identifiers', () => {
   assert(publicJournalTotals[0] >= 500);
   assert.equal(publicationKey('Sci.  Rep.'), 'scirep');

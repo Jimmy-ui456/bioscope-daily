@@ -11,3 +11,11 @@ export function journalIssn(value) {
   for (let i = 0; i < 8; i++) sum += (8 - i) * (id[i] === 'X' ? 10 : Number(id[i]));
   return sum % 11 === 0 ? id.slice(0, 4) + '-' + id.slice(4) : '';
 }
+
+// The history catalog serializes its distinct, normalized ISSNs in one field.
+// Preserve every identifier, even when a set cannot be used to show metrics.
+export function joinedIssns(value) {
+  if (typeof value !== 'string' || (value.length !== 19 && value.length !== 29)) return;
+  const ids = value.split(',');
+  if (ids.every(id => id && journalIssn(id) === id) && new Set(ids).size === ids.length) return ids;
+}
