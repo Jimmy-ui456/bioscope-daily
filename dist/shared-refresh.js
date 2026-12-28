@@ -1,8 +1,8 @@
-import { fetchReaderJson } from './web-updates.js?v=0.2.191';
-export { sharedCacheMode } from './web-updates.js?v=0.2.191';
-import { isValidPaper } from './core.js?v=0.2.191';
-import { sharedLibraryPapers } from './backup.js?v=0.2.191';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.191';
+import { fetchReaderJson } from './web-updates.js?v=0.2.192';
+export { sharedCacheMode } from './web-updates.js?v=0.2.192';
+import { isValidPaper } from './core.js?v=0.2.192';
+import { sharedLibraryPapers } from './backup.js?v=0.2.192';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.192';
 
 // Only a snapshot the reader accepted as its current library can supply the
 // next validator. A discarded response cannot advance a global ETag.
