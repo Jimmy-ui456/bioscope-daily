@@ -1574,12 +1574,13 @@ function cachedEarlierPapers() {
 const historyReader = historyEdition && historyPanel({
   edition: historyEdition, esc, card: catalogCard, remote: () => archiveRemote, download, notify: toast,
   historyByline: catalogAbstracts.historyByline,
-  current: () => state.papers,
+  // A link to a public group must never resolve against a personal import.
+  current: fromLink => fromLink && (state.origin !== 'live' || state.containsImported || samplePinned) ? [] : state.papers,
   earlier: cachedEarlierPapers,
   readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },
   render: () => { if (state.view === 'library' && quickCatalog) render(); },
 });
-function showHistory(fields, { fromLink = false } = {}) {
+function showHistory(fields, { fromLink = false, identifiers = false } = {}) {
   if (!historyReader || catalogOrigin || catalogExportJob) return;
   historyReturnWatch = !fromLink && state.view === 'library' && !quickCatalog && catalogOnlyNew && !catalogFormChanged()
     ? catalogWatches.items.find(item => item.name === catalogOnlyNew) : null;
@@ -1587,11 +1588,11 @@ function showHistory(fields, { fromLink = false } = {}) {
   catalogPendingInterest = false;
   catalogAbstracts.reset();
   archiveJob?.abort();
-  const search = historyReader.enter(fields);
+  const search = historyReader.enter(fields, identifiers);
   if (state.view !== 'library') navigate('library');
   return search;
 }
-function openCatalogLink({ quick, query, within }) {
+function openCatalogLink({ quick, query, within, identifiers = false }) {
   if (quick && historyReader && catalogExportJob) {
     history.replaceState(history.state, '', '#' + state.view);
     toast('请等题录导出完成或取消导出。');
@@ -1601,7 +1602,10 @@ function openCatalogLink({ quick, query, within }) {
   history.replaceState(history.state, '', '#library');
   if (quick && historyReader) {
     catalogRelated = null;
-    void showHistory({ query, within }, { fromLink: true });
+    void showHistory({ query, within }, { fromLink: true, identifiers });
+  } else if (identifiers) {
+    navigate('library');
+    toast('此版本无法成组查编号，请使用支持历史快搜的阅读器。');
   } else runCatalog({ query, within });
 }
 function catalogPage() {

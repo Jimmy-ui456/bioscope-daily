@@ -11,7 +11,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let recent = null, earlierTitles = null;
-  let phrase = '', separate = false;
+  let phrase = '', separate = false, linkedGroup = false;
   let classic = {};
   const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
   let opening;
@@ -19,7 +19,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   // An explicit text link can start reading its public data before startup.
   // No query is sent and no results are displayed before loading the snapshot.
   function prepare(input) {
-    if (active || prepared || globalThis.navigator?.connection?.saveData) return;
+    if (input?.identifiers || active || prepared || globalThis.navigator?.connection?.saveData) return;
     const { query, within } = input;
     let key;
     try {
@@ -53,7 +53,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     fallback = pendingEarlier = null;
     recent = earlierTitles = null;
     phrase = '';
-    separate = false;
+    separate = linkedGroup = false;
     filters = draft = { ...input };
     expanded ||= Boolean(input.fromYear || input.toYear || input.journal);
     rows = [];
@@ -61,10 +61,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     cursor = null;
     message = '';
   }
-  function enter({ author = '', abstracts = false, section = '', ...shared }) {
+  function enter({ author = '', abstracts = false, section = '', ...shared }, byIdentifier = false) {
     classic = { author, abstracts };
     if (section) classic.section = section;
-    if (shared.query?.trim() || shared.within?.trim()) return run(shared);
+    if (shared.query?.trim() || shared.within?.trim()) return run(shared, byIdentifier, { fromLink: byIdentifier });
     reset(shared);
     render();
   }
@@ -127,7 +127,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const size = identifierList(draft).length;
     return size ? '<button class="button small" type="submit" id="history-separate">分开查 ' + size + ' 个编号</button>' : '';
   }
-  async function runList(job) {
+  async function runList(job, fromLink) {
     const parts = identifierList(filters);
     if (!parts.length) {
       message = '请只输入 2 或 3 个完整编号，用空格分隔，并清空其他筛选条件。';
@@ -138,7 +138,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const records = [], first = [], notes = [], group = new Map();
     async function lookup(query) {
       const plan = historyQuery({ query });
-      const local = recentIdentifier(plan, current()) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
+      const local = recentIdentifier(plan, current(fromLink)) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
       if (local) return local;
       const loaded = index || await (opening ||= openIndex(job));
       signal.throwIfAborted();
@@ -158,7 +158,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         signal.throwIfAborted();
         if (!loadedEarlier) throw Error('earlier');
       }
-      return recentIdentifier(plan, current()) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier')
+      return recentIdentifier(plan, current(fromLink)) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier')
         || { note: '未找到' };
     }
     async function check(part) {
@@ -175,7 +175,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       for (const part of parts) answers.push(await check(part));
     } else answers.push(...await Promise.all(parts.map(check)));
     signal.throwIfAborted();
-    const withdrawnRows = current().concat(earlier() || loadedEarlier || []).filter(isRetracted).map(paper => ({ paper }));
+    const withdrawnRows = current(fromLink).concat(earlier() || loadedEarlier || []).filter(isRetracted).map(paper => ({ paper }));
     for (const [i, { row, withdrawn, note }] of answers.entries()) {
       if (withdrawn || (row && listMatch(withdrawnRows, row))) {
         notes.push('第 ' + (i + 1) + ' 个有撤稿标记，已收起');
@@ -196,7 +196,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     message = parts.length + ' 个编号 · ' + rows.length + ' 条题录' +
       (parts.length === rows.length ? '，按输入顺序显示。' : '。' + notes.join('，') + '。');
   }
-  async function run(input, byIdentifier = false) {
+  async function run(input, byIdentifier = false, { fromLink = false } = {}) {
     if (busy && !input) return;
     const early = prepared && input?.query === prepared.query && input?.within === prepared.within ? prepared : null;
     if (early) prepared = null;
@@ -209,7 +209,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     try {
       if (byIdentifier) {
         separate = true;
-        return await runList(job);
+        linkedGroup = fromLink;
+        return await runList(job, fromLink);
       }
       if (pendingEarlier) return await checkEarlier(job);
       if (!cursor) {
@@ -417,7 +418,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
     retry() {
       if (earlierTitles && pendingEarlier === earlierTitles && !sameCriteria()) return notify('检索条件已修改，请重新检索。');
-      return cursor || pendingEarlier ? run() : run(filters, separate);
+      return cursor || pendingEarlier ? run() : run(filters, separate, { fromLink: linkedGroup });
     },
   };
 }

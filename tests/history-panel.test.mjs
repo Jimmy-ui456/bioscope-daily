@@ -108,6 +108,41 @@ test('ordinary history exports keep missing names empty and never attach them to
   assert.doesNotMatch(await files[1].text(), /Taylor/);
 });
 
+test('direct group entry checks each ID in order without preparing an unrelated phrase search', async () => {
+  const [a, b, c] = [1, 2, 3].map(freshPaper);
+  let requests = 0;
+  const ui = panel(async () => { requests++; return emptyIndex()(); }, undefined, () => [a, b], { earlier: () => [c] });
+  const query = '810003 810001 810002';
+  ui.prepare({ query, within: '', identifiers: true, quick: true });
+  assert.equal(requests, 0);
+  await ui.enter({ query, within: '' }, true);
+  assert.equal(requests, 0);
+  assert.deepEqual(ui.listedPapers(), [c, a, b]);
+  assert.match(ui.markup(), /3 个编号 · 3 条题录/);
+  await ui.enter({ query: '810001 999999 810003' }, true);
+  assert.deepEqual(ui.listedPapers(), []);
+  assert.match(ui.markup(), /3 个编号 · 2 条题录/);
+  await ui.enter({ query, within: 'study' }, true);
+  assert.deepEqual(ui.listedPapers(), []);
+  assert.match(ui.markup(), /清空其他筛选条件/);
+  await ui.enter({ query });
+  assert.deepEqual(ui.listedPapers(), []);
+});
+
+test('a public group and its retry cannot substitute a personal import for an unavailable source', async () => {
+  const [a, b] = [1, 2].map(freshPaper);
+  const fields = { query: '810001 810002' };
+  const ui = panel(async () => { throw Error('offline'); }, undefined, fromLink => fromLink ? [] : [a, b]);
+  await ui.enter(fields, true);
+  assert.deepEqual(ui.listedPapers(), []);
+  assert.match(ui.markup(), /未完成/);
+  await ui.retry();
+  assert.deepEqual(ui.listedPapers(), []);
+  assert.doesNotMatch(ui.markup(), /data-compare-group/);
+  await ui.run(fields, true);
+  assert.deepEqual(ui.listedPapers(), [a, b]);
+});
+
 test('only the full submitted list of current and earlier papers can start a group comparison', async () => {
   const [a, b, c] = [1, 2, 3].map(freshPaper);
   const ui = panel(emptyIndex(), undefined, () => [a, b], { earlier: () => [c] });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { parseVolume, readVolume, volumeLibrary, deferCatalogVolumes } from '../dist/catalog-volumes.js';
-import { catalogAccess, catalogFromHash, catalogIndex, catalogSearch, catalogCitation, savedCatalogScope } from '../dist/library-catalog.js';
+import { catalogAccess, catalogFromHash, identifierPath, catalogIndex, catalogSearch, catalogCitation, savedCatalogScope } from '../dist/library-catalog.js';
 import { catalogBatches, catalogFile, exportCitation } from '../dist/catalog-export.js';
 
 test('defer automatic volumes on a small page heap without assuming a missing limit is small', () => {
@@ -22,6 +22,32 @@ test('defer automatic volumes on a small page heap without assuming a missing li
   }
   assert.equal(deferCatalogVolumes(true, reported(254 * mib)), 'memory');
   assert.equal(deferCatalogVolumes(true, reported(4096 * mib)), 'saver');
+});
+
+test('group links opt in to exactly two or three distinct canonical public identifiers', () => {
+  const ids = ['41958913', '10.21203/rs.3.rs-11716461/v1', 'PMC12844742'];
+  for (const parts of [ids, ids.slice(0, 2), ids.slice(1).reverse(), ['41958913', '41599807']]) {
+    const fragment = identifierPath(parts);
+    assert(fragment);
+    assert.deepEqual(catalogFromHash(fragment),
+      { quick: true, identifiers: true, query: parts.join(' '), within: '' });
+  }
+  assert.equal(identifierPath(['41958913', '10.21203/rs.3.rs-11716461/v1']),
+    '#library/ids/41958913/10.21203%2Frs.3.rs-11716461%2Fv1');
+  for (const bad of [null, [], ids.slice(0, 1), [...ids, '12345'], ['12345', '12345'], [99999, '12345']]) {
+    assert.equal(identifierPath(bad), null);
+  }
+  for (const part of ['doi:10.1000/a', 'PMID:12345', 'PMC0', 'pmc123', 'abc', '1234', '01', '1234567890123',
+    '10.1234/10.3456/xyz', '10.1234/ab?x', '10.1000/A', '10.1000/' + 'a'.repeat(351), '12345\n', '12345 67891']) {
+    assert.equal(identifierPath(['41958913', part]), null, part);
+  }
+  for (const tail of ['12345', '12345/12345', '12345/67890/54321/67891', '12345/67890?save=yes',
+    '12345/67890#overview', '12345/%ZZ', '12345/%36%37%38%39%30', '12345/10.1234/abc',
+    '12345/https%3A%2F%2Fexample.com', '12345/10.1234%2Fabc%0A', '12345/67890/']) {
+    assert.equal(catalogFromHash('#library/ids/' + tail), null, tail);
+  }
+  assert.deepEqual(catalogFromHash('#library/quick?q=41958913+41599807'),
+    { quick: true, query: '41958913 41599807', within: '' });
 });
 
 test('example links can only prefill two plain catalog terms', () => {

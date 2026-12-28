@@ -11,10 +11,31 @@ import { localTopicPredicate } from './local-topics.js?v=0.2.193';
 import directoryInfo from './catalog-directory-info.js?v=0.2.193';
 import journalNames from './catalog-journals.js?v=0.2.193';
 
+// This fragment contains only two or three explicit public identifiers.
+// Never interpret terms, filters, actions, addresses or a reader's state here.
+const idPrefix = '#library/ids/';
+export function identifierPath(ids) {
+  if (!Array.isArray(ids) || ![2, 3].includes(ids.length) || new Set(ids).size !== ids.length ||
+      !ids.every(id => typeof id === 'string' && id.length <= 350) || ids.join(' ').length > 512) return null;
+  for (const id of ids) {
+    if (/^[1-9]\d{4,11}$/.test(id) || /^PMC[1-9]\d{0,11}$/.test(id)) continue;
+    if (!/^10\.\d{4,9}\/[a-z0-9._;()/-]+$/.test(id) || /\/.*10\.\d{4,9}\//.test(id) ||
+        searchIdentifier(id)?.value !== id) return null;
+  }
+  return idPrefix + ids.map(encodeURIComponent).join('/');
+}
+
 // A public example can point to a local search. Only two simple terms
 // are accepted. Never import reader state, actions or remote addresses.
 export function catalogFromHash(hash) {
   if (typeof hash !== 'string' || hash.length > 3100) return null;
+  if (hash.startsWith(idPrefix)) {
+    let ids;
+    try { ids = hash.slice(idPrefix.length).split('/').map(decodeURIComponent); }
+    catch { return null; }
+    if (identifierPath(ids) !== hash) return null;
+    return { query: ids.join(' '), within: '', quick: true, identifiers: true };
+  }
   const path = /^#library(\/quick)?\?/.exec(hash);
   if (!path) return null;
   const params = new URLSearchParams(hash.slice(path[0].length));
