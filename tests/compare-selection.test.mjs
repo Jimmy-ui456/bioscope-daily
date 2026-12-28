@@ -31,6 +31,26 @@ test('population cue is optional and skips broad background, simulations and fut
   ]) assert.equal(populationSentence(s), '');
 });
 
+test('a count of chemical donors is not a participant count', () => {
+  for (const text of [
+    'The comparison included 20 potential electron donors.',
+    'Methods We assessed 12 proton donors and measured the response.',
+    'There were 13 hydrogen-bond donors in the list.',
+    'The model considered 45 hydrogen bond donors.',
+    'This comparison covered 28 hydrogen‑bond donors.',
+  ]) assert.equal(populationSentence(text), '', text);
+});
+
+test('screening donor terms retains human evidence verbatim, including mixed sentences', () => {
+  const human = 'We recruited 12 healthy blood donors from three towns.';
+  const both = 'Our survey asked 17 students about electron donors.';
+  assert.equal(populationSentence(human), human);
+  assert.equal(populationSentence(both), both);
+  const other = 'We compared 20 potential electron donors.';
+  assert.equal(populationSentence(other + ' ' + human), human);
+  assert.equal(populationSentence('The comparison included 16 electron donors, with no data from human donors.'), '');
+});
+
 test('unsupported sentence segmentation leaves the abstract alone', () => {
   const segmenter = Intl.Segmenter;
   try {

@@ -21,8 +21,11 @@ export function populationSentence(text) {
     const s = segment.trim();
     if (s.length < 18 || s.length > 560 ||
         /\b(?:digital twins?|virtual|simulated|synthetic|hypothetical|meta-analysis|systematic review|previous studies|will be|we plan|we aim|should be|previously reported|estimated prevalence|million|billion|each year|annually|worldwide)\b/i.test(s)) continue;
-    const people = humanGroup.test(s);
-    const count = people && groupCount.test(s);
+    // A chemical donor count is not a participant count. Preserve the
+    // original sentence for display if it also describes a human group.
+    const groups = s.replace(/\b(?:electron|proton|hydrogen(?:[-‐‑\s]+bond)?)[-‐‑\s]+donors\b/gi, '#');
+    const people = humanGroup.test(groups);
+    const count = people && groupCount.test(groups);
     const sampled = people && recruitment.test(s);
     const method = methods.test(s);
     const named = method && cohortSource.test(s);
