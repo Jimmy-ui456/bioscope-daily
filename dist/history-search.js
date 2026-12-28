@@ -67,6 +67,23 @@ export function suggestHistory(input, { filtered = false, hasMatches = false } =
   return !hasMatches && Boolean(productName(raw) || aliasGroup(raw) || searchIdentifier(raw) || /^[1-9]\d{4,11}$/u.test(raw));
 }
 
+// Prefer distinctive words when choosing which postings to read first.
+function titleKeys(tokens) {
+  const keys = [...new Set(tokens)];
+  if (keys.length >= 6) keys.sort((a, b) => b.length - a.length);
+  return keys;
+}
+
+export function retryTitle(input) {
+  const raw = input.query?.trim();
+  if (!raw || raw.length > 510 || raw.startsWith('"') || words(raw).length < 6 ||
+      /:\/\/|(?:^|\s)(?:AND|OR|NOT)(?=\s|$)/u.test(raw) ||
+      /(?:^|[\s(])(?:ti|tiab|title|abstract|author|auth|journal|year|doi|pmid|pmcid|src|ext_id|issn|cas)\s*:/iu.test(raw)) return '';
+  try { historyQuery(input); return ''; } catch { /* Only offer this on a parse error. */ }
+  const query = '"' + raw + '"';
+  try { historyQuery({ ...input, query }); return query; } catch { return ''; }
+}
+
 export function historyQuery({ query = '', within = '', fromYear = '', toYear = '', journal = '', titleOnly = false }) {
   const fields = [query, within].map(q => q.trim()).filter(Boolean);
   if (!fields.length) throw Error('请输入题名词、DOI、PMID 或 PMCID。');
@@ -76,7 +93,16 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
     throw Error('复杂逻辑和字段检索请切换到高级检索。');
   }
   const clauses = parts.map(part => clause(part, titleOnly));
-  if (clauses.reduce((n, c) => n + (c.all || [c.id]).length, 0) > 24) throw Error('请缩短检索词。');
+  const count = clauses.reduce((n, c) => n + (c.all || [c.id]).length, 0);
+  if (count > 24) {
+    // A quoted title is one phrase. Cap only its lookup keys, keeping the
+    // complete token sequence in clause.check and every additional filter.
+    const first = clauses[0];
+    const slots = 24 - count + (first.all?.length || 0);
+    if (!/^".+"$/u.test(fields[0]) || fields[0].length > 512 || slots < 6) throw Error('请缩短检索词。');
+    first.all = titleKeys(first.all).slice(0, slots);
+    if (first.all.length < 6) throw Error('请缩短检索词。');
+  }
   const year = v => /^(?:19|20)\d{2}$/u.test(v);
   if ((fromYear && !year(fromYear)) || (toYear && !year(toYear)) || (fromYear && toYear && +fromYear > +toYear)) {
     throw Error('请检查起止年份。');
@@ -150,9 +176,8 @@ export async function openHistory(manifest, options = {}) {
         // On long titles, try more distinctive words before common ones.
         // Once only a couple of candidates remain, checking their titles
         // with plan.match costs less than fetching every other word index.
-        const terms = [...new Set(c.all)];
+        const terms = titleKeys(c.all);
         const long = terms.length >= 6;
-        if (long) terms.sort((a, b) => b.length - a.length);
         for (const term of terms) {
           const result = await find(fingerprint(term), false);
           hits = hits ? intersect(hits, result) : result;

@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 import { join, basename } from 'node:path';
 import { buildHistory } from '../scripts/build-history.mjs';
 import { verifyHistory } from '../scripts/verify-history.mjs';
-import { openHistory, historyQuery, suggestHistory } from '../dist/history-search.js';
+import { openHistory, historyQuery, suggestHistory, retryTitle } from '../dist/history-search.js';
 import { PAGE, lookup, DenseIds } from '../dist/history-codec.js';
 import { exportCitation } from '../dist/catalog-export.js';
 
@@ -213,6 +213,36 @@ test('the reader only offers the history shortcut for supported unfiltered looku
   }
   for (const raw of ['', ' ', 'author:Lee', 'yeast OR bacteria', 'TIAB:yeast', '"D-泛醇"', 'NAD+ E. coli', 'x'.repeat(513)]) {
     assert.equal(suggestHistory(raw), false, raw);
+  }
+});
+
+test('quoted long titles limit index requests but still verify every word, order and filter', () => {
+  const title = 'Plant diversity across sites: a long term survey of forest soil in two regions of the world with an additional focus on wet areas around the river';
+  const query = '"' + title + '"';
+  const plan = historyQuery({ query, within: 'forest', journal: 'Ecology' });
+  assert(plan.clauses[0].all.length <= 23);
+  const match = (text, journal = 'Ecology') => plan.match({ title: text, journal });
+  assert.ok(match(title));
+  assert.ok(!match(title.replace('the river', 'a river')));
+  assert.ok(!match(title.replace('the river', 'river the')));
+  assert.ok(!match(title, 'Botany'));
+  assert.ok(!historyQuery({ query, within: 'lake' }).match({ title }));
+  assert.throws(() => historyQuery({ query: title }), /复杂逻辑/);
+  assert.throws(() => historyQuery({ query: title.replace(':', '') }), /缩短/);
+  assert.throws(() => historyQuery({ query: '"' + 'plant '.repeat(100) + '"' }), /缩短/);
+  assert.throws(() => historyQuery({ query: '"' + title.repeat(4) + '"' }), /缩短/);
+});
+
+test('offer a literal title retry only for a rejected long title with usable remaining filters', () => {
+  const title = 'Climate change in forest soils: results of a five year study';
+  assert.equal(retryTitle({ query: '  ' + title, within: 'forest' }), '"' + title + '"');
+  assert.equal(retryTitle({ query: title, toYear: '1981', fromYear: '1990' }), '');
+  assert.equal(retryTitle({ query: title, within: 'title:soil' }), '');
+  for (const query of ['title: forest and island plant species checklist',
+    'PMID: not a valid article number today', 'https://doi.org/10.1234/forest:soil?key=summer',
+    'forest AND NOT river OR plant soil', 'a study on forest soil late in winter',
+    'food OR water', 'chapter: a book', '"' + title + '"', 'x'.repeat(500) + title]) {
+    assert.equal(retryTitle({ query }), '', query);
   }
 });
 
