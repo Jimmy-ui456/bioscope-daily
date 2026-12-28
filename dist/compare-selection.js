@@ -1,6 +1,6 @@
-import { isRetracted, cleanDoi, paperPmcid } from './core.js?v=0.2.171';
-import { discoveryKeys } from './discovery.js?v=0.2.171';
-import { savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.171';
+import { isRetracted, cleanDoi, paperPmcid } from './core.js?v=0.2.172';
+import { discoveryKeys } from './discovery.js?v=0.2.172';
+import { savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.172';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
 export function canCompare(paper) {
   if (!paper || typeof paper !== 'object' || ['id','title','abstract'].some(k => typeof paper[k] !== 'string' || !paper[k].trim()) || isRetracted(paper)) return false;
