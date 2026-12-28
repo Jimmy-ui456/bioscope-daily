@@ -1,9 +1,9 @@
-import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.179';
-import { catalogIndex, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.179';
-import { searchIdentifier } from './reader.js?v=0.2.179';
-import { openHistory } from './history-search.js?v=0.2.179';
-import { catalogFile, exportCitation } from './catalog-export.js?v=0.2.179';
-import { medBylineNames } from './online-search.js?v=0.2.179';
+import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.180';
+import { catalogIndex, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.180';
+import { searchIdentifier } from './reader.js?v=0.2.180';
+import { openHistory } from './history-search.js?v=0.2.180';
+import { catalogFile, exportCitation } from './catalog-export.js?v=0.2.180';
+import { medBylineNames } from './online-search.js?v=0.2.180';
 
 function identifier(item) {
   const pmid = item.pmid || (item.source === 'MED' ? item.sourceId : '');
