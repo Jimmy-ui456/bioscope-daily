@@ -1,5 +1,5 @@
-import { catalogSearch, catalogDefaults, catalogIndex } from './library-catalog.js?v=0.2.169';
-import { snapshotTime } from './snapshot-coverage.js?v=0.2.169';
+import { catalogSearch, catalogDefaults, catalogIndex } from './library-catalog.js?v=0.2.170';
+import { snapshotTime } from './snapshot-coverage.js?v=0.2.170';
 
 export const SEARCH_WATCH_LIMIT = 30;
 const key = 'bioscope.v1.catalogSearches';

@@ -1,4 +1,4 @@
-import { cleanDoi, plainText } from './core.js?v=0.2.169';
+import { cleanDoi, plainText } from './core.js?v=0.2.170';
 
 const LIMIT = 20;
 const array = value => Array.isArray(value) ? value : value == null ? [] : [value];

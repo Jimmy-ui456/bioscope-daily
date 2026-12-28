@@ -1,10 +1,10 @@
-import { noticeNotes } from './publication-notices.js?v=0.2.169';
-import { isRetracted, publicationNotice, paperPmcid, validPublicationDate } from './core.js?v=0.2.169';
-import { catalogCitation } from './library-catalog.js?v=0.2.169';
-import { versionFor } from './catalog-versions.js?v=0.2.169';
-import { ONLINE_SOURCES } from './online-search.js?v=0.2.169';
-import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.169';
-import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.169';
+import { noticeNotes } from './publication-notices.js?v=0.2.170';
+import { isRetracted, publicationNotice, paperPmcid, validPublicationDate } from './core.js?v=0.2.170';
+import { catalogCitation } from './library-catalog.js?v=0.2.170';
+import { versionFor } from './catalog-versions.js?v=0.2.170';
+import { ONLINE_SOURCES } from './online-search.js?v=0.2.170';
+import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.170';
+import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.170';
 
 const sources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
 const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录' };
