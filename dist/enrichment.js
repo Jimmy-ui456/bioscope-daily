@@ -1,4 +1,4 @@
-import { checkEvidenceClaim } from './evidence.js?v=0.2.184';
+import { checkEvidenceClaim } from './evidence.js?v=0.2.185';
 
 // Shared by the static reader and the unattended collection job. No credentials here.
 // An empty catalog is a successful read. A failed request or a malformed

@@ -1,7 +1,7 @@
-import { holdFromRecommendations } from './core.js?v=0.2.184';
-import { phraseOffset } from './reading-hit.js?v=0.2.184';
-import { coliAlias, coliName, titleAbstractFields } from './reader.js?v=0.2.184';
-import { bilingualExpansion } from './search-terms.js?v=0.2.184';
+import { holdFromRecommendations } from './core.js?v=0.2.185';
+import { phraseOffset } from './reading-hit.js?v=0.2.185';
+import { coliAlias, coliName, titleAbstractFields } from './reader.js?v=0.2.185';
+import { bilingualExpansion } from './search-terms.js?v=0.2.185';
 
 const DAY = 86_400_000;
 const RETENTION = 14 * DAY;
