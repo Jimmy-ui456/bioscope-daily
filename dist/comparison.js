@@ -1,4 +1,4 @@
-import { canCompare, comparisonById, refreshComparison, toggleComparison } from './compare-selection.js?v=0.2.175';
+import { canCompare, comparisonById, refreshComparison, toggleComparison, openedComparison } from './compare-selection.js?v=0.2.175';
 import { cleanDoi, publicationNotice } from './core.js?v=0.2.175';
 import { recordLinks } from './paper-navigation.js?v=0.2.175';
 import { noticeMarkup } from './publication-notices.js?v=0.2.175';
@@ -72,7 +72,40 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
   const selected = id => picks.some(item => item.id === id);
   function button(p) {
     if (!canCompare(p)) return '';
-    return `<button type="button" class="compare-pick" data-compare-id="${esc(p.id)}" aria-label="对读：${esc(p.title)}" aria-pressed="${selected(p.id)}">${selected(p.id) ? '已选对读' : '对读'}</button>`;
+    const pick = `<button type="button" class="compare-pick" data-compare-id="${esc(p.id)}" aria-label="对读：${esc(p.title)}" aria-pressed="${selected(p.id)}">${selected(p.id) ? '已选对读' : '对读'}</button>`;
+    return p.catalogPreview ? pick + '<button type="button" class="compare-pick" data-compare-opened aria-haspopup="dialog" hidden></button>' : pick;
+  }
+  function openedRows() {
+    if (picks.length) return [];
+    const expanded = document.querySelectorAll('.catalog-abstract [data-operation="close"]');
+    if (expanded.length < 2 || expanded.length > 3) return [];
+    const ids = Array.from(expanded, close =>
+      close.closest('.catalog-abstract').querySelector('[data-compare-id]')?.dataset.compareId);
+    return openedComparison(ids, papers());
+  }
+  function syncOpened() {
+    const controls = document.querySelectorAll('[data-compare-opened]');
+    if (!controls.length) return;
+    const rows = openedRows();
+    for (const control of controls) {
+      control.hidden = !rows.length;
+      control.dataset.compareOpened = rows.map(row => row.id).join(' ');
+      if (!rows.length) continue;
+      control.textContent = `对读这 ${rows.length} 篇`;
+      control.setAttribute('aria-label', control.textContent + '已展开的摘要，按页面顺序排列');
+    }
+  }
+  function openTogether(control) {
+    const rows = openedRows();
+    if (!rows.length || control.hidden || rows.map(row => row.id).join(' ') !== control.dataset.compareOpened) {
+      syncOpened();
+      return notify('已展开的摘要有变化，请重新核对。');
+    }
+    picks = rows;
+    lastToggle = control.closest('.catalog-abstract').querySelector('[data-compare-id]');
+    sync();
+    show.focus({ preventScroll: true });
+    openDialog();
   }
   function sync() {
     bar.hidden = !picks.length;
@@ -84,6 +117,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       control.setAttribute('aria-pressed', String(chosen));
       control.textContent = chosen ? '已选对读' : '对读';
     }
+    syncOpened();
   }
   function refresh() {
     if (!picks.length) return;
@@ -180,12 +214,13 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       ${hasCues ? '<p class="compare-cue-note" id="compare-cue-note" hidden>自动定位英文摘要原句，可能误选或遗漏。人群是否重叠请核对原文。</p>' : ''}
       <div class="compare-columns" tabindex="0" role="region" aria-label="所选摘要" style="--papers:${picks.length}">${content}</div>`;
   }
-  show.addEventListener('click', () => {
+  function openDialog() {
     refresh();
     if (picks.length < 2) return;
     active = 0; secondary = false;
     paint(); dialog.showModal();
-  });
+  }
+  show.addEventListener('click', openDialog);
   clear.addEventListener('click', () => {
     picks = [];
     sync();
@@ -240,5 +275,5 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       dialog.querySelector('#compare-close').focus();
     }
   });
-  return { button, select, refresh };
+  return { button, select, refresh, syncOpened, openTogether };
 }

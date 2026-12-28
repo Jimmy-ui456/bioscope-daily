@@ -39,6 +39,23 @@ export function comparisonById(papers, id) {
   const matches = papers.filter(p => p?.id === id);
   if (matches.length && matches.every(p => canCompare(p) && same(p, matches[0]))) return matches[0];
 }
+
+// The list includes every expanded panel, even a pending or failed one.
+// A group must match the entire visible set and keep the reader's page order.
+export function openedComparison(ids, papers) {
+  if (ids.length < 2 || ids.length > 3) return [];
+  let picks = [];
+  for (const id of ids) {
+    if (!id) return [];
+    const paper = comparisonById(papers, id);
+    if (!paper?.catalogPreview || publicationNotice(paper) || !citationMatches(paper)) return [];
+    const next = toggleComparison(picks, paper);
+    if (next.status !== 'added') return [];
+    picks = next.picks;
+  }
+  return picks;
+}
+
 // Resolve the original source independently of which search is still visible.
 export function comparisonBookmark(paper, { citation, bookmarks, online, local = [], bound }) {
   const remote = Boolean(paper?.catalogPreview || paper?.provider);

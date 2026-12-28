@@ -985,6 +985,7 @@ const catalogAbstracts = createAbstractReader({
     if (!box) return;
     const keep = focus || box.contains(document.activeElement);
     box.innerHTML = catalogAbstracts.markup(item);
+    comparison.syncOpened();
     if (keep) box.querySelector('button')?.focus({ preventScroll: true });
   },
 });
@@ -3045,6 +3046,7 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const interestsOpen = state.view === 'recommendations' && $('#interest-controls')?.open;
   $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search" ${state.view === 'library' ? 'hidden' : ''}>${icon('search', 14)}<input id="search" type="search" placeholder="${personalTopicMode === 'results' ? '在本主题内继续检索' : '论文、关键词、DOI / PMID / PMCID'}" aria-label="${personalTopicMode === 'results' ? '在本主题内继续检索' : '搜索已载入文献的题名、关键词、DOI、PMID或PMCID'}" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="web-release" class="web-release" hidden><span role="status"></span><button type="button" class="button dark small"></button><button type="button" class="button small">稍后</button></div><div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, library: catalogPage, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: personalTopicPage, sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
   updateOnlineConditionsNote();
+  if (state.view === 'library' || state.view === 'bookmarks') comparison.syncOpened();
   paintWebRelease?.();
   if (detailsOpen) $('#collection-health-details').open = true;
   if (recentScroll) $('#catalog-recent[open] ul')?.scrollTo(0, recentScroll);
@@ -3425,6 +3427,14 @@ document.addEventListener('click', async event => {
     return;
   }
   if (target.dataset.compareId) { comparison.select(target); return; }
+  if (target.dataset.compareOpened) {
+    if (state.view === 'bookmarks' && !exportableShelf()) {
+      toast('收藏已变化或受保护，请先刷新并核对本机记录。');
+      return;
+    }
+    comparison.openTogether(target);
+    return;
+  }
   if (target.dataset.onlineSave) { toggleOnlineCitation(target.dataset.onlineSave); return; }
   if (state.view === 'recommendations' && ['all', 'read', 'unread'].includes(target.dataset.recommendationProgress)) {
     if (recommendationProgress === target.dataset.recommendationProgress) return;

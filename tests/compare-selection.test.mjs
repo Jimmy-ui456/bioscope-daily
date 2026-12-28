@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canCompare, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
 import { comparisonReferences, populationSentence } from '../dist/comparison.js';
 import { catalogFile } from '../dist/catalog-export.js';
 
@@ -42,6 +42,41 @@ test('unsupported sentence segmentation leaves the abstract alone', () => {
 });
 
 const p=(id, extra={})=>({id,title:`Paper ${id} synthetic biology`,abstract:`Abstract ${id}`,url:`https://doi.org/10.1234/${id}`,doi:`10.1234/${id}`,...extra});
+
+const preview = n => p('epmc-preview:' + n, { catalogPreview: true, title: 'Public abstract number ' + n,
+  source: 'MED', sourceId: String(100 + n), pmid: String(100 + n), doi: '10.1000/example.' + n,
+  url: 'https://europepmc.org/article/MED/' + (100 + n) });
+
+test('open verified abstracts as a group in page order, independent of response order', () => {
+  const [a, b, c, d] = [1, 2, 3, 4].map(preview);
+  const available = Object.freeze([d, c, b, a]);
+  assert.deepEqual(openedComparison([a.id, b.id, c.id], available), [a, b, c]);
+  assert.deepEqual(openedComparison([c.id, a.id], available), [c, a]);
+  for (const ids of [[], [a.id], [a.id, b.id, c.id, d.id], [a.id, b.id, undefined], [a.id, 'stale']]) {
+    assert.deepEqual(openedComparison(ids, available), []);
+  }
+});
+
+test('one missing, withdrawn or mismatched preview cancels the entire proposal', () => {
+  const [a, b, c] = [1, 2, 3].map(preview);
+  const ids = [a.id, b.id, c.id];
+  for (const patch of [{ catalogPreview: false }, { abstract: '' }, { isRetraction: true },
+    { url: 'https://europepmc.org/article/MED/123' }, { pmid: '999' },
+    { doi: '10.1186/s12934-022-01843-z', sourceId: '35718767', pmid: '35718767',
+      url: 'https://europepmc.org/article/MED/35718767' }]) {
+    assert.deepEqual(openedComparison(ids, [a, { ...b, ...patch }, c]), [], JSON.stringify(patch));
+  }
+  assert.deepEqual(openedComparison(ids, [a, { ...b, title: 'Another entry' }, b, c]), []);
+  assert.deepEqual(openedComparison(ids, [a, c]), []);
+});
+
+test('the shortcut refuses overlaps instead of selecting a smaller group', () => {
+  const [a, b, c] = [1, 2, 3].map(preview);
+  assert.deepEqual(openedComparison([a.id, b.id, a.id], [a, b, c]), []);
+  for (const patch of [{ doi: a.doi }, { sourceId: a.sourceId, pmid: a.pmid, url: a.url }, { pmcid: 'PMC789' }]) {
+    assert.deepEqual(openedComparison([a.id, b.id, c.id], [{ ...a, pmcid: 'PMC789' }, b, { ...c, ...patch }]), []);
+  }
+});
 
 test('export just the public comparison in selection order without abstracts or other papers', async () => {
   const a = p('one', { notes: 'private-note' }), b = p('two'), c = p('three');
