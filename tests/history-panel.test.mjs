@@ -20,6 +20,119 @@ function emptyIndex(visit = () => {}) {
   } });
 }
 
+function freshPaper(n) {
+  const pmid = String(810000 + n);
+  return { ...older, pmid, sourceId: pmid, pmcid: '', id: 'epmc:MED:' + pmid, doi: '10.1234/item-' + n,
+    url: 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', title: 'Gut microbiota study ' + n };
+}
+
+test('recent titles follow the submitted phrases, journal and years, without widening identifiers', async () => {
+  const paper = freshPaper(1);
+  const current = [paper, { ...paper }, { ...freshPaper(2), publishedAt: '2001-02-29' },
+    { ...freshPaper(3), isRetraction: true }, { ...freshPaper(4), title: 'Other study', abstract: paper.title }];
+  const ui = panel(emptyIndex(), undefined, () => current);
+  const fields = { query: '肠道菌群', within: '"study 1"', fromYear: '2001', toYear: '2001', journal: 'Test', titleOnly: true };
+  await ui.run(fields);
+  assert.match(ui.markup(), /history-recent">.*1 篇/);
+  assert.doesNotMatch(ui.markup(), /<article>|history-ris/);
+  ui.showRecent(true);
+  assert.match(ui.markup(), /<article>Gut microbiota study 1<\/article>/);
+  ui.showRecent(false);
+  assert.doesNotMatch(ui.markup(), /<article>|history-ris/);
+  await ui.run({ query: '"gut microbiota"' });
+  assert.match(ui.markup(), /history-recent">.*1 篇/);
+  for (const change of [{ within: 'no-match' }, { journal: 'Other' }, { fromYear: '2002', toYear: '' },
+    { fromYear: '', toYear: '2000' }, { query: 'Gut OR study' }, { query: 'PMID:810001' }]) {
+    await ui.run({ ...fields, ...change });
+    assert.doesNotMatch(ui.markup(), /history-recent|history-archive|<article>/);
+  }
+  await ui.run({ query: '810001' });
+  assert.doesNotMatch(ui.markup(), /编号精确匹配|history-recent/);
+  current.splice(1, 1); // A single identifier must not silently choose a duplicate.
+  await ui.run({ query: '810001' });
+  assert.match(ui.markup(), /编号精确匹配/);
+  assert.doesNotMatch(ui.markup(), /history-recent/);
+});
+
+test('recent title filtering uses the same visible representative and retraction block as the catalog', async () => {
+  const work = freshPaper(1);
+  const other = { ...work, title: 'Unrelated title' };
+  const withoutJournal = { ...freshPaper(2), journal: undefined };
+  const current = [other, work, withoutJournal];
+  let calls = 0;
+  const ui = panel(emptyIndex(() => calls++), undefined, () => current);
+  await ui.run({ query: 'study', journal: 'Test' });
+  assert.equal(calls, 1);
+  assert.doesNotMatch(ui.markup(), /history-recent|history-retry|<article>/);
+  current.splice(0, 2, work, other);
+  await ui.run({ query: 'study', journal: 'Test' });
+  ui.showRecent(true);
+  assert.match(ui.markup(), /<article>Gut microbiota study 1/);
+  assert.doesNotMatch(ui.markup(), /Unrelated title|study 2/);
+  current[1] = { ...other, isRetraction: true };
+  await ui.run({ query: 'study', journal: 'Test' });
+  assert.equal(calls, 3);
+  assert.doesNotMatch(ui.markup(), /history-recent|history-retry|<article>/);
+});
+
+test('recent and historical pages retain independent counts, cursor and visible export scope', async () => {
+  const current = Array.from({ length: 12 }, (_, i) => freshPaper(i));
+  const files = [];
+  let pages = 0;
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [row('Old record ' + (++pages))], more: pages === 1 }; } };
+  } }), (file, name) => files.push({ file, name }), () => current);
+  await ui.run({ query: 'study' });
+  assert.match(ui.markup(), /Old record 1/);
+  ui.showRecent(true);
+  assert.equal(ui.markup().match(/<article>/g).length, 10);
+  assert.doesNotMatch(ui.markup(), /Old record|不含署名|history-more"/);
+  await ui.exportRows('ris');
+  assert.match(files[0].name, /current-10\.ris/);
+  const data = await files[0].file.text();
+  assert.equal(data.match(/^TY  -/gm).length, 10);
+  assert.match(data, /García|Lee/);
+  assert.doesNotMatch(data, /Old record|study 11|Never exported/);
+  ui.showRecent(true);
+  assert.equal(ui.markup().match(/<article>/g).length, 12);
+  await ui.exportRows('csv');
+  assert.match(files[1].name, /current-12\.csv/);
+  ui.showRecent(false);
+  assert.equal(pages, 1);
+  assert.match(ui.markup(), /Old record 1/);
+  assert.doesNotMatch(ui.markup(), /Gut microbiota/);
+  await ui.run();
+  assert.equal(pages, 2);
+  assert.match(ui.markup(), /Old record 2/);
+  await ui.exportRows('csv');
+  assert.match(files[2].name, /history-2\.csv/);
+  assert.doesNotMatch(await files[2].file.text(), /Gut microbiota/);
+});
+
+test('pending, failed and stopped archives leave current titles usable until a new submission', async () => {
+  let reject;
+  const ui = panel(() => new Promise((_, fail) => { reject = fail; }), undefined, () => [freshPaper(1)]);
+  const task = ui.run({ query: 'study' });
+  assert.match(ui.markup(), /history-recent/);
+  ui.showRecent(true);
+  assert.match(ui.markup(), /<article>Gut microbiota study 1/);
+  ui.draft({ query: 'edited' });
+  reject(Error('offline'));
+  await task;
+  assert.match(ui.markup(), /<article>Gut microbiota study 1/);
+  assert.match(ui.markup(), /当前结果 · study/);
+  assert.equal(ui.fields.query, 'edited');
+  ui.showRecent(false);
+  assert.match(ui.markup(), /history-retry/);
+  const retry = ui.retry();
+  ui.stop();
+  reject(Error('aborted'));
+  await retry;
+  assert.match(ui.markup(), /history-recent/);
+  await ui.run({ query: '' });
+  assert.doesNotMatch(ui.markup(), /history-recent|history-archive|<article>/);
+});
+
 test('only an exhausted single identifier lookup loads earlier metadata, then reuses its original card', async () => {
   let cached = null, reads = 0, searches = 0;
   const files = [];

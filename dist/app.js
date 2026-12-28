@@ -3614,6 +3614,9 @@ document.addEventListener('click', async event => {
       if (state.view === 'library' && quickCatalog) $('#catalog-query')?.focus();
       break;
     }
+    case 'history-recent': case 'history-archive':
+      if (quickCatalog) historyReader.showRecent(target.dataset.action === 'history-recent');
+      break;
     case 'history-more': if (quickCatalog) await historyReader.run(); break;
     case 'history-retry': if (quickCatalog) await historyReader.retry(); break;
     case 'history-cancel': if (quickCatalog) { historyReader.stop(); render(); } break;
