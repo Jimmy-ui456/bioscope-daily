@@ -785,7 +785,8 @@ function catalogRadarNotice() {
     watchRadarCache = { current: state.papers, through, list, translations, matches };
   }
   const count = watchRadarCache.matches.length;
-  if (!count) return '';
+  // The recent snapshot cannot rule out matches that have rolled into the archive.
+  if (!count) return `<button type="button" class="catalog-saved-link" data-action="catalog-watch-open">查看已存检索（${list.length} 组）${icon('arrow', 14)}</button>`;
   const open = $('#catalog-recent')?.open;
   return `<details id="catalog-recent" ${open ? 'open' : ''}>
     <summary class="catalog-watch-radar" id="catalog-recent-toggle">${count} 篇近期新增符合已存检索</summary>

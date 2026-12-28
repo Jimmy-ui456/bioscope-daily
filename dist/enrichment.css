@@ -307,6 +307,8 @@
 #catalog-advanced .button{margin-top:10px}.catalog-byline{margin:6px 0 14px}.catalog-byline p{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 @media(max-width:890px){#catalog-advanced .catalog-metadata{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#catalog-advanced .catalog-metadata label:nth-child(-n+2){grid-column:1/-1}}
 .catalog-watch-radar{display:block;width:100%;padding:12px 18px;margin:-14px 0 22px;border:1px solid #bad19f;border-radius:9px;background:#edf4e4;color:#315322;line-height:1.65;text-align:left;font-size:14px;font-weight:600}
+.catalog-saved-link{display:flex;align-items:center;gap:4px;min-height:38px;padding:0 3px;margin:-16px 0 16px;border:0;background:none;color:#3b602c;font-size:13px;cursor:pointer}
+.catalog-saved-link:hover{text-decoration:underline}
 .catalog-watch-radar{cursor:pointer}.catalog-watch-radar::after{content:" · 查看";white-space:nowrap}#catalog-recent[open] .catalog-watch-radar::after{content:" · 收起"}
 #catalog-recent-matches{margin:-14px 0 22px;padding:0 16px 12px;color:#36562a;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 #catalog-recent-matches .show-all{max-height:none}
