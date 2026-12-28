@@ -186,6 +186,64 @@ export function recentIdentifier(plan, papers, section = 'current') {
   if (row) return { row };
 }
 
+function checkedRow(plan, paper, included = true) {
+  if (!/^\d{4}$/.test(paper.publishedAt) && !validPublicationDate(paper.publishedAt)) throw Error('历史日期校验失败。');
+  if (!included || !plan.match(paper) || publicationNotice(paper)?.withdrawn) return null;
+  const item = catalogCitation(paper);
+  if (!item || item.title !== paper.title || (item.pmid || null) !== paper.pmid ||
+    (paper.doi && item.doi !== paper.doi)) throw Error('题录标识校验失败。');
+  const evidence = paper.evidence.filter(term => plan.clauses.some(c => !c.id &&
+    !c.check({ ...paper, evidence: [] }) && c.check({ ...paper, title: '', evidence: [term] })));
+  return { paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', '', '', ...evidence], evidence };
+}
+
+// Only keys introduced by the curated clause parser can select a prefix.
+// Ordinary title tokens contain no @. Dates and venues need a full search.
+export function openingKey(plan, { journal, fromYear, toYear }) {
+  if (journal || fromYear || toYear) return '';
+  const keys = plan.clauses.map(c => c.all?.length === 1 ? c.all[0] : '');
+  if (keys.length === 1 && keys[0].startsWith('@')) return keys[0];
+  const pair = keys.sort().join('+');
+  return pair === '@coli+@panthenol' || pair === '@coli+@d-panthenol' ? pair : '';
+}
+
+export async function readOpening(edition, options) {
+  const data = await readVolume(edition.opening, { ...options, history: true });
+  if (data.format !== 1 || data.base !== edition.manifest.hash || data.size !== edition.size) {
+    throw Error('历史索引版本不兼容。');
+  }
+  return data;
+}
+
+// A page contains raw candidates. Apply every filter before displaying it,
+// and hand off only at the boundary of a complete, already displayed batch.
+export function openingCursor(data, key, plan, full) {
+  const [count, ids] = data.groups[key];
+  if (!Number.isInteger(count) || count < 0 || count > data.size || ids.length !== Math.min(count, 16) ||
+    !ids.every((id, i) => Number.isInteger(id) && id >= 0 && id < data.size && (!i || id > ids[i - 1]))) {
+    throw Error('历史索引校验失败。');
+  }
+  const rows = ids.map(id => checkedRow(plan, data.papers[id]));
+  let offset = 0, cursor;
+  async function next(limit, budget) {
+    if (cursor) return cursor.next(limit, budget);
+    let i = offset, pages = 0;
+    const results = [];
+    while (i < ids.length && results.length < limit) {
+      if ((!i || Math.floor(ids[i] / PAGE) !== Math.floor(ids[i - 1] / PAGE)) && ++pages > budget) break;
+      if (rows[i]) results.push(rows[i]);
+      i++;
+    }
+    if (i === ids.length && i < count && results.length < limit) {
+      cursor = await full({ key, count, ids: ids.slice(0, offset) });
+      return cursor.next(limit, budget);
+    }
+    offset = i;
+    return { results, more: i < count };
+  }
+  return { next, highlights: plan.highlights };
+}
+
 export async function openHistory(manifest, options = {}) {
   options = { ...options, history: true };
   const info = await readVolume(manifest, options);
@@ -193,7 +251,7 @@ export async function openHistory(manifest, options = {}) {
       info.pages.length !== Math.ceil(info.size / PAGE) || info.words.length !== 2 ** WORD_BITS ||
       info.identifiers.length !== 2 ** ID_BITS) throw Error('历史索引版本不兼容。');
   let venues;
-  async function search(filters, signal, group) {
+  async function search(filters, signal, group, prefix) {
     const plan = historyQuery(filters);
     const opts = { ...options, signal, binary: true };
     // Only the two or three explicit lookups in one request share this map.
@@ -264,6 +322,26 @@ export async function openHistory(manifest, options = {}) {
       }
       return new Map([...pages].map((key, i) => [key, blocks[i]]));
     }
+    // For a handoff, verify the complete prefix of the *intersected* list.
+    // Even rejected candidates were consumed by the original page reads.
+    if (prefix) {
+      if (prefix.key !== openingKey(plan, filters) || prefix.count !== candidates.length) {
+        throw Error('历史题录续查核对失败。');
+      }
+      for (const id of prefix.ids) {
+        if (id !== pos) throw Error('历史题录续查核对失败。');
+        pos = advance();
+      }
+      // Recover just the shared boundary page if the next row still uses it.
+      // It did not count against the next page budget in the ordinary cursor.
+      const last = Math.floor(prefix.ids.at(-1) / PAGE);
+      if (more() && Math.floor(pos / PAGE) === last) {
+        const block = (await readBatch(last, 1, 1)).get(last);
+        if (block.status === 'rejected') throw block.reason;
+        data = block.value;
+        loaded = last;
+      }
+    }
     async function next(limit = 10, maxPages = 12) {
       const results = [];
       let batch = new Map();
@@ -287,15 +365,8 @@ export async function openHistory(manifest, options = {}) {
           const paper = citationAt(data, pos, venues);
           const date = data[4][pos % PAGE];
           if (date < plan.min) { pos = undefined; break; }
-          if (!/^\d{4}$/.test(paper.publishedAt) && !validPublicationDate(paper.publishedAt)) throw Error('历史日期校验失败。');
-          if (date <= plan.max && plan.match(paper) && !publicationNotice(paper)?.withdrawn) {
-            const item = catalogCitation(paper);
-            if (!item || item.title !== paper.title || (item.pmid || null) !== paper.pmid ||
-              (paper.doi && item.doi !== paper.doi)) throw Error('题录标识校验失败。');
-            const evidence = paper.evidence.filter(term => plan.clauses.some(c => !c.id &&
-              !c.check({ ...paper, evidence: [] }) && c.check({ ...paper, title: '', evidence: [term] })));
-            results.push({ paper, section: 'archive', texts: [paper.title.toLowerCase(), '', '', '', '', ...evidence], evidence });
-          }
+          const row = checkedRow(plan, paper, date <= plan.max);
+          if (row) results.push(row);
           pos = advance();
         }
       } catch (error) {

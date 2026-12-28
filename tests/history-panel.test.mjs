@@ -733,6 +733,48 @@ test('keep verified results through a partial response and export displayed reco
   assert.equal(ui.markup().split('Earlier article').length, 2);
 });
 
+test('a corrupt opening falls back to the full index and a late read cannot replace a newer query', async t => {
+  const opening = { hash: 'c'.repeat(64), bytes: 8 };
+  const edition = { size: 1000, through: '2026-12-26', manifest: {}, opening };
+  let full = 0, savedSignal, delay = false;
+  const waiting = Promise.withResolvers(), finish = Promise.withResolvers();
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    calls.push([url, init]);
+    if (delay) {
+      savedSignal = init.signal;
+      waiting.resolve();
+      await finish.promise;
+    }
+    return new Response('bad data');
+  });
+  const ui = panel(async () => ({ size: 1000, async search({ query }) {
+    full++;
+    return { next: async () => ({ results: [row('Read ' + query)] }) };
+  } }), undefined, undefined, { edition });
+  ui.prepare({ query: '肠道菌群' });
+  await new Promise(resolve => setImmediate(resolve));
+  await ui.run({ query: '肠道菌群' });
+  assert.equal(calls.length, 1);
+  const [url, init] = calls[0];
+  assert.equal(init.credentials, 'omit');
+  assert.equal(init.referrerPolicy, 'no-referrer');
+  assert.equal(url.search, '');
+  assert(url.pathname.endsWith(opening.hash + '.bin'));
+  assert.equal(full, 1);
+  assert.match(ui.markup(), /Read 肠道菌群/);
+  delay = true;
+  const pending = ui.run({ query: 'D-泛醇' });
+  await waiting.promise;
+  await ui.run({ query: 'soil microbiome' });
+  assert(savedSignal.aborted);
+  finish.resolve();
+  await pending;
+  assert.equal(full, 2);
+  assert.match(ui.markup(), /Read soil microbiome/);
+  assert.doesNotMatch(ui.markup(), /Read D-泛醇/);
+});
+
 test('stop or a new query aborts the pending continuation on the original cursor', async () => {
   for (const replace of [false, true]) {
     let started, resume, firstSignal;

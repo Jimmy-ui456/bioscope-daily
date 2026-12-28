@@ -1,4 +1,5 @@
-import { historyQuery, identifierList, listMatch, openHistory, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.188';
+import { historyQuery, identifierList, listMatch, openHistory, openingCursor, openingKey, readOpening,
+  recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.188';
 import { catalogFile } from './catalog-export.js?v=0.2.188';
 import { isRetracted } from './core.js?v=0.2.188';
 
@@ -13,21 +14,27 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   let phrase = '', separate = false;
   let classic = {};
   const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
-  // An explicit text link needs the same verified manifest regardless of the
-  // daily snapshot. No query, postings or result pages run before startup.
-  function prepare({ query, within }) {
-    if (active || index || prepared || globalThis.navigator?.connection?.saveData) return;
+  let opening;
+  const loadOpening = job => readOpening(edition, { remote: remote(), signal: job.signal });
+  // An explicit text link can start reading its public data before startup.
+  // No query is sent and no results are displayed before loading the snapshot.
+  function prepare(input) {
+    if (active || prepared || globalThis.navigator?.connection?.saveData) return;
+    const { query, within } = input;
+    let key;
     try {
-      if (historyQuery({ query, within }).clauses.some(c => c.id)) return;
+      const plan = historyQuery(input);
+      if (plan.clauses.some(c => c.id)) return;
+      key = edition.opening && openingKey(plan, input);
     } catch { return; }
+    if (key ? opening : index) return;
     const job = new AbortController();
-    const pending = openIndex(job).catch(() => {
-      // Discard a failure before handoff. Once the reader has taken the
-      // request, keep its normal error and explicit retry behavior.
-      if (prepared?.job === job) prepared = null;
+    const pending = (key ? loadOpening(job) : openIndex(job)).catch(() => {
+      // An unavailable prefix should fall through to the complete index once.
+      if (!key && prepared?.job === job) prepared = null;
       return null;
     });
-    prepared = { query, within, job, pending };
+    prepared = { query, within, key, job, pending };
   }
   function stop() {
     prepared?.job.abort();
@@ -221,11 +228,30 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
           if (!cached && readEarlier) fallback = plan;
         }
         render();
-        const loaded = index || await (early?.pending || openIndex(job));
-        job.signal.throwIfAborted();
-        if (loaded?.size !== edition.size) throw Error('edition');
-        index = loaded;
-        const next = await index.search(filters, job.signal);
+        const criteria = filters;
+        const full = async prefix => {
+          const loaded = index || await (early && !early.key ? early.pending : openIndex(job));
+          job.signal.throwIfAborted();
+          if (loaded?.size !== edition.size) throw Error('edition');
+          index = loaded;
+          return index.search(criteria, job.signal, undefined, prefix);
+        };
+        let next;
+        const key = edition.opening && openingKey(plan, criteria);
+        if (key) {
+          try {
+            const data = opening || await (early?.key === key ? early.pending : loadOpening(job));
+            job.signal.throwIfAborted();
+            if (data) {
+              next = openingCursor(data, key, plan, full);
+              opening = data;
+            }
+          } catch {
+            // Older offline readers may have only the original index cached.
+            job.signal.throwIfAborted();
+          }
+        }
+        next ||= await full();
         job.signal.throwIfAborted();
         cursor = next;
         cursorJob = job;
