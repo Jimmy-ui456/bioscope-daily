@@ -2,6 +2,347 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-28",
+      "kind": "public_daily",
+      "date": "2026-12-28",
+      "windowStart": "2026-12-22",
+      "createdAt": "2026-12-28T02:52:14.534Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1002/anie.6230443",
+          "title": "Topology-Gated CRISPR-Cas12a for Real-Time Topoisomerase Activity Monitoring.",
+          "abstract": "CRISPR-Cas12a activity is intrinsically influenced by the mechanical and topological state of its cognate DNA substrate. However, the use of a topology-constrained DNA substrate to directly regulate Cas12a activity remains largely unexplored and mainly limited to their use as downstream signal amplifiers for ultrasensitive molecular diagnostics. Here, we designed topology-gated Cas12a systems in which enzyme-driven changes in the topology of the DNA substrate enable conditional control of Cas12a activity. We show that topoisomerase-induced relaxation of positively supercoiled DNA substrates can be transduced in activity-based Cas12a trans-cleavage. Using topology-gated Cas12a signal transduction we achieve rapid (<20 min), real-time monitoring of human and bacterial topoisomerase activities in vitro using a common sensing principle. We further demonstrate the applicability of the Cas12a platform to the screening of topoisomerase inhibitors (i.e. catalytic inhibitors, topoisomerase poisons) independently of their specific mechanism of inhibition. Beyond activity-based sensing of DNA-processing enzymes, our findings establish DNA topology as a programmable conditional layer for CRISPR systems. Our results are a substantial step toward real-time monitoring of dynamic conditional regulation of the Cas12a activity, and our approach lays the groundwork for the development of topology-responsive circuits with application in molecular diagnostics and synthetic biology.",
+          "authors": "Bagheri N, Mattossovich R, Pede ACD, Belforte E, Sinha A, Merlo R, Valenti A, Porchetta A.",
+          "journal": "Angewandte Chemie (International ed. in English)",
+          "doi": "10.1002/anie.6230443",
+          "pmid": "43243603",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243603",
+          "url": "https://doi.org/10.1002/anie.6230443",
+          "publishedAt": "2026-12-27",
+          "discoveredAt": "2026-12-28T02:52:15.622Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/adma.76255",
+          "title": "Programming Living Microrobots: Synthetic Gene Circuits and Modular Assembly for Intelligent Biomedical Microsystems.",
+          "abstract": "The field of microrobots is pursuing an emerging direction that moves beyond simple externally driven systems toward platforms augmented by embedded biological intelligence. Traditional microrobots face fundamental limitations in dynamic adaptation, autonomous decision-making, and precise therapy within complex biological organisms. This review systematically outlines an emerging direction in pursuit of a new paradigm-synthetic gene-mediated modular programming living microrobots-that integrates synthetic biology with micro/nanoengineering. By employing programmable synthetic gene circuits as \"biological processors,\" this approach controls standardized biological modules for on-demand assembly and coordination, toward microsystems capable of sensing, decision-making, and executing complex tasks. This paper thoroughly analyzes the technical core of these systems and their potential for system-level integration, and highlights their prospective revolutionary promise for addressing core challenges across medical fields. Finally, we critically evaluate key challenges in clinical translation through a risk-stratified comparison across different biological chassis and delivery routes, and outline future directions toward autonomous functionality, theranostic integration, modular standardization, and personalized therapeutics. This review provides a comprehensive roadmap for designing and developing next-generation autonomous targeted therapy platforms.",
+          "authors": "Wang H, Feng J, Yu Z, Dou W, Zhou Y.",
+          "journal": "Advanced materials (Deerfield Beach, Fla.)",
+          "doi": "10.1002/adma.76255",
+          "pmid": "43242484",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43242484",
+          "url": "https://doi.org/10.1002/adma.76255",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-27T02:36:10.162Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.nbt.2026.12.009",
+          "title": "The stressful life of a microbial chassis - how microbial stress impacts the development and success of a bioprocess.",
+          "abstract": "In biotechnological applications, cells face osmotic and pH stress, temperature shifts, oxygen or nutrient limitation, fluctuations in substrate availability, toxic substrates and products, mechanical forces, and the metabolic burden of engineered pathways. These conditions challenge the cellular homeostasis and compromise growth, viability, product quality, or production performance. Therefore, stress tolerance and process robustness are central criteria for selecting and developing microbial cell factories. Here we review microbial stress as both a major obstacle and a potential resource for bioprocess development. First, we discuss how stress responses redirect energy, redox cofactors, expression levels, and metabolic flux away from production. We then outline complementary approaches to improve chassis robustness: screening naturally tolerant microbial diversity, targeted engineering of membrane composition, regulatory networks, and stress-response modules. In specific settings the application of mild stress can also elicit tolerance to further process related stress, and stimulate higher product formation. Finally, we outline how stress can be used to trigger the activation of silent biosynthetic gene clusters for the production of natural products (secondary metabolites, specialized products). Overall, we conclude that microbial stress should not be regarded solely as a source of process failure. Integrating stress physiology into host selection, strain engineering, and bioreactor operation can enable more reliable, efficient, and sustainable bioprocesses. This is calling for a deep understanding of stress biology and genetic regulation of chassis strains, and deeper insights into the spatiotemporal occurrence of stressors in large-scale bioreactors.",
+          "authors": "Altvater M, Ata Ö, Atanasoff-Kardjalieff AK, Erian AM, Gasser B, Mattanovich D.",
+          "journal": "New biotechnology",
+          "doi": "10.1016/j.nbt.2026.12.009",
+          "pmid": "43240742",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43240742",
+          "url": "https://doi.org/10.1016/j.nbt.2026.12.009",
+          "publishedAt": "2026-12-24",
+          "discoveredAt": "2026-12-26T03:03:16.911Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/bit.70484",
+          "title": "Development of a Fusion gRNA-Mediated Dual Cas Genome Editing Platform in Rhodotorula toruloides.",
+          "abstract": "Rhodotorula toruloides is a promising oleaginous yeast with industrial potential. However, its development as a microbial cell factory is constrained by the lack of versatile genome-editing tools. Although CRISPR/Cas9 has been implemented in R. toruloides, tools for multiplex genome editing and DNA fragment deletion remain lacking. Here, we describe an efficient CRISPR/Cas12a (Cpf1) genome editing system in R. toruloides IFO0880 that achieved a triple-gene editing efficiency of 64.6%. We further developed a fusion guide RNA (fgRNA) comprising a gRNA (corresponding to Cas9) and a crRNA (corresponding to Cas12a), which is recognized by both Cas9 and Cas12a proteins and enables fragment deletion in R. toruloides. Using this system, a genomic fragment of approximately 2 kb was precisely excised, with a deletion efficiency of approximately 34.0%. Together, these CRISPR/Cas12a and fgRNA-mediated dual Cas systems provide a robust toolset for metabolic engineering and the functional analysis of sizable genomic regions.",
+          "authors": "Qiu H, Hu L, Dong M, Meng Z, Wen K, Zuo J, Yu D, Luo Y, Cao M.",
+          "journal": "Biotechnology and bioengineering",
+          "doi": "10.1002/bit.70484",
+          "pmid": "43243421",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243421",
+          "url": "https://doi.org/10.1002/bit.70484",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-28T02:52:15.615Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acssynbio.6c00702",
+          "title": "High-Level Production of Vanillin from Ferulic Acid in Escherichia coli via Metabolic Engineering Coupled with In Situ Resin Adsorption.",
+          "abstract": "The microbial production of natural vanillin from ferulic acid (FA) is limited by pathway imbalance, endogenous aldehyde reduction, cellular resource competition, and product cytotoxicity. In this study, the vanillin-producing Escherichia coli was engineered by integrating pathway architecture with host resource allocation. Optimization of the polycistronic arrangement of fcs and ech improved vanillin production, whereas deletion of yqhD reduced vanillyl alcohol formation. Further modifications, including introduction of the aceEK403N variant targeting the pyruvate dehydrogenase node and deletion of selected ATP-dependent transporter genes, were associated with increased vanillin production, which reached 2.70 g L-1 in shake-flask cultures. An external circulation loop coupled with H103 macroporous resin enabled in situ product removal (ISPR) during 5 L fermentation, achieving a total recovered vanillin titer of 11.24 ± 0.41 g L-1. These results highlight the potential of integrating pathway optimization, host metabolic engineering, and resin-based ISPR to improve FA-to-vanillin bioconversion.",
+          "authors": "Shen P, Huang XY, Tan LT, Li WW, Niu K, Liu ZQ, Zheng YG.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.6c00702",
+          "pmid": "43242713",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43242713",
+          "url": "https://doi.org/10.1021/acssynbio.6c00702",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-28T02:52:15.616Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1080/20565623.2026.2781993",
+          "title": "Melanoma metabolic reprogramming: global research trends and current insights.",
+          "abstract": "Background: Melanoma remains a major therapeutic challenge because of its metastatic potential and treatment resistance. Metabolic reprogramming contributes to melanoma progression, immune evasion, and therapeutic resistance. This study provides a bibliometric overview of melanoma metabolism research from 2006 to 2025. Methods: Publications indexed in Scopus were screened for relevance. Publication trends, geographical and institutional contributions, leading journals, and author keywords were analyzed using VOSviewer, while keyword burst analysis was performed using the Sci2 Tool. Results: A total of 984 articles were analyzed, showing an increase in research output. The United States and China were the leading contributors, with the United States demonstrating the strongest international collaboration network. Author keyword analysis identified seven thematic clusters. Temporal analysis revealed growing interest in immunometabolism, machine learning, single-cell sequencing, and pan-cancer approaches. Highly cited keywords were predominantly associated with immunometabolism and programmed cell death. Burst analysis showed that apoptosis and mitochondrial research sustained the longest periods of interest, whereas tumor microenvironment and oxidative phosphorylation emerged as recent topics. Conclusion: Melanoma metabolism research has expanded beyond core metabolic pathways toward immune regulation and therapeutic response. Future studies should prioritize metabolic mechanisms underlying immune responses and drug resistance to identify therapeutic targets and improve treatment outcomes.",
+          "authors": "Arunasalam M, Rathnayake S, Rmt Balasubramaniam V, Santiago C, Mohammed SM, Ramdas P.",
+          "journal": "Future science OA",
+          "doi": "10.1080/20565623.2026.2781993",
+          "pmid": "43242764",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43242764",
+          "url": "https://doi.org/10.1080/20565623.2026.2781993",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-28T02:52:15.637Z",
+          "topics": [
+            "metabolic",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acssynbio.6c00388",
+          "title": "5'-UTR Spacer Randomization and Translational Coupling Enable Tunable Protein Production in Cupriavidus necator.",
+          "abstract": "Cupriavidus necator is an attractive platform for sustainable biomanufacturing due to its ability to assimilate one-carbon feedstocks, such as CO2 and formate. While transcriptional regulation in this organism is well established, strategies for tuning translation remain limited. Here, we adapt a translational coupling system (TARSyn) to link protein production to antibiotic resistance in C. necator, enabling the growth-based selection of variants with different translation efficiencies. We constructed a focused library by randomizing six nucleotides between the Shine-Dalgarno sequence and the start codon, defining a theoretical sequence space of 4096 (46) variants. Following liquid cultivation, the recovered population exhibited a 70-fold dynamic range in msfGFP fluorescence, which was used as a proxy for the translation initiation efficiency. Translational coupling to an antibiotic resistance marker yielded populations with higher median msfGFP fluorescence in screening campaigns conducted under selective pressure, both in liquid culture and on agar plates. Sequence analysis of selected variants revealed a correlation between spacer motifs and improved translational efficiency. Importantly, relative expression levels were preserved across fructose- and formate-dependent regimes, indicating robustness across metabolic states. Overall, this work establishes translational coupling as a practical screening strategy in C. necator and highlights 5'-UTR spacer engineering as a simple approach for fine-tuning protein production in a non-model microbial chassis.",
+          "authors": "Tomasini S, Kabuth K, Arora K, Persson VC, Orsi E.",
+          "journal": "ACS synthetic biology",
+          "doi": "10.1021/acssynbio.6c00388",
+          "pmid": "43242586",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43242586",
+          "url": "https://doi.org/10.1021/acssynbio.6c00388",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-27T02:36:10.186Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109146",
+          "title": "Metabolic reprogramming of engineered bacteria for high-level production of flavonoids.",
+          "abstract": "Flavonoids are high-value natural bioactive products with wide industrial and pharmaceutical applications and excellent antioxidant, anti-inflammatory and anti-tumor activities. Systems metabolic engineering of bacterial cell factories enables their efficient, eco-friendly and cost-effective biosynthesis. This review summarizes recent advances in producing typical flavonoids and derivatives using bacterial chassis, and elaborates core engineering strategies, including strengthening core precursor supply, balancing cofactor metabolism, optimizing and adapting biosynthetic pathways, eliminating endogenous competitive branches, alleviating product transport limitation and enhancing toxicity tolerance, and establishing dynamic metabolic regulation circuits. Key bottlenecks, including heterologous enzyme-host incompatibility, global metabolic flux imbalance, excessive intermediate accumulation, endogenous product degradation and insufficient mining of cryptic competitive nodes, are dissected, and corresponding optimization solutions are summarized. We also discuss novel synthesis paradigms: glycosylation, multi-strain co-culture, in vitro enzymatic catalysis and non-model bacterial chassis. Finally, we envision integrating semi-rational enzyme engineering, machine learning, lifespan engineering and biosensor-based dynamic regulation to break technical barriers and achieve large-scale industrial green biomanufacturing of flavonoids.",
+          "authors": "Cao SA, Peng SX, Wei TK, Hua L, Wu N, Xu Q, Shi TQ, Huang H.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109146",
+          "pmid": "43241846",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43241846",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109146",
+          "publishedAt": "2026-12-25",
+          "discoveredAt": "2026-12-27T02:36:10.071Z",
+          "topics": [
+            "metabolic",
+            "microbial",
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/mas.70065",
+          "title": "Laser Microdissection-Based Mass Spectrometry Analyses of Brain Diseases.",
+          "abstract": "Laser microdissection (LMD) has become an essential tool for spatially resolved molecular analysis, enabling researchers to isolate defined regions of interest (ROIs) from heterogeneous tissues with high precision and minimal contamination. The integration of LMD with downstream genomic, transcriptomic, and proteomic workflows has expanded the capacity to interrogate biological complexity within intact tissue architecture. In this review, we summarize current LMD platforms, highlighting their differences, strengths, and limitations in biomedical research. The review focuses on LMD-based mass spectrometry (MS) methods, technologies, and recent innovations, with other spatial analysis approaches included for context and comparison. The literature discussed was identified through searches of Google Scholar, ScienceDirect, Springer Nature Link, and PubMed Central. We further discuss emerging spatial omics applications that integrate LMD with next-generation sequencing (NGS), liquid chromatography-tandem mass spectrometry (LC-MS/MS), microfluidic systems, and multiplexed imaging to enable high-resolution molecular characterization of specific cell populations, disease-associated lesions, and subcellular features. In particular, we focus in detail on recent advances in LMD-based MS analyses in brain research, including the isolation and proteomic profiling of amyloid-beta (Aβ) plaques, neurofibrillary tangles (NFTs), individual neurons, and glioblastoma (GBM) niches across various brain diseases. Together, these studies illustrate how LMD-based spatial and molecular analysis, coupled with advanced MS technology, can provide mechanistic insights into neurodegenerative disease pathways, tumor heterogeneity, and ROI proteomic signaling. This review is intended for MS experts unfamiliar with the advantages of LMD-proteomic approaches and highlights the fundamentals of LMD technology, common LMD-based MS approaches, and current impactful discoveries enabled by LMD-coupled methods. As spatial biology technologies continue to converge with high-throughput MS acquisition and machine learning (ML)-guided imaging, LMD remains a versatile and powerful strategy for resolving molecular diversity within complex human tissues.",
+          "authors": "Tai A, Zaia J, Sethi MK.",
+          "journal": "Mass spectrometry reviews",
+          "doi": "10.1002/mas.70065",
+          "pmid": "43243560",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243560",
+          "url": "https://doi.org/10.1002/mas.70065",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-28T02:52:15.637Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/prot.70205",
+          "title": "Crystal Structure of the Essential Escherichia coli Protein YdcD and Assessment of AI-Based Prediction Models.",
+          "abstract": "The essential Escherichia coli protein YdcD has remained structurally and functionally uncharacterized despite being conserved across enterobacteria. Here, we determined the crystal structure of YdcD at 2.0 Å resolution, revealing a compact β-sandwich architecture consistent with the double-wing fold family. The experimentally determined structure was then used to compare five recent AI-based protein structure prediction methods-AlphaFold2, AlphaFold3, ESMFold, OmegaFold, and RoseTTAFold2. All predictors reproduced the overall β-sandwich framework of YdcD, although differences were observed in loop conformations and terminal regions. Among the models examined, AlphaFold3 showed the closest agreement with the experimental structure, as indicated by its high confidence scores and smaller per-residue Cα deviations across much of the sequence. In molecular-replacement calculations using the untrimmed models, AlphaFold2 and AlphaFold3 yielded correct rank-1 solutions, whereas no correct placement was identified among the solutions retained for ESMFold, OmegaFold, or RoseTTAFold2. Confidence-based trimming improved the molecular-replacement statistics of the AlphaFold2 and AlphaFold3 models and recovered correct rank-1 placements for selected ESMFold, OmegaFold, and RoseTTAFold2 variants, although the effective trimming threshold differed among the predictors. These results indicate that molecular-replacement performance depends not only on overall structural similarity but also on local model accuracy and search-model preparation. Structural comparison with the DNA-binding protein MotA indicated that, despite sharing the double-wing fold framework, YdcD does not display the extended basic surface typical of nucleic-acid-binding double-wing proteins. The biological role of YdcD therefore remains to be clarified. Taken together, this study provides the first experimental structure of YdcD and offers a comparative assessment of contemporary AI-based prediction tools using an experimentally validated model. These results contribute to ongoing evaluation of the applicability of AI-generated models in crystallographic workflows and provide a structural basis for future functional studies of YdcD.",
+          "authors": "Kamata K, Takahashi K, Kawamura Y, Mizutani K, Ishimoto N, Park SY, Tame JRH.",
+          "journal": "Proteins",
+          "doi": "10.1002/prot.70205",
+          "pmid": "43242574",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43242574",
+          "url": "https://doi.org/10.1002/prot.70205",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-27T02:36:10.069Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1002/anie.6230443",
+            "doi:10.1002/adma.76255",
+            "doi:10.1016/j.nbt.2026.12.009"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1002/bit.70484",
+            "doi:10.1021/acssynbio.6c00702",
+            "doi:10.1080/20565623.2026.2781993"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1021/acssynbio.6c00388",
+            "doi:10.1016/j.biotechadv.2026.109146"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.1002/mas.70065",
+            "doi:10.1002/prot.70205"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-28T02:52:49.779Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/52212568911"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 136,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-27",
       "kind": "public_daily",
       "date": "2026-12-27",

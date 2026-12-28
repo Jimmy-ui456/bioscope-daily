@@ -9,7 +9,14 @@
     <docs>https://www.rssboard.org/rss-specification</docs>
     <ttl>60</ttl>
     <atom:link href="https://jimmy-ui456.github.io/bioscope-daily/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 27 Dec 2026 02:36:08 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:52:14 GMT</lastBuildDate>
+    <item>
+      <title>生研观察 · 2026-12-28 公共文献简报（10 篇）</title>
+      <link>https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-12-28#daily</link>
+      <guid isPermaLink="false">https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-12-28#daily</guid>
+      <pubDate>Mon, 28 Dec 2026 02:52:14 GMT</pubDate>
+      <description><![CDATA[<p>从当前文献库按研究方向整理，优先收录近期发表的论文。</p><p>发表日期范围：2026-12-22 — 2026-12-28。</p><ol><li><a href="https://doi.org/10.1002/anie.6230443">Topology-Gated CRISPR-Cas12a for Real-Time Topoisomerase Activity Monitoring.</a></li><li><a href="https://doi.org/10.1002/adma.76255">Programming Living Microrobots: Synthetic Gene Circuits and Modular Assembly for Intelligent Biomedical Microsystems.</a></li><li><a href="https://doi.org/10.1016/j.nbt.2026.12.009">The stressful life of a microbial chassis - how microbial stress impacts the development and success of a bioprocess.</a></li><li><a href="https://doi.org/10.1002/bit.70484">Development of a Fusion gRNA-Mediated Dual Cas Genome Editing Platform in Rhodotorula toruloides.</a></li><li><a href="https://doi.org/10.1021/acssynbio.6c00702">High-Level Production of Vanillin from Ferulic Acid in Escherichia coli via Metabolic Engineering Coupled with In Situ Resin Adsorption.</a></li><li><a href="https://doi.org/10.1080/20565623.2026.2781993">Melanoma metabolic reprogramming: global research trends and current insights.</a></li><li><a href="https://doi.org/10.1021/acssynbio.6c00388">5&apos;-UTR Spacer Randomization and Translational Coupling Enable Tunable Protein Production in Cupriavidus necator.</a></li><li><a href="https://doi.org/10.1016/j.biotechadv.2026.109146">Metabolic reprogramming of engineered bacteria for high-level production of flavonoids.</a></li><li><a href="https://doi.org/10.1002/mas.70065">Laser Microdissection-Based Mass Spectrometry Analyses of Brain Diseases.</a></li><li><a href="https://doi.org/10.1002/prot.70205">Crystal Structure of the Essential Escherichia coli Protein YdcD and Assessment of AI-Based Prediction Models.</a></li></ol>]]></description>
+    </item>
     <item>
       <title>生研观察 · 2026-12-27 公共文献简报（10 篇）</title>
       <link>https://jimmy-ui456.github.io/bioscope-daily/?report=public-daily-2026-12-27#daily</link>
