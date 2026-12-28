@@ -12,6 +12,76 @@ const candidate = [voted, similar, unrelated, deprecated];
 const signal = { id: recommendationId(voted), title: voted.title, choice: 1 };
 const fields = (papers, votes) => rankRecommendations(papers, votes).map(row => [row.paper.id, row.score]);
 
+const oldMed = { id: 'pmid:987654321', pmid: '987654321', source: 'MED', sourceId: '987654321',
+  title: 'Regional registry of study populations' };
+const indexedMed = { ...oldMed, id: 'doi:10.12345/registry', doi: '10.12345/registry' };
+const retractedMed = { ...indexedMed, isRetraction: true };
+
+test('a later DOI cannot bring a known withdrawn PMID back into the feed, in either direction', () => {
+  const epmc = onlineCitation({ source: 'MED', id: oldMed.pmid, title: oldMed.title });
+  const pubmed = onlineCitation({ provider: 'pubmed', pmid: oldMed.pmid, title: oldMed.title });
+  for (const prior of [oldMed, epmc, pubmed]) {
+    assert.equal(exactRecommendationRetraction(prior, [retractedMed]), true);
+    assert.equal(exactRecommendationRetraction(indexedMed, [{ ...prior, isRetraction: true }]), true);
+    const rank = (paper, known) => rankRecommendations([unrelated, paper], [], new Map(), { knownPapers: [known] });
+    assert.deepEqual(rank(prior, retractedMed).map(r => r.paper), [unrelated]);
+    assert.deepEqual(rank(indexedMed, { ...prior, isRetraction: true }).map(r => r.paper), [unrelated]);
+  }
+  assert.equal(recommendationId(oldMed), 'id:pmid:987654321');
+  assert.equal(recommendationId(indexedMed), 'doi:10.12345/registry');
+});
+
+test('old votes, bookmarks and picks for a withdrawn PMID provide no ranking signal', () => {
+  const peer = { ...unrelated, title: 'Regional registry of study populations in a city' };
+  const rank = (votes, options) => rankRecommendations([peer], votes, new Map(), options)[0];
+  const baseline = rank([], {});
+  for (const id of ['id:pmid:987654321', 'id:pubmed:987654321']) {
+    const votes = [{ id, choice: 1, title: oldMed.title }];
+    assert.ok(rank(votes, {}).score > 0);
+    assert.deepEqual(rank(votes, { knownPapers: [retractedMed] }), baseline);
+  }
+  for (const source of ['bookmarks', 'picks']) {
+    const boost = source === 'bookmarks' ? 'bookmarkDays' : 'pickDays';
+    assert.ok(rank([], { [source]: [oldMed] })[boost] > 0);
+    assert.deepEqual(rank([], { knownPapers: [retractedMed], [source]: [oldMed] }), baseline);
+  }
+});
+
+test('no propagation by title, conflicting identifiers, version or an ambiguous PMID bridge', () => {
+  const alternate = { ...indexedMed, doi: '10.12345/other', id: 'doi:10.12345/other' };
+  const conflicting = { ...indexedMed, pmid: '987654322', sourceId: '987654322' };
+  for (const edit of [
+    { sourceId: '987654322' }, { id: 'pmid:987654322' }, { sourceId: null, pmid: null, id: 'no-id' },
+    { pmid: '0987654321', sourceId: '0987654321' }, { pmid: '987654321x' },
+    { doi: 'bad-doi' }, { version: 2 }, { isPreprint: true }, { publicationType: 'preprint' },
+    { publishedDoi: indexedMed.doi }, { pmcid: 'invalid' }, { pmcid: 'PMC67892' }
+  ]) {
+    assert.equal(exactRecommendationRetraction({ ...oldMed, ...edit }, [{ ...retractedMed, pmcid: 'PMC67891' }]), false, JSON.stringify(edit));
+  }
+  assert.equal(exactRecommendationRetraction(oldMed, [retractedMed, alternate]), false);
+  assert.equal(exactRecommendationRetraction(indexedMed, [{ ...oldMed, isRetraction: true }, conflicting]), false);
+  assert.equal(exactRecommendationRetraction(alternate, [retractedMed]), false);
+  assert.equal(exactRecommendationRetraction(oldMed, [retractedMed, { ...indexedMed }]), true);
+  assert.equal(exactRecommendationRetraction(indexedMed, [retractedMed, alternate]), true);
+});
+
+test('malformed source records do not create a recommendation hold for another identifier', () => {
+  const prior = { ...oldMed, isRetraction: true };
+  for (const edit of [
+    { source: 'PMC', sourceId: 'not-a-pmcid', id: 'local:notice' },
+    { source: undefined, sourceId: undefined, provider: 'crossref', id: 'external-key' },
+    { provider: 'crossref' }, { sourceId: '' }, { id: 'epmc:MED:123456' },
+    { id: 'doi:10.1234/mismatch' }, { source: 'PPR' }
+  ]) assert.equal(exactRecommendationRetraction(indexedMed, [{ ...prior, ...edit }]), false, JSON.stringify(edit));
+  assert.equal(exactRecommendationRetraction(oldMed, [{ ...retractedMed, id: 'doi:10.1234/other' }]), false);
+  const other = { pmid: '987654322', sourceId: '987654322' };
+  const both = [prior, { ...prior, ...other, id: 'pmid:987654322' }, indexedMed, { ...indexedMed, ...other }];
+  for (const order of [both, both.slice().reverse()]) {
+    assert.equal(exactRecommendationRetraction(indexedMed, order), false);
+    assert.equal(exactRecommendationRetraction({ ...indexedMed, ...other }, order), false);
+  }
+});
+
 test('收藏轻推其他题名相似论文，取消后还原，站内和在线同 DOI 只计一次', () => {
   const recent = [unrelated, { ...similar, publishedAt: unrelated.publishedAt }, voted];
   const crossref = onlineCitation({ provider: 'crossref', doi: voted.doi.toUpperCase(), title: voted.title });

@@ -1,4 +1,4 @@
-import { cleanDoi, holdFromRecommendations, isRetracted, validPublicationDate } from './core.js?v=0.2.170';
+import { canonicalPmcid, cleanDoi, holdFromRecommendations, isRetracted, validPublicationDate } from './core.js?v=0.2.170';
 import { withSearchFeedback } from './search-interests.js?v=0.2.170';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
@@ -179,20 +179,73 @@ export function recommendationId(paper) {
   return typeof paper.id === 'string' && paper.id.trim() && paper.id.length <= 500 && !/\p{Cc}/u.test(paper.id)
     ? `id:${paper.id}` : null;
 }
-export function excludedRecommendationIds(...libraries) {
-  const ids = new Set();
+// A MED record can acquire a DOI after its first appearance. Only connect
+// unversioned records with an explicit, internally consistent PMID.
+function linkedPmid(paper, id) {
+  if (!id || paper.version || paper.publishedDoi || paper.isPreprint || paper.publicationType === 'preprint' ||
+      (paper.source && paper.source !== 'MED') ||
+      (paper.provider && !['europepmc', 'pubmed'].includes(paper.provider))) return null;
+  const med = paper.source === 'MED';
+  const pmid = paper.pmid || (med && paper.sourceId);
+  if (typeof pmid !== 'string' || !/^[1-9]\d{0,11}$/.test(pmid) || (med && paper.sourceId !== pmid) ||
+      (paper.pmcid && !canonicalPmcid(paper.pmcid))) return null;
+  const typed = paper.id === 'pmid:' + pmid || paper.id === 'pubmed:' + pmid || paper.id === 'epmc:MED:' + pmid;
+  if (!typed && ((!med && paper.provider !== 'pubmed') || !id.startsWith('doi:') || paper.id !== id)) return null;
+  return pmid;
+}
+
+function heldIds(libraries, held) {
+  const ids = new Set(), groups = new Map();
+  const missingDoi = new Set();
   for (const source of libraries) {
-    for (const paper of source || []) if (holdFromRecommendations(paper)) {
+    for (const paper of source || []) {
+      if (!paper.doi) {
+        const pmid = paper.pmid || (paper.source === 'MED' && paper.sourceId);
+        if (pmid) missingDoi.add(pmid);
+      }
+      if (!held(paper)) continue;
       const id = recommendationId(paper);
       if (id) ids.add(id);
+      const pmid = linkedPmid(paper, id);
+      if (pmid && !groups.has(pmid)) groups.set(pmid, { ids: new Set() });
     }
   }
+  for (const pmid of groups.keys()) if (!missingDoi.has(pmid)) groups.delete(pmid);
+  if (!groups.size) return ids;
+
+  // Do not let an incomplete record join two conflicting DOIs or PMC IDs.
+  const doiOwners = new Map();
+  for (const source of libraries) {
+    for (const paper of source || []) {
+      const pmid = paper.pmid || (paper.source === 'MED' && paper.sourceId);
+      if (!pmid) continue;
+      const group = groups.get(pmid);
+      if (!group && !paper.doi) continue;
+      const id = recommendationId(paper);
+      const doi = id?.startsWith('doi:') ? id : null;
+      if (doi) doiOwners.set(doi, !doiOwners.has(doi) || doiOwners.get(doi) === pmid ? pmid : null);
+      if (!group || linkedPmid(paper, id) !== pmid) continue;
+      const pmc = canonicalPmcid(paper.pmcid);
+      if ((paper.doi && !doi) || (doi && group.doi && group.doi !== doi) ||
+          (pmc && group.pmc && pmc !== group.pmc)) group.conflict = true;
+      group.doi ||= doi;
+      group.pmc ||= pmc;
+      group.ids.add(id);
+    }
+  }
+  for (const [pmid, group] of groups) {
+    if (group.conflict || (group.doi && doiOwners.get(group.doi) !== pmid)) continue;
+    for (const id of group.ids) ids.add(id);
+  }
   return ids;
+}
+export function excludedRecommendationIds(...libraries) {
+  return heldIds(libraries, holdFromRecommendations);
 }
 export function exactRecommendationRetraction(paper, ...libraries) {
   if (isRetracted(paper)) return true;
   const id = recommendationId(paper);
-  return Boolean(id && libraries.some(library => library?.some(record => isRetracted(record) && recommendationId(record) === id)));
+  return Boolean(id && heldIds([...libraries, [paper]], isRetracted).has(id));
 }
 
 export function changeRecommendationVote(votes, id, choice, paper) {
@@ -331,15 +384,16 @@ function weakTitleMatch(candidates) {
 
 export function rankRecommendations(papers, votes, topicMatches = new Map(),
   { bookmarks = [], picks = [], searches = new Map(), catalog = {}, knownPapers = [], isRead = () => false } = {}) {
-  const excluded = excludedRecommendationIds(papers, knownPapers, bookmarks, picks);
   const disliked = new Set(votes.filter(vote => vote.choice < 0).map(vote => vote.id));
-  // Older local votes can outlive the paper in the current snapshot.
+  // Check the original vote key without migrating or rewriting the saved vote.
+  const previous = [];
   for (const { id } of votes) {
     if (typeof id !== 'string') continue;
-    const paper = id.startsWith('doi:') ? { doi: id.slice(4) }
-      : id.startsWith('id:pmid:') ? { pmid: id.slice(8) } : null;
-    if (paper && holdFromRecommendations(paper)) excluded.add(id);
+    if (id.startsWith('doi:')) previous.push({ doi: id.slice(4) });
+    const match = /^id:(?:pmid|pubmed):([1-9]\d{0,11})$/.exec(id);
+    if (match) previous.push({ id: id.slice(3), pmid: match[1] });
   }
+  const excluded = excludedRecommendationIds(papers, knownPapers, bookmarks, picks, previous);
   const { index: signals, signals: feedback } = signalsByTerm(votes, picks, bookmarks, excluded);
   const frequencies = new Map();
   const candidates = [];

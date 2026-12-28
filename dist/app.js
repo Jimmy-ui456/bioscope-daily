@@ -2050,7 +2050,8 @@ function toggleOnlineCitation(id) {
 let feedbackSources = [], excludedFeedback;
 function feedbackBlocked(paper) {
   if (holdFromRecommendations(paper)) return true;
-  const sources = [state.papers, libraryMeta?.papers, earlierIndex?.papers];
+  const sources = [state.papers, libraryMeta?.papers, earlierIndex?.papers, online.items, onlineCitations,
+    discovery?.items, discovery?.history];
   if (!excludedFeedback || sources.some((src, i) => src !== feedbackSources[i])) {
     feedbackSources = sources;
     excludedFeedback = excludedRecommendationIds(...sources);
@@ -2059,7 +2060,7 @@ function feedbackBlocked(paper) {
 }
 function voteButtons(paper, onlineCitation = false) {
   const id = recommendationId(paper);
-  if (!id || (onlineCitation || isEarlier(paper) ? feedbackBlocked(paper) : holdFromRecommendations(paper))) return '';
+  if (!id || feedbackBlocked(paper)) return '';
   const vote = recommendationVotes.find(item => item.id === id);
   const thumb = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 10h-3v10h3m0-10 5-7c2 0 2 2 1 6h5a2 2 0 0 1 2 3l-2 6a3 3 0 0 1-3 2H7V10Z"/></svg>';
   return `<div class="vote-controls" role="group" aria-label="阅读偏好：${esc(paper.title)}">${[[1, '喜欢'], [-1, '不喜欢']].map(([choice, label]) =>
