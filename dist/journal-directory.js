@@ -1,8 +1,8 @@
-import nlmInfo from './catalog-nlm-info.js?v=0.2.176';
-import info from './catalog-directory-info.js?v=0.2.176';
-import { publisherArticle, publisherFeed, publishers } from './journal-links.js?v=0.2.176';
-import { readVolume } from './catalog-volumes.js?v=0.2.176';
-import { productName, bilingualExpansion } from './search-terms.js?v=0.2.176';
+import nlmInfo from './catalog-nlm-info.js?v=0.2.177';
+import info from './catalog-directory-info.js?v=0.2.177';
+import { publisherArticle, publisherFeed, publishers } from './journal-links.js?v=0.2.177';
+import { readVolume } from './catalog-volumes.js?v=0.2.177';
+import { productName, bilingualExpansion } from './search-terms.js?v=0.2.177';
 
 const groups = { microbial: '微生物与生物技术', genome: '计算生物与组学', molecular: '生化与分子研究', food: '食品与营养', general: '其他生命科学' };
 const pageSize = 6;
