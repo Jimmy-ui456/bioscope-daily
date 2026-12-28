@@ -1,5 +1,5 @@
-import { canonicalPmcid, cleanDoi, holdFromRecommendations, isRetracted, validPublicationDate } from './core.js?v=0.2.185';
-import { withSearchFeedback } from './search-interests.js?v=0.2.185';
+import { canonicalPmcid, cleanDoi, holdFromRecommendations, isRetracted, validPublicationDate } from './core.js?v=0.2.186';
+import { withSearchFeedback } from './search-interests.js?v=0.2.186';
 
 export const RECOMMENDATION_VOTE_LIMIT = 200;
 export const RECOMMENDATION_PAGE_SIZE = 8;

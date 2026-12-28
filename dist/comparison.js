@@ -1,8 +1,8 @@
-import { canCompare, comparisonById, refreshComparison, toggleComparison, openedComparison } from './compare-selection.js?v=0.2.185';
-import { cleanDoi, publicationNotice } from './core.js?v=0.2.185';
-import { recordLinks } from './paper-navigation.js?v=0.2.185';
-import { noticeMarkup } from './publication-notices.js?v=0.2.185';
-import { catalogFile } from './catalog-export.js?v=0.2.185';
+import { canCompare, comparisonById, refreshComparison, toggleComparison, openedComparison } from './compare-selection.js?v=0.2.186';
+import { cleanDoi, publicationNotice } from './core.js?v=0.2.186';
+import { recordLinks } from './paper-navigation.js?v=0.2.186';
+import { noticeMarkup } from './publication-notices.js?v=0.2.186';
+import { catalogFile } from './catalog-export.js?v=0.2.186';
 
 // Return only an exact excerpt of the current abstract. Never infer cohort independence.
 const humanGroup = /\b(?:participants|patients|subjects|adults|volunteers|individuals|children|infants|adolescents|people|men|women|twins|boys|girls|mothers|teenagers|students|residents|donors|newborns|athletes)\b/i;
