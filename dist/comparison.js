@@ -97,7 +97,8 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
   const show = document.getElementById('compare-open');
   const status = document.getElementById('compare-status');
   const clear = document.getElementById('compare-clear');
-  let picks = [], active = 0, secondary = false, lastToggle = null, positions = [], beforeHints = [];
+  let picks = [], active = 0, secondary = false, lastToggle = null;
+  let positions = [], alternate = [], beforeHints = null;
   const selected = id => picks.some(item => item.id === id);
   function button(p) {
     if (!canCompare(p)) return '';
@@ -196,9 +197,10 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       message.textContent = '导出未完成，请核对题录后重试。';
     }
   }
-  function paint() {
-    positions = [];
-    beforeHints = [];
+  function paint(currentPositions = [], otherPositions = []) {
+    positions = currentPositions;
+    alternate = otherPositions;
+    beforeHints = null;
     const rows = picks.map(paper => ({
       paper, translation: reading(paper).translation, cue: secondary ? '' : populationSentence(paper.abstract)
     }));
@@ -281,7 +283,10 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
         positions[active] = columns.scrollTop;
         beforeHints = positions;
         positions = [];
-      } else positions = beforeHints;
+      } else {
+        positions = beforeHints;
+        beforeHints = null;
+      }
       target.setAttribute('aria-expanded', String(open));
       target.textContent = open ? '收起线索' : '人群线索';
       for (const el of dialog.querySelectorAll('.compare-cue, #compare-cue-note')) el.hidden = !open;
@@ -289,9 +294,12 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     } else if (target.id === 'compare-language') {
       // The selection is unchanged. Keep any export warning with it.
       const status = dialog.querySelector('#compare-export-status');
+      // Cues add height above the abstract. Only remember the unexpanded view.
+      if (!beforeHints) positions[active] = dialog.querySelector('.compare-columns').scrollTop;
       secondary = !secondary;
-      paint();
+      paint(alternate, beforeHints || positions);
       dialog.querySelector('#compare-export-status').replaceWith(status);
+      dialog.querySelector('.compare-columns').scrollTop = positions[active] || 0;
       dialog.querySelector('#compare-language').focus();
     } else if (target.hasAttribute('data-compare-tab')) {
       const columns = dialog.querySelector('.compare-columns');

@@ -122,6 +122,82 @@ const preview = n => p('epmc-preview:' + n, { catalogPreview: true, title: 'Publ
   source: 'MED', sourceId: String(100 + n), pmid: String(100 + n), doi: '10.1000/example.' + n,
   url: 'https://europepmc.org/article/MED/' + (100 + n) });
 
+function readingPositions(t) {
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  const node = () => ({ addEventListener(type, fn) { this[type] = fn; }, focus() {} });
+  const open = node(), columns = { scrollTop: 0 };
+  const dialog = {
+    ...node(), showModal() {}, close() {},
+    set innerHTML(value) { columns.scrollTop = 0; },
+    querySelectorAll() { return []; },
+    querySelector(selector) {
+      if (selector === '.compare-columns') return columns;
+      if (selector === '#compare-export-status') return { replaceWith() {} };
+      return node();
+    },
+  };
+  globalThis.document = {
+    getElementById: id => id === 'compare-dialog' ? dialog : id === 'compare-open' ? open : node(),
+    body: { classList: { toggle() {} } }, querySelectorAll: () => [],
+  };
+  const papers = ['a', 'b', 'c'].map(id => p(id, { abstract: 'We recruited 32 students from three towns.' }));
+  const controller = createComparison({ papers: () => papers, esc: String, source: () => 'Test',
+    bookmark: () => ({}), reading: () => ({ translation: { titleZh: '标题', abstractZh: '摘要' } }) });
+  for (const paper of papers) controller.select({ dataset: { compareId: paper.id } });
+  open.click();
+  const click = (id, attr, dataset) => dialog.click({ target: { id, dataset, closest() { return this; },
+    hasAttribute: key => key === attr, getAttribute() { return 'false'; }, setAttribute() {} } });
+  return { columns, switchLanguage: () => click('compare-language'), hints: () => click('compare-hints'),
+    tab: i => click('', 'data-compare-tab', { compareTab: i }),
+    remove: i => click('', 'data-compare-remove', { compareRemove: i }),
+    reopen() { dialog.close(); open.click(); } };
+}
+
+test('returning to a language restores its own scroll position for each paper', t => {
+  const { columns, tab, switchLanguage } = readingPositions(t);
+  columns.scrollTop = 357;
+  tab(1);
+  columns.scrollTop = 129;
+  switchLanguage();
+  assert.equal(columns.scrollTop, 0);
+  columns.scrollTop = 73;
+  tab(0);
+  assert.equal(columns.scrollTop, 0);
+  columns.scrollTop = 210;
+  switchLanguage();
+  assert.equal(columns.scrollTop, 357);
+  tab(1);
+  assert.equal(columns.scrollTop, 129);
+  switchLanguage();
+  assert.equal(columns.scrollTop, 73);
+  tab(0);
+  assert.equal(columns.scrollTop, 210);
+});
+
+test('temporary cues never replace original positions and changed selections start fresh', t => {
+  const { columns, switchLanguage, hints, remove, reopen } = readingPositions(t);
+  columns.scrollTop = 431;
+  hints();
+  columns.scrollTop = 54;
+  switchLanguage();
+  columns.scrollTop = 85;
+  switchLanguage();
+  assert.equal(columns.scrollTop, 431);
+  remove(0);
+  assert.equal(columns.scrollTop, 0);
+  switchLanguage();
+  assert.equal(columns.scrollTop, 0);
+  columns.scrollTop = 119;
+  reopen();
+  assert.equal(columns.scrollTop, 0);
+  switchLanguage();
+  assert.equal(columns.scrollTop, 0);
+});
+
 test('open verified abstracts as a group in page order, independent of response order', () => {
   const [a, b, c, d] = [1, 2, 3, 4].map(preview);
   const available = Object.freeze([d, c, b, a]);
