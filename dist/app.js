@@ -3618,6 +3618,7 @@ document.addEventListener('click', async event => {
     case 'history-recent': case 'history-archive':
       if (quickCatalog) historyReader.showRecent(target.dataset.action === 'history-recent');
       break;
+    case 'history-earlier': if (quickCatalog) await historyReader.showEarlier(); break;
     case 'history-phrase': {
       const form = quickCatalog && $('#history-form');
       if (!form) break;

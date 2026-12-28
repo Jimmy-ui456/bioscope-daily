@@ -9,7 +9,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   let index, cursor, active, prepared, busy = false, message = '', failure = false, more = false;
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
-  let recent = null;
+  let recent = null, earlierTitles = null;
   let phrase = '', separate = false;
   let classic = {};
   const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
@@ -44,7 +44,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   function reset(input) {
     stop();
     fallback = pendingEarlier = null;
-    recent = null;
+    recent = earlierTitles = null;
     phrase = '';
     separate = false;
     filters = draft = { ...input };
@@ -69,8 +69,22 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       (result.withdrawn ? '中该编号有撤稿标记，已收起历史副本。' : ' · 编号精确匹配 1 条');
     return true;
   }
+  function sameCriteria() {
+    return ['query', 'within', 'fromYear', 'toYear', 'journal'].every(key => (draft[key] || '') === (filters[key] || ''))
+      && Boolean(draft.titleOnly) === Boolean(filters.titleOnly);
+  }
+  function canCheckTitles() {
+    return earlierTitles && cursor && !more && !busy && !failure;
+  }
+  function showEarlier() {
+    if (!canCheckTitles()) return;
+    if (!sameCriteria()) return notify('检索条件已修改，请重新检索。');
+    pendingEarlier = earlierTitles;
+    return run();
+  }
   async function checkEarlier(job) {
-    message = '历史题录未命中，正在核对往期编号…';
+    const titles = pendingEarlier === earlierTitles;
+    message = titles ? '正在核对往期题名…' : '历史题录未命中，正在核对往期编号…';
     render();
     // Another view may have completed the shared request during this search.
     const papers = earlier() || await readEarlier();
@@ -80,7 +94,19 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       message = '往期库暂时无法读取，请重试。';
       return;
     }
-    if (!exact(pendingEarlier, current()) && !exact(pendingEarlier, papers, 'earlier')) {
+    if (titles) {
+      if (!sameCriteria()) {
+        message = '检索条件已修改，请重新检索。';
+        pendingEarlier = null;
+        return;
+      }
+      const matches = recentTitles(earlierTitles, current(), papers);
+      if (matches.length) recent = { rows: matches, highlights: earlierTitles.highlights, earlier: true,
+        shown: Math.min(matches.length, recentBatch), only: !rows.length };
+      message = (rows.length ? '历史题录 ' + rows.length + ' 条' : '历史题录无匹配') +
+        (matches.length ? '' : ' · 往期题名未找到匹配。可在综合检索中查摘要。');
+      earlierTitles = null;
+    } else if (!exact(pendingEarlier, current()) && !exact(pendingEarlier, papers, 'earlier')) {
       message = '近期、往期和历史题录未找到匹配。请核对编号与筛选条件。';
     }
     pendingEarlier = null;
@@ -185,6 +211,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         if (exact(plan, papers)) return;
         const matches = recentTitles(plan, papers);
         if (matches.length) recent = { rows: matches, shown: 0, highlights: plan.highlights };
+        // An older article can share all search terms with a different work.
+        // Keep the historical cards and offer the other scope only on request.
+        else if (readEarlier && !plan.clauses.some(c => c.id)) earlierTitles = plan;
         if (plan.clauses.length === 1 && plan.clauses[0].id) {
           const cached = earlier();
           if (cached && exact(plan, cached, 'earlier')) return;
@@ -234,7 +263,13 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
 
   function showRecent(enabled) {
     if (!recent || (!enabled && recent.only)) return;
-    recent.shown = enabled ? Math.min(recent.shown + recentBatch, recent.rows.length) : 0;
+    if (!enabled) {
+      recent.previous = recent.shown;
+      recent.shown = 0;
+    } else {
+      const count = recent.shown ? recent.shown + recentBatch : recent.previous || recentBatch;
+      recent.shown = Math.min(count, recent.rows.length);
+    }
     render();
   }
   function visibleRows() {
@@ -246,21 +281,23 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const local = Boolean(recent?.shown);
     const cards = visible.map(row => card(row, local ? recent.highlights : cursor?.highlights || [])).join('');
     const action = (key, text) => '<button type="button" class="button small" data-action="history-' + key + '">' + text + '</button>';
-    const status = !local ? message : recent.only ? '历史题录无匹配 · 近期题名 ' + recent.rows.length + ' 篇'
-      : '近期库 · 题名匹配 ' + recent.rows.length + ' 篇' + (failure ? ' · 历史检索未完成' : '');
+    const scope = recent?.earlier ? '往期' : '近期';
+    const status = !local ? message : recent.only ? '历史题录无匹配 · ' + scope + '题名 ' + recent.rows.length + ' 篇'
+      : scope + '库 · 题名匹配 ' + recent.rows.length + ' 篇' + (failure ? ' · 历史检索未完成' : '');
     const hint = !separate && !busy && !failure && !visible.length && !more && message &&
       draft.query === filters.query && identifierList(filters).length && identifierList(draft).length
       ? ' 若要分别核对这些编号，请点「分开查」。' : '';
     const switcher = recent?.only ? '' : local ? action('archive', '返回历史检索')
-      : recent ? action('recent', '查看近期题名 · ' + recent.rows.length + ' 篇') : '';
+      : recent ? action('recent', '查看' + scope + '题名 · ' + recent.rows.length + ' 篇') : '';
     const controls = busy ? action('cancel', local ? '停止历史检索' : '停止') : local ? ''
       : failure ? action('retry', '重试') : pendingEarlier ? action('more', '核对往期编号')
+      : canCheckTitles() ? action('earlier', '再查往期题名')
       : phrase && draft.query === filters.query ? action('phrase', '按题名短语重试') : '';
-    const page = local ? recent.shown < recent.rows.length && action('recent', '查看更多近期题名')
+    const page = local ? recent.shown < recent.rows.length && action('recent', '查看更多' + scope + '题名')
       : !busy && !failure && more && action('more', '继续查找');
     const label = separate ? '导出已显示的 ' + rows.length + ' 条' +
       (rows.some(r => r.section === 'archive') ? '（历史题录不含署名） ' : ' ')
-      : local ? '导出已显示的近期题录 ' + visible.length + ' 篇 '
+      : local ? '导出已显示的' + scope + '题录 ' + visible.length + ' 篇 '
       : rows[0]?.section === 'earlier' ? '导出往期题录 ' : rows[0]?.section === 'current' ? '导出近期题录 '
       : '导出已显示的 ' + rows.length + ' 条（不含署名） ';
     return '<section class="catalog history-search">' +
@@ -281,6 +318,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<label>刊名或缩写<input type="search" name="journal" maxlength="125" value="' + field('journal') + '"></label></div></details>' +
       '<p>历史题录截至 ' + esc(edition.through) + ' · 近期题名单列 · 编号也查近期与往期 · 检索词留在本机</p>' +
       '<details class="history-help"><summary>检索范围和匹配方式</summary><p>按需下载索引和题录。匹配题名、编号及部分已核实的别名线索。多词同时匹配，英文双引号限定短语。' +
+      '历史检索完成且没有近期题名匹配时，可点「再查往期题名」，沿用检索条件，按需读取往期库。' +
       '要查不同文献，可用空格分隔 2 或 3 个 DOI、PMID 或 PMC 号，清空其他条件后点「分开查」。' +
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
       '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(status) + hint + '</span>' +
@@ -303,12 +341,15 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
-    prepare, enter, run, stop, markup, exportRows, showRecent, identifierAction,
+    prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction,
     titlePhrase(input) {
       return phrase && input.query === filters.query ? retryTitle(input) : '';
     },
     draft(value, showLimits) { draft = { ...value }; expanded = showLimits; },
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
-    retry() { return cursor || pendingEarlier ? run() : run(filters, separate); },
+    retry() {
+      if (earlierTitles && pendingEarlier === earlierTitles && !sameCriteria()) return notify('检索条件已修改，请重新检索。');
+      return cursor || pendingEarlier ? run() : run(filters, separate);
+    },
   };
 }

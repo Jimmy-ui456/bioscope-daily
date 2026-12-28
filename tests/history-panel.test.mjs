@@ -276,6 +276,137 @@ test('pending, failed and stopped archives leave current titles usable until a n
   assert.doesNotMatch(ui.markup(), /history-recent|history-archive|<article>/);
 });
 
+test('earlier title lookup waits for the last historical page and explicit consent', async () => {
+  let reads = 0, pages = 0;
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [], more: ++pages === 1 }; } };
+  } }), undefined, undefined, { readEarlier: async () => { reads++; return [older]; } });
+  await ui.run({ query: 'older' });
+  assert.doesNotMatch(ui.markup(), /history-earlier/);
+  await ui.showEarlier();
+  assert.equal(reads, 0);
+  await ui.run();
+  assert.match(ui.markup(), /history-earlier/);
+  assert.equal(reads, 0);
+  await ui.showEarlier();
+  assert.match(ui.markup(), /历史题录无匹配 · 往期题名 1 篇/);
+  assert.match(ui.markup(), /<article>Older article/);
+  assert.doesNotMatch(ui.markup(), /history-earlier|history-archive|不含署名/);
+  assert.equal(reads, 1);
+  assert.equal(pages, 2);
+});
+
+test('similar historical and earlier titles retain their own cards and export scope', async () => {
+  const earlier = Array.from({ length: 12 }, (_, i) => freshPaper(i));
+  const files = [];
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [row('Other gut microbiota study')], more: false }; } };
+  } }), (file, name) => files.push({ file, name }), undefined, {
+    earlier: () => earlier, readEarlier: async () => assert.fail('already loaded'),
+  });
+  await ui.run({ query: 'Gut microbiota study' });
+  assert.match(ui.markup(), /Other gut microbiota study/);
+  await ui.showEarlier();
+  assert.match(ui.markup(), /往期库 · 题名匹配 12 篇/);
+  assert.match(ui.markup(), /导出已显示的往期题录 10 篇/);
+  assert.doesNotMatch(ui.markup(), /Other gut|study 10</);
+  await ui.exportRows('ris');
+  assert.match(files[0].name, /earlier-10\.ris$/);
+  const ris = await files[0].file.text();
+  assert.equal((ris.match(/^TY  -/gm) || []).length, 10);
+  assert.match(ris, /AU  - García,É/);
+  assert.doesNotMatch(ris, /Other gut|study 10|Never exported/);
+  ui.showRecent(true);
+  assert.match(ui.markup(), /study 11</);
+  ui.showRecent(false);
+  assert.match(ui.markup(), /查看往期题名 · 12 篇/);
+  assert.match(ui.markup(), /Other gut/);
+  await ui.exportRows('csv');
+  assert.match(files[1].name, /history-1\.csv$/);
+  assert.doesNotMatch(await files[1].file.text(), /García|item-1/);
+  ui.showRecent(true);
+  assert.match(ui.markup(), /study 11</);
+});
+
+test('earlier titles honor both fields, quoted order, journal, date, visible versions and retractions', async () => {
+  const papers = [freshPaper(1), { ...freshPaper(2), publishedAt: '2001-02-29' },
+    { ...freshPaper(3), title: 'Other work', abstract: 'Gut microbiota study' },
+    { ...freshPaper(4), isRetraction: true }, { ...freshPaper(5), title: 'Microbiota gut study' },
+    { ...freshPaper(6), journal: undefined }];
+  const live = [];
+  const ui = panel(emptyIndex(), undefined, () => live, { readEarlier: async () => papers });
+  const fields = { query: '"gut microbiota"', within: 'study', journal: 'Test', fromYear: '2001', toYear: '2001', titleOnly: true };
+  await ui.run(fields);
+  await ui.showEarlier();
+  assert.match(ui.markup(), /往期题名 1 篇/);
+  assert.match(ui.markup(), /study 1</);
+  for (const change of [{ within: 'Absent' }, { journal: 'Other' }, { fromYear: '2002', toYear: '' },
+    { fromYear: '', toYear: '2000' }]) {
+    await ui.run({ ...fields, ...change });
+    await ui.showEarlier();
+    assert.match(ui.markup(), /往期.*未找到/);
+    assert.doesNotMatch(ui.markup(), /<article>|history-ris/);
+  }
+  for (const withdrawn of [false, true]) {
+    live[0] = { ...papers[0], title: 'Unrelated paper', isRetraction: withdrawn };
+    await ui.run(fields);
+    await ui.showEarlier();
+    assert.doesNotMatch(ui.markup(), /<article>|history-ris/);
+  }
+});
+
+test('earlier titles do not replace current matches, failed searches, identifiers or edited criteria', async () => {
+  let reads = 0;
+  const options = { readEarlier: async () => { reads++; return [older]; } };
+  const ui = panel(emptyIndex(), undefined, () => [freshPaper(1)], options);
+  for (const query of ['Gut microbiota', 'PMID:810001', 'Gut OR microbiota']) {
+    await ui.run({ query });
+    assert.doesNotMatch(ui.markup(), /history-earlier/);
+    await ui.showEarlier();
+  }
+  await ui.run({ query: 'older' });
+  ui.draft({ query: 'older', journal: 'different' });
+  await ui.showEarlier();
+  const failed = panel(async () => { throw Error('offline'); }, undefined, undefined, options);
+  await failed.run({ query: 'older' });
+  assert.doesNotMatch(failed.markup(), /history-earlier/);
+  await failed.showEarlier();
+  assert.equal(reads, 0);
+});
+
+test('a failed or delayed earlier title read can retry without repeating history and never replaces a new result', async () => {
+  let searches = 0, reads = 0, release;
+  const ui = panel(emptyIndex(() => searches++), undefined, () => [freshPaper(1)], { readEarlier: async () => {
+    if (++reads === 1) return null;
+    if (reads === 2) return [older];
+    return new Promise(resolve => { release = resolve; });
+  } });
+  await ui.run({ query: 'older' });
+  await ui.showEarlier();
+  assert.match(ui.markup(), /往期.*重试/);
+  ui.draft({ query: 'new input' });
+  await ui.retry();
+  assert.equal(reads, 1);
+  ui.draft({ query: 'older' });
+  await ui.retry();
+  assert.match(ui.markup(), /Older article/);
+  assert.equal(searches, 1);
+  await ui.run({ query: 'older' });
+  const pending = ui.showEarlier();
+  ui.stop();
+  await ui.run({ query: '810001' });
+  release([older]);
+  await pending;
+  assert.match(ui.markup(), /study 1</);
+  assert.doesNotMatch(ui.markup(), /Older article/);
+  await ui.run({ query: 'older' });
+  const edited = ui.showEarlier();
+  ui.draft({ query: 'new input' });
+  release([older]);
+  await edited;
+  assert.doesNotMatch(ui.markup(), /Older article|history-ris/);
+});
+
 test('only an exhausted single identifier lookup loads earlier metadata, then reuses its original card', async () => {
   let cached = null, reads = 0, searches = 0;
   const files = [];

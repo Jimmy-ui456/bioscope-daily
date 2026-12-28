@@ -145,7 +145,8 @@ export function historyQuery({ query = '', within = '', fromYear = '', toYear = 
 
 // Keep title results in their own scope. An identifier takes the exact route
 // below, and neither the daily abstracts nor index-only clues are titles.
-export function recentTitles(plan, papers) {
+export function recentTitles(plan, current, earlier) {
+  const papers = earlier || current;
   if (!papers.length || plan.clauses.some(c => c.id)) return [];
   const matches = new Set(papers.filter(p => {
     if (!validPublicationDate(p.publishedAt) || typeof p.title !== 'string') return false;
@@ -155,7 +156,9 @@ export function recentTitles(plan, papers) {
   }));
   // Keep exactly the catalog's visible records. A hidden variant sharing an
   // identifier must not make a different title match or bypass a withdrawal.
-  return matches.size ? catalogIndex({ current: papers }).records.filter(row => matches.has(row.paper)) : [];
+  if (!matches.size) return [];
+  const section = earlier ? 'earlier' : 'current';
+  return catalogIndex({ current, earlier }).records.filter(row => row.section === section && matches.has(row.paper));
 }
 
 // The daily feed can be newer than the archive. Check uniqueness before the
