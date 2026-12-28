@@ -2,7 +2,9 @@
 
 ## 文献总库
 
-[试查 D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol) · [同时限定大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol&within=E.%20coli) · [选择期刊来源](https://jimmy-ui456.github.io/bioscope-daily/#sources)
+[快搜 D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library/quick?q=D-panthenol) · [同时限定大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library/quick?q=D-panthenol&within=E.%20coli) · [选择期刊来源](https://jimmy-ui456.github.io/bioscope-daily/#sources)
+
+要查近期记录、站内摘要或作者，可用综合检索查 [D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol) 或 [D-泛醇与大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library?q=D-panthenol&within=E.%20coli)。两个词同时出现，只能作为核对论文的线索。
 
 [打开历史快搜](https://jimmy-ui456.github.io/bioscope-daily/#library)可查 **9,410,782 条历史题录**。输入产品名、题名词、DOI、PMID 或 PMC 编号，可在第二栏限定菌种，再按发表年份或刊名缩小范围。先显示按日期排列的前三条，首次点击“继续查找”通常可看到前十条。浏览器启用省流量模式时会分小批读取。点题名核对来源，点“收藏”保存到当前浏览器。
 

@@ -19,6 +19,20 @@ test('example links can only prefill two plain catalog terms', () => {
   assert.equal(catalogFromHash('#library'), null);
 });
 
+test('history links opt in explicitly and cannot set actions, filters or addresses', () => {
+  const path = '#library/quick?';
+  assert.deepEqual(catalogFromHash(path + 'q=D-panthenol'), { query: 'D-panthenol', within: '', quick: true });
+  const params = new URLSearchParams({ q: ' D-泛醇 ', within: 'E. coli' });
+  assert.deepEqual(catalogFromHash(path + params), { query: 'D-泛醇', within: 'E. coli', quick: true });
+  for (const suffix of ['q=one&quick=true', 'q=one&section=earlier', 'q=one&author=Li', 'q=one&within=%09',
+    'q=one&q=two', 'q=one&within=two&within=three', 'q=one&save=yes', 'q=%3Cscript%3E', 'q=ABC%00',
+    'q=https%3A%2F%2Fexample.org', 'q=%FF', 'q=' + 'x'.repeat(161), 'q=one' + '&'.repeat(3100)]) {
+    assert.equal(catalogFromHash(path + suffix), null);
+  }
+  for (const hash of ['#library?quick=true&q=text', '#library/quick', '#library/quickly?q=a',
+    '#library/quick/next?q=two', '#online/quick?q=one']) assert.equal(catalogFromHash(hash), null);
+});
+
 const through = '2026-12-23';
 const data = () => [1,
   ['A publication with its experimental title.', 'A second article about vitamins.', 'A third publication in another journal.'],

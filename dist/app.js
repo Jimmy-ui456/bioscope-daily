@@ -1527,9 +1527,9 @@ const historyReader = historyEdition && historyPanel({
   readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },
   render: () => { if (state.view === 'library' && quickCatalog) render(); },
 });
-function showHistory(fields) {
+function showHistory(fields, { fromLink = false } = {}) {
   if (!historyReader || catalogOrigin || catalogExportJob) return;
-  historyReturnWatch = state.view === 'library' && !quickCatalog && catalogOnlyNew && !catalogFormChanged()
+  historyReturnWatch = !fromLink && state.view === 'library' && !quickCatalog && catalogOnlyNew && !catalogFormChanged()
     ? catalogWatches.items.find(item => item.name === catalogOnlyNew) : null;
   quickCatalog = true;
   catalogPendingInterest = false;
@@ -1538,6 +1538,19 @@ function showHistory(fields) {
   const search = historyReader.enter(fields);
   if (state.view !== 'library') navigate('library');
   return search;
+}
+function openCatalogLink({ quick, query, within }) {
+  if (quick && historyReader && catalogExportJob) {
+    history.replaceState(history.state, '', '#' + state.view);
+    toast('请等题录导出完成或取消导出。');
+    return;
+  }
+  restoreCatalog();
+  history.replaceState(history.state, '', '#library');
+  if (quick && historyReader) {
+    catalogRelated = null;
+    void showHistory({ query, within }, { fromLink: true });
+  } else runCatalog({ query, within });
 }
 function catalogPage() {
   if (quickCatalog && !catalogOrigin) {
@@ -4205,12 +4218,7 @@ window.addEventListener('hashchange', () => {
   // would let a reader start exporting against the temporary library.
   if (!readerReady) return;
   const search = catalogFromHash(location.hash);
-  if (search) {
-    restoreCatalog();
-    history.replaceState(history.state, '', '#library');
-    runCatalog(search);
-    return;
-  }
+  if (search) return openCatalogLink(search);
   const view = location.hash.slice(1);
   if (Object.hasOwn(views, view)) navigate(view);
 });
@@ -4282,17 +4290,13 @@ if (linkedPaper && linkedPaper.status !== 'found') {
     ? (sharedAvailable ? 'checking' : 'unavailable') : linkedPaper.status;
 }
 const linkedSearch = !state.reportId && !linkedPaper && catalogFromHash(location.hash);
-if (linkedSearch) {
-  quickCatalog = false;
-  history.replaceState(history.state, '', '#library');
-  catalogFilters = { ...catalogDefaults, ...linkedSearch };
-}
-const initialView = location.hash.slice(1);
+const initialView = linkedSearch ? 'library' : location.hash.slice(1);
 state.view = state.reportId ? 'daily' : linkedPaper ? 'overview' : (Object.hasOwn(views, initialView) ? initialView : 'overview');
 readerReady = true;
 if (state.view === 'earlier') void loadEarlierPapers(false);
 if (state.view === 'sources') void loadDiscoveries();
-render({ keepScroll: false });
+if (linkedSearch) openCatalogLink(linkedSearch);
+else render({ keepScroll: false });
 if (linkedPaper?.status === 'found') showPaperRecord(linkedPaper.paper, { readOnly: true });
 else if (paperLinkStatus === 'checking') void checkEarlierPaperLink(true);
 async function refreshBackendStatus() {

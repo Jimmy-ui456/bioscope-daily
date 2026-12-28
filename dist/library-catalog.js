@@ -14,15 +14,19 @@ import journalNames from './catalog-journals.js?v=0.2.171';
 // A public example can point to a local search. Only two simple terms
 // are accepted. Never import reader state, actions or remote addresses.
 export function catalogFromHash(hash) {
-  if (typeof hash !== 'string' || hash.length > 3100 || !hash.startsWith('#library?')) return null;
-  const params = new URLSearchParams(hash.slice(9));
+  if (typeof hash !== 'string' || hash.length > 3100) return null;
+  const path = /^#library(\/quick)?\?/.exec(hash);
+  if (!path) return null;
+  const params = new URLSearchParams(hash.slice(path[0].length));
   for (const [name, value] of params) {
     if (!['q', 'within'].includes(name) || params.getAll(name).length !== 1 ||
         !value.trim() || value.length > 160 || !/^[\p{L}\p{M}\p{N}\p{Zs}\p{Pd}.,−·]+$/u.test(value) ||
         !/[\p{L}\p{N}]/u.test(value)) return null;
   }
   const query = params.get('q')?.trim();
-  return query ? { query, within: params.get('within')?.trim() || '' } : null;
+  if (!query) return null;
+  const fields = { query, within: params.get('within')?.trim() || '' };
+  return path[1] ? { ...fields, quick: true } : fields;
 }
 
 export const CATALOG_SIZE = 50_000;
