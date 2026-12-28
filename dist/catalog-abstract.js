@@ -58,7 +58,23 @@ function confirmedByline(item, row) {
   const people = row.authorList?.author;
   if (!names.length || !Array.isArray(people) || names.length !== people.length) return '';
   return names.every((name, i) => name === people[i]?.fullName &&
+    typeof people[i].lastName === 'string' && typeof people[i].initials === 'string' &&
     name === people[i].lastName + ' ' + people[i].initials) ? row.authorString : '';
+}
+
+// Extra name fields only live as long as this verified online response.
+// They never become part of the preview, a bookmark or an exported citation.
+const comparisonBylines = new WeakMap();
+function rememberNames(result, people) {
+  const names = [];
+  for (const { firstName, lastName, initials } of people) {
+    if (typeof firstName !== 'string' || firstName.length > 100 || lastName.length > 100 ||
+        !/^\p{L}[\p{L}\p{M}'’. -]*$/u.test(firstName) || !/\p{L}{2}/u.test(firstName) ||
+        !/\p{L}{2}/u.test(lastName) || /^[\p{Lu}. -]{1,5}$/u.test(firstName) ||
+        firstName[0].toUpperCase() !== initials[0]) return;
+    names.push(lastName.normalize('NFC') + ', ' + firstName.normalize('NFC'));
+  }
+  if (new Set(names).size === names.length) comparisonBylines.set(result, Object.freeze(names));
 }
 
 export function verifyCatalogAbstract(item, data) {
@@ -83,11 +99,13 @@ export function verifyCatalogAbstract(item, data) {
   if (!abstract) return { status: 'missing', ...details };
   const authors = typeof row.authorString === 'string' ? plainText(row.authorString) : '';
   const doi = cleanDoi(row.doi);
-  return { status: 'ready', ...details, abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
+  const result = { status: 'ready', ...details, abstract, authors: authors.length > 800 ? authors.slice(0, 800) + '…' : authors,
     byline: confirmedByline(item, row),
     doi: validDoi(doi) ? doi : null, pmcid: canonicalPmcid(row.pmcid), pmid: validId('MED', row.pmid) ? row.pmid : null,
     isPreprint: row.source === 'PPR' || Boolean(row.pubTypeList?.pubType?.some(type => /^preprint$/i.test(type))),
     source: row.source, id: row.id, url: 'https://europepmc.org/article/' + row.source + '/' + row.id };
+  if (result.byline && !notice && !result.isPreprint) rememberNames(result, row.authorList.author);
+  return result;
 }
 
 const maxBytes = 2_000_000;
@@ -174,6 +192,13 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
   function usableByline(item, result) {
     return result?.preview && result.byline && !result.preview.isPreprint && !item.version &&
       !item.authorString && (!item.provider || item.provider === 'europepmc');
+  }
+  function comparisonNames(paper) {
+    if (!comparisonRow(paper)?.fromPreviewByline) return [];
+    for (const result of results.values()) {
+      if (result.preview === paper) return comparisonBylines.get(result) || [];
+    }
+    return [];
   }
   function forBookmark(item) {
     const result = item && results.get(identity(item));
@@ -263,5 +288,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline, comparisonRow };
+  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline, comparisonRow, comparisonNames };
 }

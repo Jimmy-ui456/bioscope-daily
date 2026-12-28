@@ -262,6 +262,52 @@ test('do not infer a longer byline through two different saved citation matches'
   assert.equal(reader.exportByline(saved, item), '');
 });
 
+test('full name spellings are available only for live verified previews, never citations or exports', async () => {
+  const author = [
+    { lastName: 'Nguyễn', firstName: 'Huy', initials: 'H', fullName: 'Nguyễn H' },
+    { lastName: 'O’Brien', firstName: 'Tracy M', initials: 'TM', fullName: 'O’Brien TM' },
+    { lastName: 'Gray', firstName: 'Elaine', initials: 'E', fullName: 'Gray E' },
+  ];
+  const row = { ...origin, authorString: 'Nguyễn H, O’Brien TM, Gray E.', authorList: { author } };
+  const create = () => createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () => json(row) });
+  const reader = create();
+  await open(reader);
+  const [paper] = reader.comparable();
+  const names = reader.comparisonNames(paper);
+  assert.deepEqual(names, ['Nguyễn, Huy', 'O’Brien, Tracy M', 'Gray, Elaine']);
+  assert(Object.isFrozen(names));
+  assert.deepEqual(reader.comparisonNames({ ...paper }), []);
+  assert.deepEqual(create().comparisonNames(paper), []);
+  for (const data of [paper, reader.comparisonRow(paper), reader.citationFor(paper), reader.forBookmark(item),
+    verifyCatalogAbstract(item, response(row))]) {
+    assert(data);
+    assert.doesNotMatch(JSON.stringify(data), /Huy|Tracy|Elaine/);
+  }
+  assert.equal(reader.forBookmark(item).authors, row.authorString);
+  const other = { ...item, authors: 'Other XX.' };
+  const different = create();
+  await open(different, other);
+  assert.deepEqual(different.comparisonNames(different.comparable()[0]), []);
+});
+
+test('initials, ambiguous, incomplete and disallowed author lists do not support name comparisons', async () => {
+  const author = { fullName: 'Gray E', lastName: 'Gray', firstName: 'Elaine', initials: 'E' };
+  const row = { ...origin, authorString: 'Gray E.', authorList: { author: [author] } };
+  const cases = [ { pubTypeList: { pubType: ['Preprint'] } }, { authorString: 'Other E.' }, { pmcid: undefined },
+    { authorList: { author: [{ ...author, lastName: ['Gray'] }] } },
+    { authorList: { author: [{ ...author, initials: ['E'] }] } },
+    { authorString: 'Gray E, Gray E.', authorList: { author: [author, author] } },
+    ...[undefined, 'E', 'E.', 'EL', 'Martha', 'Elaine<script>', 'E' + 'x'.repeat(200)].map(firstName =>
+      ({ authorList: { author: [{ ...author, firstName }] } })) ];
+  for (const change of cases) {
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {},
+      fetchImpl: async () => json({ ...row, ...change }) });
+    await open(reader);
+    assert.equal(reader.comparable().length, 1);
+    assert.deepEqual(reader.comparisonNames(reader.comparable()[0]), []);
+  }
+});
+
 test('only an intact MED author list can fill an empty bookmark from the exact verified preview', async () => {
   const authorString = 'Nguyễn H, O’Brien TM.';
   const author = [{ fullName: 'Nguyễn H', lastName: 'Nguyễn', initials: 'H' },
