@@ -7,9 +7,24 @@ import { gzipSync } from 'node:zlib';
 import { join, basename } from 'node:path';
 import { buildHistory } from '../scripts/build-history.mjs';
 import { verifyHistory } from '../scripts/verify-history.mjs';
-import { openHistory, historyQuery, suggestHistory, retryTitle, bilingualPair } from '../dist/history-search.js';
+import { openHistory, historyQuery, suggestHistory, retryTitle, bilingualPair, emptyReaderLookup } from '../dist/history-search.js';
 import { PAGE, lookup, DenseIds } from '../dist/history-codec.js';
 import { exportCitation } from '../dist/catalog-export.js';
+
+test('the empty reader offers exact lookups and distinct names without changing a filtered or successful search', () => {
+  const queries = ['D-泛醇', '81-13-0', '蛋白质组学', '大肠杆菌 右泛醇', 'D-panthenol + E. coli',
+    'PMID:21605578', 'PMC3179774', '10.1016/j.physbeh.2011.04.056', '21605578'];
+  for (const query of queries) assert.deepEqual(emptyReaderLookup(' ' + query + ' '), { query });
+  const pair = '肠道菌群 益生菌';
+  assert.deepEqual(emptyReaderLookup(pair), { query: '肠道菌群', within: '益生菌' });
+  for (const query of [...queries, pair]) {
+    assert.equal(emptyReaderLookup(query, { filtered: true }), null);
+    assert.equal(emptyReaderLookup(query, { hasMatches: true }), null);
+    assert.equal(emptyReaderLookup(query, { error: 'invalid' }), null);
+  }
+  for (const query of [' ', '未收录 益生菌', '肠道菌群 肠道微生物群', '作者 词', '"泛酸 维生素"', 'PMC3179774 21605578',
+    '肠道菌群 NOT 益生菌', '肠道菌群 + 益生菌', '其他词'.repeat(190)]) assert.equal(emptyReaderLookup(query), null, query);
+});
 
 test('a bilingual retry needs two distinct, complete Chinese names with one unambiguous boundary', () => {
   for (const [left, right] of [

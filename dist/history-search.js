@@ -85,6 +85,16 @@ export function suggestHistory(input, { filtered = false, hasMatches = false } =
   return !hasMatches && Boolean(productName(raw) || aliasGroup(raw) || searchIdentifier(raw) || /^[1-9]\d{4,11}$/u.test(raw));
 }
 
+// The overview offers another scope only after the current one has no
+// results. Enter and the original reader search keep their own semantics.
+export function emptyReaderLookup(input, { filtered, hasMatches, error } = {}) {
+  if (filtered || hasMatches || error) return null;
+  const query = input.trim();
+  if (suggestHistory(query)) return { query };
+  const pair = bilingualPair(query);
+  return pair ? { query: pair[0], within: pair[1] } : null;
+}
+
 // Prefer distinctive words when choosing which postings to read first.
 function titleKeys(tokens) {
   const keys = [...new Set(tokens)];

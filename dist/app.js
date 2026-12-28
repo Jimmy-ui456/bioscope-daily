@@ -49,7 +49,7 @@ import { canReopenAbstract, createAbstractReader } from './catalog-abstract.js?v
 import historyEdition from './history-info.js?v=0.2.190';
 import { historyPanel } from './history-panel.js?v=0.2.190';
 import { createBookmarkExport } from './bookmark-export.js?v=0.2.190';
-import { suggestHistory } from './history-search.js?v=0.2.190';
+import { emptyReaderLookup, suggestHistory } from './history-search.js?v=0.2.190';
 import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.190';
 import { catalogAccess, catalogFromHash, catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, personalCatalogScope, savedCatalogScope, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers, readableCatchup } from './library-catalog.js?v=0.2.190';
 import { noticeMarkup } from './publication-notices.js?v=0.2.190';
@@ -423,10 +423,25 @@ function activeReaderLabels() {
   return labels;
 }
 function hasReaderConditions() { return activeReaderLabels().length || state.topic !== 'all' || state.filter !== 'all' || state.search.trim(); }
+function readerScopeFiltered() {
+  return activeReaderLabels().length > 0 || state.topic !== 'all' || state.filter !== 'all';
+}
+function readerLookup(results) {
+  if (state.view !== 'overview' || !historyEdition || !state.search) return null;
+  return emptyReaderLookup(state.search, { filtered: readerScopeFiltered(),
+    hasMatches: results.papers.length > 0, error: results.error });
+}
+function readerLookupNotice(results) {
+  const lookup = readerLookup(results);
+  if (!lookup) return '';
+  const label = lookup.within ? '历史快搜 · ' + esc(lookup.query) + ' + ' + esc(lookup.within) : '历史快搜';
+  return `<span>当前范围无匹配，回车查综合检索</span>
+    <button type="button" class="reader-expand" data-action="reader-history-lookup">${label}</button>`;
+}
 function scopePreview(results) {
   if (state.view !== 'overview' || !state.search.trim() || results.error) return '';
   const toggle = `<button class="reader-expand" id="scope-preview-toggle" data-action="scope-preview" aria-expanded="${scopePreviewOpen}" aria-controls="scope-counts">${scopePreviewOpen ? '收起跨库结果' : '查看三库命中数'}</button>`;
-  const filtered = activeReaderLabels().length > 0 || state.topic !== 'all' || state.filter !== 'all';
+  const filtered = readerScopeFiltered();
   const useCatalog = !results.papers.length && (productName(state.search) || !filtered);
   const label = useCatalog ? '近期没有匹配，按回车查总库' + (productName(state.search) ? '及英文别名' : '')
     : '带入当前检索词，打开综合检索';
@@ -710,7 +725,8 @@ function overview() {
   const results = readerResults();
   const destination = quickCatalog ? '历史快搜 · ' + historyEdition.size.toLocaleString('en-US') + ' 条题录'
     : catalogState === 'review' ? '已存检索 · 核对近期与往期' : '综合检索 · 近期、摘要与作者';
-  return `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>${esc(destination)}</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+  return `<div id="reader-lookup" aria-live="polite">${readerLookupNotice(results)}</div>` +
+    `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>${esc(destination)}</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
 function earlierNotice() {
   const resolve = paperReferenceLookup('bookmarks');
   const missing = state.bookmarks.filter(ref => !resolve(ref)).length;
@@ -3097,6 +3113,8 @@ function render({ keepScroll = true, preserveFocus = true } = {}) {
   const votesOpen = state.view === 'recommendations' && $('#recommendation-votes')?.open;
   const interestsOpen = state.view === 'recommendations' && $('#interest-controls')?.open;
   $('#app').innerHTML = `${sidebar()}<div class="workspace"><div class="topbar"><div class="breadcrumb"><button id="navigation-toggle" class="icon-button mobile-toggle" data-action="menu" aria-label="打开导航" aria-controls="primary-navigation" aria-expanded="${navigationMedia.matches && mobileMenuOpen}">${icon('menu', 19)}</button><span class="breadcrumb-workspace">我的科研工作台</span><span>/</span><b>${views[state.view].name}</b></div><div class="topbar-actions"><span class="version">V${APP_VERSION}</span><button class="button small language-toggle" data-action="toggle-language" aria-pressed="${displayMode === 'bilingual'}">${displayMode === 'bilingual' ? '中英对照' : 'English'}</button><label class="global-search" ${state.view === 'library' ? 'hidden' : ''}>${icon('search', 14)}<input id="search" type="search" placeholder="${personalTopicMode === 'results' ? '在本主题内继续检索' : '论文、关键词、DOI / PMID / PMCID'}" aria-label="${personalTopicMode === 'results' ? '在本主题内继续检索' : '搜索已载入文献的题名、关键词、DOI、PMID或PMCID'}" value="${esc(state.search)}"><span class="keycap">/</span></label><button class="icon-button" data-view="settings" aria-label="监控设置">${icon('settings', 17)}</button></div></div><main class="main" id="main" tabindex="-1">${masthead()}<div id="web-release" class="web-release" hidden><span role="status"></span><button type="button" class="button dark small"></button><button type="button" class="button small">稍后</button></div><div id="collection-health" role="status" aria-live="polite" aria-atomic="true">${healthMarkup}</div>${translationNotice()}${localRecoveryMarkup()}${state.busy ? `<div class="progress-banner" role="status">${icon('refresh', 13, 'spin')} <span id="progress">${esc(state.progress)}</span></div>` : ''}${state.error ? `<div class="error-notice" role="alert">${icon('info', 13)} ${esc(state.error)}</div>` : ''}${({ overview, library: catalogPage, earlier: earlierPage, recommendations: recommendationsPage, online: onlinePage, bookmarks: bookmarksPage, hot: hotPage, topics: personalTopicPage, sources: sourcesPage, settings: () => settingsPage() + readerTransferPanel(), daily: reportPage }[state.view])()}${footer()}</main></div>`;
+  // Keep the next search within reach of the top bar, above the dashboard.
+  if (state.view === 'overview') $('#main').prepend($('#reader-lookup'));
   updateOnlineConditionsNote();
   if (state.view === 'library' || state.view === 'bookmarks') comparison.syncOpened();
   paintWebRelease?.();
@@ -3177,6 +3195,7 @@ function updateFeed() {
     const results = readerResults();
     $('#feed-list').innerHTML = feedList(results);
     const summary = $('#reader-summary'); if (summary) summary.innerHTML = readerSummaryContent(results);
+    const lookup = $('#reader-lookup'); if (lookup) lookup.innerHTML = readerLookupNotice(results);
     const minor = $('.section-head .minor'); if (minor && state.view === 'overview') minor.textContent = `${readerSortLabel(results)} · ${results.papers.length} 篇`;
   }
 }
@@ -3572,6 +3591,12 @@ document.addEventListener('click', async event => {
     case 'catalog-watch-open': case 'catalog-watch-expand': case 'catalog-watch-apply': case 'catalog-watch-new':
     case 'catalog-watch-delete': case 'catalog-watch-reload': case 'catalog-watch-undo': case 'catalog-watch-mark':
       handleCatalogWatch(target.dataset.action.slice('catalog-watch-'.length), target); break;
+    case 'reader-history-lookup': {
+      if (!target.isConnected || state.view !== 'overview' || $('#search')?.value !== state.search) break;
+      const lookup = readerLookup(readerResults());
+      if (lookup) await showHistory(lookup);
+      break;
+    }
     case 'history-from-reader':
       if (state.view === 'overview') await showHistory({ query: state.search.trim() });
       break;
