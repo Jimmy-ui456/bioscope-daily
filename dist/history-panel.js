@@ -6,7 +6,8 @@ import { isRetracted } from './core.js?v=0.2.194';
 const recentBatch = 10;
 
 export function historyPanel({ edition, esc, render, card, remote, download, notify,
-  current = () => [], earlier = () => null, readEarlier, historyByline, open = openHistory }) {
+  current = () => [], currentStatus = () => 'ready', reloadCurrent,
+  earlier = () => null, readEarlier, historyByline, open = openHistory }) {
   let index, cursor, cursorJob, active, prepared, busy = false, message = '', failure = false, more = false;
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
@@ -127,7 +128,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const size = identifierList(draft).length;
     return size ? '<button class="button small" type="submit" id="history-separate">分开查 ' + size + ' 个编号</button>' : '';
   }
-  async function runList(job, fromLink) {
+  async function runList(job, fromLink, retry) {
     const parts = identifierList(filters);
     if (!parts.length) {
       message = '请只输入 2 或 3 个完整编号，用空格分隔，并清空其他筛选条件。';
@@ -158,8 +159,15 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         signal.throwIfAborted();
         if (!loadedEarlier) throw Error('earlier');
       }
-      return recentIdentifier(plan, current(fromLink)) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier')
-        || { note: '未找到' };
+      const match = recentIdentifier(plan, current(fromLink)) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
+      if (match) return match;
+      const status = currentStatus();
+      if (status === 'local') return { note: '未查公开主库' };
+      if (status !== 'ready') {
+        incomplete = true;
+        return { note: '未能核对主库，请重试' };
+      }
+      return { note: '未找到' };
     }
     async function check(part) {
       signal.throwIfAborted();
@@ -170,6 +178,12 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     // Retain input order regardless of response order or a partial failure.
     message = '正在分开核对 ' + parts.length + ' 个编号…';
     render();
+    // A missing public snapshot is not evidence that an ID is absent.
+    // Only a deliberate retry may refresh it, once for the whole list.
+    if (retry && currentStatus() === 'unavailable' && reloadCurrent) {
+      try { await reloadCurrent(); } catch { /* Keep checking the other sources. */ }
+      signal.throwIfAborted();
+    }
     const answers = [];
     if (globalThis.navigator?.connection?.saveData || globalThis.navigator?.deviceMemory <= 2) {
       for (const part of parts) answers.push(await check(part));
@@ -196,7 +210,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     message = parts.length + ' 个编号 · ' + rows.length + ' 条题录' +
       (parts.length === rows.length ? '，按输入顺序显示。' : '。' + notes.join('，') + '。');
   }
-  async function run(input, byIdentifier = false, { fromLink = false } = {}) {
+  async function run(input, byIdentifier = false, { fromLink = false, retry = false } = {}) {
     if (busy && !input) return;
     const early = prepared && input?.query === prepared.query && input?.within === prepared.within ? prepared : null;
     if (early) prepared = null;
@@ -210,7 +224,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       if (byIdentifier) {
         separate = true;
         linkedGroup = fromLink;
-        return await runList(job, fromLink);
+        return await runList(job, fromLink, retry);
       }
       if (pendingEarlier) return await checkEarlier(job);
       if (!cursor) {
@@ -418,7 +432,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
     retry() {
       if (earlierTitles && pendingEarlier === earlierTitles && !sameCriteria()) return notify('检索条件已修改，请重新检索。');
-      return cursor || pendingEarlier ? run() : run(filters, separate, { fromLink: linkedGroup });
+      return cursor || pendingEarlier ? run() : run(filters, separate, { fromLink: linkedGroup, retry: true });
     },
   };
 }

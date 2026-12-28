@@ -129,6 +129,63 @@ test('direct group entry checks each ID in order without preparing an unrelated 
   assert.deepEqual(ui.listedPapers(), []);
 });
 
+test('a missing live snapshot leaves group misses unverified until a successful explicit retry', async () => {
+  const [a, b, c] = [1, 2, 3].map(freshPaper);
+  let ready = false, tries = 0;
+  const ui = panel(emptyIndex(), undefined, () => ready ? [b] : [], {
+    earlier: () => [a, c], currentStatus: () => ready ? 'ready' : 'unavailable',
+    reloadCurrent: async () => { ready = ++tries === 2; },
+  });
+  await ui.enter({ query: '810001 810002 810003' }, true);
+  assert.equal(tries, 0);
+  assert.deepEqual(ui.listedPapers(), []);
+  assert.match(ui.markup(), /<article>Gut microbiota study 1<\/article>[\s\S]*<article>Gut microbiota study 3<\/article>/);
+  assert.match(ui.markup(), /第 2 个未能核对主库/);
+  assert.doesNotMatch(ui.markup(), /未找到/);
+  assert.match(ui.markup(), /data-compare-group[^>]* hidden/);
+  assert.match(ui.markup(), /history-retry/);
+  await ui.retry();
+  assert.equal(tries, 1);
+  assert.deepEqual(ui.listedPapers(), []);
+  assert.match(ui.markup(), /<article>Gut microbiota study 1<\/article>[\s\S]*<article>Gut microbiota study 3<\/article>/);
+  assert.match(ui.markup(), /未能核对主库/);
+  await ui.retry();
+  assert.equal(tries, 2);
+  assert.deepEqual(ui.listedPapers(), [a, b, c]);
+  assert.doesNotMatch(ui.markup(), /未能核对主库|history-retry/);
+  await ui.run({ query: '810001 810002 810004' }, true);
+  assert.match(ui.markup(), /第 3 个未找到/);
+  assert.equal(tries, 2);
+});
+
+test('private or pinned local data is never refreshed from a public lookup', async () => {
+  let reloads = 0;
+  const ui = panel(emptyIndex(), undefined, () => [], {
+    earlier: () => [], currentStatus: () => 'local', reloadCurrent: () => { reloads++; },
+  });
+  await ui.enter({ query: '810001 810002' }, true);
+  assert.match(ui.markup(), /未查公开主库/);
+  assert.doesNotMatch(ui.markup(), /未找到|history-retry/);
+  await ui.retry();
+  assert.equal(reloads, 0);
+});
+
+test('leaving while retrying the main snapshot cancels the pending group', async () => {
+  let finish, calls = 0;
+  const ui = panel(emptyIndex(() => calls++), undefined, () => [], {
+    earlier: () => [], currentStatus: () => 'unavailable',
+    reloadCurrent: () => new Promise(resolve => { finish = resolve; }),
+  });
+  await ui.run({ query: '810001 810002' }, true);
+  const before = calls;
+  const pending = ui.retry();
+  await ui.enter({ query: '' });
+  finish();
+  await pending;
+  assert.equal(calls, before);
+  assert.doesNotMatch(ui.markup(), /个编号 ·|正在分开核对|未能核对主库/);
+});
+
 test('a public group and its retry cannot substitute a personal import for an unavailable source', async () => {
   const [a, b] = [1, 2].map(freshPaper);
   const fields = { query: '810001 810002' };

@@ -127,7 +127,8 @@ let downloadGroup = '';
 let backendStatus = null;
 let sharedAvailable = false;
 let sharedSnapshotStatus = 'unavailable';
-let sharedRefreshBusy = false;
+let sharedRefreshJob = null;
+const appliedPublicLists = new WeakSet();
 const publishedWeb = onPublishedSite(window);
 let publicCopySaved = false;
 async function getSharedSnapshot(previous) {
@@ -1576,6 +1577,10 @@ const historyReader = historyEdition && historyPanel({
   historyByline: catalogAbstracts.historyByline,
   // A link to a public group must never resolve against a personal import.
   current: fromLink => fromLink && (state.origin !== 'live' || state.containsImported || samplePinned) ? [] : state.papers,
+  currentStatus: () => state.containsImported || samplePinned ? 'local'
+    : !sharedAvailable ? 'unavailable'
+    : state.origin === 'live' && appliedPublicLists.has(state.papers) ? 'ready' : 'local',
+  reloadCurrent: () => refreshSharedData(),
   earlier: cachedEarlierPapers,
   readEarlier: async () => { await loadEarlierPapers(false); return cachedEarlierPapers(); },
   render: () => { if (state.view === 'library' && quickCatalog) render(); },
@@ -4408,8 +4413,10 @@ sharedSnapshotStatus = sharedResult.fallback || initialRefresh.status;
 libraryMeta = initialRefresh.library;
 sharedAvailable = sharedSnapshotStatus === 'updated';
 backendStatus = statusData?.available === true ? statusData : null;
-if (initialRefresh.patch) Object.assign(state, initialRefresh.patch);
-else if (!cache && sample) { state.papers = sample.papers; state.updatedAt = sample.fetchedAt; }
+if (initialRefresh.patch) {
+  Object.assign(state, initialRefresh.patch);
+  appliedPublicLists.add(state.papers);
+} else if (!cache && sample) { state.papers = sample.papers; state.updatedAt = sample.fetchedAt; }
 else if (!cache && !sample) state.error = INITIAL_LIBRARY_ERROR;
 const initialNavigation = incomingPaperNavigation(location.href);
 // Live snapshots carry their own translations. Direct links and saved or
@@ -4447,9 +4454,12 @@ document.addEventListener('visibilitychange', flushReadingRender);
 window.addEventListener('online', () => loadTranslations());
 setTimeout(() => { if (!document.hidden && navigator.onLine) loadTranslations(); }, 60000);
 async function refreshSharedData() {
-  if (sharedRefreshBusy || document.hidden || $('#paper-dialog').open || $('#compare-dialog').open) return;
-  sharedRefreshBusy = true;
-  try {
+  if (sharedRefreshJob) return sharedRefreshJob;
+  if (document.hidden || $('#paper-dialog').open || $('#compare-dialog').open) return;
+  sharedRefreshJob = refreshSnapshot();
+  try { await sharedRefreshJob; } finally { sharedRefreshJob = null; }
+
+  async function refreshSnapshot() {
     const response = await getSharedSnapshot(libraryMeta);
     if (document.hidden || $('#paper-dialog').open || $('#compare-dialog').open) return;
     const next = planSharedRefresh(libraryMeta, response.library, cacheValue(), samplePinned);
@@ -4460,6 +4470,7 @@ async function refreshSharedData() {
     if (!wasAvailable && sharedAvailable) pendingReadingRender = true;
     if (next.patch) {
       Object.assign(state, next.patch);
+      appliedPublicLists.add(state.papers);
       if (next.status === 'updated' && earlierStatus !== 'idle') void loadEarlierPapers(false, true);
       if (state.error === INITIAL_LIBRARY_ERROR) state.error = '';
       if (!publishedWeb || !publicCopySaved || state.containsImported) cacheActive();
@@ -4473,7 +4484,7 @@ async function refreshSharedData() {
     flushReadingRender();
     updateHealthDisplay();
     if (publishedWeb && sharedAvailable) signalReady();
-  } finally { sharedRefreshBusy = false; }
+  }
 }
 setInterval(refreshSharedData, 60000);
 if (publishedWeb) {
