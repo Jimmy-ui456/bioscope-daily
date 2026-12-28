@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canCompare, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
-import { comparisonReferences, populationSentence } from '../dist/comparison.js';
+import { comparisonReferences, createComparison, populationSentence } from '../dist/comparison.js';
 import { catalogFile } from '../dist/catalog-export.js';
 
 test('population cue preserves one original sentence and favors recruitment over context', () => {
@@ -49,6 +49,36 @@ test('screening donor terms retains human evidence verbatim, including mixed sen
   const other = 'We compared 20 potential electron donors.';
   assert.equal(populationSentence(other + ' ' + human), human);
   assert.equal(populationSentence('The comparison included 16 electron donors, with no data from human donors.'), '');
+});
+
+test('opening population cues never reveals or hides the separate export notice', t => {
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  const columns = { scrollTop: 123 };
+  const message = { id: 'compare-export-status', className: 'compare-cue-note', hidden: true };
+  const note = { id: 'compare-cue-note', className: 'compare-cue-note', hidden: true };
+  const quote = { id: 'compare-cue-0', className: 'compare-cue', hidden: true };
+  const dialog = {
+    addEventListener(type, listen) { this[type] = listen; },
+    querySelector(selector) { assert.equal(selector, '.compare-columns'); return columns; },
+    querySelectorAll(selector) {
+      const selectors = selector.split(',').map(key => key.trim());
+      return [message, note, quote].filter(el => selectors.includes('#' + el.id) || selectors.includes('.' + el.className));
+    },
+  };
+  globalThis.document = { getElementById: id => id === 'compare-dialog' ? dialog : { addEventListener() {} } };
+  createComparison({});
+  const button = { id: 'compare-hints', closest() { return this; }, hasAttribute: () => false,
+    getAttribute(name) { return this[name]; }, setAttribute(name, value) { this[name] = value; } };
+  dialog.click({ target: button });
+  assert.deepEqual([message.hidden, note.hidden, quote.hidden], [true, false, false]);
+  message.hidden = false;
+  dialog.click({ target: button });
+  assert.deepEqual([message.hidden, note.hidden, quote.hidden], [false, true, true]);
+  assert.equal(columns.scrollTop, 123);
 });
 
 test('unsupported sentence segmentation leaves the abstract alone', () => {

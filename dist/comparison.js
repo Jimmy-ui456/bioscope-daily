@@ -256,11 +256,14 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       } else positions = beforeHints;
       target.setAttribute('aria-expanded', String(open));
       target.textContent = open ? '收起线索' : '人群线索';
-      for (const el of dialog.querySelectorAll('.compare-cue, .compare-cue-note')) el.hidden = !open;
+      for (const el of dialog.querySelectorAll('.compare-cue, #compare-cue-note')) el.hidden = !open;
       columns.scrollTop = positions[active] || 0;
     } else if (target.id === 'compare-language') {
+      // The selection is unchanged. Keep any export warning with it.
+      const status = dialog.querySelector('#compare-export-status');
       secondary = !secondary;
       paint();
+      dialog.querySelector('#compare-export-status').replaceWith(status);
       dialog.querySelector('#compare-language').focus();
     } else if (target.hasAttribute('data-compare-tab')) {
       const columns = dialog.querySelector('.compare-columns');
