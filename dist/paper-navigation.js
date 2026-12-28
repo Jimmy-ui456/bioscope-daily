@@ -1,6 +1,6 @@
-import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.172';
-import { sharedRecordIdentity } from './report-comparison.js?v=0.2.172';
-import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted, verifiedAbstractPmid } from './core.js?v=0.2.172';
+import { publicShareBase, requestedPublicReport } from './report-navigation.js?v=0.2.173';
+import { sharedRecordIdentity } from './report-comparison.js?v=0.2.173';
+import { paperPmcid, canonicalPmcid, cleanDoi, isRetracted, verifiedAbstractPmid } from './core.js?v=0.2.173';
 
 export function recordLinks(paper) {
   const links = { pubmed: null, pmc: null };
