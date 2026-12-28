@@ -64,6 +64,20 @@ export function readablePapers(papers, companions) {
   return hidden.size ? papers.filter(p => !hidden.has(p)) : papers;
 }
 
+// Resolve source pairs before a dislike can leave a previously hidden PMC
+// record on its own. Respect an explicit like for that other record.
+export function readableCatchup(papers, choice) {
+  const companions = new Map();
+  const preferred = readablePapers(papers, companions);
+  const denied = new Set(preferred.filter(p => choice(p) < 0).map(p => p.id));
+  if (!denied.size) return preferred;
+  return papers.filter(p => {
+    if (denied.has(p.id)) return false;
+    const full = companions.get(p.id);
+    return !full || (denied.has(full) && choice(p) > 0);
+  });
+}
+
 export function workKeys(p) {
   const doi = cleanDoi(p.doi), pmc = paperPmcid(p);
   const keys = [];

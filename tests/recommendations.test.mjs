@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { rankRecommendations, recommendationFeed, recommendationId, exactRecommendationRetraction, changeRecommendationVote, restoreRecommendationVotes, pmcVoteView } from '../dist/recommendations.js';
 import { persistRecommendationVotes, readLocalReaderState } from '../dist/local-state.js';
 import { onlineCitation } from '../dist/online-search.js';
+import { readablePapers, readableCatchup } from '../dist/library-catalog.js';
 
 const voted = { id: 'a', doi: '10.1234/item/v1', title: 'Catalytic phosphatase analysis', publishedAt: '2026-11-20', topics: ['synthetic'] };
 const similar = { id: 'b', title: 'Phosphatase characterization', publishedAt: '2026-11-19', topics: ['metabolic'] };
@@ -18,6 +19,56 @@ const oldPmc = { id: 'epmc:PMC:PMC1234567', collection: 'Europe PMC', source: 'P
 const indexedPmc = { ...oldPmc, doi: '10.12345/coastal', pmid: '7654321' };
 const priorVote = { id: recommendationId(oldPmc), title: oldPmc.title, choice: -1 };
 const currentVote = { ...priorVote, id: recommendationId(indexedPmc) };
+
+const archivedShell = { ...oldPmc, abstract: '', journal: 'Example Journal', type: 'Article' };
+const archivedFull = { ...indexedPmc, id: currentVote.id, source: 'MED', sourceId: indexedPmc.pmid,
+  journal: archivedShell.journal, type: archivedShell.type };
+
+function archivedFeed(pool, votes, catchup = true) {
+  const reading = { isRead: () => false, progress: 'unread', isBilingual: () => true };
+  const matches = new Map(pool.map(p => [p.id, ['coast']]));
+  const choices = new Map(votes.map(v => [v.id, v.choice]));
+  const eligible = catchup ? readableCatchup(pool, p => choices.get(recommendationId(p))) : readablePapers(pool);
+  return recommendationFeed(eligible, votes, matches, {}, 1, false, reading);
+}
+
+test('catch-up applies dislikes after choosing the verified record with an abstract', () => {
+  const pair = Object.freeze([archivedShell, archivedFull]);
+  const votes = Object.freeze([{ ...currentVote }]);
+  const feed = archivedFeed(pair, votes);
+  assert.deepEqual(feed.shown, []);
+  assert.deepEqual(feed.counts, { all: 0, read: 0, unread: 0 });
+  assert.deepEqual([feed.candidateCount, feed.topicCount, feed.bilingualCount, feed.remaining], [0, 0, 0, 0]);
+  for (const result of [archivedFeed(pair, []), archivedFeed(pair, votes, false),
+    archivedFeed(pair, [{ ...currentVote, choice: 1 }])]) {
+    assert.deepEqual(result.shown.map(r => r.paper), [archivedFull]);
+  }
+  assert.deepEqual(votes, [currentVote]);
+});
+
+test('opposite explicit choices on two verified sources keep the one liked for catch-up', () => {
+  for (const pair of [[archivedFull, archivedShell], [archivedShell, archivedFull]]) {
+    const likeShell = [{ ...priorVote, choice: 1 }, currentVote];
+    const likeFull = [priorVote, { ...currentVote, choice: 1 }];
+    assert.deepEqual(archivedFeed(pair, likeShell).shown.map(r => r.paper), [archivedShell]);
+    assert.deepEqual(archivedFeed(pair, likeFull).shown.map(r => r.paper), [archivedFull]);
+    assert.deepEqual(archivedFeed(pair, [currentVote, priorVote]).shown, []);
+  }
+});
+
+test('a disliked record cannot hide an unverified source or a separate eligible work', () => {
+  for (const fields of [{ title: 'Another article' }, { pmid: '98765' }, { journal: 'Other' },
+    { doi: '10.9999/different' }, { abstract: 'Different source text' }]) {
+    const other = { ...archivedShell, ...fields };
+    const feed = archivedFeed([other, archivedFull, unrelated], [currentVote, signal]);
+    assert.deepEqual(new Set(feed.shown.map(row => row.paper)), new Set([other, unrelated]));
+    assert.equal(feed.candidateCount, 2);
+  }
+  assert.deepEqual(archivedFeed([archivedShell], [currentVote]).shown.map(r => r.paper), [archivedShell]);
+  const extra = { ...archivedFull, doi: '10.9999/extra', id: 'another', pmid: '333', sourceId: '333' };
+  const ambiguous = archivedFeed([archivedShell, archivedFull, extra], [currentVote]);
+  assert.deepEqual(new Set(ambiguous.shown.map(r => r.paper)), new Set([archivedShell, extra]));
+});
 
 test('a shared PMC record that acquires a DOI keeps an old dislike and cannot recommend itself', () => {
   const raw = Object.freeze([Object.freeze(priorVote), Object.freeze(signal)]);

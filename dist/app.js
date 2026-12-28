@@ -51,7 +51,7 @@ import { historyPanel } from './history-panel.js?v=0.2.187';
 import { createBookmarkExport } from './bookmark-export.js?v=0.2.187';
 import { suggestHistory } from './history-search.js?v=0.2.187';
 import { canFindSimilar, similarTitleIndex } from './catalog-similar.js?v=0.2.187';
-import { catalogAccess, catalogFromHash, catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, personalCatalogScope, savedCatalogScope, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers } from './library-catalog.js?v=0.2.187';
+import { catalogAccess, catalogFromHash, catalogDefaults, catalogCitation, catalogWithdrawal, catalogIndex, catalogRanking, catalogSearch, personalCatalogScope, savedCatalogScope, catalogSources, decodeCatalog, decodeCatalogExtension, decodeBylines, needsBylines, readablePapers, readableCatchup } from './library-catalog.js?v=0.2.187';
 import { noticeMarkup } from './publication-notices.js?v=0.2.187';
 import { TOPICS, paperPmcid, publicationNotice, holdFromRecommendations, verifiedAbstractPmid, APP_VERSION, collectTopic, beijingDay, dayBefore, chooseReportPapers, reportMarkdown, paperCollectionLabel, reportCollectionLabel, knownRetraction, isRetracted, paperStatusLabel } from './core.js?v=0.2.187';
 
@@ -2333,8 +2333,9 @@ function recommendationsPage() {
   const builtIn = new Set(activePapers(pool).map(paper => paper.id));
   const matches = localTopicMatches(pool, enabledTopics, translations);
   const active = activeFeedback().votes;
-  const denied = catchup && new Set(active.filter(v => v.choice < 0).map(v => v.id));
-  const eligible = readablePapers(pool.filter(p => (builtIn.has(p.id) || matches.has(p.id)) && (!denied || !denied.has(recommendationId(p)))));
+  const matching = pool.filter(p => builtIn.has(p.id) || matches.has(p.id));
+  const choices = catchup && new Map(active.map(v => [v.id, v.choice]));
+  const eligible = catchup ? readableCatchup(matching, p => choices.get(recommendationId(p))) : readablePapers(matching);
   const now = Date.now();
   const searches = searchScores(pool, prefs, translations, now);
   const options = { bookmarks, picks, catalog: translations, searches, isRead,
