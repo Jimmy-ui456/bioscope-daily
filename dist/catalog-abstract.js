@@ -71,7 +71,7 @@ function rememberNames(result, people) {
     if (typeof firstName !== 'string' || firstName.length > 100 || lastName.length > 100 ||
         !/^\p{L}[\p{L}\p{M}'’. -]*$/u.test(firstName) || !/\p{L}{2}/u.test(firstName) ||
         !/\p{L}{2}/u.test(lastName) || /^[\p{Lu}. -]{1,5}$/u.test(firstName) ||
-        firstName[0].toUpperCase() !== initials[0]) return;
+        firstName.split(/[ .-]+/u).filter(Boolean).map(part => part[0].toUpperCase()).join('') !== initials) return;
     names.push(lastName.normalize('NFC') + ', ' + firstName.normalize('NFC'));
   }
   if (new Set(names).size === names.length) comparisonBylines.set(result, Object.freeze(names));

@@ -290,6 +290,21 @@ test('full name spellings are available only for live verified previews, never c
   assert.deepEqual(different.comparisonNames(different.comparable()[0]), []);
 });
 
+test('unaccounted middle initials cannot turn different bylines into matching names', async () => {
+  for (const [initials, firstName, accepted] of [
+    ['JM', 'John', false], ['JR', 'John', false], ['JM', 'John R', false],
+    ['J', 'John M', false], ['JM', 'John M.', true], ['JP', 'Jean-Paul', true],
+  ]) {
+    const person = { lastName: 'Smith', firstName, initials, fullName: 'Smith ' + initials };
+    const row = { ...origin, authorString: person.fullName + '.', authorList: { author: [person] } };
+    const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () => json(row) });
+    await open(reader);
+    const [preview] = reader.comparable();
+    assert.equal(reader.forBookmark(item).authors, row.authorString);
+    assert.deepEqual(reader.comparisonNames(preview), accepted ? ['Smith, ' + firstName] : [], row.authorString);
+  }
+});
+
 test('initials, ambiguous, incomplete and disallowed author lists do not support name comparisons', async () => {
   const author = { fullName: 'Gray E', lastName: 'Gray', firstName: 'Elaine', initials: 'E' };
   const row = { ...origin, authorString: 'Gray E.', authorList: { author: [author] } };
