@@ -1,5 +1,5 @@
 import { historyQuery, identifierList, listMatch, openHistory, openingCursor, openingKey, readOpening,
-  recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.190';
+  bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.190';
 import { catalogFile } from './catalog-export.js?v=0.2.190';
 import { isRetracted } from './core.js?v=0.2.190';
 
@@ -76,9 +76,14 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       (result.withdrawn ? '中该编号有撤稿标记，已收起历史副本。' : ' · 编号精确匹配 1 条');
     return true;
   }
-  function sameCriteria() {
-    return ['query', 'within', 'fromYear', 'toYear', 'journal'].every(key => (draft[key] || '') === (filters[key] || ''))
-      && Boolean(draft.titleOnly) === Boolean(filters.titleOnly);
+  function sameCriteria(input = draft) {
+    return ['query', 'within', 'fromYear', 'toYear', 'journal'].every(key => (input[key] || '') === (filters[key] || ''))
+      && Boolean(input.titleOnly) === Boolean(filters.titleOnly);
+  }
+  function retryPair(input = draft) {
+    if (!cursor || more || busy || failure || recent || separate || rows.length || filters.within ||
+        !sameCriteria(input)) return null;
+    return bilingualPair(filters.query);
   }
   function canCheckTitles() {
     return earlierTitles && cursor && !more && !busy && !failure;
@@ -329,6 +334,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     return { records, verified, label };
   }
   function markup() {
+    const pair = retryPair();
     const field = key => esc(draft[key] || '');
     const visible = visibleRows();
     const local = Boolean(recent?.shown);
@@ -371,7 +377,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '要查不同文献，可用空格分隔 2 或 3 个 DOI、PMID 或 PMC 号，清空其他条件后点「分开查」。' +
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
       '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(status) + hint + '</span>' +
-      switcher + controls +
+      (pair ? action('pair', '查中英文名 · ' + esc(pair.join(' + '))) : '') + switcher + controls +
       (separate && visible.length >= 2 ? '<button type="button" class="compare-pick" data-compare-opened data-compare-group aria-haspopup="dialog" hidden></button>' : '') +
       (visible.length ? '<span><span id="history-export-label" aria-live="polite">' + esc(exportView(visible).label) + '</span> ' +
         action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
@@ -392,7 +398,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
-    prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction, listedPapers,
+    prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction, listedPapers, retryPair,
     exportLabel: () => exportView().label,
     titlePhrase(input) {
       return phrase && input.query === filters.query ? retryTitle(input) : '';

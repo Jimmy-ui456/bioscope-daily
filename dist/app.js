@@ -3633,12 +3633,16 @@ document.addEventListener('click', async event => {
       if (quickCatalog) historyReader.showRecent(target.dataset.action === 'history-recent');
       break;
     case 'history-earlier': if (quickCatalog) await historyReader.showEarlier(); break;
+    case 'history-pair':
     case 'history-phrase': {
       const form = quickCatalog && $('#history-form');
       if (!form) break;
-      const query = historyReader.titlePhrase(Object.fromEntries(new FormData(form)));
+      const input = Object.fromEntries(new FormData(form));
+      const pair = target.dataset.action === 'history-pair';
+      const [query, within] = pair ? historyReader.retryPair(input) || [] : [historyReader.titlePhrase(input)];
       if (!query) { toast('检索条件已修改，请重新检索。'); break; }
       form.elements.query.value = query;
+      if (pair) form.elements.within.value = within;
       form.requestSubmit();
       break;
     }
@@ -4013,6 +4017,8 @@ document.addEventListener('input', event => {
     historyReader.draft(Object.fromEntries(new FormData(form)), $('#history-limits').open);
     const slot = $('#history-id-action'), action = historyReader.identifierAction();
     if (slot.innerHTML !== action) slot.innerHTML = action;
+    const pair = $('[data-action="history-pair"]');
+    if (pair) pair.hidden = !historyReader.retryPair();
     if ($('[data-compare-group]')) comparison.syncOpened();
   }
   if (form?.id === 'catalog-form' && catalogExportJob && catalogFormChanged()) catalogExportJob.abort();

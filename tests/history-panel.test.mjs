@@ -693,6 +693,54 @@ test('an archive hit avoids an earlier download, and data saver requires an expl
   assert.match(ui.markup(), /Older article/);
 });
 
+test('an empty title search can be retried in two fields without changing a draft or dropping limits', async () => {
+  const input = { query: '肠道菌群 益生菌', within: '', journal: 'Journal', titleOnly: 'on', fromYear: '2016', toYear: '2023' };
+  const requests = [];
+  const ui = panel(async () => ({ size: 1000, async search(fields) {
+    requests.push({ ...fields });
+    return { async next() { return { results: [], more: false }; } };
+  } }), undefined, undefined, { readEarlier: async () => [] });
+  ui.draft(input);
+  assert.equal(ui.retryPair(), null);
+  await ui.run(input);
+  assert.match(ui.markup(), /data-action="history-pair"/);
+  assert.match(ui.markup(), /history-earlier/);
+  assert.deepEqual(ui.retryPair(), ['肠道菌群', '益生菌']);
+  assert.deepEqual(requests, [input]);
+  for (const change of [{ query: '乳酸菌 益生菌' }, { within: '乳酸菌' }, { journal: '' }, { titleOnly: false },
+    { fromYear: '' }, { toYear: '2024' }]) {
+    const draft = { ...input, ...change };
+    assert.equal(ui.retryPair(draft), null);
+    ui.draft(draft);
+    assert.doesNotMatch(ui.markup(), /history-pair"/);
+    ui.draft(input);
+  }
+  await ui.showEarlier();
+  const [query, within] = ui.retryPair();
+  await ui.run({ ...input, query, within });
+  assert.deepEqual(requests, [input, { ...input, query, within }]);
+  assert.equal(ui.retryPair(), null);
+  await ui.run({ ...input, within: 'immune' });
+  assert.equal(ui.retryPair(), null);
+});
+
+test('a pending, partial, failed or successful search never offers to split two names', async () => {
+  const input = { query: '肠道菌群 益生菌' };
+  for (const page of [{ results: [], more: true }, { results: [], error: Error('offline') },
+    { results: [row('肠道菌群 益生菌')], more: false }]) {
+    const ui = panel(async () => ({ size: 1000, search: async () => ({ next: async () => page }) }));
+    const running = ui.run(input);
+    assert.equal(ui.retryPair(), null);
+    await running;
+    assert.equal(ui.retryPair(), null);
+    assert.doesNotMatch(ui.markup(), /history-pair"/);
+  }
+  const ui = panel(emptyIndex(), undefined, () => [{ ...freshPaper(1), title: '肠道菌群 益生菌 中文题名' }]);
+  await ui.run(input);
+  assert.equal(ui.retryPair(), null);
+  assert.match(ui.markup(), /中文题名/);
+});
+
 test('a rejected pasted title can be quoted explicitly, without submitting stale text or dropping filters', async () => {
   const title = 'Forest diversity across four regions: a climate survey';
   const input = { query: title, within: 'climate', journal: 'Ecology', toYear: '2024', titleOnly: 'on' };

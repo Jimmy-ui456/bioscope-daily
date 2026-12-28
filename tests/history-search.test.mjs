@@ -7,9 +7,27 @@ import { gzipSync } from 'node:zlib';
 import { join, basename } from 'node:path';
 import { buildHistory } from '../scripts/build-history.mjs';
 import { verifyHistory } from '../scripts/verify-history.mjs';
-import { openHistory, historyQuery, suggestHistory, retryTitle } from '../dist/history-search.js';
+import { openHistory, historyQuery, suggestHistory, retryTitle, bilingualPair } from '../dist/history-search.js';
 import { PAGE, lookup, DenseIds } from '../dist/history-codec.js';
 import { exportCitation } from '../dist/catalog-export.js';
+
+test('a bilingual retry needs two distinct, complete Chinese names with one unambiguous boundary', () => {
+  for (const [left, right] of [
+    ['肠道菌群', '益生菌'], ['益生菌', '肠道微生物群'], ['肠道菌群', '维生素 B12'],
+    ['维生素 B2', '生物素'], ['自然语言处理', '数据挖掘'], ['维生素 Ｂ２', '生物素'],
+  ]) {
+    const query = ' ' + left + '　 ' + right + ' ';
+    assert.deepEqual(bilingualPair(query), [left, right]);
+    assert.equal(historyQuery({ query }).clauses.length, 1);
+    assert.equal(historyQuery({ query: left, within: right }).clauses.length, 2);
+  }
+  for (const query of [
+    '', '肠道菌群', '肠道菌群 益生菌 叶酸', '益生菌 益生菌', '肠道菌群 肠道微生物群', '维生素 B2',
+    '微生物群落 断词', '机器学习 AND 计算机视觉', '机器学习+计算机视觉', '"微生物组 多组学"',
+    '肠道菌群 probiotic', 'gut microbiota probiotic', 'D-泛醇 大肠杆菌', 'D-(+)-panthenol',
+    '12345678 益生菌', 'PMC12345 PMC23456', '10.9999/肠道菌群 益生菌', '肠道菌群' + ' '.repeat(512) + '益生菌',
+  ]) assert.equal(bilingualPair(query), null, query);
+});
 
 test('historical title/identifier search reads only verified buckets and pages', async t => {
   const root = mkdtempSync(join(tmpdir(), 'bioscope-history-'));

@@ -60,6 +60,24 @@ function clause(raw, titleOnly) {
   } };
 }
 
+// A second, explicit search can use the existing two bilingual fields.
+// Keep the original query intact, including phrases and single multiword names.
+export function bilingualPair(query) {
+  if (!query || query.length > 512 || !/\p{Script=Han}/u.test(query)) return null;
+  const raw = query.trim();
+  if (aliasGroup(raw)) return null;
+  let pair = null;
+  for (const match of raw.matchAll(/\s+/gu)) {
+    const left = raw.slice(0, match.index), right = raw.slice(match.index + match[0].length);
+    if (!/\p{Script=Han}/u.test(left) || !/\p{Script=Han}/u.test(right)) continue;
+    const a = aliasGroup(left), b = aliasGroup(right);
+    if (!a || !b) continue;
+    if (pair || a === b) return null;
+    pair = [left, right];
+  }
+  return pair;
+}
+
 export function suggestHistory(input, { filtered = false, hasMatches = false } = {}) {
   const raw = input.trim();
   if (filtered || !raw || raw.length > 512) return false;
