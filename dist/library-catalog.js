@@ -1,15 +1,15 @@
-import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.194';
-import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.194';
-import { compileReaderQuery } from './reader-query.js?v=0.2.194';
-import { titleAbstractFields, coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.194';
-import { onlineCitation } from './online-search.js?v=0.2.194';
-import { mergeVolumes } from './catalog-volumes.js?v=0.2.194';
-import { indexedNames } from './catalog-names.js?v=0.2.194';
-import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.194';
-import { phraseOffset } from './reading-hit.js?v=0.2.194';
-import { localTopicPredicate } from './local-topics.js?v=0.2.194';
-import directoryInfo from './catalog-directory-info.js?v=0.2.194';
-import journalNames from './catalog-journals.js?v=0.2.194';
+import { cleanDoi, isRetracted, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.195';
+import { comparableTitle, pmcCompanion } from './paper-navigation.js?v=0.2.195';
+import { compileReaderQuery } from './reader-query.js?v=0.2.195';
+import { titleAbstractFields, coliAlias, coliName, pairedNames, searchIdentifier } from './reader.js?v=0.2.195';
+import { onlineCitation } from './online-search.js?v=0.2.195';
+import { mergeVolumes } from './catalog-volumes.js?v=0.2.195';
+import { indexedNames } from './catalog-names.js?v=0.2.195';
+import { productName, bilingualExpansion, shortSearchTerm, markSearchTerms, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.195';
+import { phraseOffset } from './reading-hit.js?v=0.2.195';
+import { localTopicPredicate } from './local-topics.js?v=0.2.195';
+import directoryInfo from './catalog-directory-info.js?v=0.2.195';
+import journalNames from './catalog-journals.js?v=0.2.195';
 
 // This fragment contains only two or three explicit public identifiers.
 // Never interpret terms, filters, actions, addresses or a reader's state here.
