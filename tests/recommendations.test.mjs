@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rankRecommendations, recommendationId, exactRecommendationRetraction, changeRecommendationVote, restoreRecommendationVotes } from '../dist/recommendations.js';
+import { rankRecommendations, recommendationFeed, recommendationId, exactRecommendationRetraction, changeRecommendationVote, restoreRecommendationVotes, pmcVoteView } from '../dist/recommendations.js';
 import { persistRecommendationVotes, readLocalReaderState } from '../dist/local-state.js';
 import { onlineCitation } from '../dist/online-search.js';
 
@@ -11,6 +11,115 @@ const deprecated = { ...similar, id: 'retracted', isRetraction: true };
 const candidate = [voted, similar, unrelated, deprecated];
 const signal = { id: recommendationId(voted), title: voted.title, choice: 1 };
 const fields = (papers, votes) => rankRecommendations(papers, votes).map(row => [row.paper.id, row.score]);
+
+const oldPmc = { id: 'epmc:PMC:PMC1234567', collection: 'Europe PMC', source: 'PMC',
+  pmcid: 'PMC1234567', sourceId: 'PMC1234567', title: 'Regional registry of coastal populations',
+  publishedAt: '2026-11-21', topics: ['microbial'], abstract: 'Regional registry comparison.' };
+const indexedPmc = { ...oldPmc, doi: '10.12345/coastal', pmid: '7654321' };
+const priorVote = { id: recommendationId(oldPmc), title: oldPmc.title, choice: -1 };
+const currentVote = { ...priorVote, id: recommendationId(indexedPmc) };
+
+test('a shared PMC record that acquires a DOI keeps an old dislike and cannot recommend itself', () => {
+  const raw = Object.freeze([Object.freeze(priorVote), Object.freeze(signal)]);
+  const view = pmcVoteView(raw, [undefined, [indexedPmc]]);
+  assert.deepEqual(view, [{ ...currentVote, pmcId: priorVote.id, storedId: priorVote.id }, signal]);
+  assert.equal(view[1], signal);
+  const pool = [indexedPmc, unrelated];
+  assert.deepEqual(recommendationFeed(pool, view, new Map(), {}, 1).shown.map(row => row.paper), [unrelated, indexedPmc]);
+  for (const choice of [1, -1]) {
+    const [vote] = pmcVoteView([{ ...priorVote, choice }], [[indexedPmc]]);
+    const peer = { ...unrelated, title: 'Coastal registry comparison' };
+    const scores = fields([indexedPmc, peer], [vote]);
+    assert.deepEqual(scores, fields([indexedPmc, peer], [{ ...currentVote, choice }]));
+    assert.equal(new Map(scores).get(indexedPmc.id), 0);
+    assert.equal(Math.sign(new Map(scores).get(peer.id)), choice);
+  }
+  assert.equal(raw[0].id, 'id:epmc:PMC:PMC1234567');
+});
+
+test('only a complete, exact shared PMC match can resolve a vote, and existing DOI votes stay separate', () => {
+  const raw = [priorVote];
+  const plain = [signal];
+  assert.equal(pmcVoteView(plain, [[indexedPmc]]), plain);
+  assert.deepEqual(pmcVoteView(raw, [], [indexedPmc]), raw);
+  for (const edit of [
+    { id: 'local:1' }, { title: oldPmc.title + '.' }, { sourceId: 'PMC1234568' }, { source: 'MED' },
+    { pmcid: null }, { collection: 'PubMed' }, { version: 1 }, { isPreprint: true },
+    { publicationType: 'preprint' }, { publishedDoi: indexedPmc.doi }, { doi: 'unknown' }, { pmid: '01' }
+  ]) assert.deepEqual(pmcVoteView(raw, [[{ ...indexedPmc, ...edit }]]), raw, JSON.stringify(edit));
+  const long = [{ ...priorVote, title: 'x'.repeat(300) }];
+  assert.deepEqual(pmcVoteView(long, [[{ ...indexedPmc, title: long[0].title }]]), long);
+  const both = [priorVote, { ...currentVote, choice: 1 }];
+  assert.deepEqual(pmcVoteView(both, [[indexedPmc]]), both);
+});
+
+test('conflicting PMC, PMID, DOI or version evidence anywhere prevents a vote transfer', () => {
+  const raw = [priorVote];
+  for (const other of [
+    { ...indexedPmc, doi: '10.12345/another' }, { ...oldPmc, title: 'Other edition' },
+    { ...indexedPmc, sourceId: 'PMC999' }, { ...indexedPmc, isPreprint: true },
+    { pmcid: indexedPmc.pmcid, pmid: '456' }, { pmid: indexedPmc.pmid, doi: '10.12345/conflict' },
+    { doi: indexedPmc.doi, pmcid: 'PMC999' }, { doi: indexedPmc.doi, pmid: '123' },
+    { doi: indexedPmc.doi, source: 'MED', sourceId: '456' }
+  ]) {
+    assert.deepEqual(pmcVoteView(raw, [[indexedPmc]], [other]), raw, JSON.stringify(other));
+    assert.deepEqual(pmcVoteView(raw, [[other], [indexedPmc]]), raw, JSON.stringify(other));
+  }
+  assert.equal(pmcVoteView(raw, [[indexedPmc]], [oldPmc, { doi: indexedPmc.doi }])[0].id, currentVote.id);
+});
+
+test('older saved online PMC citations lack collection and PMCID fields but still share the verified choice', () => {
+  const saved = onlineCitation(oldPmc);
+  assert.equal(saved.id, oldPmc.id);
+  assert.equal(saved.pmcid, undefined);
+  for (const vote of [priorVote, currentVote]) {
+    const [visible] = pmcVoteView([vote], [[indexedPmc]], [saved]);
+    assert.equal(visible.id, currentVote.id);
+    assert.equal(visible.pmcId, priorVote.id);
+    assert.equal(visible.storedId, vote.id);
+    assert.deepEqual(changeRecommendationVote([vote], visible.id, -1, saved, visible.storedId).next, []);
+    assert.deepEqual(changeRecommendationVote([vote], visible.id, 1, saved, visible.storedId).next,
+      [{ ...currentVote, choice: 1 }]);
+    for (const change of [{ title: 'Other edition' }, { source: 'MED' }, { collection: 'PubMed' }]) {
+      assert.deepEqual(pmcVoteView([vote], [[indexedPmc]], [{ ...saved, ...change }]), [vote]);
+    }
+    assert.deepEqual(pmcVoteView([vote], [], [saved, indexedPmc]), [vote]);
+  }
+});
+
+test('a retired DOI suppresses the matching PMC vote as a similarity signal', () => {
+  const peer = { ...unrelated, title: 'Regional registry of coastal populations in a city' };
+  const held = { ...indexedPmc, isRetraction: true };
+  const view = pmcVoteView([priorVote], [[held]]);
+  assert.deepEqual(rankRecommendations([peer], view, new Map(), { knownPapers: [held] }), rankRecommendations([peer], []));
+});
+
+test('a withdrawn source-only PMC copy cannot transfer a live vote or reappear under the new DOI', () => {
+  const peer = { ...unrelated, title: 'Regional registry of coastal populations in a city' };
+  const held = { ...oldPmc, isRetraction: true };
+  const knownPapers = [held, { ...indexedPmc }];
+  const view = pmcVoteView([{ ...priorVote, choice: 1 }], [[indexedPmc]], knownPapers);
+  const ranked = papers => rankRecommendations(papers, view, new Map(), { knownPapers });
+  assert.deepEqual(ranked([peer]), rankRecommendations([peer], []));
+  assert.deepEqual(ranked([indexedPmc]), []);
+  assert.equal(exactRecommendationRetraction(indexedPmc, [held]), true);
+  assert.equal(exactRecommendationRetraction(indexedPmc, [{ ...onlineCitation(oldPmc), isRetraction: true }]), true);
+  assert.equal(exactRecommendationRetraction(oldPmc, [{ ...indexedPmc, isRetraction: true }]), true);
+  for (const edit of [{ version: 1 }, { doi: '10.12345/not-the-same' }, { pmid: '111' }, { title: 'Other edition' }]) {
+    assert.equal(exactRecommendationRetraction(indexedPmc, [{ ...held, ...edit }]), false);
+  }
+});
+
+test('toggling an old PMC choice edits only that record, including at capacity', () => {
+  const raw = [priorVote, ...Array.from({ length: 199 }, (_, i) => ({ ...signal, id: 'id:other' + i }))];
+  const [vote] = pmcVoteView(raw, [[indexedPmc]]);
+  const toggle = choice => changeRecommendationVote(raw, vote.id, choice, indexedPmc, vote.storedId);
+  assert.deepEqual(toggle(-1), { removed: true, next: raw.slice(1) });
+  assert.deepEqual(toggle(1), { removed: false, next: [...raw.slice(1), { ...currentVote, choice: 1 }] });
+  assert.deepEqual(changeRecommendationVote(raw, priorVote.id, 0), toggle(-1));
+  assert.deepEqual(restoreRecommendationVotes(toggle(1).next), { votes: toggle(1).next, skipped: 0 });
+  assert.equal(raw.length, 200);
+});
 
 const oldMed = { id: 'pmid:987654321', pmid: '987654321', source: 'MED', sourceId: '987654321',
   title: 'Regional registry of study populations' };

@@ -23,7 +23,7 @@ import { manualCollectionOutcome } from './manual-collection.js?v=0.2.174';
 import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.174';
 import { indexEarlierPapers, parseEarlierPapers, savedPaperSignals } from './earlier-papers.js?v=0.2.174';
 import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onlineDraftFromReader, onlineRequest, fetchOnlineCitations, onlineCitation } from './online-search.js?v=0.2.174';
-import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote } from './recommendations.js?v=0.2.174';
+import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote, pmcVoteView } from './recommendations.js?v=0.2.174';
 import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.174';
 import { createComparison } from './comparison.js?v=0.2.174';
 import { comparisonBookmark, comparisonRows } from './compare-selection.js?v=0.2.174';
@@ -1482,7 +1482,7 @@ function closeSimilarTitles() {
 }
 
 function similarTitlePage(view, partial) {
-  const denied = new Set(recommendationVotes.filter(v => v.choice < 0).map(v => v.id));
+  const denied = new Set(activeFeedback().votes.filter(v => v.choice < 0).map(v => v.id));
   const results = view.lookup?.(view.seed, row => {
     if (view.limited && !view.scope.has(row)) return true;
     const item = catalogItem(row);
@@ -2065,21 +2065,30 @@ function toggleOnlineCitation(id) {
 
 // A single search can show many historical records. Reuse one set of
 // excluded identifiers for each group of immutable library snapshots.
-let feedbackSources = [], excludedFeedback;
-function feedbackBlocked(paper) {
-  if (holdFromRecommendations(paper)) return true;
-  const sources = [state.papers, libraryMeta?.papers, earlierIndex?.papers, online.items, onlineCitations,
-    discovery?.items, discovery?.history];
-  if (!excludedFeedback || sources.some((src, i) => src !== feedbackSources[i])) {
-    feedbackSources = sources;
-    excludedFeedback = excludedRecommendationIds(...sources);
+let feedbackCache;
+function activeFeedback() {
+  const shared = [libraryMeta?.papers, earlierIndex?.papers];
+  const other = [state.papers, online.items, onlineCitations, discovery?.items, discovery?.history];
+  const sources = [...shared, ...other];
+  const changed = !feedbackCache || sources.some((src, i) => src !== feedbackCache.sources[i]);
+  if (changed || feedbackCache.raw !== recommendationVotes) {
+    feedbackCache = { sources, raw: recommendationVotes,
+      excluded: changed ? excludedRecommendationIds(...sources) : feedbackCache.excluded,
+      votes: pmcVoteView(recommendationVotes, shared, ...other) };
   }
-  return excludedFeedback.has(recommendationId(paper));
+  return feedbackCache;
+}
+function feedbackBlocked(paper, feedback = activeFeedback()) {
+  return holdFromRecommendations(paper) || feedback.excluded.has(recommendationId(paper));
+}
+function voteFor(votes, id) {
+  return votes.find(vote => vote.id === id || vote.pmcId === id);
 }
 function voteButtons(paper, onlineCitation = false) {
   const id = recommendationId(paper);
-  if (!id || feedbackBlocked(paper)) return '';
-  const vote = recommendationVotes.find(item => item.id === id);
+  const feedback = activeFeedback();
+  if (!id || feedbackBlocked(paper, feedback)) return '';
+  const vote = voteFor(feedback.votes, id);
   const thumb = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 10h-3v10h3m0-10 5-7c2 0 2 2 1 6h5a2 2 0 0 1 2 3l-2 6a3 3 0 0 1-3 2H7V10Z"/></svg>';
   return `<div class="vote-controls" role="group" aria-label="阅读偏好：${esc(paper.title)}">${[[1, '喜欢'], [-1, '不喜欢']].map(([choice, label]) =>
     `<button type="button" class="paper-action" data-action="${onlineCitation ? 'online-recommendation-vote' : 'recommendation-vote'}" data-vote="${choice}" data-vote-paper="${esc(paper.id)}" aria-label="${label}：${esc(paper.title)}" aria-pressed="${vote?.choice === choice}"><span class="${choice < 0 ? 'thumb-down' : ''}">${thumb}</span>${label}</button>`).join('')}</div>`;
@@ -2221,7 +2230,7 @@ function shortlistContent(at, enabledTopics, terms, bookmarks, isRead, prefs, pi
   const extras = available ? discovery.items.filter(p => p.abstract && !p.previous) : [];
   const matches = localTopicMatches(state.papers.concat(extras), enabledTopics, translations);
   const rows = readingShortlist({ papers: state.papers, topics: state.settings.topics, extras, day, matches, bookmarks, changes,
-    votes: recommendationVotes, knownPapers: recommendationReferences(), isRead, picks,
+    votes: activeFeedback().votes, knownPapers: recommendationReferences(), isRead, picks,
     catalog: translations, searches: searchScores(state.papers.concat(extras), prefs, translations) });
   const sources = new Set(rows.map(({ paper }) => paper.provider ? DISCOVERY_SOURCES[paper.provider] : paper.collection === 'PubMed' ? 'PubMed' : 'Europe PMC'));
   const directions = new Set(rows.map(row => row.focus));
@@ -2278,7 +2287,8 @@ function recommendationsPage() {
   if (!pool) return catchupHeader(false);
   const builtIn = new Set(activePapers(pool).map(paper => paper.id));
   const matches = localTopicMatches(pool, enabledTopics, translations);
-  const denied = catchup && new Set(recommendationVotes.filter(v => v.choice < 0).map(v => v.id));
+  const active = activeFeedback().votes;
+  const denied = catchup && new Set(active.filter(v => v.choice < 0).map(v => v.id));
   const eligible = readablePapers(pool.filter(p => (builtIn.has(p.id) || matches.has(p.id)) && (!denied || !denied.has(recommendationId(p)))));
   const now = Date.now();
   const searches = searchScores(pool, prefs, translations, now);
@@ -2287,11 +2297,11 @@ function recommendationsPage() {
   const reading = { progress: recommendationProgress, isRead, bilingualOnly: recommendationBilingual,
     isBilingual: paper => readingAvailability(paper, translations).bilingual };
   const feed = (votes, settings, page) => recommendationFeed(eligible, votes, matches, settings, page, recommendationTopicsOnly, reading);
-  const { shown, topicCount, candidateCount, remaining, counts, bilingualCount } = feed(recommendationVotes, options, state.page);
-  const hasFeedback = picks.length || bookmarks.length || recommendationVotes.some(v => v.choice > 0);
+  const { shown, topicCount, candidateCount, remaining, counts, bilingualCount } = feed(active, options, state.page);
+  const hasFeedback = picks.length || bookmarks.length || active.some(v => v.choice > 0);
   const impact = interestImpact(prefs, hasFeedback, shown, key => {
     const compared = { ...options };
-    let votes = recommendationVotes;
+    let votes = active;
     if (key === 'positive') {
       compared.bookmarks = [];
       compared.picks = [];
@@ -2344,10 +2354,10 @@ function recommendationsPage() {
 function updateRecommendationVote(id, choice, paper = null) {
   if (paper && choice && holdFromRecommendations(paper)) return;
   if (protectedStorageKeys.has('recommendationVotes')) { toast('推荐偏好受保护，请先处理本机数据恢复提示。'); return; }
-  const existing = recommendationVotes.find(vote => vote.id === id);
+  const existing = voteFor(choice ? activeFeedback().votes : recommendationVotes, id);
   if (choice === 0 && !existing) return;
   if (!existing && recommendationVotes.length >= RECOMMENDATION_VOTE_LIMIT) { toast('偏好记录已达上限，请先撤回一条。'); return; }
-  const { next, removed } = changeRecommendationVote(recommendationVotes, id, choice, paper);
+  const { next, removed } = changeRecommendationVote(recommendationVotes, existing?.id || id, choice, paper, existing?.storedId);
   const result = persistRecommendationVotes(browserStorage, next, recommendationVotesRaw, storageKey);
   if (result.status !== 'saved') { toast(result.status === 'changed' ? '其他页面已更改推荐偏好，请刷新后重试。' : '浏览器未能保存推荐偏好。'); return; }
   recommendationVotes = next;

@@ -179,6 +179,93 @@ export function recommendationId(paper) {
   return typeof paper.id === 'string' && paper.id.trim() && paper.id.length <= 500 && !/\p{Cc}/u.test(paper.id)
     ? `id:${paper.id}` : null;
 }
+
+function separateVersion(paper) {
+  return paper.version || paper.publishedDoi || paper.isPreprint || paper.publicationType === 'preprint';
+}
+function pmcSource(paper) {
+  return paper.source === 'PMC' && (!paper.collection || paper.collection === 'Europe PMC') && !separateVersion(paper)
+    && typeof paper.title === 'string' && paper.title.trim() && typeof paper.sourceId === 'string'
+    && /^PMC[1-9]\d{0,11}$/.test(paper.sourceId) && paper.id === 'epmc:PMC:' + paper.sourceId
+    && (!paper.pmcid || paper.pmcid === paper.sourceId);
+}
+function pmcRecord(paper) {
+  return paper.collection === 'Europe PMC' && paper.pmcid === paper.sourceId && pmcSource(paper);
+}
+
+// Require the original Europe PMC key and full title plus a unique, unversioned
+// record with a DOI and PMID. Additional sources may veto but never create a link.
+function pmcLinks(titles, shared, other = []) {
+  const byKey = new Map(), links = new Map();
+  for (const batch of shared) {
+    for (const paper of batch || []) {
+      if (!titles.has(paper.id) || links.has(paper.id) || !pmcRecord(paper) || paper.title !== titles.get(paper.id)
+        || typeof paper.pmid !== 'string' || !/^[1-9]\d{0,11}$/.test(paper.pmid)) continue;
+      const id = recommendationId(paper);
+      if (!id?.startsWith('doi:')) continue;
+      const link = { id, paper };
+      links.set(paper.id, link);
+      for (const key of [paper.id, 'pmid:' + paper.pmid, id]) {
+        if (byKey.has(key)) byKey.get(key).conflict = link.conflict = true;
+        byKey.set(key, link);
+      }
+    }
+  }
+  if (!links.size) return links;
+  for (const batch of [...shared, ...other]) {
+    for (const paper of batch || []) {
+      const pmc = canonicalPmcid(paper.pmcid);
+      const source = paper.source === 'PMC' && canonicalPmcid(paper.sourceId);
+      const med = paper.source === 'MED' && paper.sourceId;
+      const doi = paper.doi && recommendationId(paper);
+      for (const key of [paper.id, pmc && 'epmc:PMC:' + pmc, source && 'epmc:PMC:' + source,
+        med && 'pmid:' + med, paper.pmid && 'pmid:' + paper.pmid, doi]) {
+        const link = byKey.get(key);
+        if (!link || link.paper === paper) continue;
+        const target = link.paper;
+        if (separateVersion(paper) || (paper.doi && doi !== link.id)
+          || (paper.pmcid && pmc !== target.pmcid) || (paper.source === 'PMC' && source !== target.pmcid)
+          || (paper.pmid && paper.pmid !== target.pmid) || (med && med !== target.pmid)
+          || (paper.id === target.id && (!pmcSource(paper) || paper.title !== target.title))) link.conflict = true;
+      }
+    }
+  }
+  for (const [key, link] of links) if (link.conflict) links.delete(key);
+  return links;
+}
+
+// Keep the stored key for undo. Merely displaying the new DOI never rewrites
+// browser storage, and a separate explicit DOI vote remains independent.
+export function pmcVoteView(votes, shared, ...other) {
+  if (!votes.length) return votes;
+  const titles = new Map(), doiTitles = new Set();
+  for (const vote of votes) {
+    if (/^id:epmc:PMC:PMC[1-9]\d{0,11}$/.test(vote.id) && vote.title.length < 300) titles.set(vote.id.slice(3), vote.title);
+    if (vote.id.startsWith('doi:')) doiTitles.add(vote.title);
+  }
+  // An older online bookmark can still display the source key after a vote
+  // was cast on the current DOI card. These citations omit collection/pmcid.
+  for (const batch of doiTitles.size ? other : []) {
+    for (const paper of batch || []) {
+      if (!paper.doi && doiTitles.has(paper.title) && pmcSource(paper) && !titles.has(paper.id)) titles.set(paper.id, paper.title);
+    }
+  }
+  if (!titles.size) return votes;
+  const links = pmcLinks(titles, shared, other);
+  if (!links.size) return votes;
+  const saved = new Map(votes.map(vote => [vote.id, vote])), view = new Map();
+  for (const [key, { id, paper }] of links) {
+    const pmcId = 'id:' + key;
+    const prior = saved.get(pmcId), current = saved.get(id);
+    if (prior && current) continue;
+    const vote = prior || current;
+    if (vote && vote.title === paper.title && vote.title.length < 300) {
+      view.set(vote, { ...vote, id, pmcId, storedId: vote.id });
+    }
+  }
+  return view.size ? votes.map(vote => view.get(vote) || vote) : votes;
+}
+
 // A MED record can acquire a DOI after its first appearance. Only connect
 // unversioned records with an explicit, internally consistent PMID.
 function linkedPmid(paper, id) {
@@ -196,6 +283,7 @@ function linkedPmid(paper, id) {
 
 function heldIds(libraries, held) {
   const ids = new Set(), groups = new Map();
+  const heldPmc = new Map();
   const missingDoi = new Set();
   for (const source of libraries) {
     for (const paper of source || []) {
@@ -206,8 +294,15 @@ function heldIds(libraries, held) {
       if (!held(paper)) continue;
       const id = recommendationId(paper);
       if (id) ids.add(id);
+      if (pmcSource(paper)) heldPmc.set(paper.id, paper.title);
       const pmid = linkedPmid(paper, id);
       if (pmid && !groups.has(pmid)) groups.set(pmid, { ids: new Set() });
+    }
+  }
+  if (heldPmc.size) {
+    for (const [key, link] of pmcLinks(heldPmc, libraries)) {
+      ids.add('id:' + key);
+      ids.add(link.id);
     }
   }
   for (const pmid of groups.keys()) if (!missingDoi.has(pmid)) groups.delete(pmid);
@@ -248,10 +343,10 @@ export function exactRecommendationRetraction(paper, ...libraries) {
   return Boolean(id && heldIds([...libraries, [paper]], isRetracted).has(id));
 }
 
-export function changeRecommendationVote(votes, id, choice, paper) {
-  const existing = votes.find(vote => vote.id === id);
+export function changeRecommendationVote(votes, id, choice, paper, storedId = id) {
+  const existing = votes.find(vote => vote.id === storedId);
   const removed = choice === 0 || existing?.choice === choice;
-  const next = votes.filter(vote => vote.id !== id);
+  const next = votes.filter(vote => vote.id !== storedId);
   if (!removed && paper) next.push({ id, title: paper.title.slice(0, 300), choice });
   return { next, removed };
 }
