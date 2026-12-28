@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalogDefaults, catalogIndex } from '../dist/library-catalog.js';
-import { catalogWatchStore, prepareCatalogArrivals, recentCatalogMatches, resumeCatalogArrivals } from '../dist/catalog-saved.js';
+import { catalogSavedPanel, catalogWatchStore, prepareCatalogArrivals, recentCatalogMatches, resumeCatalogArrivals } from '../dist/catalog-saved.js';
 
 const before = '2026-12-20T01:56:58.873Z', after = '2026-12-21T02:08:10.194Z';
 const filters = { ...catalogDefaults, query: 'AI', within: 'climate', titleOnly: true, journal: 'Science',
@@ -126,4 +126,30 @@ test('recent reminders list each matching current paper once and keep the matchi
   assert.deepEqual(recentCatalogMatches({ current, list, through: before }), []);
   assert.deepEqual(recentCatalogMatches({ current, list, through: null }), []);
   assert.equal(JSON.stringify(list), initial);
+});
+
+test('arrival review can manage stored searches without offering to save a nonexistent query', () => {
+  const store = catalogWatchStore(memory());
+  assert.equal(store.add('Review', filters, before), '');
+  const item = store.items[0], row = { item, through: after, result: { papers: [{}] } };
+  const options = { store, summary: [row], open: true, esc: String, time: String, message: '', draft: '' };
+  const review = catalogSavedPanel({ ...options, review: true });
+  assert.match(review, /catalog-watch-new/);
+  assert.match(review, /catalog-watch-apply/);
+  assert.doesNotMatch(review, /catalog-save-form|catalog-watch-mark/);
+  assert.match(catalogSavedPanel({ ...options, review: true, active: row }), /catalog-watch-mark/);
+  assert.match(catalogSavedPanel(options), /catalog-save-form/);
+  assert.equal(store.items[0].checkedAt, before);
+});
+
+test('review keeps a watch requiring earlier data unavailable until that scope can be compared', () => {
+  const store = catalogWatchStore(memory());
+  assert.equal(store.add('Rolling', { ...filters, section: '' }, before), '');
+  const item = store.items[0], row = { item, through: null, result: null };
+  const review = catalogSavedPanel({ store, summary: [row], open: true, review: true, esc: String,
+    time: String, message: '', draft: '' });
+  assert.match(review, /当前无法比较/);
+  assert.doesNotMatch(review, /暂无新增|catalog-watch-new|catalog-watch-mark/);
+  assert.match(review, /catalog-watch-apply/);
+  assert.equal(store.items[0].checkedAt, before);
 });

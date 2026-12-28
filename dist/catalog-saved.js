@@ -162,7 +162,7 @@ export function resumeCatalogArrivals(item, fields) {
   return Object.keys(catalogDefaults).every(key => next[key] === item.filters[key]) ? item.name : '';
 }
 
-export function catalogSavedPanel({ store, summary, open, message, draft, esc, time, active }) {
+export function catalogSavedPanel({ store, summary, open, message, draft, esc, time, active, review = false }) {
   const button = (action, text, extra = '') => `<button type="button" class="button small" data-action="catalog-watch-${action}" ${extra}>${text}</button>`;
   const rows = summary.map(({ item, result, through }) => {
     const name = `data-name="${esc(item.name)}"`;
@@ -182,15 +182,16 @@ export function catalogSavedPanel({ store, summary, open, message, draft, esc, t
     </li>`;
   }).join('');
   const changed = summary.filter(entry => entry.result?.papers.length).length;
-  const title = store.items.length ? '已保存的检索 · ' + store.items.length : '保存这次检索';
-  return `<details id="catalog-saved" ${open ? 'open' : ''}>
+  const title = store.items.length || review ? '已保存 ' + store.items.length + ' 组检索' : '保存这次检索';
+  return `<details id="catalog-saved" ${open ? 'open' : ''} ${review && !active ? 'data-review' : ''}>
     <summary>${title}${changed ? `<strong>${changed} 组有新增</strong>` : ''}</summary>
-    ${store.problem ? `<p role="alert">${esc(store.problem)} ${button('reload', '重新载入列表')}</p>` : `
+    ${store.problem ? `<p role="alert">${esc(store.problem)} ${button('reload', '重新载入列表')}</p>` : review ? '' : `
     <form id="catalog-save-form">
       <label>检索名称<input id="catalog-save-name" autocomplete="off" maxlength="60" placeholder="不填则使用当前检索条件" value="${esc(draft)}"></label>
       <button class="button small" type="submit">保存到本机</button>
     </form>`}
-    <p>只保存在当前浏览器。自动核对近期、往期的收录时间，补充来源和历史题录仅保存条件。打开结果不会标为已核对。</p>
+    <p>${review ? '只核对近期和往期的新增，查看论文不会自动标记。点“应用”或“查看全部命中”再载入综合检索。'
+      : '只保存在当前浏览器。自动核对近期、往期的收录时间，补充来源和历史题录仅保存条件。打开结果不会标为已核对。'}</p>
     <div id="catalog-save-status" role="status">${esc(message)} ${store.undoLabel ? button('undo', store.undoLabel) : ''}</div>
     ${rows ? `<ul class="catalog-watch-list">${rows}</ul>` : ''}
   </details>${active ? `<div id="catalog-arrivals" tabindex="-1">

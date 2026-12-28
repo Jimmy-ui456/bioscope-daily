@@ -802,7 +802,7 @@ function catalogRecentList() {
   </div></li>`).join('');
   watchRadarCache.markup = `<ul class="catalog-watch-list${watchRadarCache.matches.length <= 6 ? ' show-all' : ''}">${rows}</ul>
     <p>打开论文可阅读和收藏，不会标为已核对。</p>
-    <button class="button small" data-action="catalog-watch-open">管理检索与核对往期（载入综合检索）</button>`;
+    <button class="button small" data-action="catalog-watch-open">管理检索与核对往期</button>`;
   return watchRadarCache.markup;
 }
 
@@ -851,8 +851,23 @@ function handleCatalogWatch(action, target) {
     quickCatalog = false;
     catalogRelated = null;
     catalogWatchOpen = true;
+    // Arrival checks need the rolling public snapshots, not the full archives.
+    if (catalogState === 'idle' || catalogState === 'review') {
+      catalogState = 'review';
+      catalogOnlyNew = '';
+      if (earlierStatus !== 'ready') loadEarlierPapers(false).then(() => {
+        if (state.view !== 'library' || quickCatalog || catalogState !== 'review') return;
+        render();
+        if (catalogWatchOpen) focusCatalogWatches();
+      });
+    }
     navigate('library');
     focusCatalogWatches();
+    return;
+  }
+  if (action === 'expand') {
+    catalogWatchOpen = false;
+    runCatalog(catalogFilters);
     return;
   }
   if (action === 'apply' || action === 'new') {
@@ -1169,14 +1184,19 @@ function catalogSelection() {
   return catalogCache.selection.rows;
 }
 
-function catalogResult() {
+function prepareCatalogIndex(review) {
   paperReferenceLookup('bookmarks');
-  const deps = [state.papers, earlierIndex, discovery, libraryMeta?.crossrefSupplement, catalogRows, translations, archiveRows];
+  const earlier = review && earlierStatus !== 'ready' ? null : earlierIndex;
+  const deps = [state.papers, earlier, discovery, libraryMeta?.crossrefSupplement, catalogRows, translations, archiveRows, review];
   if (!catalogCache || deps.some((value, i) => value !== catalogCache.deps[i])) {
-    catalogCache = { deps, ...catalogIndex({ current: state.papers, earlier: earlierIndex?.papers || [],
+    const sources = review ? {} : {
       supplements: catalogCrossref(libraryMeta?.crossrefSupplement).concat(discovery?.history || []),
-      extras: discovery?.items || [], rows: catalogRows || [], translations, volumes: archiveRows }) };
+      extras: discovery?.items || [], rows: catalogRows || [], volumes: archiveRows,
+    };
+    catalogCache = { deps, ...catalogIndex({ current: state.papers, earlier: earlier?.papers || [], translations, ...sources }) };
   }
+}
+function catalogResult() {
   if (catalogOnlyNew) {
     const entry = catalogWatchSummary().find(row => row.item.name === catalogOnlyNew);
     catalogCache.filters = null;
@@ -1560,13 +1580,27 @@ function catalogPage() {
     return historyReader.markup();
   }
   if (catalogState === 'idle') queueMicrotask(loadCatalog);
+  const review = catalogState === 'review';
+  if (review && earlierStatus === 'loading') return '<div class="reading-status" role="status">正在核对近期和往期的收录记录…</div>';
   const loading = ['idle', 'loading'].includes(catalogState);
   if (loading) return (catalogOrigin ? catalogOriginPanel() : '') + '<div class="reading-status" role="status">正在载入约 5 MB 的基础题录，随后分卷补充扩展题录。可先返回研究雷达。</div>';
+  prepareCatalogIndex(review);
+  const summary = catalogOrigin ? [] : catalogWatchSummary();
+  const active = catalogOnlyNew && summary.find(row => row.item.name === catalogOnlyNew);
+  const saved = catalogOrigin ? '' : catalogSavedPanel({ store: catalogWatches, summary, open: catalogWatchOpen,
+    message: catalogSaveMessage, draft: catalogSaveName, esc, time: formatReaderTime, active, review });
+  const historyButton = historyReader && !catalogOrigin
+    ? '<button type="button" class="button small" data-action="history-open">历史快搜 · ' + historyEdition.size.toLocaleString('en-US') + ' 条题录</button>' : '';
+  const reviewNotice = earlierStatus === 'ready' ? ''
+    : '<p class="earlier-notice" role="alert">往期暂时无法载入。仅能核对保存时已限定“近期”的检索，其他组保留上次核对时间。<button type="button" class="button small" data-action="catalog-watch-open">重试往期</button></p>';
+  if (review && !active) return `<section class="catalog">
+    ${reviewNotice}${saved}
+    <button type="button" class="button small" data-action="catalog-watch-expand">打开综合检索</button>
+    ${historyButton}
+  </section>`;
   const view = presentedCatalog();
   const { papers, counts, error, matchedTerms, bylinesPending } = view.results;
   const total = catalogCache.records.length;
-  const summary = catalogOrigin ? [] : catalogWatchSummary();
-  const active = catalogOnlyNew && summary.find(row => row.item.name === catalogOnlyNew);
   const { query, within, titleOnly, abstracts, author, journal, fromYear, toYear } = catalogDraft || catalogFilters;
   const { section } = catalogFilters;
   const names = bylineCount + extensionBylineCount + archive.named;
@@ -1574,10 +1608,10 @@ function catalogPage() {
     ? '历史题录中有 ' + names.toLocaleString('en-US') + ' 条提供署名，缺失 ' + (catalogRows.length + archiveRows.reduce((n,rows) => n + rows.length, 0) - names).toLocaleString('en-US') + ' 条。'
     : '按作者检索时另载入公开署名，完整署名包约 ' + megabytes(2500000 + archive.authorBytes) + '。';
   const scopes = [['', '全部'], ['current', '近期'], ['earlier', '往期'], ['extra', '补充来源'], ['archive', '历史题录']];
-  const missing = [!catalogBaseRows && '基础历史题录', !catalogExtension && '新增历史题录',
+  const missing = review ? [] : [!catalogBaseRows && '基础历史题录', !catalogExtension && '新增历史题录',
     !earlierPapers && '往期', !discovery && '扩展文献',
     discovery?.history === null && '往期补充题录'].filter(Boolean);
-  const partial = missing.length > 0 || archiveStatus !== 'ready';
+  const partial = !review && (missing.length > 0 || archiveStatus !== 'ready');
   if (catalogRelated?.records !== catalogCache.records) catalogRelated = null;
   if (catalogRelated) return similarTitlePage(catalogRelated, partial);
   const last = Math.max(1, Math.ceil(papers.length / catalogPageSize));
@@ -1596,11 +1630,11 @@ function catalogPage() {
     <span>第 ${catalogPageNumber} / ${last} 页</span>
     <button class="button small" data-action="catalog-next" ${catalogPageNumber === last ? 'disabled' : ''}>下一页</button></nav>` : '';
   return `<section class="catalog">
-    ${historyReader && !catalogOrigin ? '<button type="button" class="button small" data-action="history-open">历史快搜 · ' + historyEdition.size.toLocaleString('en-US') + ' 条题录</button>' : ''}
-    ${banner}${volumePanel()}
+    ${historyButton}
+    ${review ? reviewNotice : banner + volumePanel()}
     ${catalogOrigin ? catalogOriginPanel(total, partial) : ''}
     <form id="catalog-form" ${catalogOrigin && !catalogOrigin.refine ? 'hidden' : ''}>
-      <div class="catalog-head"><strong ${catalogOrigin ? '' : 'id="catalog-total"'} data-total="${total}" data-complete="${!partial}">${partial ? '已载入 ' : ''}${total.toLocaleString('en-US')} 篇${partial ? ' · 范围不全' : '可查'}</strong><span>${orderLabel} · 跨库去重</span></div>
+      ${review ? '' : `<div class="catalog-head"><strong ${catalogOrigin ? '' : 'id="catalog-total"'} data-total="${total}" data-complete="${!partial}">${partial ? '已载入 ' : ''}${total.toLocaleString('en-US')} 篇${partial ? ' · 范围不全' : '可查'}</strong><span>${orderLabel} · 跨库去重</span></div>`}
       <div class="catalog-fields">
         <label>产品名、关键词或文献编号<input type="search" id="catalog-query" name="query" value="${esc(query)}" placeholder="例如 番茄红素、PMID、DOI 或论文链接" maxlength="512"></label>
         <label>同时包含<input type="search" id="catalog-within" name="within" value="${esc(within)}" placeholder="例如 大肠杆菌" maxlength="512"></label>
@@ -1633,10 +1667,9 @@ function catalogPage() {
         <p>出版状态核对至 2026-12-22，覆盖有限。已知撤稿原文不进入常规结果。单独输入 DOI、PMID、PMCID 或粘贴 DOI、PubMed、PMC、Europe PMC 的文章链接，可核对已知撤稿公告。</p>
       </details>
     </form>
-    ${catalogOrigin ? '' : periodicals.markup()}
+    ${catalogOrigin || review ? '' : periodicals.markup()}
     ${catalogRows ? '<p class="help">点击“在线摘要”会向 Europe PMC 发送该篇编号，结果仅临时显示。</p>' : ''}
-    ${catalogOrigin ? '' : catalogSavedPanel({ store: catalogWatches, summary, open: catalogWatchOpen, message: catalogSaveMessage,
-      draft: catalogSaveName, esc, time: formatReaderTime, active })}
+    ${saved}
     ${bylinesPending ? catalogAuthorNotice() : error ? `<p class="error-notice" role="alert">${esc(error)}</p>` : `<div class="catalog-scopes" ${catalogOnlyNew ? 'hidden' : ''} role="group" aria-label="筛选检索范围">
       ${scopes.map(([key, name]) => missing.includes(name)
         ? `<button type="button" class="button small" disabled>${name} 未载入</button>`
@@ -1654,6 +1687,7 @@ function catalogPage() {
   </section>`;
 }
 function runCatalog(fields, remember = false, onlyNew = '') {
+  if (catalogState === 'review' && !onlyNew) catalogState = 'idle';
   if (quickCatalog) historyReader.stop();
   historyReturnWatch = null;
   quickCatalog = false;
@@ -3517,7 +3551,7 @@ document.addEventListener('click', async event => {
       if (item) await catalogAbstracts.activate(item, target.dataset.operation);
       break;
     }
-    case 'catalog-watch-open': case 'catalog-watch-apply': case 'catalog-watch-new':
+    case 'catalog-watch-open': case 'catalog-watch-expand': case 'catalog-watch-apply': case 'catalog-watch-new':
     case 'catalog-watch-delete': case 'catalog-watch-reload': case 'catalog-watch-undo': case 'catalog-watch-mark':
       handleCatalogWatch(target.dataset.action.slice('catalog-watch-'.length), target); break;
     case 'history-from-reader':
