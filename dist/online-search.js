@@ -60,11 +60,12 @@ function text(value, limit) { return typeof value === 'string' ? plainText(value
 
 // Only reuse complete, unambiguous MED bylines in the existing 2,000-character
 // shelf field. Keep punctuation on the saved string, never infer missing names.
-export function medBylineNames(value) {
+export function medBylineNames(value, structured = false) {
   if (typeof value !== 'string' || value.length >= 2000 || !value.endsWith('.') ||
       /\b(?:group|consortium|collaborators?|committee|team|network|university|institute|department|study|trial|society|foundation)\b/iu.test(value)) return [];
   const names = value.slice(0, -1).split(', ');
-  return names.every(name => name.length < 500 && /^\p{L}[\p{L}\p{M}'’ -]* \p{Lu}{1,4}$/u.test(name)) ? names : [];
+  return names.every(name => name.length < 500 && /^\p{L}[\p{L}\p{M}'’ -]* \p{Lu}{1,5}$/u.test(name) &&
+    (structured || !/ \p{Lu}{5}$/u.test(name))) ? names : [];
 }
 
 export function onlineCitation(value) {

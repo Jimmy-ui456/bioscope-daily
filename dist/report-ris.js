@@ -10,7 +10,7 @@ export function fieldText(value, limit) {
   return flat.slice(0, limit).replace(/[\uD800-\uDBFF]$/, '').trimEnd();
 }
 
-export function authorsOf(paper) {
+export function authorsOf(paper, verifiedMed = false) {
   const text = fieldText(paper.authors, 32000);
   if (!text || text === '作者信息未提供') return [];
   if (paper.collection === 'PubMed') {
@@ -27,7 +27,8 @@ export function authorsOf(paper) {
   return (fromEuropePmc ? text.split(',') : [text]).slice(0, 500).map(value => {
     const author = fieldText(value, 500);
     if (!fromEuropePmc) return author;
-    const initials = /^([\p{L}\p{M}'’ -]+) ((?:\p{Lu}\.?){1,4})$/u.exec(author);
+    const initials = /^([\p{L}\p{M}'’ -]+) ((?:\p{Lu}\.?){1,5})$/u.exec(author);
+    if (initials && verifiedMed !== true && /^(?:\p{Lu}\.?){5}$/u.test(initials[2])) return author;
     return initials ? `${initials[1]},${initials[2]}` : author;
   }).filter(Boolean);
 }

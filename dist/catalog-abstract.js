@@ -54,7 +54,7 @@ function flagged(row) {
 
 function confirmedByline(item, row) {
   if (item.source !== 'MED' || row.id !== row.pmid || (item.pmcid && row.pmcid !== item.pmcid)) return '';
-  const names = medBylineNames(row.authorString);
+  const names = medBylineNames(row.authorString, true);
   const people = row.authorList?.author;
   if (!names.length || !Array.isArray(people) || names.length !== people.length) return '';
   return names.every((name, i) => name === people[i]?.fullName &&
@@ -155,21 +155,30 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     if (!paper?.catalogPreview) return;
     for (const result of results.values()) if (result.preview === paper) return result.citation;
   }
+  function usableByline(item, result) {
+    return result?.preview && result.byline && !result.preview.isPreprint && !item.version &&
+      !item.authorString && (!item.provider || item.provider === 'europepmc');
+  }
   function forBookmark(item) {
     const result = item && results.get(identity(item));
-    if (!result?.preview || !result.byline || result.preview.isPreprint || item.version ||
-        item.authors || item.authorString || (item.provider && item.provider !== 'europepmc')) return item;
+    // Longer initials need the source's structured names, which are never stored.
+    if (!usableByline(item, result) || item.authors || !medBylineNames(result.byline).length) return item;
     return { ...item, authors: result.byline };
   }
   // A saved citation may omit identifiers present in the archive. Check
   // those against the already verified source before borrowing its byline.
   function exportByline(item, paper) {
-    const enriched = forBookmark(item);
-    if (enriched === item || publicationNotice(paper)) return '';
-    const result = results.get(identity(item));
+    const key = identity(item);
+    let result = results.get(key);
+    if (!result) {
+      // The reader may have opened the preview before saving its public citation.
+      const same = [...results.values()].filter(r => r.citationKey === key);
+      if (same.length === 1 && same[0].byline && !medBylineNames(same[0].byline).length) result = same[0];
+    }
+    if (!usableByline(item, result) || (item.authors && item.authors !== result.byline) || publicationNotice(paper)) return '';
     if (result.pmid !== paper.pmid || (result.doi && result.doi !== cleanDoi(paper.doi)) ||
         (result.pmcid && result.pmcid !== paperPmcid(paper))) return '';
-    return enriched.authors;
+    return result.byline;
   }
   function markup(item) {
     if (!abstractQuery(item)) return '';
@@ -225,6 +234,7 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     results.set(key, result);
     // Save the source citation only. Never persist the fetched text or the temporary selection ID.
     if (result.preview) result.citation = onlineCitation(forBookmark(item));
+    if (result.citation) result.citationKey = identity(result.citation);
     while (results.size > 40) {
       const stale = [...results.keys()].find(k => !open.has(k));
       if (!stale) break;

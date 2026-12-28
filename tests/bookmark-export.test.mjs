@@ -106,6 +106,33 @@ test('a verified preview can supply an export byline without extra lookups or wr
   assert.equal(disputed.rows[0].paper.authors, '');
 });
 
+test('only a source-confirmed byline can export a five-letter given-name abbreviation', async () => {
+  const authors = 'Lane T, Van Dyke ABCDE, Wong FR.';
+  const result = await sample({ exportByline: () => authors }).run();
+  const [row] = result.rows;
+  assert.equal(row.fromPreviewByline, true);
+  assert.equal(row.paper.authors, authors);
+  const saved = { ...citation, authors };
+  const checked = await sample({ online: [saved], exportByline: () => authors }).run();
+  assert.equal(checked.rows[0].fromPreviewByline, true);
+  assert.equal(checked.rows[0].paper.authors, authors);
+  const different = await sample({ online: [saved], exportByline: () => 'Smith AB.' }).run();
+  assert.equal(different.rows[0].paper.authors, '');
+  const ris = await (await catalogFile(result.rows, { format: 'ris' })).file.text();
+  const csv = await (await catalogFile(result.rows, { format: 'csv' })).file.text();
+  assert.ok(csv.includes('"' + authors + '"'));
+  assert.deepEqual(ris.split('\r\n').filter(s => s.startsWith('AU  - ')),
+    ['AU  - Lane,T', 'AU  - Van Dyke,ABCDE', 'AU  - Wong,FR.']);
+  for (const text of [authors, 'Oxford HEART.', 'Science Group ABCDE.']) {
+    const unverified = await sample({ online: [{ ...citation, authors: text }] }).run();
+    assert.equal(unverified.rows[0].paper.authors, '');
+  }
+  for (const text of ['Van Dyke ABCDEF.', 'Team ABCDE.', 'Wong X, et al.']) {
+    const partial = await sample({ exportByline: () => text }).run();
+    assert.equal(partial.rows[0].paper.authors, '');
+  }
+});
+
 test('skip ambiguous saved names, competing lists and foreign sources, preserving an existing indexed byline', async () => {
   const saved = { ...citation, authors: 'Taylor RT.' };
   for (const change of [{ authors: 'Taylor RT, et al.' }, { authors: 'Taylor RT, Partial' },

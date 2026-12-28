@@ -13,6 +13,10 @@ test('only unambiguous PubMed surname and initials lists become separate RIS cre
   assert.deepEqual(names('Félix ÉM, van der Meer R, O’Connor B, Stewart CN Jr'),
     ['Félix,ÉM', 'van der Meer,R', 'O’Connor,B', 'Stewart,CN Jr']);
   assert.deepEqual(names('Wong MK'), ['Wong,MK']);
+  assert.deepEqual(names('Van Dyke ABCDE.'), ['Van Dyke ABCDE.']);
+  assert.deepEqual(names('Van Dyke ABCDE.', 'Europe PMC'), ['Van Dyke ABCDE.']);
+  assert.deepEqual(names('Oxford HEART.', 'Europe PMC'), ['Oxford HEART.']);
+  assert.deepEqual(names('Van Dyke ABCD.', 'Europe PMC'), ['Van Dyke,ABCD.']);
   assert.deepEqual(names('Regional Study A'), ['Regional Study A']);
   for (const text of ['Zhang, Wei', 'Lee S, Wang, Wei', 'Study Group A, Lee S', 'Survey Consortium, UK, Lee S', 'Li A, A. Smith']) {
     assert.deepEqual(names(text), [text]);

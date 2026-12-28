@@ -56,9 +56,9 @@ export function exportCitation({ paper, section, archivePosition }, bylines, ski
     url, doi: originalDoi(paper.doi), recordId: recordId(paper), pmid, pmcid: paperPmcid(paper) || '', version, publishedDoi: originalDoi(paper.publishedDoi || (link?.isPreprint ? link.other : '')) };
 }
 
-function citationRis(p) {
+function citationRis(p, verifiedMed) {
   const names = p.source === 'Europe PMC' || (p.source === 'PubMed' && !p.authors.includes(';'))
-    ? authorsOf({ authors: p.authors, collection: p.source })
+    ? authorsOf({ authors: p.authors, collection: p.source }, verifiedMed)
     : p.authors.split(/;\s*/u).map(name => name.trim()).filter(Boolean);
   return risRecord([
     ['TY', p.kind], ['TI', p.title], ...names.map(name => ['AU', name]), ['T2', p.journal],
@@ -107,7 +107,8 @@ export async function catalogFile(rows, { format, bylines, skipArchiveAuthors = 
     for (let n = start; n < end; n++) {
       const p = exportCitation(rows[n], bylines, skipArchiveAuthors);
       if (!p.authors) missingAuthors++;
-      part += format === 'csv' ? citationCsv(p, offset + n + 1) : (n ? '\r\n' : '') + citationRis(p);
+      const verifiedMed = rows[n].fromPreviewByline === true && p.authors === rows[n].paper.authors;
+      part += format === 'csv' ? citationCsv(p, offset + n + 1) : (n ? '\r\n' : '') + citationRis(p, verifiedMed);
     }
     parts.push(new Blob([part]));
     progress?.(end, rows.length);

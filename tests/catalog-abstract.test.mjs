@@ -201,6 +201,44 @@ test('a verified preview can be saved from a later search only as its original p
   assert.equal(reader.citationFor(undefined), undefined);
 });
 
+test('five initials require a matching structured source and stay in the current comparison session', async () => {
+  const authorString = 'Lane RT, Van Dyke ABCDE, Wong M.';
+  const author = [{ fullName: 'Lane RT', lastName: 'Lane', initials: 'RT' },
+    { fullName: 'Van Dyke ABCDE', lastName: 'Van Dyke', initials: 'ABCDE' },
+    { fullName: 'Wong M', lastName: 'Wong', initials: 'M' }];
+  const create = people => createAbstractReader({ esc, repaint() {}, notify() {},
+    fetchImpl: async () => json({ ...origin, authorString, authorList: { author: people } }) });
+  const reader = create(author);
+  await open(reader);
+  assert.equal(reader.exportByline(item, item), authorString);
+  assert.equal(reader.forBookmark(item), item);
+  const saved = reader.citationFor(reader.comparable()[0]);
+  assert.ok(saved && !saved.authors);
+  assert.equal(reader.exportByline(saved, item), authorString);
+  assert.equal(reader.exportByline({ ...saved, title: 'Unrelated paper' }, item), '');
+  assert.equal(reader.exportByline(saved, { ...item, pmcid: 'PMC3355' }), '');
+  assert.equal(create(author).exportByline(saved, item), '');
+  for (const people of [undefined, author.slice().reverse(), [author[0], { ...author[1], initials: 'ABCDEZ' }, author[2]]]) {
+    const changed = create(people);
+    await open(changed);
+    assert.equal(changed.exportByline(item, item), '');
+  }
+});
+
+test('do not infer a longer byline through two different saved citation matches', async () => {
+  let calls = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () => {
+    const initials = ++calls === 1 ? 'ABCDE' : 'AB';
+    const fullName = 'Watson ' + initials;
+    return json({ ...origin, authorString: fullName + '.', authorList: { author: [{ fullName, lastName: 'Watson', initials }] } });
+  } });
+  await open(reader);
+  const saved = reader.citationFor(reader.comparable()[0]);
+  await open(reader, { ...item, pmcid: null });
+  assert.equal(calls, 2);
+  assert.equal(reader.exportByline(saved, item), '');
+});
+
 test('only an intact MED author list can fill an empty bookmark from the exact verified preview', async () => {
   const authorString = 'Nguyễn H, O’Brien TM.';
   const author = [{ fullName: 'Nguyễn H', lastName: 'Nguyễn', initials: 'H' },

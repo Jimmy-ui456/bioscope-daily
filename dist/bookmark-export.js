@@ -37,10 +37,11 @@ function withSavedByline(row, online, exportByline) {
   const candidates = matching.map(item => item.authors || !exportByline ? item :
     { ...item, authors: exportByline(item, paper) }).filter(item => item.authors);
   const authors = candidates[0]?.authors;
-  if (!medBylineNames(authors).length || candidates.some(item => item.authors !== authors ||
+  const fromShelfByline = matching.some(item => item.authors) && medBylineNames(authors).length > 0;
+  if (!medBylineNames(authors, !fromShelfByline).length || candidates.some(item => item.authors !== authors ||
       (item.provider && item.provider !== 'europepmc') || !agrees(item, row))) return row;
-  const fromShelfByline = matching.some(item => item.authors);
-  if (!fromShelfByline && matching.some(item => !agrees(item, row))) return row;
+  if (!fromShelfByline && matching.some(item => !agrees(item, row) ||
+      (item.authors && exportByline?.(item, paper) !== authors))) return row;
   return { ...row, fromShelfByline, fromPreviewByline: !fromShelfByline, paper: { ...paper, authors } };
 }
 
