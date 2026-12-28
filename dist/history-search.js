@@ -235,6 +235,48 @@ export function openingKey(plan, { journal, fromYear, toYear }) {
   return pair === '@coli+@panthenol' || pair === '@coli+@d-panthenol' ? pair : '';
 }
 
+// A compact file holds every posting for several small, public groups.
+// Keep existing first pages and identifier lookups on their original routes.
+export function compactEntry(edition, plan, filters) {
+  if (!Array.isArray(edition.compact) || plan.clauses.some(c => c.id) || openingKey(plan, filters)) return;
+  let selected;
+  for (const { all } of plan.clauses) {
+    if (all.length !== 1 || !all[0].startsWith('@')) continue;
+    const key = all[0];
+    const entry = edition.compact.find(e => e?.groups && Object.hasOwn(e.groups, key));
+    const count = entry?.groups[key];
+    if (Number.isInteger(count) && count > 0 && count <= 900 && (!selected || count < selected.count)) {
+      selected = { entry, key, count };
+    }
+  }
+  return selected;
+}
+
+export async function compactCursor(edition, { entry, key, count }, plan, options) {
+  const data = await readVolume(entry, { ...options, history: true });
+  const ids = data.groups?.[key];
+  if (data.format !== 2 || data.base !== edition.manifest.hash || data.size !== edition.size ||
+      !Array.isArray(ids) || ids.length !== count ||
+      !ids.every((id, i) => Number.isInteger(id) && id >= 0 && id < data.size && (!i || id > ids[i - 1]))) {
+    throw Error('历史索引校验失败。');
+  }
+  const rows = [];
+  for (const id of ids) {
+    const paper = data.papers[id];
+    const day = Number(paper.publishedAt.replaceAll('-', '').padEnd(8, '0'));
+    const row = checkedRow(plan, paper, day >= plan.min && day <= plan.max);
+    if (row) rows.push(row);
+  }
+  let offset = 0;
+  async function next(limit) {
+    options.signal?.throwIfAborted();
+    const results = rows.slice(offset, offset + limit);
+    offset += results.length;
+    return { results, more: offset < rows.length };
+  }
+  return { next, highlights: plan.highlights };
+}
+
 export async function readOpening(edition, options) {
   const data = await readVolume(edition.opening, { ...options, history: true });
   if (data.format !== 1 || data.base !== edition.manifest.hash || data.size !== edition.size) {

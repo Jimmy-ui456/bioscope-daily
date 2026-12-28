@@ -1,5 +1,5 @@
 import { historyQuery, identifierList, listMatch, openHistory, openingCursor, openingKey, readOpening,
-  bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.191';
+  compactCursor, compactEntry, bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.191';
 import { catalogFile } from './catalog-export.js?v=0.2.191';
 import { isRetracted } from './core.js?v=0.2.191';
 
@@ -24,7 +24,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     let key;
     try {
       const plan = historyQuery(input);
-      if (plan.clauses.some(c => c.id)) return;
+      if (plan.clauses.some(c => c.id) || compactEntry(edition, plan, input)) return;
       key = edition.opening && openingKey(plan, input);
     } catch { return; }
     if (key ? opening : index) return;
@@ -254,6 +254,16 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
           } catch {
             // Older offline readers may have only the original index cached.
             job.signal.throwIfAborted();
+          }
+        } else {
+          const selected = compactEntry(edition, plan, criteria);
+          if (selected) {
+            try {
+              next = await compactCursor(edition, selected, plan, { remote: remote(), signal: job.signal });
+            } catch {
+              // A missing or damaged copy cannot establish an empty result.
+              job.signal.throwIfAborted();
+            }
           }
         }
         next ||= await full();

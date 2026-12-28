@@ -829,6 +829,50 @@ test('keep verified results through a partial response and export displayed reco
   assert.equal(ui.markup().split('Earlier article').length, 2);
 });
 
+test('unavailable compact data falls back once, but cancellation cannot trigger a second lookup', async t => {
+  const entry = { hash: 'd'.repeat(64), bytes: 8, groups: { '@d-panthenol': 12 } };
+  const edition = { size: 1000, through: '2026-12-26', manifest: {}, compact: [entry] };
+  const ready = Promise.withResolvers(), finish = Promise.withResolvers();
+  let calls = 0, full = 0, lookups = 0, signal;
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.equal(url.search, '');
+    assert(url.pathname.endsWith(entry.hash + '.bin'));
+    if (++calls === 2) {
+      signal = init.signal;
+      ready.resolve();
+      await finish.promise;
+    }
+    return new Response('bad data');
+  });
+  const input = { query: 'D-泛醇', within: 'review', fromYear: '2020' };
+  const ui = panel(async () => {
+    full++;
+    return { size: 1000, async search(fields) {
+      lookups++;
+      assert.deepEqual(fields, input);
+      return { next: async () => ({ results: [row('Original matches')] }) };
+    } };
+  }, undefined, undefined, { edition });
+  ui.prepare(input);
+  assert.equal(full, 0);
+  await ui.run(input);
+  assert.equal(calls, 1);
+  assert.equal(full, 1);
+  assert.equal(lookups, 1);
+  assert.match(ui.markup(), /Original matches/);
+  const pending = ui.run(input);
+  await ready.promise;
+  ui.stop();
+  assert(signal.aborted);
+  finish.resolve();
+  await pending;
+  assert.equal(calls, 2);
+  assert.equal(full, 1);
+  assert.equal(lookups, 1);
+  assert.match(ui.markup(), /检索已停止/);
+  assert.doesNotMatch(ui.markup(), /没有找到|Original matches/);
+});
+
 test('a corrupt opening falls back to the full index and a late read cannot replace a newer query', async t => {
   const opening = { hash: 'c'.repeat(64), bytes: 8 };
   const edition = { size: 1000, through: '2026-12-26', manifest: {}, opening };

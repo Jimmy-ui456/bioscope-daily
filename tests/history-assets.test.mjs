@@ -4,9 +4,9 @@ import { hash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { historyOpening } from '../scripts/build-history-opening.mjs';
+import { historyCompacts, historyOpening } from '../scripts/build-history-opening.mjs';
 import { bilingualGroups } from '../dist/search-terms.js';
-import { historyQuery, openingCursor, openingKey, openHistory, readOpening } from '../dist/history-search.js';
+import { compactCursor, compactEntry, historyQuery, openingCursor, openingKey, openHistory, readOpening } from '../dist/history-search.js';
 import edition from '../dist/history-info.js';
 import { ID_BITS, PAGE, WORD_BITS } from '../dist/history-codec.js';
 
@@ -53,6 +53,85 @@ test('shared opening candidates reproduce their published positions, metadata an
     keys.add(openingKey(historyQuery({ query }), { query }));
   }
   assert.deepEqual(new Set(Object.keys(verified.groups)), keys);
+});
+
+test('compact files reproduce every posting of the selected groups and reuse the original records', () => {
+  const built = historyCompacts(edition.manifest, fileURLToPath(new URL('../dist/hist/', import.meta.url)));
+  assert.equal(built.length, edition.compact.length);
+  const keys = new Set();
+  for (const [i, entry] of edition.compact.entries()) {
+    const bytes = checkedBlock(entry);
+    assert(bytes.length <= 250_000);
+    const data = JSON.parse(gunzipSync(bytes, { maxOutputLength: 16_000_000 }));
+    assert.deepEqual(data, JSON.parse(JSON.stringify(built[i])));
+    assert.deepEqual(Object.keys(data.groups), Object.keys(entry.groups));
+    assert(Object.keys(entry.groups).length >= 4);
+    for (const [key, count] of Object.entries(entry.groups)) {
+      assert(!keys.has(key));
+      keys.add(key);
+      assert(count > 0 && count <= 900);
+      assert.equal(count, data.groups[key].length);
+    }
+  }
+  assert.equal(keys.size, 24);
+});
+
+test('a full small group is only used to narrow an eligible lookup, never for identifiers', () => {
+  const route = fields => compactEntry(edition, historyQuery(fields), fields)?.key;
+  assert.equal(route({ query: 'dexpanthenol', fromYear: '2016' }), '@d-panthenol');
+  assert.equal(route({ query: 'panthenol', journal: 'J Dermatol' }), '@panthenol');
+  assert.equal(route({ query: 'review', within: '食品科学' }), '@alias:食品科学');
+  assert.equal(route({ query: '苹果酸', within: '香兰素' }), '@alias:苹果酸');
+  assert.equal(route({ query: '香兰素', within: '苹果酸' }), '@alias:苹果酸');
+  for (const fields of [
+    { query: 'D-泛醇' }, { query: 'D-泛醇 AND E. coli', titleOnly: true }, { query: '维生素 B2', toYear: '2020' },
+    { query: '"D-panthenol"', journal: 'J' }, { query: '21605578', within: '泛醇' },
+    { query: 'D-泛醇', within: 'PMC3179774' }, { query: '10.1016/j.physbeh.2011.04.056', within: '泛醇' },
+  ]) assert.equal(route(fields), undefined);
+});
+
+test('a single compact request preserves dates, filters, evidence, empty results and continuation order', async () => {
+  const options = { request: async url => new Response(readFileSync(url)), storage: null };
+  const full = await openHistory(edition.manifest, options);
+  const abort = new AbortController();
+  const all = async cursor => {
+    const rows = [];
+    for (let i = 0; i < 400; i++) {
+      const batch = await cursor.next(!rows.length ? 3 : rows.length === 3 ? 7 : 6, 9);
+      assert.ifError(batch.error);
+      rows.push(...batch.results);
+      if (!batch.more) return JSON.parse(JSON.stringify(rows));
+    }
+    assert.fail('pagination did not finish');
+  };
+  for (const fields of [
+    { query: 'D-泛醇', within: 'allergic contact' }, { query: 'allergic contact', within: 'D-泛醇', titleOnly: true },
+    { query: 'D-泛醇', within: '大肠杆菌', toYear: '2026' }, { query: '微生物制造', journal: 'Nat Commun' },
+    { query: '图神经网络', within: 'review' }, { query: '泛醇', fromYear: '2026', toYear: '2026' },
+  ]) {
+    const plan = historyQuery(fields), selected = compactEntry(edition, plan, fields);
+    const reference = await full.search(fields, abort.signal);
+    const urls = [];
+    const actual = await compactCursor(edition, selected, plan, {
+      ...options, signal: abort.signal, request: url => { urls.push(url); return options.request(url); },
+    });
+    const rows = await all(actual);
+    assert.deepEqual(actual.highlights, reference.highlights);
+    assert.deepEqual(rows, await all(reference));
+    assert.equal(urls.length, 1);
+    assert.equal(urls[0].search, '');
+    assert(urls[0].pathname.endsWith(selected.entry.hash + '.bin'));
+    if (fields.fromYear) assert(rows.some(r => r.paper.publishedAt === '2026'));
+    if (fields.journal) assert.equal(rows.length, 1);
+    if (fields.within === 'review') assert.equal(rows.length, 0);
+  }
+  const fields = { query: 'D-泛醇', fromYear: '2015' }, plan = historyQuery(fields);
+  const pick = compactEntry(edition, plan, fields);
+  await assert.rejects(compactCursor({ ...edition, size: edition.size - 1 }, pick, plan, options), /校验/);
+  await assert.rejects(compactCursor(edition, { ...pick, count: pick.count - 1 }, plan, options), /校验/);
+  const cursor = await compactCursor(edition, pick, plan, { ...options, signal: abort.signal });
+  abort.abort();
+  await assert.rejects(cursor.next(3), { name: 'AbortError' });
 });
 
 test('the opening file never removes a condition or treats an ordinary word as a curated key', () => {
