@@ -32,7 +32,7 @@ import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0
 import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.177';
 import { CROSSREF_RECORD_LIMIT, CROSSREF_ROWS, crossrefSupplementView } from './crossref-supplement.js?v=0.2.177';
 import { reportRis } from './report-ris.js?v=0.2.177';
-import { createJournalBrowser, journalCoverage, catalogEdition, nlmJournals } from './journal-directory.js?v=0.2.177';
+import { createJournalBrowser, journalCoverage, nlmJournals } from './journal-directory.js?v=0.2.177';
 import volumeInfo from './catalog-volume-info.js?v=0.2.177';
 import { volumeLibrary, readVolume } from './catalog-volumes.js?v=0.2.177';
 import { catalogBatches, catalogFile } from './catalog-export.js?v=0.2.177';
@@ -429,7 +429,7 @@ function scopePreview(results) {
   const filtered = activeReaderLabels().length > 0 || state.topic !== 'all' || state.filter !== 'all';
   const useCatalog = !results.papers.length && (productName(state.search) || !filtered);
   const label = useCatalog ? '近期没有匹配，按回车查总库' + (productName(state.search) ? '及英文别名' : '')
-    : '用同一检索词查文献总库' + (catalogEdition ? ' · ' + esc(catalogEdition) : '');
+    : '带入当前检索词，打开综合检索';
   const quick = historyEdition && suggestHistory(state.search, { filtered, hasMatches: Boolean(results.papers.length) });
   const actions = quick
     ? `<button type="button" class="reader-expand" data-action="history-from-reader">历史快搜</button>
@@ -708,7 +708,9 @@ function topicPanel(papers = activePapers()) {
 function aside() { const n = activePapers().filter(p => boundPaperIds('selected').has(p.id)).length; return `<aside class="aside" aria-label="研究概览">${topicPanel()}<section class="side-panel daily-panel"><div class="edition">THE DAILY EDITION / 每日一读</div><h2 class="panel-title">将发现，<br>整理成今天的简报。</h2><p class="panel-copy">${n ? `已有 ${n} 篇人工精选。` : '挑选值得读的论文，'}<br>保留原文摘要与出处，随时导出。</p><button class="button small" data-action="generate-report">生成简报 ${icon('arrow', 12)}</button></section><section class="side-panel"><div class="panel-kicker">CONNECTED TO THE SOURCE</div><h2 class="panel-title">信源状态</h2><div class="source-line"><span><i class="status-dot"></i>Europe PMC</span><small>已接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>bioRxiv 直接接口</span><small>待接入</small></div><div class="source-line planned"><span><i class="status-dot"></i>原平台下载量</span><small>按来源可用性</small></div><div class="panel-foot">更新文献后会显示采集结果。<br>已部署云端任务后，关闭网页仍可采集。</div></section></aside>`; }
 function overview() {
   const results = readerResults();
-  return `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>检索近期与往期${catalogEdition ? ' · ' + esc(catalogEdition) : ''}</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+  const destination = quickCatalog ? '历史快搜 · ' + historyEdition.size.toLocaleString('en-US') + ' 条题录'
+    : catalogState === 'review' ? '已存检索 · 核对近期与往期' : '综合检索 · 近期、摘要与作者';
+  return `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>${esc(destination)}</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
 function earlierNotice() {
   const resolve = paperReferenceLookup('bookmarks');
   const missing = state.bookmarks.filter(ref => !resolve(ref)).length;
