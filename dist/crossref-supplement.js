@@ -1,5 +1,5 @@
-import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.193';
-import { matchesBioAI } from './bio-ai.js?v=0.2.193';
+import { cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.194';
+import { matchesBioAI } from './bio-ai.js?v=0.2.194';
 
 const bioPhrase = 'machine learning';
 export const CROSSREF_DIRECTIONS = [['synthetic', 'synthetic biology'], ['metabolic', 'metabolic engineering'], ['microbial', 'biomanufacturing'], ['bioai', bioPhrase]];
