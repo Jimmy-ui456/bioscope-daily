@@ -12,6 +12,64 @@ function documentFor(dataset, css = true) {
   };
 }
 
+test('only published landing and recommendation pages can start public reads early', async () => {
+  const { startsWithLibrary } = await import('../dist/web-updates.js');
+  function opening(url, { embedded, local, saveData } = {}) {
+    const frame = { location: new URL(url), document: { querySelector: () => local },
+      navigator: { connection: { saveData } } };
+    frame.top = embedded ? {} : frame;
+    return startsWithLibrary(frame);
+  }
+  for (const hash of ['', '#overview', '#recommendations']) assert(opening(site + hash));
+  for (const suffix of ['#library', '#library/quick?q=term', '#daily', '#bookmarks', '?v=1.2.0#overview']) {
+    assert.equal(opening(site + suffix), false);
+  }
+  for (const flag of ['embedded', 'local', 'saveData']) assert.equal(opening(site, { [flag]: true }), false);
+  assert.equal(opening('http://localhost:4173/'), false);
+});
+
+test('early public data is consumed once and a slow script does not spend the reader timeout', async t => {
+  const frame = { location: new URL(site), document: { getElementById: id => id === 'start-public-reader',
+    querySelector: () => null } };
+  frame.top = frame;
+  globalThis.window = frame;
+  globalThis.document = frame.document;
+  t.after(() => { delete globalThis.window; delete globalThis.document; });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const calls = [], pending = Promise.withResolvers();
+  t.mock.method(globalThis, 'fetch', async (url, { signal, cache }) => {
+    calls.push({ url, signal, cache });
+    if (calls.length === 1) return pending.promise;
+    if (calls.length === 2) return new Promise((_, reject) =>
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+    return Response.json({ n: calls.length });
+  });
+  const { fetchReaderJson } = await import('../dist/web-updates.js?opening');
+  assert.deepEqual(calls.map(r => r.url), ['./library.json', './public-reports.json', './sample.json']);
+  assert(calls.every(c => c.cache === 'no-cache'));
+  t.mock.timers.tick(14000);
+  const initial = fetchReaderJson('./library.json');
+  t.mock.timers.tick(14000);
+  assert.equal(calls[0].signal.aborted, false);
+  pending.resolve(Response.json({ n: 1 }, { headers: { ETag: '"current"' } }));
+  const first = await initial;
+  assert.equal(first.data.n, 1);
+  assert.equal(first.response.headers.get('ETag'), '"current"');
+  assert.equal((await fetchReaderJson('./sample.json')).data.n, 3);
+  assert.equal(calls.length, 3);
+  assert.equal((await fetchReaderJson('./library.json')).data.n, 4);
+  assert.equal(calls.at(-1).cache, 'no-cache');
+  await fetchReaderJson('./sample.json', { refresh: true });
+  assert.equal(calls.at(-1).cache, 'no-store');
+  await fetchReaderJson('./api/status');
+  assert.equal(calls.at(-1).cache, 'no-store');
+  t.mock.timers.tick(2000);
+  assert.equal(calls[1].signal.aborted, true);
+  assert.equal((await fetchReaderJson('./public-reports.json')).data.n, 7);
+  assert.equal(calls.at(-1).url, './public-reports.json');
+  assert.equal(calls.at(-1).cache, 'no-cache');
+});
+
 test('only the official site accepts web update checks and preserves only the section', () => {
   assert.ok(isPublishedReader(site + 'index.html?private=foo#online'));
   assert.ok(isPublishedReader(site + '?v=1.2.0#bookmarks'));

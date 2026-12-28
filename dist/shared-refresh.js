@@ -1,3 +1,5 @@
+import { fetchReaderJson } from './web-updates.js?v=0.2.183';
+export { sharedCacheMode } from './web-updates.js?v=0.2.183';
 import { isValidPaper } from './core.js?v=0.2.183';
 import { sharedLibraryPapers } from './backup.js?v=0.2.183';
 import { snapshotTime } from './snapshot-coverage.js?v=0.2.183';
@@ -6,36 +8,24 @@ import { snapshotTime } from './snapshot-coverage.js?v=0.2.183';
 // next validator. A discarded response cannot advance a global ETag.
 const validators = new WeakMap();
 
-// Revalidate only these fixed shared files. Status, private imports and any
-// unrecognized URL must never opt in by having a .json suffix alone.
-const publicFiles = new Set(['./library.json', './sample.json', './translations.json', './public-reports.json', './earlier-papers.json', './discovery.json']);
-export function sharedCacheMode(url) {
-  return publicFiles.has(url) ? 'no-cache' : 'no-store';
-}
 const validTag = tag => typeof tag === 'string' && /^(?:W\/)?"[\x21\x23-\x7e]{0,240}"$/.test(tag);
 
 export async function fetchSharedLibrary(previous, fetchImpl = fetch) {
   const tag = validators.get(previous);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetchImpl('./library.json', {
-      // On navigation the browser can revalidate an earlier public response.
-      // Live polling still uses only the reader's accepted snapshot and tag.
-      cache: previous ? 'no-store' : sharedCacheMode('./library.json'), signal: controller.signal, headers: tag ? { 'If-None-Match': tag } : {},
-    });
-    const etag = response.headers.get('ETag');
-    if (response.status === 304) {
-      if (tag && (etag === null || etag === tag)) return previous;
-      validators.delete(previous);
-      return null;
-    }
-    if (response.status !== 200) return null;
-    const data = await response.json();
-    if (data && typeof data === 'object' && validTag(etag)) validators.set(data, etag);
-    return data;
-  } catch { return null; }
-  finally { clearTimeout(timer); }
+  const result = await fetchReaderJson('./library.json', {
+    request: fetchImpl, refresh: Boolean(previous), headers: tag ? { 'If-None-Match': tag } : undefined,
+  });
+  if (!result) return null;
+  const { response, data } = result;
+  const etag = response.headers.get('ETag');
+  if (response.status === 304) {
+    if (tag && (etag === null || etag === tag)) return previous;
+    validators.delete(previous);
+    return null;
+  }
+  if (response.status !== 200) return null;
+  if (data && typeof data === 'object' && validTag(etag)) validators.set(data, etag);
+  return data;
 }
 
 export function readableSharedLibrary(data) {

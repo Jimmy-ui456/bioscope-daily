@@ -10,6 +10,59 @@ export function isPublishedReader(href) {
   return !url.username && !url.password && [site, site + 'index.html'].includes(url.origin + url.pathname);
 }
 
+// Revalidate only these fixed shared files. Status, private imports and any
+// unrecognized URL must never opt in by having a .json suffix alone.
+const publicFiles = new Set(['./library.json', './sample.json', './translations.json', './public-reports.json', './earlier-papers.json', './discovery.json']);
+export function sharedCacheMode(url) {
+  return publicFiles.has(url) ? 'no-cache' : 'no-store';
+}
+
+// Only the first public navigation can claim an early response. All later
+// reads use their normal revalidation or explicit refresh policy.
+const opening = new Map();
+
+export async function fetchReaderJson(url, { refresh = false, headers, request = fetch } = {}) {
+  const early = !refresh && !headers && request === fetch && opening.get(url);
+  if (early) opening.delete(url);
+  const controller = early ? early.controller : new AbortController();
+  // Give the application its original 15 seconds from the time it needs
+  // the file. A slow script graph must not use up the network deadline.
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    return await (early ? early.result : requestJson(url, controller.signal, refresh, headers, request));
+  } finally { clearTimeout(timer); }
+}
+
+async function requestJson(url, signal, refresh = false, headers, request = fetch) {
+  try {
+    const cache = refresh ? 'no-store' : sharedCacheMode(url);
+    const response = await request(url, { cache, signal, headers });
+    return { response, data: response.ok ? await response.json() : null };
+  } catch { return null; }
+}
+
+export function onPublishedSite(view) {
+  return view.top === view && !view.document.querySelector('meta[name="bioscope-share-base"]') &&
+    isPublishedReader(view.location.href);
+}
+
+// A direct search already starts its own index. Do not contend with it,
+// trial upgrades, embedded readers or a visitor's data-saving preference.
+export function startsWithLibrary(view) {
+  return onPublishedSite(view) && !view.location.search && !view.navigator?.connection?.saveData &&
+    ['', '#overview', '#recommendations'].includes(view.location.hash);
+}
+
+if (typeof document !== 'undefined' && document.getElementById('start-public-reader') && startsWithLibrary(window)) {
+  for (const url of ['./library.json', './public-reports.json', './sample.json']) {
+    const controller = new AbortController();
+    // Discard an abandoned request so a late start still gets its normal read.
+    const guard = setTimeout(() => { if (opening.delete(url)) controller.abort(); }, 30000);
+    const result = requestJson(url, controller.signal).finally(() => clearTimeout(guard));
+    opening.set(url, { controller, result });
+  }
+}
+
 export function versionAtLeast(actual, minimum) {
   if (!stable(actual) || !stable(minimum)) return false;
   const a = actual.split('.').map(Number), b = minimum.split('.').map(Number);

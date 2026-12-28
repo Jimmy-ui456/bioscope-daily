@@ -3,7 +3,7 @@ import { createJournalBadges } from './journal-badges.js?v=0.2.183';
 import nlmInfo from './catalog-nlm-info.js?v=0.2.183';
 import { createTopicSearch } from './topic-results.js?v=0.2.183';
 import { retainPublicLibrary } from './public-fallback.js?v=0.2.183';
-import { isPublishedReader, startWebUpdates } from './web-updates.js?v=0.2.183';
+import { onPublishedSite, fetchReaderJson, startWebUpdates } from './web-updates.js?v=0.2.183';
 import { CATALOGS, catalogSearchUrl } from './catalog-search.js?v=0.2.183';
 import { journalIndex, appendReaderSource, loadReaderSources, saveReaderSources } from './reader-sources.js?v=0.2.183';
 import { prepareBackupImport, sharedLibraryPapers } from './backup.js?v=0.2.183';
@@ -17,7 +17,7 @@ import { readingHit, readingHitContext } from './reading-hit.js?v=0.2.183';
 import { searchPreferences, catalogInterest, interestLabel, confirmedTerms, onlineTerms, searchScores } from './search-interests.js?v=0.2.183';
 import { reportLocation, sharedReportLocation } from './report-navigation.js?v=0.2.183';
 import { incomingPaperNavigation, resolveSharedPaper, pendingSharedPaper, sharedPaperLocation, consumePaperLocation, pmcCompanion, recordLinks } from './paper-navigation.js?v=0.2.183';
-import { fetchSharedLibrary, planSharedRefresh, sharedCacheMode } from './shared-refresh.js?v=0.2.183';
+import { fetchSharedLibrary, planSharedRefresh } from './shared-refresh.js?v=0.2.183';
 import { archivedSinceCheckpoint, compareCheckpoint, makeCheckpoint, readCheckpoint, saveCheckpoint } from './library-checkpoint.js?v=0.2.183';
 import { manualCollectionOutcome } from './manual-collection.js?v=0.2.183';
 import { indexPaperReferences, togglePaperReference } from './paper-references.js?v=0.2.183';
@@ -128,7 +128,7 @@ let backendStatus = null;
 let sharedAvailable = false;
 let sharedSnapshotStatus = 'unavailable';
 let sharedRefreshBusy = false;
-const publishedWeb = window.top === window && !document.querySelector('meta[name="bioscope-share-base"]') && isPublishedReader(location.href);
+const publishedWeb = onPublishedSite(window);
 let publicCopySaved = false;
 async function getSharedSnapshot(previous) {
   const incoming = await fetchSharedLibrary(previous);
@@ -4304,11 +4304,7 @@ window.addEventListener('hashchange', () => {
 
 
 async function fetchJson(url, bypassCache = false) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-  try { const response = await fetch(url, { cache: bypassCache ? 'no-store' : sharedCacheMode(url), signal: controller.signal }); return response.ok ? await response.json() : null; }
-  catch { return null; }
-  finally { clearTimeout(timer); }
+  return (await fetchReaderJson(url, { refresh: bypassCache }))?.data ?? null;
 }
 async function loadTranslations(manual = false) {
   if (!['idle', 'failed'].includes(translationStatus)) return;
