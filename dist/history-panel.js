@@ -303,6 +303,13 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   function visibleRows() {
     return recent?.shown ? recent.rows.slice(0, recent.shown) : rows;
   }
+  function listedPapers() {
+    // Never turn a partial answer or a collapsed pair of aliases into a group.
+    if (!separate || busy || failure || rows.length < 2 || !sameCriteria() ||
+        rows.length !== identifierList(filters).length ||
+        rows.some(r => r.section !== 'current' && r.section !== 'earlier')) return [];
+    return rows.map(r => r.paper);
+  }
   function exportView(visible = visibleRows()) {
     let archived = 0, verified = 0;
     const records = visible.map(row => {
@@ -365,6 +372,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
       '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(status) + hint + '</span>' +
       switcher + controls +
+      (separate && visible.length >= 2 ? '<button type="button" class="compare-pick" data-compare-opened data-compare-group aria-haspopup="dialog" hidden></button>' : '') +
       (visible.length ? '<span><span id="history-export-label" aria-live="polite">' + esc(exportView(visible).label) + '</span> ' +
         action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
       '</div>' + (visible.length ? '<p class="history-criteria">当前结果 · ' +
@@ -384,7 +392,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
-    prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction,
+    prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction, listedPapers,
     exportLabel: () => exportView().label,
     titlePhrase(input) {
       return phrase && input.query === filters.query ? retryTitle(input) : '';

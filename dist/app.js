@@ -1774,6 +1774,7 @@ function bookmarksPage() {
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
   bookmark: comparisonShelf, save: saveComparedPaper, download,
+  listedPapers: () => state.view === 'library' && quickCatalog ? historyReader.listedPapers() : [],
   names: paper => catalogAbstracts.comparisonNames(paper),
   exportRows: picks => comparisonRows(picks, {
     current: state.origin === 'live' && !state.containsImported ? state.papers : [],
@@ -4006,6 +4007,7 @@ document.addEventListener('input', event => {
     historyReader.draft(Object.fromEntries(new FormData(form)), $('#history-limits').open);
     const slot = $('#history-id-action'), action = historyReader.identifierAction();
     if (slot.innerHTML !== action) slot.innerHTML = action;
+    if ($('[data-compare-group]')) comparison.syncOpened();
   }
   if (form?.id === 'catalog-form' && catalogExportJob && catalogFormChanged()) catalogExportJob.abort();
 });

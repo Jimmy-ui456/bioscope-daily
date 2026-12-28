@@ -198,6 +198,54 @@ test('temporary cues never replace original positions and changed selections sta
   assert.equal(columns.scrollTop, 0);
 });
 
+test('numbered comparison rechecks every displayed public version and never replaces a manual pick', t => {
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  const node = () => ({ addEventListener(type, fn) { this[type] = fn; }, focus() {} });
+  const control = { ...node(), dataset: {}, isConnected: true, setAttribute() {},
+    hasAttribute: name => name === 'data-compare-group' };
+  const dialog = { ...node(), showModal() { this.open = true; } };
+  const clear = node(), warnings = [];
+  globalThis.document = {
+    getElementById: id => id === 'compare-dialog' ? dialog : id === 'compare-clear' ? clear : node(),
+    body: { classList: { toggle() {} } },
+    querySelectorAll: selector => selector === '[data-compare-opened]' ? [control] : [],
+  };
+  const a = p('one'), b = p('two');
+  let current = [a, b], listed = [b, a];
+  const controller = createComparison({ listedPapers: () => listed, papers: () => current,
+    exportRows: rows => comparisonRows(rows, { current }), reading: () => ({}), bookmark: () => ({}),
+    esc: s => s, source: () => 'Public', notify: text => warnings.push(text) });
+  controller.syncOpened();
+  assert.equal(control.hidden, false);
+  assert.equal(control.dataset.compareOpened, 'two one');
+  current = [a, { ...b, abstract: 'A revised abstract' }];
+  controller.openTogether(control);
+  assert(!dialog.open);
+  assert.equal(warnings.length, 1);
+  assert(control.hidden);
+  for (const changed of [{ abstract: '' }, { isRetraction: true }, { doi: a.doi }, { url: a.url }]) {
+    const invalid = { ...b, ...changed };
+    current = listed = [a, invalid];
+    controller.syncOpened();
+    assert(control.hidden);
+  }
+  current = [a, b];
+  listed = [b, a];
+  controller.syncOpened();
+  controller.select({ dataset: { compareId: a.id } });
+  assert(control.hidden);
+  clear.click();
+  assert(!control.hidden);
+  controller.openTogether(control);
+  assert(dialog.open);
+  assert(dialog.innerHTML.indexOf(b.title) < dialog.innerHTML.indexOf(a.title));
+  assert(control.hidden);
+});
+
 test('open verified abstracts as a group in page order, independent of response order', () => {
   const [a, b, c, d] = [1, 2, 3, 4].map(preview);
   const available = Object.freeze([d, c, b, a]);

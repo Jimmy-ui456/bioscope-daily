@@ -300,9 +300,9 @@
 .similar-words span{padding:2px 8px;background:#edf3e5;border-radius:5px;color:#36562a;font-weight:600;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:600px){.similar-seed p{font-size:16px}.catalog-find-similar{min-height:36px}}
 .catalog-abstract{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0}
-.catalog-abstract>.compare-pick{margin-inline:0}
+.catalog-abstract>.compare-pick,.history-search [data-compare-group]{margin-inline:0}
 .catalog-abstract>[data-compare-opened]:not(:hover){background:#f2f7eb;border-color:#adbf9e}
-@media(max-width:600px){.catalog-abstract>.compare-pick{min-height:38px}}
+@media(max-width:600px){.catalog-abstract>.compare-pick,.history-search [data-compare-group]{min-height:38px}}
 @media(max-width:360px){.catalog-abstract{column-gap:6px}.catalog-abstract>.compare-pick{padding-inline:7px}}
 #catalog-advanced{margin:14px 0 10px;border-block:1px solid #d8e4c9;padding:10px 0}
 #catalog-advanced summary,.catalog-byline summary,.catalog-guide summary{font-size:13px;line-height:1.7;color:#36562a;cursor:pointer;overflow-wrap:anywhere}

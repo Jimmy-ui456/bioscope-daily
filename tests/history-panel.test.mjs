@@ -108,6 +108,54 @@ test('ordinary history exports keep missing names empty and never attach them to
   assert.doesNotMatch(await files[1].text(), /Taylor/);
 });
 
+test('only the full submitted list of current and earlier papers can start a group comparison', async () => {
+  const [a, b, c] = [1, 2, 3].map(freshPaper);
+  const ui = panel(emptyIndex(), undefined, () => [a, b], { earlier: () => [c] });
+  const input = { query: '810003 810001 810002' };
+  await ui.run(input, true);
+  assert.deepEqual(ui.listedPapers(), [c, a, b]);
+  assert.match(ui.markup(), /data-compare-group/);
+  for (const changed of [{ query: '810003 810002' }, { titleOnly: true }, { within: 'study' }, { fromYear: '2001' }]) {
+    ui.draft({ ...input, ...changed });
+    assert.deepEqual(ui.listedPapers(), []);
+  }
+  ui.draft(input);
+  assert.deepEqual(ui.listedPapers(), [c, a, b]);
+  await ui.run({ query: '810002 810001' }, true);
+  assert.deepEqual(ui.listedPapers(), [b, a]);
+  for (const query of ['810003 810001 999999', '810003 810001 810001']) {
+    await ui.run({ query }, true);
+    assert.deepEqual(ui.listedPapers(), []);
+  }
+  await ui.run({ query: '810002 810001' });
+  assert.deepEqual(ui.listedPapers(), []);
+  const mix = panel(async () => ({ size: 1000, async search() {
+    return { next: async () => ({ results: [row('Archive paper')] }) };
+  } }), undefined, () => [a, b]);
+  await mix.run({ query: '810001 810002 123456' }, true);
+  assert.deepEqual(mix.listedPapers(), []);
+});
+
+test('an in-flight list cannot authorize comparison against a different draft or a replacement request', async () => {
+  const [a, b, c] = [1, 2, 3].map(freshPaper);
+  const input = { query: '810001 810003' };
+  for (const mode of ['edited', 'restored', 'replaced']) {
+    const ready = Promise.withResolvers(), gate = Promise.withResolvers();
+    const ui = panel(emptyIndex(), undefined, () => [a, b], {
+      readEarlier: async () => { ready.resolve(); return gate.promise; },
+    });
+    const pending = ui.run(input, true);
+    await ready.promise;
+    ui.draft({ query: '810002 810001' });
+    if (mode === 'restored') ui.draft(input);
+    assert.deepEqual(ui.listedPapers(), []);
+    if (mode === 'replaced') await ui.run({ query: '810002 810001' }, true);
+    gate.resolve([c]);
+    await pending;
+    assert.deepEqual(ui.listedPapers(), mode === 'edited' ? [] : mode === 'restored' ? [a, c] : [b, a]);
+  }
+});
+
 test('numbered results preserve order, report aliases once, and export only displayed records', async () => {
   const files = [], searches = [];
   const paper = freshPaper(2);

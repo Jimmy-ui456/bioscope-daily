@@ -91,7 +91,8 @@ function bylineNote(groups, letters, esc) {
 }
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
-export function createComparison({ papers, reading, source, esc, notify, bookmark, save, exportRows, download, names = () => [] }) {
+export function createComparison({ papers, reading, source, esc, notify, bookmark, save, exportRows, download,
+  names = () => [], listedPapers = () => [] }) {
   const dialog = document.getElementById('compare-dialog');
   const bar = document.getElementById('compare-strip');
   const show = document.getElementById('compare-open');
@@ -105,8 +106,15 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     const pick = `<button type="button" class="compare-pick" data-compare-id="${esc(p.id)}" aria-label="对读：${esc(p.title)}" aria-pressed="${selected(p.id)}">${selected(p.id) ? '已选对读' : '对读'}</button>`;
     return p.catalogPreview ? pick + '<button type="button" class="compare-pick" data-compare-opened aria-haspopup="dialog" hidden></button>' : pick;
   }
-  function openedRows() {
+  function openedRows(group = false) {
     if (picks.length) return [];
+    if (group) {
+      const rows = listedPapers();
+      if (!rows.length) return [];
+      const current = papers();
+      // Require the displayed versions and the same public-source checks as export.
+      return rows.every(p => comparisonById(current, p.id) === p) && exportRows(rows) ? rows : [];
+    }
     const expanded = document.querySelectorAll('.catalog-abstract [data-operation="close"]');
     if (expanded.length < 2 || expanded.length > 3) return [];
     const ids = Array.from(expanded, close =>
@@ -116,23 +124,27 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
   function syncOpened() {
     const controls = document.querySelectorAll('[data-compare-opened]');
     if (!controls.length) return;
-    const rows = openedRows();
+    const expanded = openedRows();
     for (const control of controls) {
+      const group = control.hasAttribute('data-compare-group');
+      const rows = group ? openedRows(true) : expanded;
       control.hidden = !rows.length;
       control.dataset.compareOpened = rows.map(row => row.id).join(' ');
       if (!rows.length) continue;
       control.textContent = `对读这 ${rows.length} 篇`;
-      control.setAttribute('aria-label', control.textContent + '已展开的摘要，按页面顺序排列');
+      control.setAttribute('aria-label', control.textContent + (group
+        ? '按编号查到的站内摘要，按输入顺序排列' : '已展开的摘要，按页面顺序排列'));
     }
   }
   function openTogether(control) {
-    const rows = openedRows();
-    if (!rows.length || control.hidden || rows.map(row => row.id).join(' ') !== control.dataset.compareOpened) {
+    const group = control.hasAttribute('data-compare-group');
+    const rows = openedRows(group);
+    if (!control.isConnected || !rows.length || control.hidden || rows.map(row => row.id).join(' ') !== control.dataset.compareOpened) {
       syncOpened();
-      return notify('已展开的摘要有变化，请重新核对。');
+      return notify(group ? '分开查的结果有变化，请重新核对。' : '已展开的摘要有变化，请重新核对。');
     }
     picks = rows;
-    lastToggle = control.closest('.catalog-abstract').querySelector('[data-compare-id]');
+    lastToggle = group ? control : control.closest('.catalog-abstract').querySelector('[data-compare-id]');
     sync();
     show.focus({ preventScroll: true });
     openDialog();
