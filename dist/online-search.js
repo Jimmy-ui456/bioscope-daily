@@ -1,10 +1,10 @@
-import { productName } from './search-terms.js?v=0.2.186';
-import { joinedIssns } from './journal-key.js?v=0.2.186';
-import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.186';
+import { productName } from './search-terms.js?v=0.2.187';
+import { joinedIssns } from './journal-key.js?v=0.2.187';
+import { API_URL, cleanDoi, plainText, validPublicationDate } from './core.js?v=0.2.187';
 
-import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.186';
-import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.186';
-import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.186';
+import { DISCOVERY_SOURCES, discoveryCitation } from './discovery.js?v=0.2.187';
+import { plosCitation, plosRequest, plosResults } from './plos-search.js?v=0.2.187';
+import { openaireCitation, openaireRequest, openaireResults } from './openaire-search.js?v=0.2.187';
 
 export const ONLINE_LIMIT = 20;
 export const ONLINE_SAVE_LIMIT = 200;
