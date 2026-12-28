@@ -214,6 +214,26 @@ test('five initials require a matching structured source and stay in the current
   assert.equal(reader.forBookmark(item), item);
   const saved = reader.citationFor(reader.comparable()[0]);
   assert.ok(saved && !saved.authors);
+  const preview = reader.comparable()[0];
+  const row = reader.comparisonRow(preview);
+  assert.equal(row.section, 'preview');
+  assert.equal(row.paper.authors, authorString);
+  assert.equal(row.fromPreviewByline, true);
+  assert.equal(row.paper.pmid, item.pmid);
+  assert.equal(row.paper.pmcid, item.pmcid);
+  assert.equal(row.paper.doi, item.doi);
+  assert.ok(!row.paper.abstract && !row.paper.catalogPreview);
+  assert.equal(reader.comparisonRow({ ...preview }), null);
+  assert.equal(reader.comparisonRow(null), null);
+  const conflicting = create(author);
+  await open(conflicting, { ...item, authors: 'Other AU.' });
+  assert.equal(conflicting.comparisonRow(conflicting.comparable()[0]), null);
+  const versioned = create(author);
+  await open(versioned, { ...item, version: 2 });
+  const dated = versioned.comparisonRow(versioned.comparable()[0]);
+  assert.equal(dated.paper.version, 2);
+  assert.equal(dated.paper.authors, '');
+  assert.equal(dated.fromPreviewByline, false);
   assert.equal(reader.exportByline(saved, item), authorString);
   assert.equal(reader.exportByline({ ...saved, title: 'Unrelated paper' }, item), '');
   assert.equal(reader.exportByline(saved, { ...item, pmcid: 'PMC3355' }), '');
@@ -222,6 +242,9 @@ test('five initials require a matching structured source and stay in the current
     const changed = create(people);
     await open(changed);
     assert.equal(changed.exportByline(item, item), '');
+    const unverified = changed.comparisonRow(changed.comparable()[0]);
+    assert.equal(unverified.fromPreviewByline, false);
+    assert.equal(unverified.paper.authors, '');
   }
 });
 

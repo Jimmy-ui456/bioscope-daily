@@ -2,6 +2,7 @@ import { canCompare, comparisonById, refreshComparison, toggleComparison } from 
 import { cleanDoi, publicationNotice } from './core.js?v=0.2.172';
 import { recordLinks } from './paper-navigation.js?v=0.2.172';
 import { noticeMarkup } from './publication-notices.js?v=0.2.172';
+import { catalogFile } from './catalog-export.js?v=0.2.172';
 
 // Return only an exact excerpt of the current abstract. Never infer cohort independence.
 const humanGroup = /\b(?:participants|patients|subjects|adults|volunteers|individuals|children|infants|adolescents|people|men|women|twins|boys|girls|mothers|teenagers|students|residents|donors|newborns|athletes)\b/i;
@@ -61,7 +62,7 @@ export function comparisonReferences(paper, esc) {
 }
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
-export function createComparison({ papers, reading, source, esc, notify, bookmark, save }) {
+export function createComparison({ papers, reading, source, esc, notify, bookmark, save, exportRows, download }) {
   const dialog = document.getElementById('compare-dialog');
   const bar = document.getElementById('compare-strip');
   const show = document.getElementById('compare-open');
@@ -105,6 +106,33 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     picks = result.picks;
     sync();
   }
+  async function exportGroup(target) {
+    refresh();
+    if (!dialog.open || !target.isConnected) return;
+    const message = dialog.querySelector('#compare-export-status');
+    const format = target.dataset.compareFormat;
+    const group = picks;
+    message.hidden = false;
+    try {
+      const rows = exportRows(group);
+      if (!rows) {
+        message.textContent = '部分题录无法核对或有出版提示，整组未导出。请逐篇核对来源。';
+        return;
+      }
+      const { file, count, missingAuthors } = await catalogFile(rows, { format });
+      refresh();
+      if (!dialog.open || !target.isConnected) return;
+      if (group.some((paper, i) => paper !== picks[i])) {
+        message.textContent = '对读记录已变化，请重新核对后导出。';
+        return;
+      }
+      download(file, 'BioScope-comparison-' + count + '.' + format);
+      message.textContent = '已导出对读中的 ' + count + ' 篇题录' +
+        (missingAuthors ? '，其中 ' + missingAuthors + ' 篇未附署名。' : '。');
+    } catch {
+      message.textContent = '导出未完成，请核对题录后重试。';
+    }
+  }
   function paint() {
     positions = [];
     beforeHints = [];
@@ -141,7 +169,13 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
       ${hasCues ? `<button type="button" class="button small" id="compare-hints" aria-expanded="false" aria-controls="compare-cue-note ${rows.map((_, i) => 'compare-cue-' + i).join(' ')}">人群线索</button>` : ''}
       ${translated ? `<button type="button" class="button small" id="compare-language" aria-pressed="${secondary}">${secondary ? '显示原文' : '看辅助译文 · ' + translated + ' 篇'}</button>` : ''}
+      <div class="compare-export" role="group" aria-label="仅导出对读中的 ${picks.length} 篇题录">
+        <span>导出这 ${picks.length} 篇</span>
+        <button type="button" class="button small" data-compare-format="ris">RIS</button>
+        <button type="button" class="button small" data-compare-format="csv">CSV</button>
+      </div>
       <button type="button" class="button small" id="compare-close" autofocus>关闭</button></div>
+      <p class="compare-cue-note" id="compare-export-status" role="status" hidden></p>
       <div class="compare-tabs" role="group" aria-label="切换论文">${tabs}</div>
       ${hasCues ? '<p class="compare-cue-note" id="compare-cue-note" hidden>自动定位英文摘要原句，可能误选或遗漏。人群是否重叠请核对原文。</p>' : ''}
       <div class="compare-columns" tabindex="0" role="region" aria-label="所选摘要" style="--papers:${picks.length}">${content}</div>`;
@@ -161,6 +195,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     const target = event.target.closest('button');
     if (!target) return;
     if (target.id === 'compare-close') return dialog.close();
+    if (target.hasAttribute('data-compare-format')) return exportGroup(target);
     if (target.hasAttribute('data-compare-save')) {
       refresh();
       if (!dialog.open || target.disabled) return;

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canCompare, comparisonBookmark, comparisonById, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison } from '../dist/compare-selection.js';
 import { comparisonReferences, populationSentence } from '../dist/comparison.js';
+import { catalogFile } from '../dist/catalog-export.js';
 
 test('population cue preserves one original sentence and favors recruitment over context', () => {
   const self = 'Methods: We recruited 74 older adults from four towns (n = 74).';
@@ -41,6 +42,35 @@ test('unsupported sentence segmentation leaves the abstract alone', () => {
 });
 
 const p=(id, extra={})=>({id,title:`Paper ${id} synthetic biology`,abstract:`Abstract ${id}`,url:`https://doi.org/10.1234/${id}`,doi:`10.1234/${id}`,...extra});
+
+test('export just the public comparison in selection order without abstracts or other papers', async () => {
+  const a = p('one', { notes: 'private-note' }), b = p('two'), c = p('three');
+  const sources = { current: [p('unselected'), a], earlier: [b], extras: [c] };
+  const rows = comparisonRows([c, b, a], sources);
+  assert.deepEqual(rows.map(r => r.section), ['extra', 'earlier', 'current']);
+  for (const format of ['ris', 'csv']) {
+    const { file, count } = await catalogFile(rows, { format });
+    const text = await file.text();
+    assert.equal(count, 3);
+    assert.deepEqual(text.match(/Paper \w+/gu), ['Paper three', 'Paper two', 'Paper one']);
+    assert.doesNotMatch(text, /Abstract |private-note|unselected/);
+  }
+  assert.deepEqual(comparisonRows([b, a], sources).map(r => r.paper), [b, a]);
+});
+
+test('the entire comparison is withheld for stale, duplicate, conflicting or unavailable records', () => {
+  const a = p('one'), b = p('two'), c = p('three');
+  const sources = { current: [a, b, c] };
+  for (const list of [[], [a], [a, b, c, a], [a, a], [a, { ...b }], [a, p('private')]]) {
+    assert.equal(comparisonRows(list, sources), null);
+  }
+  for (const patch of [{ doi: a.doi }, { isRetraction: true }, { doi: 'bad' }, { title: '' },
+    { source: 'MED', sourceId: '12345', pmid: '54321' }, { url: b.url + '?private=1' },
+    { catalogPreview: true }]) {
+    const other = { ...b, ...patch };
+    assert.equal(comparisonRows([a, other], { current: [a, other] }), null);
+  }
+});
 test('qualification and safe URL allowlist',()=>{assert.equal(canCompare(p('a')),true); for(const url of ['http://doi.org/x','https://evil.org/x','https://doi.org.evil/x','javascript:alert(1)']) assert.equal(canCompare(p('x',{url})),false); assert.equal(canCompare(p('x',{abstract:''})),false); assert.equal(canCompare(p('x',{isRetraction:true})),false);});
 test('toggle states, limit, and overlap',()=>{let picks=[]; for(const id of ['a','b','c']) {const r=toggleComparison(picks,p(id)); assert.equal(r.status,'added'); picks=r.picks;} assert.equal(toggleComparison(picks,p('d')).status,'full'); assert.equal(toggleComparison(picks,p('a')).status,'removed'); assert.equal(toggleComparison([p('a')],p('x',{doi:'10.1234/a'})).status,'duplicate'); assert.equal(toggleComparison([],{}).status,'invalid');});
 test('comparison keeps the exact source first, with direct DOI and PMC links only for matching records', () => {
@@ -84,6 +114,30 @@ test('only the exact source version can remain selected', () => {
   }
   assert.deepEqual(refreshComparison([a,b,c],[{...c},{...a}]),[a,c]);
   assert.equal(canCompare(p('x',{url:'https://doi.org:8443/x'})),false);
+});
+
+test('refresh never replaces metadata under an open comparison with a different citation', () => {
+  const item = p('kept', { collection: 'Europe PMC', source: 'MED', sourceId: '518013', pmid: '518013',
+    publishedAt: '2021-01-04', authors: 'Reader R.', journal: 'A journal' });
+  for (const edit of [{ provider: 'crossref' }, { source: 'other' }, { sourceId: '518014' },
+    { authors: 'Wrong Author' }, { collection: 'PubMed' }, { journal: 'Changed journal' },
+    { year: 2022 }, { publishedAt: '2021-02-01' }, { publicationType: 'preprint' }, { isPreprint: true },
+    { publishedDoi: '10.1234/another' }, { type: '预印本' }]) {
+    const revised = { ...item, ...edit };
+    assert.deepEqual(refreshComparison([item], [revised]), []);
+    assert.equal(comparisonById([item, revised], item.id), undefined);
+  }
+  assert.equal(refreshComparison([item], [{ ...item, views: 99 }]).length, 1);
+});
+
+test('mismatched identifiers and landing pages block the entire export', () => {
+  const a = p('a');
+  for (const edit of [{ url: 'https://doi.org/10.1234/not-b' }, { pmid: 'bad' }, { pmcid: '1234' },
+    { source: 'PMC', sourceId: 'PMC12345', pmcid: 'PMC65432' }, { url: 'https://pubmed.ncbi.nlm.nih.gov/567/', pmid: '123' },
+    { source: 'MED', sourceId: '22', url: 'https://europepmc.org/article/MED/23' }]) {
+    const b = p('b', edit);
+    assert.equal(comparisonRows([a, b], { current: [a, b] }), null);
+  }
 });
 
 test('short titles sharing a PMC identifier or a single archive record count as one paper', () => {

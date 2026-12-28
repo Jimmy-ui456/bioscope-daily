@@ -144,9 +144,10 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     const paper = { id: 'epmc-preview:' + ++serial, catalogPreview: true, title: item.title,
       source: result.source, sourceId: result.id, doi: result.doi,
       pmid: result.source === 'MED' ? result.id : result.pmid, pmcid: result.source === 'PMC' ? result.id : result.pmcid,
-      publishedAt: item.publishedAt, isPreprint: result.isPreprint || item.isPreprint === true || item.publicationType === 'preprint',
+      publishedAt: item.publishedAt, version: item.version,
+      isPreprint: result.isPreprint || item.isPreprint === true || item.publicationType === 'preprint',
       url: result.url, abstract: result.abstract };
-    if (!publicationNotice(paper)) return paper;
+    if (!publicationNotice(paper)) return Object.freeze(paper);
   }
   function comparable() {
     return Array.from(results.values(), result => result.preview).filter(Boolean);
@@ -154,6 +155,21 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
   function citationFor(paper) {
     if (!paper?.catalogPreview) return;
     for (const result of results.values()) if (result.preview === paper) return result.citation;
+  }
+  function comparisonRow(paper) {
+    if (!paper?.catalogPreview) return null;
+    const result = [...results.values()].find(r => r.preview === paper);
+    const item = result?.citation;
+    if (!item || item.url !== result.url || item.source !== result.source || item.sourceId !== result.id ||
+        keyForTitle(item.title) !== keyForTitle(paper.title) || (item.doi && cleanDoi(item.doi) !== result.doi)) return null;
+    // The preview may have been opened from a saved record. Only use
+    // the complete, structured byline checked in this tab.
+    const authors = !paper.version && usableByline(item, result) ? result.byline : '';
+    if (authors && item.authors && item.authors !== authors) return null;
+    return { section: 'preview', fromPreviewByline: Boolean(authors), paper: {
+      ...item, provider: 'europepmc', authors, doi: result.doi, pmid: paper.pmid, pmcid: paper.pmcid,
+      version: paper.version, isPreprint: paper.isPreprint,
+    } };
   }
   function usableByline(item, result) {
     return result?.preview && result.byline && !result.preview.isPreprint && !item.version &&
@@ -247,5 +263,5 @@ export function createAbstractReader({ esc, repaint, notify, compare, fetchImpl,
     pending.clear();
     open.clear();
   }
-  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline };
+  return { markup, activate, stop, reset, comparable, citationFor, forBookmark, exportByline, comparisonRow };
 }

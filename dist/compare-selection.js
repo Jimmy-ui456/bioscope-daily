@@ -1,4 +1,5 @@
-import { isRetracted, cleanDoi, paperPmcid } from './core.js?v=0.2.172';
+import { isRetracted, cleanDoi, canonicalPmcid, paperPmcid, publicationNotice } from './core.js?v=0.2.172';
+import { onlineCitation } from './online-search.js?v=0.2.172';
 import { discoveryKeys } from './discovery.js?v=0.2.172';
 import { savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.172';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
@@ -27,12 +28,12 @@ export function toggleComparison(picks, paper) {
   if (list.length >= 3) return { picks: list, status: 'full' };
   return { picks: [...list, paper], status: 'added' };
 }
+const citationFields = ['id', 'title', 'abstract', 'url', 'pmid', 'version', 'catalogPreview', 'collection',
+  'source', 'sourceId', 'provider', 'authors', 'journal', 'year', 'publishedAt', 'isPreprint', 'type',
+  'publicationType', 'publishedDoi'];
 function same(a, b) {
-  return a.id === b.id && a.title === b.title && a.abstract === b.abstract && a.url === b.url
-    && cleanDoi(a.doi) === cleanDoi(b.doi) && a.pmid === b.pmid && a.version === b.version
-    && a.catalogPreview === b.catalogPreview && paperPmcid(a) === paperPmcid(b)
-    && (!a.catalogPreview || (a.source === b.source && a.sourceId === b.sourceId &&
-      a.publishedAt === b.publishedAt && a.isPreprint === b.isPreprint));
+  return citationFields.every(field => a[field] === b[field]) &&
+    cleanDoi(a.doi) === cleanDoi(b.doi) && paperPmcid(a) === paperPmcid(b);
 }
 export function comparisonById(papers, id) {
   const matches = papers.filter(p => p?.id === id);
@@ -57,4 +58,38 @@ export function refreshComparison(picks, current) {
     const row = comparisonById(rows, old.id);
     return row && same(old, row) ? row : null;
   }).filter(Boolean);
+}
+
+function citationMatches(paper) {
+  const { source, sourceId, pmid, url } = paper;
+  const doi = cleanDoi(paper.doi), pmc = canonicalPmcid(paper.pmcid);
+  if (/[?#]/.test(url) || (paper.doi && !doi) || (paper.pmcid && !pmc) ||
+      (pmid && (typeof pmid !== 'string' || !/^[1-9]\d{0,11}$/.test(pmid))) ||
+      (source === 'MED' && (!/^[1-9]\d{0,11}$/.test(sourceId) || (pmid && sourceId !== pmid))) ||
+      (source === 'PMC' && (!canonicalPmcid(sourceId) || (pmc && canonicalPmcid(sourceId) !== pmc)))) return false;
+  if (url.startsWith('https://doi.org/')) return Boolean(doi && cleanDoi(url) === doi);
+  if (url.startsWith('https://pubmed.ncbi.nlm.nih.gov/')) return Boolean(pmid && url === 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/');
+  if (url.startsWith('https://europepmc.org/')) return Boolean(source && sourceId && url === 'https://europepmc.org/article/' + source + '/' + sourceId);
+  return Boolean(paper.provider && onlineCitation(paper)?.url === url);
+}
+
+// Resolve the displayed objects against the live sources, without consulting
+// the shelf or silently dropping any member of the comparison.
+export function comparisonRows(picks, { current = [], earlier = [], extras = [], preview }) {
+  if (!Array.isArray(picks) || picks.length < 2 || picks.length > 3) return null;
+  const rows = [], seen = [];
+  for (const paper of picks) {
+    if (toggleComparison(seen, paper).status !== 'added' || publicationNotice(paper) || !citationMatches(paper)) return null;
+    seen.push(paper);
+    if (paper.catalogPreview) {
+      const row = preview?.(paper);
+      if (!row) return null;
+      rows.push(row);
+    } else {
+      const section = current.includes(paper) ? 'current' : earlier.includes(paper) ? 'earlier' : extras.includes(paper) ? 'extra' : '';
+      if (!section) return null;
+      rows.push({ paper, section });
+    }
+  }
+  return rows;
 }

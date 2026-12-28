@@ -7,7 +7,7 @@ import { DISCOVERY_SOURCES } from './discovery.js?v=0.2.172';
 import { authorsOf, fieldText, originalDoi, originalUrl, risRecord } from './report-ris.js?v=0.2.172';
 
 const sources = { ...ONLINE_SOURCES, ...DISCOVERY_SOURCES, doaj: 'DOAJ' };
-const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录' };
+const sections = { current: '近期', earlier: '往期', extra: '补充来源', archive: '历史题录', preview: '在线摘要' };
 const types = { JOUR: '期刊记录', MANSCPT: '预印本', GEN: '类型未核实' };
 const columns = ['序号', '题名', '作者', '期刊', '发表日期或年份', '类型', '版本', 'DOI', 'PMID', 'PMCID',
   '来源', '检索范围', '来源链接', '关联期刊 DOI', '其他来源编号', '出版提示及来源'];

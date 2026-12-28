@@ -128,6 +128,8 @@
 #compare-dialog[open]{display:flex;flex-direction:column;width:min(1240px,96vw);height:min(880px,92dvh);max-height:92dvh;overflow:hidden}
 .compare-tools,.compare-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid #d6e1cf}
 .compare-tools h2{font-size:20px;font-weight:600;margin:0 auto 0 0}
+.compare-export{display:flex;align-items:center;gap:6px;font-size:13px;color:#38583d}
+@media(max-width:480px){.compare-tools h2{min-width:100px}.compare-export{margin-right:auto}}
 .compare-tabs{display:none}
 .compare-columns{display:grid;grid-template-columns:repeat(var(--papers),minmax(0,1fr));grid-template-rows:auto 1fr;flex:1;overflow:auto;overscroll-behavior:contain}
 .compare-column{grid-row:1/3;display:grid;grid-template-rows:subgrid;padding:18px 23px 26px;overflow-wrap:anywhere;min-width:0}

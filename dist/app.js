@@ -26,7 +26,7 @@ import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onl
 import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote } from './recommendations.js?v=0.2.172';
 import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.172';
 import { createComparison } from './comparison.js?v=0.2.172';
-import { comparisonBookmark } from './compare-selection.js?v=0.2.172';
+import { comparisonBookmark, comparisonRows } from './compare-selection.js?v=0.2.172';
 import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.172';
 import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.172';
 import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.172';
@@ -1729,7 +1729,12 @@ function bookmarksPage() {
 
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
-  bookmark: comparisonShelf, save: saveComparedPaper,
+  bookmark: comparisonShelf, save: saveComparedPaper, download,
+  exportRows: picks => comparisonRows(picks, {
+    current: state.origin === 'live' && !state.containsImported ? state.papers : [],
+    earlier: earlierPapers || [], extras: (discovery?.items || []).concat(discovery?.history || []),
+    preview: catalogAbstracts.comparisonRow,
+  }),
   papers: () => state.papers.concat(earlierPapers || [], discovery?.items || [], discovery?.history || [], catalogAbstracts.comparable()),
   reading: p => p.catalogPreview ? {} : readingAvailability(p, translations),
   source: p => p.catalogPreview ? 'Europe PMC · ' + p.source + ' ' + p.sourceId
