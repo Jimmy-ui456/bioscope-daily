@@ -733,6 +733,36 @@ test('keep verified results through a partial response and export displayed reco
   assert.equal(ui.markup().split('Earlier article').length, 2);
 });
 
+test('stop or a new query aborts the pending continuation on the original cursor', async () => {
+  for (const replace of [false, true]) {
+    let started, resume, firstSignal;
+    const waiting = new Promise(resolve => { started = resolve; });
+    const gate = new Promise(resolve => { resume = resolve; });
+    const ui = panel(async () => ({ size: 1000, async search({ query }, signal) {
+      if (query === 'later') return { next: async () => ({ results: [row('Replacement')] }) };
+      firstSignal = signal;
+      let page = 0;
+      return { async next() {
+        if (!page++) return { results: [row('Already verified')], more: true };
+        started();
+        await gate;
+        signal.throwIfAborted();
+        return { results: [row('Stale result')] };
+      } };
+    } }));
+    await ui.run({ query: 'first' });
+    const next = ui.run();
+    await waiting;
+    if (replace) await ui.run({ query: 'later' });
+    else ui.stop();
+    resume();
+    await next;
+    assert.equal(firstSignal.aborted, true);
+    assert.match(ui.markup(), replace ? /Replacement/ : /Already verified/);
+    assert.doesNotMatch(ui.markup(), /Stale result/);
+  }
+});
+
 test('a superseded response cannot replace a newer search', async () => {
   const pending = Promise.withResolvers();
   const started = Promise.withResolvers();

@@ -6,7 +6,7 @@ const recentBatch = 10;
 
 export function historyPanel({ edition, esc, render, card, remote, download, notify,
   current = () => [], earlier = () => null, readEarlier, historyByline, open = openHistory }) {
-  let index, cursor, active, prepared, busy = false, message = '', failure = false, more = false;
+  let index, cursor, cursorJob, active, prepared, busy = false, message = '', failure = false, more = false;
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let recent = null, earlierTitles = null;
@@ -189,7 +189,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const early = prepared && input?.query === prepared.query && input?.within === prepared.within ? prepared : null;
     if (early) prepared = null;
     if (input) reset(input);
-    const job = active = early?.job || new AbortController();
+    // All pages of a cursor use the signal passed to search, including retries.
+    const job = active = cursor ? cursorJob : early?.job || new AbortController();
     busy = true;
     failure = false;
     message = '正在查找匹配的题录…';
@@ -227,6 +228,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         const next = await index.search(filters, job.signal);
         job.signal.throwIfAborted();
         cursor = next;
+        cursorJob = job;
       } else render();
       // Show three immediately. One explicit continuation reaches the first
       // ten without making readers fetch fifteen to inspect the tenth result.
