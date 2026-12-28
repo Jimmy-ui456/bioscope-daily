@@ -1,5 +1,5 @@
-import { historyQuery, openHistory, recentIdentifier, recentTitles } from './history-search.js?v=0.2.178';
-import { catalogFile } from './catalog-export.js?v=0.2.178';
+import { historyQuery, openHistory, recentIdentifier, recentTitles } from './history-search.js?v=0.2.179';
+import { catalogFile } from './catalog-export.js?v=0.2.179';
 
 const recentBatch = 10;
 
