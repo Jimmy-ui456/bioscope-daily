@@ -397,3 +397,17 @@
 .citation-actions>.vote-controls{margin-left:auto}
 .citation-actions>.button,.citation-actions>.catalog-abstract>.button,.citation-actions>.vote-controls .paper-action{font-size:12px;min-height:32px}
 @media(max-width:600px){.citation-actions{gap:5px 10px}.citation-actions>.vote-controls{margin-left:0}.citation-actions>.button,.citation-actions>.catalog-abstract>.button,.citation-actions>.vote-controls .paper-action{min-height:38px}.citation-row.paper-card>h3{font-size:16px}}
+/* Keep dates, evidence labels and reading controls legible on the paper list. */
+.paper-bottom .paper-meta,.catalog-abstract-body .paper-meta{font-size:12px;line-height:1.6;color:#53665d;overflow-wrap:anywhere}
+.paper-bottom .paper-meta .sep{color:inherit}
+.paper-card .paper-abstract,.paper-card>.bilingual-abstract.compact p,.paper-card .paper-title .en-title{color:#45594b}
+.paper-card .paper-bottom .paper-action,.paper-card>.vote-controls .paper-action{font-size:12px;min-width:24px;min-height:28px;justify-content:center}
+.paper-card .paper-bottom .paper-action{color:#45604c}
+.paper-card .paper-bottom .paper-action:is(.on,:hover){color:#29591c}
+.paper-card>.bilingual-abstract.compact .language-label{font-size:11px;color:#53665d}
+.paper-card .paper-top .tag{font-size:11px;color:#466037}
+.paper-card .paper-top .tag.blue{color:#3a5772}
+.paper-card .paper-top .tag.outline{color:#53665d}
+.paper-card .paper-top .tag.violet{color:#654587}
+.paper-card .paper-top .tag:is(.orange,.warn){color:#805228}
+@media(max-width:600px){.paper-card .paper-bottom,.paper-card .paper-bottom .paper-actions{gap:4px 6px}.paper-card .paper-bottom{align-items:center}}
