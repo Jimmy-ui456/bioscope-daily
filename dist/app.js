@@ -4221,7 +4221,7 @@ $('#paper-dialog').addEventListener('click', event => { if (event.target === $('
 window.addEventListener('hashchange', () => {
   // Startup reads the latest hash before its first render. An earlier render
   // would let a reader start exporting against the temporary library.
-  if (!readerReady) return;
+  if (!readerReady) { historyReader?.stop(); return; }
   const search = catalogFromHash(location.hash);
   if (search) return openCatalogLink(search);
   const view = location.hash.slice(1);
@@ -4265,6 +4265,10 @@ async function refreshPublicArchive() {
   publicArchiveBusy = true;
   try { return acceptPublicArchive(await fetchJson('./public-reports.json')); }
   finally { publicArchiveBusy = false; }
+}
+if (publishedWeb && !location.search) {
+  const initialLink = catalogFromHash(location.hash);
+  if (initialLink?.quick) historyReader?.prepare(initialLink);
 }
 const initialTranslations = loadTranslations();
 const [sampleData, sharedResult, statusData, publicData] = await Promise.all([

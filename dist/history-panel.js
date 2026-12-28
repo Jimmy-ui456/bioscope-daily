@@ -3,11 +3,30 @@ import { catalogFile } from './catalog-export.js?v=0.2.173';
 
 export function historyPanel({ edition, esc, render, card, remote, download, notify,
   current = () => [], earlier = () => null, readEarlier, open = openHistory }) {
-  let index, cursor, active, busy = false, message = '', failure = false, more = false;
+  let index, cursor, active, prepared, busy = false, message = '', failure = false, more = false;
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let classic = {};
+  const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
+  // An explicit text link needs the same verified manifest regardless of the
+  // daily snapshot. No query, postings or result pages run before startup.
+  function prepare({ query, within }) {
+    if (active || index || prepared || globalThis.navigator?.connection?.saveData) return;
+    try {
+      if (historyQuery({ query, within }).clauses.some(c => c.id)) return;
+    } catch { return; }
+    const job = new AbortController();
+    const pending = openIndex(job).catch(() => {
+      // Discard a failure before handoff. Once the reader has taken the
+      // request, keep its normal error and explicit retry behavior.
+      if (prepared?.job === job) prepared = null;
+      return null;
+    });
+    prepared = { query, within, job, pending };
+  }
   function stop() {
+    prepared?.job.abort();
+    prepared = null;
     active?.abort();
     active = null;
     if (busy) {
@@ -60,8 +79,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
   async function run(input) {
     if (busy && !input) return;
+    const early = prepared && input?.query === prepared.query && input?.within === prepared.within ? prepared : null;
+    if (early) prepared = null;
     if (input) reset(input);
-    const job = active = new AbortController();
+    const job = active = early?.job || new AbortController();
     busy = true;
     failure = false;
     message = '正在查找匹配的题录…';
@@ -78,9 +99,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
           if (cached && exact(plan, cached, 'earlier')) return;
           if (!cached && readEarlier) fallback = plan;
         }
-        index ||= await open(edition.manifest, { remote: remote(), signal: job.signal });
+        const loaded = index || await (early?.pending || openIndex(job));
         job.signal.throwIfAborted();
-        if (index.size !== edition.size) { index = null; throw Error('edition'); }
+        if (loaded?.size !== edition.size) throw Error('edition');
+        index = loaded;
         const next = await index.search(filters, job.signal);
         job.signal.throwIfAborted();
         cursor = next;
@@ -153,7 +175,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
-    enter, run, stop, markup, exportRows,
+    prepare, enter, run, stop, markup, exportRows,
     draft(value, showLimits) { draft = { ...value }; expanded = showLimits; },
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
     retry() { return cursor || pendingEarlier ? run() : run(filters); },

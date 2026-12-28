@@ -286,3 +286,85 @@ test('a superseded response cannot replace a newer search', async () => {
   assert.match(ui.markup(), /<article>second/);
   assert.doesNotMatch(ui.markup(), /first/);
 });
+
+test('an old manifest that resolves after cancellation cannot replace the current index', async () => {
+  const late = Promise.withResolvers(), used = [];
+  let opens = 0;
+  const ui = panel(() => ++opens === 1 ? late.promise : emptyIndex(() => used.push('current'))());
+  const first = ui.run({ query: 'old' });
+  await ui.run({ query: 'new' });
+  late.resolve(await emptyIndex(() => used.push('obsolete'))());
+  await first;
+  await ui.run({ query: 'next' });
+  assert.deepEqual(used, ['current', 'current']);
+});
+
+test('a requested text search can overlap the manifest with startup without searching or painting early', async () => {
+  let opens = 0, paints = 0, searches = 0;
+  const input = { query: 'D-panthenol', within: 'E. coli' };
+  const ready = Promise.withResolvers();
+  const ui = panel(() => { opens++; return ready.promise; }, undefined, undefined, { render() { paints++; } });
+  ui.prepare(input);
+  ui.prepare(input);
+  assert.equal(opens, 1);
+  assert.equal(paints, 0);
+  const task = ui.enter(input);
+  ready.resolve(await emptyIndex(() => searches++)());
+  await task;
+  assert.equal(opens, 1);
+  assert.equal(searches, 1);
+  assert.match(ui.markup(), /没有找到匹配/);
+});
+
+test('invalid terms, identifiers, data savers and local exact matches need no early volume', async t => {
+  let reads = 0;
+  const ui = panel(async () => { reads++; throw Error('unexpected'); }, undefined, () => [older]);
+  for (const query of [' ', 'a OR b', '123456', 'PMC5678', '10.1234/older', '123456 AND ecology']) {
+    ui.prepare({ query });
+    ui.stop();
+  }
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'navigator', original);
+    else delete globalThis.navigator;
+  });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: true } } });
+  ui.prepare({ query: 'ecology' });
+  await ui.enter({ query: '123456' });
+  assert.equal(reads, 0);
+  assert.match(ui.markup(), /近期库/);
+});
+
+test('a cancelled startup is discarded and failed preparation leaves a visible retry', async () => {
+  const signals = [];
+  const ui = panel(async (_, { signal }) => {
+    signals.push(signal);
+    if (signals.length <= 2) throw Error('offline');
+    return emptyIndex()();
+  });
+  ui.prepare({ query: 'first' });
+  ui.stop();
+  assert.equal(signals[0].aborted, true);
+  const fields = { query: 'new' };
+  ui.prepare(fields);
+  await ui.enter(fields);
+  assert.equal(signals.length, 2);
+  assert.match(ui.markup(), /history-retry/);
+  await ui.retry();
+  assert.equal(signals.length, 3);
+  assert.match(ui.markup(), /没有找到匹配/);
+});
+
+test('a failure completed before startup does not block the first search after reconnection', async () => {
+  let opens = 0;
+  const ui = panel(async () => {
+    if (++opens === 1) throw Error('early failure');
+    return emptyIndex()();
+  });
+  const input = { query: 'ecology' };
+  ui.prepare(input);
+  await new Promise(resolve => setImmediate(resolve));
+  await ui.enter(input);
+  assert.equal(opens, 2);
+  assert.doesNotMatch(ui.markup(), /history-retry/);
+});
