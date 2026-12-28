@@ -1,4 +1,4 @@
-import { canCompare, comparisonById, refreshComparison, toggleComparison, openedComparison } from './compare-selection.js?v=0.2.193';
+import { canCompare, comparisonLink, comparisonById, refreshComparison, toggleComparison, openedComparison } from './compare-selection.js?v=0.2.193';
 import { cleanDoi, publicationNotice } from './core.js?v=0.2.193';
 import { recordLinks } from './paper-navigation.js?v=0.2.193';
 import { noticeMarkup } from './publication-notices.js?v=0.2.193';
@@ -182,6 +182,35 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     picks = result.picks;
     sync();
   }
+  async function copyLink(target) {
+    refresh();
+    if (!dialog.open || !target.isConnected) return;
+    const message = dialog.querySelector('#compare-export-status');
+    const link = comparisonLink(exportRows(picks), location.href);
+    message.hidden = false;
+    if (!link) {
+      message.textContent = '无法核对整组公开编号，请逐篇确认。';
+      return;
+    }
+    const count = picks.length;
+    const note = '链接只含 ' + count + ' 个公开编号，打开时会重新查找。';
+    message.textContent = '';
+    try {
+      await navigator.clipboard.writeText(link);
+      if (target.isConnected && dialog.open && !message.textContent) message.textContent = '已复制。' + note;
+    } catch {
+      if (!target.isConnected || !dialog.open || message.textContent) return;
+      message.textContent = '请手动复制。' + note + ' ';
+      const field = document.createElement('input');
+      field.readOnly = true;
+      field.size = 12;
+      field.setAttribute('aria-label', '复查链接');
+      field.value = link;
+      message.append(field);
+      field.focus();
+      field.select();
+    }
+  }
   async function exportGroup(target) {
     refresh();
     if (!dialog.open || !target.isConnected) return;
@@ -245,9 +274,11 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
           ${paper.attribution ? `<p class="help">${esc(paper.attribution)} · ${paper.rights === 'cc_by' ? 'CC BY' : 'arXiv 元数据'} · 已整理空白与字符实体</p>` : ''}
         </div></article>`;
     }).join('');
+    const link = globalThis.location?.href && comparisonLink(exportRows(picks), location.href);
     dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
       ${hasCues ? `<button type="button" class="button small" id="compare-hints" aria-expanded="false" aria-controls="compare-cue-note ${rows.map((_, i) => 'compare-cue-' + i).join(' ')}">人群线索</button>` : ''}
       ${translated ? `<button type="button" class="button small" id="compare-language" aria-pressed="${secondary}">${secondary ? '显示原文' : '看辅助译文 · ' + translated + ' 篇'}</button>` : ''}
+      ${link ? '<button type="button" class="button small" data-compare-link title="仅含公开编号，打开时重新查找">复制复查链接</button>' : ''}
       <div class="compare-export" role="group" aria-label="仅导出对读中的 ${picks.length} 篇题录">
         <span>导出这 ${picks.length} 篇</span>
         <button type="button" class="button small" data-compare-format="ris">RIS</button>
@@ -275,6 +306,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     const target = event.target.closest('button');
     if (!target) return;
     if (target.id === 'compare-close') return dialog.close();
+    if (target.hasAttribute('data-compare-link')) return copyLink(target);
     if (target.hasAttribute('data-compare-format')) return exportGroup(target);
     if (target.hasAttribute('data-compare-save')) {
       refresh();

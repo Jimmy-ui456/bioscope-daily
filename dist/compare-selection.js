@@ -1,7 +1,8 @@
 import { isRetracted, cleanDoi, canonicalPmcid, paperPmcid, publicationNotice } from './core.js?v=0.2.193';
 import { onlineCitation } from './online-search.js?v=0.2.193';
 import { discoveryKeys } from './discovery.js?v=0.2.193';
-import { savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.193';
+import { publicShareBase } from './report-navigation.js?v=0.2.193';
+import { identifierPath, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.193';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
 export function canCompare(paper) {
   if (!paper || typeof paper !== 'object' || ['id','title','abstract'].some(k => typeof paper[k] !== 'string' || !paper[k].trim()) || isRetracted(paper)) return false;
@@ -109,4 +110,29 @@ export function comparisonRows(picks, { current = [], earlier = [], extras = [],
     }
   }
   return rows;
+}
+
+// Only use rows already checked for public comparison export. A discovery
+// entry may not exist in any of the three searchable collections.
+export function comparisonLink(rows, href) {
+  if (!Array.isArray(rows) || rows.some(r => !r?.paper || isRetracted(r.paper) || publicationNotice(r.paper) ||
+      !['current', 'earlier', 'preview'].includes(r.section))) return null;
+  const ids = rows.map(({ paper }) => {
+    if (paper.source === 'MED') return paper.pmid === paper.sourceId ? paper.pmid : null;
+    if (paper.source === 'PMC') return paper.pmcid === paper.sourceId ? paper.pmcid : null;
+    return cleanDoi(paper.doi);
+  });
+  const path = identifierPath(ids);
+  if (!path) return null;
+  let url;
+  try {
+    const base = publicShareBase(href);
+    url = new URL(base);
+    // For readers on a private path, require a configured public share base.
+    if (base === href && !/^\/(?:bioscope-daily\/|reader\/)?(?:index\.html)?$/.test(url.pathname)) return null;
+  } catch { return null; }
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+  url.search = '';
+  url.hash = path;
+  return url.href;
 }

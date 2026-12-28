@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canCompare, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonLink, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
 import { comparisonReferences, createComparison, populationSentence, sharedBylines } from '../dist/comparison.js';
 import { catalogFile } from '../dist/catalog-export.js';
 
@@ -274,6 +274,38 @@ test('the shortcut refuses overlaps instead of selecting a smaller group', () =>
   assert.deepEqual(openedComparison([a.id, b.id, a.id], [a, b, c]), []);
   for (const patch of [{ doi: a.doi }, { sourceId: a.sourceId, pmid: a.pmid, url: a.url }, { pmcid: 'PMC789' }]) {
     assert.deepEqual(openedComparison([a.id, b.id, c.id], [{ ...a, pmcid: 'PMC789' }, b, { ...c, ...patch }]), []);
+  }
+});
+
+test('a review link contains only public identifiers in the displayed order', () => {
+  const a = p('one', { source: 'MED', pmid: '810001', sourceId: '810001', notes: 'personal' });
+  const b = p('two', { source: 'PMC', pmcid: 'PMC90001', sourceId: 'PMC90001' });
+  const c = p('three');
+  const origin = 'https://example.org/reader/?q=local&paper=confidential#bookmarks';
+  const rows = comparisonRows([b, c, a], { current: [c, a], earlier: [b] });
+  assert.equal(comparisonLink(rows, origin), 'https://example.org/reader/#library/ids/PMC90001/10.1234%2Fthree/810001');
+  assert.equal(comparisonLink([rows[0], { section: 'preview', paper: a }], origin),
+    'https://example.org/reader/#library/ids/PMC90001/810001');
+  assert.equal(comparisonLink(rows, 'file:///private/index.html'), null);
+  assert.equal(comparisonLink(rows, 'https://someone:secret@example.org/reader/'), null);
+  assert.equal(comparisonLink(rows, 'https://example.org/signed/private-key/index.html'), null);
+  assert.equal(comparisonLink(rows, 'https://example.org/bioscope-daily/index.html?q=x#daily'),
+    'https://example.org/bioscope-daily/index.html#library/ids/PMC90001/10.1234%2Fthree/810001');
+});
+
+test('review links omit the entire group when publication status or any identity is unsupported', () => {
+  const a = p('one'), b = p('two');
+  const first = { paper: a, section: 'current' };
+  const last = { paper: b, section: 'earlier' };
+  for (const rows of [null, [], [first], [first, null], [first, first],
+    [first, { ...last, section: 'extra' }], [first, { ...last, section: 'imported' }],
+    comparisonRows([a, b], { current: [a] })]) {
+    assert.equal(comparisonLink(rows, 'https://example.org/'), null);
+  }
+  for (const change of [{ doi: '' }, { source: 'MED', sourceId: '810001', pmid: '810002' },
+    { source: 'PMC', sourceId: 'PMC810001', pmcid: 'PMC810002' }, { isRetraction: true }]) {
+    const rows = [first, { ...last, paper: { ...b, ...change } }];
+    assert.equal(comparisonLink(rows, 'https://example.org/'), null);
   }
 });
 
