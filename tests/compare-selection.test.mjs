@@ -38,6 +38,9 @@ test('a count of chemical donors is not a participant count', () => {
     'There were 13 hydrogen-bond donors in the list.',
     'The model considered 45 hydrogen bond donors.',
     'This comparison covered 28 hydrogen‑bond donors.',
+    'Methods We studied 20 H-bond donors in the report.',
+    'The set of H bond donors (n = 24) was evaluated.',
+    'The set of H–bond donors (n = 24) was evaluated.',
   ]) assert.equal(populationSentence(text), '', text);
 });
 
