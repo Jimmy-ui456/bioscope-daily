@@ -4267,7 +4267,11 @@ async function refreshPublicArchive() {
   finally { publicArchiveBusy = false; }
 }
 const initialTranslations = loadTranslations();
-const [sampleData, sharedResult, statusData, publicData] = await Promise.all([fetchJson('./sample.json'), getSharedSnapshot(null), fetchJson('./api/status'), fetchJson('./public-reports.json')]);
+const [sampleData, sharedResult, statusData, publicData] = await Promise.all([
+  fetchJson('./sample.json'), getSharedSnapshot(null),
+  // GitHub Pages has no local collector. Its 404 must never delay the reader.
+  publishedWeb ? null : fetchJson('./api/status'), fetchJson('./public-reports.json'),
+]);
 acceptPublicArchive(publicData);
 sample = Array.isArray(sampleData?.papers) ? { ...sampleData, papers: sampleData.papers.map(withBioAITopic) } : null;
 // A saved public copy may rescue a failed download, but it must never
