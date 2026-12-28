@@ -13,10 +13,10 @@ function panel(open, download = () => {}, current = () => [], options = {}) {
 const older = { ...row('Older article').paper, id: 'doi:10.1234/older', collection: 'Europe PMC',
   doi: '10.1234/older', pmcid: 'PMC5678', url: 'https://pubmed.ncbi.nlm.nih.gov/123456/',
   authors: 'García É, Lee R', abstract: 'Never exported' };
-function emptyIndex(visit = () => {}) {
+function emptyIndex(visit = () => {}, more = false) {
   return async () => ({ size: 1000, async search() {
     visit();
-    return { async next() { return { results: [], more: false }; } };
+    return { async next() { return { results: [], more }; } };
   } });
 }
 
@@ -30,7 +30,7 @@ test('recent titles follow the submitted phrases, journal and years, without wid
   const paper = freshPaper(1);
   const current = [paper, { ...paper }, { ...freshPaper(2), publishedAt: '2001-02-29' },
     { ...freshPaper(3), isRetraction: true }, { ...freshPaper(4), title: 'Other study', abstract: paper.title }];
-  const ui = panel(emptyIndex(), undefined, () => current);
+  const ui = panel(emptyIndex(undefined, true), undefined, () => current);
   const fields = { query: '肠道菌群', within: '"study 1"', fromYear: '2001', toYear: '2001', journal: 'Test', titleOnly: true };
   await ui.run(fields);
   assert.match(ui.markup(), /history-recent">.*1 篇/);
@@ -107,6 +107,29 @@ test('recent and historical pages retain independent counts, cursor and visible 
   await ui.exportRows('csv');
   assert.match(files[2].name, /history-2\.csv/);
   assert.doesNotMatch(await files[2].file.text(), /Gut microbiota/);
+});
+
+test('only a complete historical miss reveals the separately labelled recent titles by default', async () => {
+  let pages = 0;
+  const current = Array.from({ length: 12 }, (_, i) => freshPaper(i));
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [], more: ++pages === 1 }; } };
+  } }), undefined, () => current);
+  await ui.run({ query: 'study' });
+  assert.match(ui.markup(), /后面还有候选/);
+  assert.match(ui.markup(), /history-recent/);
+  assert.doesNotMatch(ui.markup(), /<article>|history-ris|历史题录无匹配/);
+  await ui.run();
+  assert.match(ui.markup(), /历史题录无匹配 · 近期题名 12 篇/);
+  ui.showRecent(false); // A return click queued before the last empty page arrived.
+  assert.match(ui.markup(), /导出已显示的近期题录 10 篇/);
+  assert.doesNotMatch(ui.markup(), /history-archive|history-more|不含署名/);
+  assert.equal(ui.markup().match(/<article>/g).length, 10);
+  ui.showRecent(true);
+  assert.equal(ui.markup().match(/<article>/g).length, 12);
+  await ui.run({ query: 'unmatched' });
+  assert.match(ui.markup(), /没有找到匹配的历史题录/);
+  assert.doesNotMatch(ui.markup(), /<article>|history-recent|history-archive|history-ris/);
 });
 
 test('pending, failed and stopped archives leave current titles usable until a new submission', async () => {

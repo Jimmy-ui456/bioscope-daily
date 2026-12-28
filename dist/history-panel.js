@@ -1,6 +1,8 @@
 import { historyQuery, openHistory, recentIdentifier, recentTitles } from './history-search.js?v=0.2.178';
 import { catalogFile } from './catalog-export.js?v=0.2.178';
 
+const recentBatch = 10;
+
 export function historyPanel({ edition, esc, render, card, remote, download, notify,
   current = () => [], earlier = () => null, readEarlier, open = openHistory }) {
   let index, cursor, active, prepared, busy = false, message = '', failure = false, more = false;
@@ -121,6 +123,11 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       if (rows.length) fallback = null;
       more = page.more;
       if (page.error) throw page.error;
+      // A partial, failed or cancelled search cannot establish a zero count.
+      if (recent && !rows.length && !more) {
+        recent.only = true;
+        recent.shown ||= Math.min(recentBatch, recent.rows.length);
+      }
       if (!rows.length && !more && fallback) {
         pendingEarlier = fallback;
         fallback = null;
@@ -141,8 +148,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   }
 
   function showRecent(enabled) {
-    if (!recent) return;
-    recent.shown = enabled ? Math.min(recent.shown + 10, recent.rows.length) : 0;
+    if (!recent || (!enabled && recent.only)) return;
+    recent.shown = enabled ? Math.min(recent.shown + recentBatch, recent.rows.length) : 0;
     render();
   }
   function visibleRows() {
@@ -154,8 +161,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const local = Boolean(recent?.shown);
     const cards = visible.map(row => card(row, local ? recent.highlights : cursor?.highlights || [])).join('');
     const action = (key, text) => '<button type="button" class="button small" data-action="history-' + key + '">' + text + '</button>';
-    const status = local ? '近期库 · 题名匹配 ' + recent.rows.length + ' 篇' + (failure ? ' · 历史检索未完成' : '') : message;
-    const switcher = local ? action('archive', '返回历史检索')
+    const status = !local ? message : recent.only ? '历史题录无匹配 · 近期题名 ' + recent.rows.length + ' 篇'
+      : '近期库 · 题名匹配 ' + recent.rows.length + ' 篇' + (failure ? ' · 历史检索未完成' : '');
+    const switcher = recent?.only ? '' : local ? action('archive', '返回历史检索')
       : recent ? action('recent', '查看近期题名 · ' + recent.rows.length + ' 篇') : '';
     const controls = busy ? action('cancel', local ? '停止历史检索' : '停止') : local ? ''
       : failure ? action('retry', '重试') : pendingEarlier ? action('more', '核对往期编号') : '';
