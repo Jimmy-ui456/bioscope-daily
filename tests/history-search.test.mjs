@@ -116,6 +116,14 @@ test('historical title/identifier search reads only verified buckets and pages',
     assert.deepEqual(await run(id), ['3100000']);
     assert.equal(paths.length, 2);
   }
+  const grouped = await openHistory(manifest, { request, storage: null });
+  paths.length = 0;
+  const shared = new Map(), signal = new AbortController().signal;
+  const cards = await Promise.all(['3100000', 'PMC123456', 'PMID:3100000'].map(async query =>
+    (await grouped.search({ query }, signal, shared)).next(2)));
+  assert.deepEqual(cards.map(page => page.results[0].paper.pmid), Array(3).fill('3100000'));
+  assert.equal(paths.length, new Set(paths.map(u => u.href)).size);
+  assert.ok(paths.length <= 4);
   const abort = new AbortController();
   abort.abort();
   await assert.rejects(archive.search({ query: 'yeast' }, abort.signal), { name: 'AbortError' });

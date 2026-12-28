@@ -1,5 +1,6 @@
-import { historyQuery, openHistory, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.182';
+import { historyQuery, identifierList, listMatch, openHistory, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.182';
 import { catalogFile } from './catalog-export.js?v=0.2.182';
+import { isRetracted } from './core.js?v=0.2.182';
 
 const recentBatch = 10;
 
@@ -9,7 +10,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   let fallback = null, pendingEarlier = null;
   let filters = {}, draft = {}, rows = [], expanded = false;
   let recent = null;
-  let phrase = '';
+  let phrase = '', separate = false;
   let classic = {};
   const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
   // An explicit text link needs the same verified manifest regardless of the
@@ -45,6 +46,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     fallback = pendingEarlier = null;
     recent = null;
     phrase = '';
+    separate = false;
     filters = draft = { ...input };
     expanded ||= Boolean(input.fromYear || input.toYear || input.journal);
     rows = [];
@@ -83,7 +85,80 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     }
     pendingEarlier = null;
   }
-  async function run(input) {
+  function identifierAction() {
+    const size = identifierList(draft).length;
+    return size ? '<button class="button small" type="submit" id="history-separate">分开查 ' + size + ' 个编号</button>' : '';
+  }
+  async function runList(job) {
+    const parts = identifierList(filters);
+    if (!parts.length) {
+      message = '请只输入 2 或 3 个完整编号，用空格分隔，并清空其他筛选条件。';
+      return;
+    }
+    const { signal } = job;
+    let opening, previous, loadedEarlier, incomplete = false;
+    const records = [], first = [], notes = [], group = new Map();
+    async function lookup(query) {
+      const plan = historyQuery({ query });
+      const local = recentIdentifier(plan, current()) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
+      if (local) return local;
+      const loaded = index || await (opening ||= openIndex(job));
+      signal.throwIfAborted();
+      if (loaded?.size !== edition.size) throw Error('edition');
+      index = loaded;
+      const single = await index.search({ query }, signal, group);
+      signal.throwIfAborted();
+      const page = await single.next(2, 9);
+      signal.throwIfAborted();
+      if (page.error) throw page.error;
+      if (page.more || page.results.length > 1) return { note: '候选未唯一确定，请单查' };
+      if (page.results.length) return { row: page.results[0] };
+      if (!earlier() && !loadedEarlier && readEarlier) {
+        if (globalThis.navigator?.connection?.saveData) return { note: '未查往期，请单查' };
+        previous ||= readEarlier();
+        loadedEarlier = await previous;
+        signal.throwIfAborted();
+        if (!loadedEarlier) throw Error('earlier');
+      }
+      return recentIdentifier(plan, current()) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier')
+        || { note: '未找到' };
+    }
+    async function check(part) {
+      signal.throwIfAborted();
+      try { return await lookup(part); }
+      catch { incomplete = true; return { note: '未完成，请重试' }; }
+    }
+    // At most three index or page requests and one shared journal table.
+    // Retain input order regardless of response order or a partial failure.
+    message = '正在分开核对 ' + parts.length + ' 个编号…';
+    render();
+    const answers = [];
+    if (globalThis.navigator?.connection?.saveData || globalThis.navigator?.deviceMemory <= 2) {
+      for (const part of parts) answers.push(await check(part));
+    } else answers.push(...await Promise.all(parts.map(check)));
+    signal.throwIfAborted();
+    const withdrawnRows = current().concat(earlier() || loadedEarlier || []).filter(isRetracted).map(paper => ({ paper }));
+    for (const [i, { row, withdrawn, note }] of answers.entries()) {
+      if (withdrawn || (row && listMatch(withdrawnRows, row))) {
+        notes.push('第 ' + (i + 1) + ' 个有撤稿标记，已收起');
+        continue;
+      }
+      const hit = row && listMatch(records, row);
+      let state = note;
+      if (hit) state = hit.same ? '同第 ' + first[hit.previous] + ' 个' : '部分编号重叠，请单查';
+      else if (row) {
+        first.push(i + 1);
+        records.push(row);
+        state = '对应第 ' + records.length + ' 条';
+      }
+      notes.push('第 ' + (i + 1) + ' 个' + state);
+    }
+    rows = records;
+    failure = incomplete;
+    message = parts.length + ' 个编号 · ' + rows.length + ' 条题录' +
+      (parts.length === rows.length ? '，按输入顺序显示。' : '。' + notes.join('，') + '。');
+  }
+  async function run(input, byIdentifier = false) {
     if (busy && !input) return;
     const early = prepared && input?.query === prepared.query && input?.within === prepared.within ? prepared : null;
     if (early) prepared = null;
@@ -93,6 +168,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     failure = false;
     message = '正在查找匹配的题录…';
     try {
+      if (byIdentifier) {
+        separate = true;
+        return await runList(job);
+      }
       if (pendingEarlier) return await checkEarlier(job);
       if (!cursor) {
         let plan;
@@ -169,6 +248,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const action = (key, text) => '<button type="button" class="button small" data-action="history-' + key + '">' + text + '</button>';
     const status = !local ? message : recent.only ? '历史题录无匹配 · 近期题名 ' + recent.rows.length + ' 篇'
       : '近期库 · 题名匹配 ' + recent.rows.length + ' 篇' + (failure ? ' · 历史检索未完成' : '');
+    const hint = !separate && !busy && !failure && !visible.length && !more && message &&
+      draft.query === filters.query && identifierList(filters).length && identifierList(draft).length
+      ? ' 若要分别核对这些编号，请点「分开查」。' : '';
     const switcher = recent?.only ? '' : local ? action('archive', '返回历史检索')
       : recent ? action('recent', '查看近期题名 · ' + recent.rows.length + ' 篇') : '';
     const controls = busy ? action('cancel', local ? '停止历史检索' : '停止') : local ? ''
@@ -176,7 +258,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       : phrase && draft.query === filters.query ? action('phrase', '按题名短语重试') : '';
     const page = local ? recent.shown < recent.rows.length && action('recent', '查看更多近期题名')
       : !busy && !failure && more && action('more', '继续查找');
-    const label = local ? '导出已显示的近期题录 ' + visible.length + ' 篇 '
+    const label = separate ? '导出已显示的 ' + rows.length + ' 条' +
+      (rows.some(r => r.section === 'archive') ? '（历史题录不含署名） ' : ' ')
+      : local ? '导出已显示的近期题录 ' + visible.length + ' 篇 '
       : rows[0]?.section === 'earlier' ? '导出往期题录 ' : rows[0]?.section === 'current' ? '导出近期题录 '
       : '导出已显示的 ' + rows.length + ' 条（不含署名） ';
     return '<section class="catalog history-search">' +
@@ -186,7 +270,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<label>同时包含<input type="search" id="catalog-within" name="within" maxlength="512" placeholder="如 大肠杆菌" value="' + field('within') + '"></label>' +
       '<button class="button dark" type="submit">检索</button></div>' +
       '<div class="catalog-options"><label><input type="checkbox" name="titleOnly"' +
-      (draft.titleOnly ? ' checked' : '') + '> 仅查题名</label></div>' +
+      (draft.titleOnly ? ' checked' : '') + '> 仅查题名</label>' +
+      '<span id="history-id-action" aria-live="polite">' + identifierAction() + '</span></div>' +
       (classic.section || classic.author || classic.abstracts ? '<p class="history-criteria">' +
         [classic.section && '来源范围', classic.author && '作者', classic.abstracts && '仅看站内有摘要'].filter(Boolean).join('、') +
         '条件仅在综合检索中生效，切回后保留。</p>' : '') +
@@ -194,10 +279,11 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       '<label>起始年份<input inputmode="numeric" name="fromYear" maxlength="4" value="' + field('fromYear') + '"></label>' +
       '<label>截止年份<input inputmode="numeric" name="toYear" maxlength="4" value="' + field('toYear') + '"></label>' +
       '<label>刊名或缩写<input type="search" name="journal" maxlength="125" value="' + field('journal') + '"></label></div></details>' +
-      '<p>历史题录截至 ' + esc(edition.through) + ' · 近期题名单列 · 单个编号也查近期与往期 · 检索词留在本机</p>' +
+      '<p>历史题录截至 ' + esc(edition.through) + ' · 近期题名单列 · 编号也查近期与往期 · 检索词留在本机</p>' +
       '<details class="history-help"><summary>检索范围和匹配方式</summary><p>按需下载索引和题录。匹配题名、编号及部分已核实的别名线索。多词同时匹配，英文双引号限定短语。' +
+      '要查不同文献，可用空格分隔 2 或 3 个 DOI、PMID 或 PMC 号，清空其他条件后点「分开查」。' +
       '摘要、关键词或物质名中的命中会单独标明。两个词同时出现，不能证明菌株能生产该物质。</p></details></form>' +
-      '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(status) + '</span>' +
+      '<div class="catalog-head"><span id="history-status" role="' + (failure ? 'alert' : 'status') + '">' + esc(status) + hint + '</span>' +
       switcher + controls +
       (visible.length ? '<span>' + label +
         action('ris', 'RIS') + ' ' + action('csv', 'CSV') + '</span>' : '') +
@@ -209,19 +295,20 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   async function exportRows(format) {
     try {
       const visible = visibleRows();
-      const section = visible[0]?.section;
+      const section = separate ? 'identifiers' : visible[0]?.section;
       const { file, count } = await catalogFile(visible.slice(), { format });
       download(file, 'BioScope-' + (section === 'archive' ? 'history' : section) + '-' + count + '.' + format);
-      notify(section === 'earlier' ? '已导出往期题录。' : section === 'current' ? '已导出近期题录。' : '已生成 ' + count + ' 条题录，不含署名。');
+      notify(section === 'identifiers' ? '已导出 ' + count + ' 条题录。'
+        : section === 'earlier' ? '已导出往期题录。' : section === 'current' ? '已导出近期题录。' : '已生成 ' + count + ' 条题录，不含署名。');
     } catch { notify('题录未能导出，请重新检索。'); }
   }
   return {
-    prepare, enter, run, stop, markup, exportRows, showRecent,
+    prepare, enter, run, stop, markup, exportRows, showRecent, identifierAction,
     titlePhrase(input) {
       return phrase && input.query === filters.query ? retryTitle(input) : '';
     },
     draft(value, showLimits) { draft = { ...value }; expanded = showLimits; },
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
-    retry() { return cursor || pendingEarlier ? run() : run(filters); },
+    retry() { return cursor || pendingEarlier ? run() : run(filters, separate); },
   };
 }

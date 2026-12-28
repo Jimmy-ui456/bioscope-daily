@@ -74,6 +74,36 @@ function titleKeys(tokens) {
   return keys;
 }
 
+// Only the explicit list button uses this grammar. Normal searches keep
+// their intersection semantics. Punctuation may be part of a valid DOI.
+export function identifierList({ query = '', within, titleOnly, journal, fromYear, toYear }) {
+  if (query.length > 512 || within?.trim() || titleOnly || journal?.trim() || fromYear || toYear) return [];
+  const parts = query.trim().replace(/(^|\s)(pmid|pmcid|doi):\s+/giu, '$1$2:').split(/\s+/u);
+  if (parts.length < 2 || parts.length > 3) return [];
+  for (const part of parts) {
+    if (/^[1-9]\d{4,11}$/.test(part)) continue;
+    const id = searchIdentifier(part);
+    if (!id || (id.kind === 'pmid' && !/^[1-9]\d{0,11}$/.test(id.value)) ||
+        (id.kind === 'pmcid' && !/^PMC[1-9]\d{0,11}$/.test(id.value)) ||
+        (id.kind === 'doi' && /10\.\d{4,9}\/.*10\.\d{4,9}\//u.test(id.value))) return [];
+  }
+  return parts;
+}
+
+function rowIdentifiers({ paper }) {
+  return [cleanDoi(paper.doi), paper.pmid || (paper.source === 'MED' && paper.sourceId) || null, paperPmcid(paper)];
+}
+
+// A shared identifier with conflicting metadata warrants a single lookup,
+// not a second independent-looking result or an automatic record merge.
+export function listMatch(rows, row) {
+  const keys = rowIdentifiers(row);
+  const previous = rows.findIndex(r => rowIdentifiers(r).some((k, i) => k && k === keys[i]));
+  if (previous < 0) return null;
+  const found = rows[previous];
+  return { previous, same: row.paper.title === found.paper.title && rowIdentifiers(found).every((k, i) => k === keys[i]) };
+}
+
 export function retryTitle(input) {
   const raw = input.query?.trim();
   if (!raw || raw.length > 510 || raw.startsWith('"') || words(raw).length < 6 ||
@@ -160,13 +190,20 @@ export async function openHistory(manifest, options = {}) {
       info.pages.length !== Math.ceil(info.size / PAGE) || info.words.length !== 2 ** WORD_BITS ||
       info.identifiers.length !== 2 ** ID_BITS) throw Error('历史索引版本不兼容。');
   let venues;
-  async function search(filters, signal) {
+  async function search(filters, signal, group) {
     const plan = historyQuery(filters);
     const opts = { ...options, signal, binary: true };
+    // Only the two or three explicit lookups in one request share this map.
+    // Its keys are manifest entries, never user input or unverified bytes.
+    function block(entry, settings) {
+      if (!group) return readVolume(entry, settings);
+      if (!group.has(entry)) group.set(entry, readVolume(entry, settings));
+      return group.get(entry);
+    }
     async function find(key, id) {
       const bits = id ? ID_BITS : WORD_BITS;
       const entry = (id ? info.identifiers : info.words)[key & ((1 << bits) - 1)];
-      return lookup(await readVolume(entry, opts), key >>> bits, info.size, id);
+      return lookup(await block(entry, opts), key >>> bits, info.size, id);
     }
     let candidates;
     for (const c of plan.clauses) {
@@ -203,7 +240,7 @@ export async function openHistory(manifest, options = {}) {
       const pages = new Set([page]);
       // The first batch reserves one of four requests for the journal table.
       // Once loaded, its slot can serve a page without raising the peak.
-      const width = dense || globalThis.navigator?.connection?.saveData ? 1 : venues ? 4 : 3;
+      const width = group || dense || globalThis.navigator?.connection?.saveData ? 1 : venues ? 4 : 3;
       for (let n = 1; n < Math.min(width, wanted) && pages.size < budget; n++) {
         const id = candidates[offset + n - 1];
         if (id === undefined) break;
@@ -215,7 +252,7 @@ export async function openHistory(manifest, options = {}) {
       const needTable = !venues;
       if (needTable) entries.push(info.venues);
       // Consume in publication order so a later error keeps the verified prefix.
-      const blocks = await Promise.allSettled(entries.map(entry => readVolume(entry, { ...options, signal })));
+      const blocks = await Promise.allSettled(entries.map(entry => block(entry, { ...options, signal })));
       signal?.throwIfAborted();
       if (needTable) {
         const table = blocks.pop();

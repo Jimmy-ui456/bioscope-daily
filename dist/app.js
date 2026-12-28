@@ -3994,7 +3994,11 @@ document.addEventListener('input', event => {
   const form = event.target.form;
   if (event.target.id === 'catalog-save-name') catalogSaveName = event.target.value;
   if (form?.id === 'catalog-form') catalogDraft = { ...catalogFormFields(form), advanced: $('#catalog-advanced').open };
-  if (form?.id === 'history-form') historyReader.draft(Object.fromEntries(new FormData(form)), $('#history-limits').open);
+  if (form?.id === 'history-form') {
+    historyReader.draft(Object.fromEntries(new FormData(form)), $('#history-limits').open);
+    const slot = $('#history-id-action'), action = historyReader.identifierAction();
+    if (slot.innerHTML !== action) slot.innerHTML = action;
+  }
   if (form?.id === 'catalog-form' && catalogExportJob && catalogFormChanged()) catalogExportJob.abort();
 });
 document.addEventListener('toggle', event => {
@@ -4024,7 +4028,7 @@ document.addEventListener('submit', event => {
     const form = event.target;
     const fields = Object.fromEntries(new FormData(form));
     historyReader.draft(fields, $('#history-limits').open);
-    historyReader.run(fields).then(() => {
+    historyReader.run(fields, event.submitter?.id === 'history-separate').then(() => {
       const status = $('#history-status')?.parentElement;
       if (status && status.getBoundingClientRect().bottom > innerHeight - 160 && !$('#history-form :focus-visible:not([type="submit"])')) {
         status.scrollIntoView({ block: 'start' });

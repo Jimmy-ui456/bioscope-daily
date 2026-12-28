@@ -26,6 +26,126 @@ function freshPaper(n) {
     url: 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', title: 'Gut microbiota study ' + n };
 }
 
+test('a separate lookup is opt-in, bounded, and never changes ordinary filters or DOI punctuation', async () => {
+  const requested = [];
+  const ui = panel(async () => ({ size: 1000, async search({ query }) {
+    requested.push(query);
+    return { async next() { return { results: [] }; } };
+  } }));
+  const pair = 'PMID: 123456   https://doi.org/10.1234/old;2,x';
+  ui.draft({ query: pair });
+  assert.match(ui.markup(), /分开查 2 个编号/);
+  assert.match(ui.identifierAction(), /id="history-separate"/);
+  await ui.run({ query: pair }, true);
+  assert.deepEqual(requested, ['PMID:123456', 'https://doi.org/10.1234/old;2,x']);
+  const input = { query: '123456 810001' };
+  await ui.run(input);
+  assert.equal(requested.at(-1), input.query);
+  assert.match(ui.markup(), /请点「分开查」/);
+  for (const fields of [
+    ...['123456', '2020 810001', '123456 810001 810002 810003', '123456,810001', '123456 AND 810001',
+      '123456 810001 something', '"123456 810001"', '2020:123 810001', '123456 D-泛醇', '0 123456',
+      '123456 https://elsewhere.invalid/12345/', '123456 10.1234/old 10.1234/' + 'x'.repeat(512),
+      '123456 10.1234/old,10.1234/new'].map(query => ({ query })),
+    ...['within', 'titleOnly', 'fromYear', 'toYear', 'journal'].map(k => ({ ...input, [k]: '2001' })),
+  ]) {
+    ui.draft(fields);
+    assert.equal(ui.identifierAction(), '', JSON.stringify(fields));
+    assert.doesNotMatch(ui.markup(), /id="history-separate"/);
+  }
+  ui.draft({ query: 'PMID:1\nPMC5678 10.1234/older' });
+  assert.match(ui.identifierAction(), /分开查 3 个编号/);
+});
+
+test('numbered results preserve order, report aliases once, and export only displayed records', async () => {
+  const files = [], searches = [];
+  const paper = freshPaper(2);
+  const ui = panel(async () => ({ size: 1000, async search({ query }) {
+    searches.push(query);
+    return { async next() { return { results: [row('Older article')] }; } };
+  } }), (blob, file) => files.push({ blob, file }), () => [paper]);
+  await ui.run({ query: '123456 810002 10.1234/item-2' }, true);
+  assert.deepEqual(searches, ['123456']);
+  assert.match(ui.markup(), /<article>Older article<\/article><article>Gut microbiota study 2<\/article>/);
+  assert.match(ui.markup(), /3 个编号.*2 条题录/);
+  assert.match(ui.markup(), /第 3 个.*同第 2 个/);
+  assert.match(ui.markup(), /历史题录不含署名/);
+  await ui.exportRows('ris');
+  await ui.exportRows('csv');
+  assert.equal(files.length, 2);
+  for (const { blob, file } of files) {
+    const value = await blob.text();
+    assert.match(file, /identifiers-2/);
+    assert.equal((value.match(/Older article/g) || []).length, 1);
+    assert.equal((value.match(/Gut microbiota study 2/g) || []).length, 1);
+    assert(value.indexOf('Older article') < value.indexOf('Gut microbiota study 2'));
+  }
+});
+
+test('failure, ambiguous identifiers, and retractions stay distinct from an empty result', async () => {
+  let online = false;
+  const ui = panel(async () => ({ size: 1000, async search({ query }) {
+    if (query === '123456' && !online) throw Error('offline');
+    return { async next() { return { results: query === '123456' ? [row('Recovered')] : [], more: query === '333333' }; } };
+  } }), undefined, () => [freshPaper(1), { ...freshPaper(2), isRetraction: true }]);
+  await ui.run({ query: '123456 810001 810002' }, true);
+  assert.match(ui.markup(), /第 1 个.*未完成.*第 2 个.*第 3 个.*撤稿/);
+  assert.match(ui.markup(), /history-retry/);
+  assert.match(ui.markup(), /<article>Gut microbiota study 1<\/article>/);
+  assert.doesNotMatch(ui.markup(), /study 2<\/article>/);
+  online = true;
+  await ui.retry();
+  assert.match(ui.markup(), /<article>Recovered<\/article>/);
+  assert.doesNotMatch(ui.markup(), /history-retry/);
+  await ui.run({ query: '333333 222222' }, true);
+  assert.match(ui.markup(), /第 1 个.*请单查.*第 2 个.*未找到/);
+  assert.doesNotMatch(ui.markup(), /history-ris/);
+});
+
+test('a withdrawn PMID cannot reappear as a historical DOI in the same list', async () => {
+  const withdrawn = { ...older, doi: '', isRetraction: true };
+  const copy = { ...older, doi: '10.1234/backfill' };
+  const ui = panel(async () => ({ size: 1000, async search() {
+    return { async next() { return { results: [{ paper: copy, section: 'archive' }] }; } };
+  } }), undefined, () => [withdrawn, freshPaper(3)]);
+  await ui.run({ query: '123456 10.1234/backfill 810003' }, true);
+  assert.match(ui.markup(), /第 1 个.*撤稿.*第 2 个.*撤稿/);
+  assert.doesNotMatch(ui.markup(), /<article>Older article/);
+  assert.match(ui.markup(), /<article>Gut microbiota study 3/);
+});
+
+test('one earlier load serves all misses, and overlapping metadata never counts as a second result', async () => {
+  let loads = 0;
+  const ui = panel(emptyIndex(), undefined, () => [freshPaper(1)], {
+    readEarlier: async () => { loads++; return [older]; },
+  });
+  await ui.run({ query: 'PMC5678 PMID:123456 810001' }, true);
+  assert.equal(loads, 1);
+  assert.match(ui.markup(), /第 2 个同第 1 个/);
+  assert.match(ui.markup(), /<article>Older article<\/article><article>Gut microbiota study 1<\/article>/);
+  const conflict = panel(async () => ({ size: 1000, async search() {
+    const paper = { ...older, title: 'Conflicting metadata', doi: '10.1234/other' };
+    return { async next() { return { results: [{ paper, section: 'archive' }] }; } };
+  } }), undefined, () => [older]);
+  await conflict.run({ query: 'PMC5678 10.1234/other' }, true);
+  assert.match(conflict.markup(), /部分编号重叠，请单查/);
+  assert.doesNotMatch(conflict.markup(), /<article>Conflicting metadata/);
+});
+
+test('a delayed group cannot replace a later single result or change its export type', async () => {
+  const opening = Promise.withResolvers(), started = Promise.withResolvers();
+  const ui = panel(() => { started.resolve(); return opening.promise; }, undefined, () => [freshPaper(2)]);
+  const old = ui.run({ query: '123456 810001' }, true);
+  await started.promise;
+  await ui.run({ query: '810002' });
+  const newest = ui.markup();
+  opening.resolve({ size: 1000, search() { assert.fail('cancelled before lookup'); } });
+  await old;
+  assert.equal(ui.markup(), newest);
+  assert.match(newest, /导出近期题录/);
+  assert.doesNotMatch(newest, /分开查 2 个编号|history-retry/);
+});
+
 test('recent titles follow the submitted phrases, journal and years, without widening identifiers', async () => {
   const paper = freshPaper(1);
   const current = [paper, { ...paper }, { ...freshPaper(2), publishedAt: '2001-02-29' },
