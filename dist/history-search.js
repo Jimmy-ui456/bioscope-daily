@@ -321,20 +321,60 @@ export async function openHistory(manifest, options = {}) {
       info.pages.length !== Math.ceil(info.size / PAGE) || info.words.length !== 2 ** WORD_BITS ||
       info.identifiers.length !== 2 ** ID_BITS) throw Error('历史索引版本不兼容。');
   let venues;
+  // Only explicit lookups in the same request share this map. Its keys are
+  // verified manifest entries, never search terms or unverified responses.
+  function block(entry, settings, group) {
+    if (!group) return readVolume(entry, settings);
+    if (!group.has(entry)) group.set(entry, readVolume(entry, settings));
+    return group.get(entry);
+  }
+
+  // Call only after exhausting the original identifier and reader routes.
+  // Keep the link on the result, never on the saved or exported citation.
+  async function resolvePmc(plan, signal, group) {
+    const id = plan.clauses.length === 1 && plan.clauses[0].id;
+    if (id?.kind !== 'pmcid' || !options.pmcGuide) return null;
+    const invalid = () => Error('PMC 编号对照校验失败。');
+    const load = entry => block(entry, { ...options, signal }, group);
+    const guide = await load(options.pmcGuide);
+    signal?.throwIfAborted();
+    if (guide.format !== 1 || guide.base !== manifest.hash || !validPublicationDate(guide.date) ||
+        guide.source !== 'https://ftp.ncbi.nlm.nih.gov/pub/pmc/PMC-ids.csv.gz' ||
+        !/^[0-9a-f]{64}$/.test(guide.sha256) || !Array.isArray(guide.parts) || guide.parts.length !== 64 ||
+        !Number.isSafeInteger(guide.count) || guide.count < 1 || guide.count > info.size ||
+        guide.parts.reduce((n, p) => n + p.count, 0) !== guide.count) throw invalid();
+    const part = guide.parts[identifierKey('pmcid', id.value) % guide.parts.length];
+    const rows = await load(part);
+    signal?.throwIfAborted();
+    if (!Array.isArray(rows) || rows.length !== part.count) throw invalid();
+    const found = rows.filter(row => 'PMC' + row[0] === id.value);
+    if (!found.length) return null;
+    const [pmc, position, pmid, doi] = found[0];
+    if (found.length !== 1 || found[0].length !== 4 || !Number.isSafeInteger(pmc) ||
+        !Number.isSafeInteger(position) || position < 0 || position >= info.size ||
+        !Number.isSafeInteger(pmid) || pmid <= 0 || !doi) throw invalid();
+    const [page, table] = await Promise.all([load(info.pages[Math.floor(position / PAGE)]), venues || load(info.venues)]);
+    signal?.throwIfAborted();
+    venues = table;
+    const paper = citationAt(page, position, table);
+    if (paper.provider !== 'europepmc' || paper.source !== 'MED' || paper.sourceId !== String(pmid) ||
+        paper.pmid !== String(pmid) || paper.doi !== doi || paper.pmcid || !validPublicationDate(paper.publishedAt)) {
+      throw invalid();
+    }
+    const linked = { ...paper, pmcid: id.value };
+    if (isRetracted(paper) || publicationNotice(paper) || publicationNotice(linked)) throw invalid();
+    const day = Number(paper.publishedAt.replaceAll('-', ''));
+    const row = checkedRow(plan, linked, day >= plan.min && day <= plan.max);
+    return row && { ...row, paper, mappedPmc: id.value, pmcDate: guide.date };
+  }
+
   async function search(filters, signal, group, prefix) {
     const plan = historyQuery(filters);
     const opts = { ...options, signal, binary: true };
-    // Only the two or three explicit lookups in one request share this map.
-    // Its keys are manifest entries, never user input or unverified bytes.
-    function block(entry, settings) {
-      if (!group) return readVolume(entry, settings);
-      if (!group.has(entry)) group.set(entry, readVolume(entry, settings));
-      return group.get(entry);
-    }
     async function find(key, id) {
       const bits = id ? ID_BITS : WORD_BITS;
       const entry = (id ? info.identifiers : info.words)[key & ((1 << bits) - 1)];
-      return lookup(await block(entry, opts), key >>> bits, info.size, id);
+      return lookup(await block(entry, opts, group), key >>> bits, info.size, id);
     }
     let candidates;
     for (const c of plan.clauses) {
@@ -383,7 +423,7 @@ export async function openHistory(manifest, options = {}) {
       const needTable = !venues;
       if (needTable) entries.push(info.venues);
       // Consume in publication order so a later error keeps the verified prefix.
-      const blocks = await Promise.allSettled(entries.map(entry => block(entry, { ...options, signal })));
+      const blocks = await Promise.allSettled(entries.map(entry => block(entry, { ...options, signal }, group)));
       signal?.throwIfAborted();
       if (needTable) {
         const table = blocks.pop();
@@ -447,5 +487,5 @@ export async function openHistory(manifest, options = {}) {
     }
     return { next, highlights: plan.highlights };
   }
-  return { size: info.size, search };
+  return { size: info.size, search, resolvePmc };
 }

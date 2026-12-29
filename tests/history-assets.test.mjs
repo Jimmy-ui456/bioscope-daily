@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { historyCompacts, historyOpening } from '../scripts/build-history-opening.mjs';
 import { bilingualGroups } from '../dist/search-terms.js';
@@ -21,6 +21,66 @@ function checkedBlock(entry) {
   assert.equal(hash('sha256', bytes), entry.hash, file);
   return bytes;
 }
+
+test('a PMC reference opens the original position with unchanged metadata and honors filters', async () => {
+  const ids = ['PMC13302825', '42356119', '10.3390/medicina62061106'];
+  const fetched = [];
+  const request = async (url, init) => {
+    assert.equal(url.search, '');
+    assert.equal(init.credentials, 'omit');
+    assert.equal(init.referrerPolicy, 'no-referrer');
+    const subpath = /\/hist\/(\w{2}\/\w{64}\.bin)$/.exec(url.pathname)[1];
+    fetched.push(subpath.slice(3, -4));
+    return new Response(readFileSync(new URL('../dist/hist/' + subpath, import.meta.url)));
+  };
+  const archive = await openHistory(edition.manifest, { request, storage: null, pmcGuide: edition.pmcGuide });
+  const group = new Map(), signal = new AbortController().signal;
+  const take = async query => (await (await archive.search({ query }, signal, group)).next(2)).results;
+  assert.deepEqual(await take(ids[0]), []);
+  const [original] = await take(ids[1]);
+  assert.equal(original.paper.doi, ids[2]);
+  assert.equal(original.paper.pmcid, null);
+  assert(!fetched.includes(edition.pmcGuide.hash));
+  for (const query of ids.slice(1).concat('PMC13302825 AND trial', 'microbiota')) {
+    assert.equal(await archive.resolvePmc(historyQuery({ query }), signal, group), null);
+  }
+  assert(!fetched.includes(edition.pmcGuide.hash));
+  const query = ids[0];
+  const linked = await archive.resolvePmc(historyQuery({ query, fromYear: '2026', journal: 'Medicina' }), signal, group);
+  assert.equal(linked.mappedPmc, ids[0]);
+  assert.deepEqual(linked.paper, original.paper);
+  for (const conditions of [{ toYear: '2025' }, { journal: 'Not this journal' }]) {
+    assert.equal(await archive.resolvePmc(historyQuery({ query, ...conditions }), signal, group), null);
+  }
+  assert(fetched.includes(edition.pmcGuide.hash));
+  assert.equal(new Set(fetched).size, fetched.length);
+});
+
+test('a different edition, a broken block or a crossed PMC reference must fail before display', async () => {
+  const read = entry => JSON.parse(gunzipSync(checkedBlock(entry)));
+  const guide = read(edition.pmcGuide), packed = new Map();
+  function pack(data) {
+    const bytes = gzipSync(JSON.stringify(data)), digest = hash('sha256', bytes);
+    packed.set(digest, bytes);
+    return { hash: digest, bytes: bytes.length };
+  }
+  const request = async url => {
+    const path = /\/hist\/(\w{2}\/(\w{64})\.bin)$/.exec(url.pathname);
+    return new Response(packed.get(path[2]) || readFileSync(new URL('../dist/hist/' + path[1], import.meta.url)));
+  };
+  const part = read(guide.parts[0]), middle = Math.floor(part.length / 2);
+  const plan = historyQuery({ query: 'PMC' + part[middle][0] });
+  const check = async pmcGuide => {
+    const archive = await openHistory(edition.manifest, { request, storage: null, pmcGuide });
+    await assert.rejects(archive.resolvePmc(plan));
+  };
+  await check(pack({ ...guide, base: '0'.repeat(64) }));
+  const bad = pack(guide);
+  packed.set(bad.hash, Buffer.from('invalid'));
+  await check(bad);
+  part[middle][1] = part[middle + 1][1];
+  await check(pack({ ...guide, parts: [{ ...pack(part), count: part.length }, ...guide.parts.slice(1)] }));
+});
 
 test('PMC references cover distinct archived papers without rewriting the base records', () => {
   const read = entry => JSON.parse(gunzipSync(checkedBlock(entry), { maxOutputLength: 16_000_000 }));

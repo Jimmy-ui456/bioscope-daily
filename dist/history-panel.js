@@ -1,7 +1,7 @@
 import { historyQuery, identifierList, listMatch, openHistory, openingCursor, openingKey, readOpening,
   compactCursor, compactEntry, bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.199';
 import { catalogFile } from './catalog-export.js?v=0.2.199';
-import { isRetracted } from './core.js?v=0.2.199';
+import { isRetracted, paperPmcid } from './core.js?v=0.2.199';
 
 const recentBatch = 10;
 
@@ -14,7 +14,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   let recent = null, earlierTitles = null;
   let phrase = '', separate = false, linkedGroup = false;
   let classic = {};
-  const openIndex = async job => open(edition.manifest, { remote: remote(), signal: job.signal });
+  const openIndex = async job => open(edition.manifest, { pmcGuide: edition.pmcGuide, remote: remote(), signal: job.signal });
   let opening;
   const loadOpening = job => readOpening(edition, { remote: remote(), signal: job.signal });
   // An explicit text link can start reading its public data before startup.
@@ -104,7 +104,27 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     pendingEarlier = earlierTitles;
     return run();
   }
-  async function checkEarlier(job) {
+  const canMapPmc = plan => edition.pmcGuide && plan?.clauses.length === 1 && plan.clauses[0].id?.kind === 'pmcid';
+  async function checkPmc(plan, job, papers, fromLink, group) {
+    if (!canMapPmc(plan)) return;
+    const status = currentStatus();
+    if (status === 'local') return { note: '未查公开主库' };
+    if (status !== 'ready') return { note: '未能核对主库，请重试', incomplete: true };
+    const conflict = { note: '编号关联无法确认，请核对 DOI 或 PMID' };
+    const id = plan.clauses[0].id.value;
+    const local = () => current(fromLink).concat(earlier() || papers);
+    if (local().some(p => paperPmcid(p) === id)) return conflict;
+    const row = await index.resolvePmc(plan, job.signal, group);
+    job.signal.throwIfAborted();
+    if (currentStatus() !== 'ready') return { note: '未能核对主库，请重试', incomplete: true };
+    if (!row) return;
+    // Do not infer that a different edition, a retraction, or a partial
+    // local match is the paper the reader meant.
+    const known = local();
+    if (known.some(p => paperPmcid(p) === id) || listMatch(known.map(paper => ({ paper })), row)) return conflict;
+    return { row };
+  }
+  async function checkEarlier(job, retry = false) {
     const titles = pendingEarlier === earlierTitles;
     message = titles ? '正在核对往期题名…' : '历史题录未命中，正在核对往期编号…';
     render();
@@ -128,8 +148,29 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       message = (rows.length ? '历史题录 ' + rows.length + ' 条' : '历史题录无匹配') +
         (matches.length ? '' : ' · 往期题名未找到匹配。可在综合检索中查摘要。');
       earlierTitles = null;
-    } else if (!exact(pendingEarlier, current()) && !exact(pendingEarlier, papers, 'earlier')) {
-      message = '近期、往期和历史题录未找到匹配。请核对编号与筛选条件。';
+    } else {
+      const plan = pendingEarlier;
+      if (retry && canMapPmc(plan) && currentStatus() === 'unavailable' && reloadCurrent) {
+        try { await reloadCurrent(); } catch { /* Keep the retry available. */ }
+        job.signal.throwIfAborted();
+      }
+      if (!exact(plan, current()) && !exact(plan, papers, 'earlier')) {
+        let answer;
+        if (canMapPmc(plan) && sameCriteria()) {
+          message = '正在核对 NCBI 编号对照表…';
+          render();
+          answer = await checkPmc(plan, job, papers);
+          job.signal.throwIfAborted();
+        }
+        if (!sameCriteria()) message = '检索条件已修改，请重新检索。';
+        else if (answer?.row) {
+          rows = [answer.row];
+          message = '通过 NCBI 编号对照表找到 1 条历史题录。';
+        } else {
+          message = answer?.note || '近期、往期和历史题录未找到匹配。请核对编号与筛选条件。';
+          if (answer?.incomplete) { failure = true; return; }
+        }
+      }
     }
     pendingEarlier = null;
   }
@@ -176,6 +217,12 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         incomplete = true;
         return { note: '未能核对主库，请重试' };
       }
+      if (canMapPmc(plan) && (earlier() || loadedEarlier)) {
+        if (globalThis.navigator?.connection?.saveData) return { note: '未查编号对照，请单查' };
+        const answer = await checkPmc(plan, job, earlier() || loadedEarlier, fromLink, group);
+        if (answer?.incomplete) incomplete = true;
+        if (answer) return answer;
+      }
       return { note: '未找到' };
     }
     async function check(part) {
@@ -198,6 +245,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       for (const part of parts) answers.push(await check(part));
     } else answers.push(...await Promise.all(parts.map(check)));
     signal.throwIfAborted();
+    if (!sameCriteria()) { message = '检索条件已修改，请重新检索。'; return; }
     const withdrawnRows = current(fromLink).concat(earlier() || loadedEarlier || []).filter(isRetracted).map(paper => ({ paper }));
     for (const [i, { row, withdrawn, note }] of answers.entries()) {
       if (withdrawn || (row && listMatch(withdrawnRows, row))) {
@@ -206,7 +254,10 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       }
       const hit = row && listMatch(records, row);
       let state = note;
-      if (hit) state = hit.same ? '同第 ' + first[hit.previous] + ' 个' : '部分编号重叠，请单查';
+      if (hit) {
+        if (hit.same && row.mappedPmc) records[hit.previous] = row;
+        state = hit.same ? '同第 ' + first[hit.previous] + ' 个' : '部分编号重叠，请单查';
+      }
       else if (row) {
         first.push(i + 1);
         records.push(row);
@@ -235,7 +286,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         linkedGroup = fromLink;
         return await runList(job, fromLink, retry);
       }
-      if (pendingEarlier) return await checkEarlier(job);
+      if (pendingEarlier) return await checkEarlier(job, retry);
       if (!cursor) {
         let plan;
         try { plan = historyQuery(filters); }
@@ -254,7 +305,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         if (plan.clauses.length === 1 && plan.clauses[0].id) {
           const cached = earlier();
           if (cached && exact(plan, cached, 'earlier')) return;
-          if (!cached && readEarlier) fallback = plan;
+          if (cached ? canMapPmc(plan) : readEarlier) fallback = plan;
         }
         render();
         const criteria = filters;
@@ -314,7 +365,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         fallback = null;
         cursor = null;
         if (!globalThis.navigator?.connection?.saveData) return await checkEarlier(job);
-        message = '历史题录未命中。省流量模式下，可按需读取往期库。';
+        message = canMapPmc(pendingEarlier) ? '历史题录未命中。可按需核对往期与 NCBI 编号。'
+          : '历史题录未命中。省流量模式下，可按需读取往期库。';
         return;
       }
       message = rows.length ? (more ? '已显示 ' : '共找到 ') + rows.length + ' 条' + (more ? '，可继续查找' : '')
@@ -383,7 +435,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const switcher = recent?.only ? '' : local ? action('archive', '返回历史检索')
       : recent ? action('recent', '查看' + scope + '题名 · ' + recent.rows.length + ' 篇') : '';
     const controls = busy ? action('cancel', local ? '停止历史检索' : '停止') : local ? ''
-      : failure ? action('retry', '重试') : pendingEarlier ? action('more', '核对往期编号')
+      : failure ? action('retry', '重试') : pendingEarlier ? action('more', canMapPmc(pendingEarlier) ? '核对 PMC 编号' : '核对往期编号')
       : canCheckTitles() ? action('earlier', '再查往期题名')
       : phrase && draft.query === filters.query ? action('phrase', '按题名短语重试') : '';
     const page = local ? recent.shown < recent.rows.length && action('recent', '查看更多' + scope + '题名')
@@ -441,7 +493,8 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     get fields() { return { ...classic, ...draft, titleOnly: Boolean(draft.titleOnly) }; },
     retry() {
       if (earlierTitles && pendingEarlier === earlierTitles && !sameCriteria()) return notify('检索条件已修改，请重新检索。');
-      return cursor || pendingEarlier ? run() : run(filters, separate, { fromLink: linkedGroup, retry: true });
+      return cursor || pendingEarlier ? run(undefined, false, { retry: true })
+        : run(filters, separate, { fromLink: linkedGroup, retry: true });
     },
   };
 }

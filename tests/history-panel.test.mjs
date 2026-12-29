@@ -26,6 +26,140 @@ function freshPaper(n) {
     url: 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', title: 'Gut microbiota study ' + n };
 }
 
+const pmcLookup = { query: 'PMC8420' };
+const located = { ...row('Located citation'), mappedPmc: 'PMC8420', pmcDate: '2026-12-28' };
+function mappedPanel(resolvePmc, options = {}, onSearch = () => {}) {
+  return panel(async (manifest, settings) => {
+    assert.equal(settings.pmcGuide.hash, 'guide');
+    return { ...await emptyIndex(onSearch)(), resolvePmc };
+  }, undefined, undefined, {
+    edition: { size: 1000, through: '2026-12-26', manifest: {}, pmcGuide: { hash: 'guide' } },
+    readEarlier: async () => [], ...options,
+  });
+}
+
+test('a missed PMC ID consults the guide after the earlier list and works again with warm caches', async () => {
+  const steps = [];
+  let cached;
+  const ui = mappedPanel(async plan => {
+    assert.equal(plan.clauses[0].id.value, 'PMC8420');
+    steps.push('guide');
+    return located;
+  }, { earlier: () => cached, readEarlier: async () => { steps.push('earlier'); return cached = []; } },
+  () => steps.push('archive'));
+  await ui.run(pmcLookup);
+  assert.match(ui.markup(), /Located citation/);
+  assert.match(ui.markup(), /NCBI/);
+  await ui.run(pmcLookup);
+  assert.match(ui.markup(), /Located citation/);
+  assert.deepEqual(steps, ['archive', 'earlier', 'guide', 'archive', 'guide']);
+  await ui.run({ query: '123456' });
+  await ui.run({ query: '10.1234/xyz' });
+  await ui.run({ query: 'gut' });
+  await ui.run({ query: 'PMC8420', within: 'study' });
+  assert.equal(steps.filter(s => s === 'guide').length, 2);
+});
+
+test('unavailable, private or ambiguous sources cannot establish a new PMC identity', async () => {
+  for (const status of ['local', 'unavailable']) {
+    let calls = 0;
+    const ui = mappedPanel(async () => { calls++; return located; }, { currentStatus: () => status });
+    await ui.run(pmcLookup);
+    assert.match(ui.markup(), /未查公开主库|未能核对主库/);
+    assert.doesNotMatch(ui.markup(), /Located citation|未找到匹配/);
+    await ui.run({ query: 'PMC8420 123456' }, true);
+    assert.doesNotMatch(ui.markup(), /Located citation/);
+    assert.equal(calls, 0);
+  }
+  for (const papers of [
+    [1, 2].map(n => ({ ...freshPaper(n), pmcid: 'PMC8420' })),
+    [{ ...older, isRetraction: true }],
+    [{ ...older, pmcid: 'PMC888' }],
+  ]) {
+    const ui = mappedPanel(async () => located, { earlier: () => papers });
+    await ui.run(pmcLookup);
+    assert.doesNotMatch(ui.markup(), /Located citation|未找到匹配/);
+    await ui.run({ query: 'PMC8420 982435' }, true);
+    assert.doesNotMatch(ui.markup(), /Located citation/);
+  }
+});
+
+test('a failed PMC guide retries in isolation, and stale answers cannot replace the next query', async () => {
+  let tries = 0, searches = 0, finish;
+  const ui = mappedPanel(async () => {
+    if (++tries === 1) throw Error('unavailable');
+    if (tries === 2) return located;
+    return new Promise(resolve => { finish = resolve; });
+  }, {}, () => searches++);
+  await ui.run(pmcLookup);
+  assert.match(ui.markup(), /重试/);
+  assert.doesNotMatch(ui.markup(), /Located citation|未找到匹配/);
+  await ui.retry();
+  assert.equal(searches, 1);
+  assert.match(ui.markup(), /Located citation/);
+  const slow = ui.run(pmcLookup);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(typeof finish, 'function');
+  await ui.run({ query: 'another' });
+  finish(located);
+  await slow;
+  assert.doesNotMatch(ui.markup(), /Located citation|编号对照/);
+});
+
+test('PMC guide respects edits and only reloads a missing public list on explicit retry', async () => {
+  let state = 'unavailable', reads = 0, finish;
+  const ui = mappedPanel(async () => new Promise(resolve => { finish = resolve; }), {
+    currentStatus: () => state, reloadCurrent: async () => { reads++; state = 'ready'; },
+  });
+  await ui.run(pmcLookup);
+  assert.equal(reads, 0);
+  assert.match(ui.markup(), /重试/);
+  const pending = ui.retry();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(reads, 1);
+  ui.draft({ ...pmcLookup, toYear: '1999' });
+  finish(located);
+  await pending;
+  assert.doesNotMatch(ui.markup(), /Located citation/);
+  assert.match(ui.markup(), /检索条件已修改/);
+});
+
+test('a mapped PMC number and its original PMID collapse to one cited source in either input order', async () => {
+  const { mappedPmc, pmcDate, ...original } = located;
+  const ui = mappedPanel(async () => located, {
+    card: r => '<article>' + r.paper.title + ' ' + r.mappedPmc + '</article>',
+    open: async () => ({ size: 1000, resolvePmc: async () => located, async search({ query }) {
+      return { async next() { return { results: query === '123456' ? [original] : [], more: false }; } };
+    } }),
+  });
+  for (const query of ['123456 PMC8420', 'PMC8420 123456']) {
+    await ui.run({ query }, true);
+    assert.match(ui.markup(), /同第 1 个/);
+    assert.match(ui.markup(), /<article>Located citation PMC8420<\/article>/);
+    assert.equal(ui.listedPapers().length, 0);
+  }
+});
+
+test('data saver requests permission to consult the PMC guide even with a cached earlier list', async t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'navigator', original);
+    else delete globalThis.navigator;
+  });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: true } } });
+  let reads = 0;
+  const ui = mappedPanel(async () => { reads++; return located; }, { earlier: () => [] });
+  await ui.run({ query: 'PMC8420 982435' }, true);
+  assert.equal(reads, 0);
+  assert.match(ui.markup(), /未查编号对照，请单查/);
+  await ui.run(pmcLookup);
+  assert.equal(reads, 0);
+  assert.match(ui.markup(), /核对 PMC 编号/);
+  await ui.run();
+  assert.equal(reads, 1);
+  assert.match(ui.markup(), /Located citation/);
+});
+
 test('a separate lookup is opt-in, bounded, and never changes ordinary filters or DOI punctuation', async () => {
   const requested = [];
   const ui = panel(async () => ({ size: 1000, async search({ query }) {

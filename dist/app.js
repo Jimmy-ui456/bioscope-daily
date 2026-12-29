@@ -1507,7 +1507,11 @@ function catalogCard(row, highlights, index) {
   const counterpart = item.pmid === discussion.about ? discussion.comment : item.pmid === discussion.comment ? discussion.about : '';
   const link = counterpart && '<a class="help" href="https://pubmed.ncbi.nlm.nih.gov/' + counterpart +
     '/" target="_blank" rel="noopener noreferrer">' + (item.pmid === discussion.about ? '同题评论' : '所评原文') + ' ↗</a>';
-  return onlineCitationCards([item], () => highlights, section === 'archive', evidence + link + action);
+  const pmc = section === 'archive' && /^PMC[1-9]\d{0,11}$/.test(row.mappedPmc)
+    ? '<a class="help" href="https://pmc.ncbi.nlm.nih.gov/articles/' + row.mappedPmc +
+      '/" target="_blank" rel="noopener noreferrer" title="NCBI 编号对照表 · ' + esc(row.pmcDate) +
+      '，由 PMID 和 DOI 核对">' + row.mappedPmc + ' · NCBI 编号对照 ↗</a>' : '';
+  return onlineCitationCards([item], () => highlights, section === 'archive', evidence + link + pmc + action);
 }
 
 async function openSimilarTitles(target) {
