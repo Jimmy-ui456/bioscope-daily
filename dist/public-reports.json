@@ -2,6 +2,345 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-29",
+      "kind": "public_daily",
+      "date": "2026-12-29",
+      "windowStart": "2026-12-23",
+      "createdAt": "2026-12-29T04:40:00.487Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1002/anie.6230443",
+          "title": "Topology-Gated CRISPR-Cas12a for Real-Time Topoisomerase Activity Monitoring.",
+          "abstract": "CRISPR-Cas12a activity is intrinsically influenced by the mechanical and topological state of its cognate DNA substrate. However, the use of a topology-constrained DNA substrate to directly regulate Cas12a activity remains largely unexplored and mainly limited to their use as downstream signal amplifiers for ultrasensitive molecular diagnostics. Here, we designed topology-gated Cas12a systems in which enzyme-driven changes in the topology of the DNA substrate enable conditional control of Cas12a activity. We show that topoisomerase-induced relaxation of positively supercoiled DNA substrates can be transduced in activity-based Cas12a trans-cleavage. Using topology-gated Cas12a signal transduction we achieve rapid (<20 min), real-time monitoring of human and bacterial topoisomerase activities in vitro using a common sensing principle. We further demonstrate the applicability of the Cas12a platform to the screening of topoisomerase inhibitors (i.e. catalytic inhibitors, topoisomerase poisons) independently of their specific mechanism of inhibition. Beyond activity-based sensing of DNA-processing enzymes, our findings establish DNA topology as a programmable conditional layer for CRISPR systems. Our results are a substantial step toward real-time monitoring of dynamic conditional regulation of the Cas12a activity, and our approach lays the groundwork for the development of topology-responsive circuits with application in molecular diagnostics and synthetic biology.",
+          "authors": "Bagheri N, Mattossovich R, Pede ACD, Belforte E, Sinha A, Merlo R, Valenti A, Porchetta A.",
+          "journal": "Angewandte Chemie (International ed. in English)",
+          "doi": "10.1002/anie.6230443",
+          "pmid": "43243603",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243603",
+          "url": "https://doi.org/10.1002/anie.6230443",
+          "publishedAt": "2026-12-27",
+          "discoveredAt": "2026-12-28T02:52:15.622Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1177/15311074261519563",
+          "title": "Biological Impact and Backward Contamination Risks of Sample Return from Mars.",
+          "abstract": "The possibility to return samples from Mars raises long-standing and evolving questions with regard to backward planetary protection and the potential biological impact of extraterrestrial materials on Earth's biosphere. Although no evidence of extant life has been detected on Mars to date, samples collected by surface missions target geological environments with high potential for preserving biosignatures. As these samples might indicate extant indigenous martian life-forms, they make conservative containment strategies essential. This study reviews and updates scientific assumptions underlying biological impact assessments for Mars sample return, building on the 2012 study from the European Science Foundation's European Space Sciences Committee. The current study incorporates advances in Mars exploration, microbiology, synthetic biology, and biosafety research. It examines the plausibility of harmful biological and nonbiological agents, including dormant microorganisms, viruses, prion-like entities, and reactive chemical compounds, as well as their potential survival through the sample return journey. Natural inactivation processes during spaceflight and Earth re-entry are likely insufficient to guarantee sterilization of the returned materials. This study synthesizes current evidence and provides updated recommendations for particle size thresholds, risk assessment methodologies, and adaptive policy approaches to ensure robust protection of Earth's biosphere while enabling high-value scientific investigation of martian samples.",
+          "authors": "Salminen MO, Anesio AM, Bottai M, Mahnert A, Pearce N, Rettberg P, Sephton M, Schmitz N, Smith CL, Vanhomwegen J, L'Haridon J, Stephant A, Kolehmainen M, Sinibaldi S.",
+          "journal": "Astrobiology",
+          "doi": "10.1177/15311074261519563",
+          "pmid": "43243979",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243979",
+          "url": "https://doi.org/10.1177/15311074261519563",
+          "publishedAt": "2026-12-27",
+          "discoveredAt": "2026-12-29T04:40:02.456Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/adma.76255",
+          "title": "Programming Living Microrobots: Synthetic Gene Circuits and Modular Assembly for Intelligent Biomedical Microsystems.",
+          "abstract": "The field of microrobots is pursuing an emerging direction that moves beyond simple externally driven systems toward platforms augmented by embedded biological intelligence. Traditional microrobots face fundamental limitations in dynamic adaptation, autonomous decision-making, and precise therapy within complex biological organisms. This review systematically outlines an emerging direction in pursuit of a new paradigm-synthetic gene-mediated modular programming living microrobots-that integrates synthetic biology with micro/nanoengineering. By employing programmable synthetic gene circuits as \"biological processors,\" this approach controls standardized biological modules for on-demand assembly and coordination, toward microsystems capable of sensing, decision-making, and executing complex tasks. This paper thoroughly analyzes the technical core of these systems and their potential for system-level integration, and highlights their prospective revolutionary promise for addressing core challenges across medical fields. Finally, we critically evaluate key challenges in clinical translation through a risk-stratified comparison across different biological chassis and delivery routes, and outline future directions toward autonomous functionality, theranostic integration, modular standardization, and personalized therapeutics. This review provides a comprehensive roadmap for designing and developing next-generation autonomous targeted therapy platforms.",
+          "authors": "Wang H, Feng J, Yu Z, Dou W, Zhou Y.",
+          "journal": "Advanced materials (Deerfield Beach, Fla.)",
+          "doi": "10.1002/adma.76255",
+          "pmid": "43242484",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43242484",
+          "url": "https://doi.org/10.1002/adma.76255",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-27T02:36:10.162Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jafc.6c13881",
+          "title": "Fungal Prenylquinone Meroterpenoids Derived from Prenylated Hydroquinones: Structural Diversity, Bioactivity, and Biosynthesis.",
+          "abstract": "Prenylquinones, a subclass of meroterpenoids, are widely distributed in living organisms and exhibit a broad range of biological activities including antioxidative, antiaging, antimicrobial, and antitumor activities. Recently, numerous bioactive prenylquinone derivatives have been isolated from fungi. However, because of their structural diversity and complex oxidative modification pathways, the complete biosynthetic pathways of these compounds remain elusive. Characterizing their structural diversity and elucidating their biosynthetic networks are therefore important. This review provides a comprehensive overview of the structural diversity, bioactivity, and biosynthesis of fungal prenylquinones, with particular emphasis on four key enzyme families and their roles in these biosynthetic pathways. We discuss the current challenges in prenylquinone biosynthesis research and propose future directions for addressing them. We present an insight into the structural diversity and biosynthetic logic of prenylquinones, which supports the development of microbial cell factories for their efficient bioproduction and application in the food and pharmaceutical industries.",
+          "authors": "Wang S, Tong T, Liu H, Chen B, Liu GQ.",
+          "journal": "Journal of agricultural and food chemistry",
+          "doi": "10.1021/acs.jafc.6c13881",
+          "pmid": "43245278",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43245278",
+          "url": "https://doi.org/10.1021/acs.jafc.6c13881",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.473Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.21203/rs.3.rs-11781471/v1",
+          "title": "A locally deployed LLM-guided tool for evaluating metabolic engineering difficulty in Corynebacterium glutamicum",
+          "abstract": "Abstract Metabolic engineering is a multi-disciplinary field, requiring knowledge of microbiology, chemistry, genetics, and systems biology. Consolidating multi-domain information is time-consuming and requires a wide range of expertise. Here, we present a locally hosted AI-assisted tool for evaluating metabolite engineering difficulty in Corynebacterium glutamicum. We developed a five-point rubric spanning ten engineering bottlenecks commonly encountered during metabolic engineering. The rubric was applied to 100 metabolites using GPT-5.5 to evaluate whether its scores discriminate across a range of engineering difficulty. GPT-5.5 was further used to generate proxy reference scores for benchmarking. Eleven open-source large language models (LLMs) were benchmarked against these proxy reference scores. Prompt engineering and two literature retrieval strategies — a local database RAG and a web-based PubMed retrieval system — were evaluated as approaches to improve local LLM performance. Neither intervention produced consistent improvement, suggesting that model selection is the primary determinant of scoring quality. MiniMax M2.7 was identified as the recommended model for deployment, given its low deviation from the proxy reference score and acceptable inference time. Mistral small 3.2 is recommended as an alternative for runtime-constrained settings. As an open-source and locally deployable workflow, this tool has the potential for use with different organisms and research contexts while offering a secure and affordable alternative to proprietary LLM-based evaluation tools.",
+          "authors": "Alcantara MC, Fushimi S, Muangkram Y, Noda S, Araki M.",
+          "journal": "预印本平台",
+          "doi": "10.21203/rs.3.rs-11781471/v1",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1403618",
+          "url": "https://doi.org/10.21203/rs.3.rs-11781471/v1",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.203Z",
+          "topics": [
+            "metabolic",
+            "bioai"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.21203/rs.3.rs-12002654/v1",
+          "title": "Blueprints for Carbon Capture: The NdhR/CcmR Master Regulator in Synechocystis sp. PCC 6803",
+          "abstract": "Abstract Synechocystis sp. PCC 6803 is one of the most extensively studied model organisms for photosynthesis and inorganic carbon uptake, often referred to as “the green E. coli ”. Its genome can be readily modified using CRISPR‑based methods, making it a powerful chassis for dissecting regulatory networks. Despite substantial research on the physiology, ecology, and genetics of Synechocystis sp. PCC 6803, knowledge about the genes governing inorganic carbon acquisition remains fragmented across multiple studies. This review focuses on the master regulatory node of the carbon‑concentrating mechanism (CCM): the LysR‑type transcription factor NdhR/CcmR. A genetic perspective serves as the guiding principle, as the genomic architecture of an organism fundamentally shapes its metabolic capabilities. By integrating findings from genetics, physiology, and systems biology, this review highlights how Synechocystis coordinates carbon uptake under fluctuating environmental conditions and identifies regulatory targets with potential relevance for metabolic engineering and enhanced photosynthetic performance.",
+          "authors": "Marchidan GH.",
+          "journal": "预印本平台",
+          "doi": "10.21203/rs.3.rs-12002654/v1",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1403575",
+          "url": "https://doi.org/10.21203/rs.3.rs-12002654/v1",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.204Z",
+          "topics": [
+            "metabolic"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1128/spectrum.03764-25",
+          "title": "The gut microbiota and metabolites are associated with moyamoya disease occurrence.",
+          "abstract": "The intricate mechanisms through which the gut microbiota affects moyamoya disease (MMD) development remain poorly understood. In this study, we explored gut microbiota and associated metabolite changes in individuals with MMD to identify key bacterial species and molecules with putative central roles in MMD pathogenesis. α- and β-diversity indices revealed substantial disparities in microbial diversity between patients with MMD and healthy controls. Comparative bacterial abundance evaluations revealed that the relative abundance of certain gut bacterial genera, such as Bacteroides , Parabacteroides , Subdoligranulum , Enterobacter , and Lachnospiraceae, was notably altered in MMD. Metabolite enrichment analysis highlighted the caffeine metabolism pathway in MMD, particularly in relation to theobromine, paraxanthine, and 1,7-dimethyluric acid. These correlations between the microbiota, metabolites, and clinical indicators suggest that the gut microbiota and metabolites may have significant roles in MDD development and could potentially serve as diagnostic biomarkers. In particular, the Lachnospiraceae-deoxyinosine-lipid and white blood cell metabolism axis suggests a mechanism whereby the microbiota influences MDD occurrence. We also developed predictive artificial intelligence models incorporating these differential factors to assess their potential diagnostic value in MMD occurrence. Models integrating various bacterial metabolites and blood marker monocytes exhibited high discriminative power, with an area under the receiver operating characteristic curve = 99.0%. Thus, the gut microbiota and associated metabolites could act as promising therapeutic targets and diagnostic biomarkers for MMD. Importance Our research has found that gut microbiota may influence immune response and lipid metabolism processes through its metabolites, leading to moyamoya disease (MMD) development. This could also become a potential target for MMD treatment and prevention. This study reveals the relationship between gut microbiota and MMD, offering new perspectives for its early diagnosis and prevention.",
+          "authors": "Wei J, Du J, Zhang H, Li G, Wang D, Zhao P, Zhang P, Liang D, Deng L, Dun Z, Liu S.",
+          "journal": "Microbiology spectrum",
+          "doi": "10.1128/spectrum.03764-25",
+          "pmid": "43244900",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43244900",
+          "url": "https://doi.org/10.1128/spectrum.03764-25",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.593Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/bit.70484",
+          "title": "Development of a Fusion gRNA-Mediated Dual Cas Genome Editing Platform in Rhodotorula toruloides.",
+          "abstract": "Rhodotorula toruloides is a promising oleaginous yeast with industrial potential. However, its development as a microbial cell factory is constrained by the lack of versatile genome-editing tools. Although CRISPR/Cas9 has been implemented in R. toruloides, tools for multiplex genome editing and DNA fragment deletion remain lacking. Here, we describe an efficient CRISPR/Cas12a (Cpf1) genome editing system in R. toruloides IFO0880 that achieved a triple-gene editing efficiency of 64.6%. We further developed a fusion guide RNA (fgRNA) comprising a gRNA (corresponding to Cas9) and a crRNA (corresponding to Cas12a), which is recognized by both Cas9 and Cas12a proteins and enables fragment deletion in R. toruloides. Using this system, a genomic fragment of approximately 2 kb was precisely excised, with a deletion efficiency of approximately 34.0%. Together, these CRISPR/Cas12a and fgRNA-mediated dual Cas systems provide a robust toolset for metabolic engineering and the functional analysis of sizable genomic regions.",
+          "authors": "Qiu H, Hu L, Dong M, Meng Z, Wen K, Zuo J, Yu D, Luo Y, Cao M.",
+          "journal": "Biotechnology and bioengineering",
+          "doi": "10.1002/bit.70484",
+          "pmid": "43243421",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243421",
+          "url": "https://doi.org/10.1002/bit.70484",
+          "publishedAt": "2026-12-26",
+          "discoveredAt": "2026-12-28T02:52:15.615Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.analchem.6c06181",
+          "title": "Self-Supervised Learning of Molecular Image Representations for Cross-Sample and Multi-modal Integration in Mass Spectrometry Imaging.",
+          "abstract": "Mass spectrometry imaging (MSI) enables untargeted and spatially resolved profiling of thousands of molecules within tissue sections. However, the development from single-sample characterization to cross-sample spatial pattern analysis remains challenging. Existing approaches often rely on pixel-level alignment of consecutive tissue sections, which is difficult in large-scale MSI datasets with variations in tissue morphology and acquisition conditions. Here, we present MSImage2Vec, a molecular image-centric integration framework for multiple MSI samples. Rather than aligning pixels across samples, MSImage2Vec generates a fixed-length spatial information representation vector for each molecular image with a multi-scale convolutional neural network. With a self-supervised training and image augmentation strategy, this framework can be automatically applied on multiple scenarios, including sections from the same or different individuals. We demonstrate that the learned representations capture biologically meaningful spatial patterns while remaining robust to tissue morphology variations, supporting cross-sample molecular image clustering, spatial similarity searching, and comparative analysis between different biological groups. Moreover, MSImage2Vec facilitates integration with other spatial omics modalities. It enables construction of multimodal molecular networks linking metabolites, lipids, and transcripts through shared spatial patterns. Overall, MSImage2Vec provides a molecular image-centric cross-sample and cross-modal integration framework for scalable MSI data analysis.",
+          "authors": "Yang J, Mei X, Yu D, He J, Xu G, Liu X.",
+          "journal": "Analytical chemistry",
+          "doi": "10.1021/acs.analchem.6c06181",
+          "pmid": "43244903",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43244903",
+          "url": "https://doi.org/10.1021/acs.analchem.6c06181",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.593Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jcim.6c03280",
+          "title": "ViroBind: Virus-Oriented Cold-Start Compound-Protein Interaction Modeling for Target-Centered Antiviral Candidate Prioritization.",
+          "abstract": "Viral compound-protein interaction (CPI) data are sparse and unevenly distributed, limiting the reliable prioritization of small-molecule candidates for newly encountered viral targets. We developed ViroBind, a virus-oriented deep learning framework for predicting interactions between small molecules and viral proteins and prioritizing candidate compounds for newly encountered viral targets. ViroBind integrates multiview molecular descriptors, protein language model representations, virus-domain adaptation, gray-label weak supervision, and target-centered ranking. A curated data set comprised 1,541,354 unique compound-protein pairs, including 78,222 unique compound-viral protein pairs involving 279 viral proteins. Under the stringent scaffold-cluster cold protein split, test compound scaffolds and viral protein clusters were excluded from all model-training stages, including auxiliary human CPI pretraining. Under this split, ViroBind had the highest mean AUROC (0.769), AUPRC (0.775), and Precision@10 (0.499) among the models compared. On an external validation set of 10,784 compound-protein pairs, ViroBind achieved an AUROC of 0.918 and an AUPRC of 0.768. Similarity-stratified evaluation supported predictive discrimination on low-protein-identity and joint low-similarity subsets. To facilitate practical use, we developed an online web server (https://lmmd.ecust.edu.cn/ViroBind/) that can predict interaction probabilities for specified compound-protein pairs and rank candidate compounds for a given viral protein. Approved-drug screening recovered established HIV-1 protease inhibitors and prioritized SARS-CoV-2 main-protease candidates. ViroBind thus provides a practical computational tool for prioritizing antiviral candidates against viral proteins for downstream experimental validation.",
+          "authors": "Dong Z, Xiong L, Fan Y, Li W, Zhang J, Huang W, Tang Y, Liu G.",
+          "journal": "Journal of chemical information and modeling",
+          "doi": "10.1021/acs.jcim.6c03280",
+          "pmid": "43244750",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43244750",
+          "url": "https://doi.org/10.1021/acs.jcim.6c03280",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.593Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1002/anie.6230443",
+            "doi:10.1177/15311074261519563",
+            "doi:10.1002/adma.76255"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1021/acs.jafc.6c13881",
+            "doi:10.21203/rs.3.rs-11781471/v1",
+            "doi:10.21203/rs.3.rs-12002654/v1"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1128/spectrum.03764-25",
+            "doi:10.1002/bit.70484"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.1021/acs.analchem.6c06181",
+            "doi:10.1021/acs.jcim.6c03280"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-29T04:40:27.118Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/52450282214"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 115,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-28",
       "kind": "public_daily",
       "date": "2026-12-28",
