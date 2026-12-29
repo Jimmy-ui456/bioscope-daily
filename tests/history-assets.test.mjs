@@ -4,7 +4,8 @@ import { hash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { historyCompacts, historyOpening } from '../scripts/build-history-opening.mjs';
+import { historyCompacts, historyOpening, indexSource } from '../scripts/build-history-opening.mjs';
+import { missingIdentifiers, publicIdentifiers } from '../scripts/build-history-order.mjs';
 import { bilingualGroups } from '../dist/search-terms.js';
 import { compactCursor, compactEntry, historyQuery, openingCursor, openingKey, openHistory, readOpening } from '../dist/history-search.js';
 import edition from '../dist/history-info.js';
@@ -21,6 +22,31 @@ function checkedBlock(entry) {
   assert.equal(hash('sha256', bytes), entry.hash, file);
   return bytes;
 }
+
+test('the earlier-first route excludes ambiguous IDs, actual archive hits and secondary PMC links', () => {
+  const paper = { pmid: '123456', source: 'MED', sourceId: '123456', pmcid: 'PMC1234', doi: '10.1234/abc' };
+  const a = { ...paper, doi: '10.1234/duplicate' };
+  const b = { ...paper, pmid: '234567', sourceId: '234567', pmcid: null };
+  assert.deepEqual(publicIdentifiers([paper, a, b]), ['10.1234/duplicate', '234567']);
+  assert.deepEqual(publicIdentifiers([{ ...paper, isRetraction: true }]), []);
+  const archive = {
+    read: entry => entry === 'guide' ? { parts: ['part'] } : [[1234, 10, 123456, '10.1234/abc']],
+    // Simulate a posting collision with an unrelated PMID and a matching DOI.
+    identifierPositions: () => [0, 1],
+    paper: i => i === 0 ? { pmid: '888888' } : { doi: paper.doi },
+  };
+  assert.deepEqual(missingIdentifiers(publicIdentifiers([paper]), archive, 'guide'), ['123456']);
+});
+
+test('every earlier-first identifier is absent from this exact historical edition', () => {
+  const { base, ids } = edition.earlierFirst;
+  assert.equal(base, edition.manifest.hash);
+  assert.equal(new Set(ids).size, ids.length);
+  assert(ids.length > 0 && ids.length <= 3000);
+  assert(gzipSync(JSON.stringify(ids)).length < 12_000);
+  const root = fileURLToPath(new URL('../dist/hist/', import.meta.url));
+  assert.deepEqual(missingIdentifiers(ids, indexSource(edition.manifest, root), edition.pmcGuide), ids);
+});
 
 test('a PMC reference opens the original position with unchanged metadata and honors filters', async () => {
   const ids = ['PMC13302825', '42356119', '10.3390/medicina62061106'];

@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
-import { PAGE, WORD_BITS, DenseIds, citationAt, fingerprint, lookup } from '../dist/history-codec.js';
+import { PAGE, ID_BITS, WORD_BITS, DenseIds, citationAt, fingerprint, lookup } from '../dist/history-codec.js';
 import { bilingualGroups } from '../dist/search-terms.js';
 import edition from '../dist/history-info.js';
 
@@ -35,7 +35,16 @@ export function indexSource(manifest, directory) {
     }
     return citationAt(page, id, venues);
   }
-  return { positions, paper, size: info.size };
+  let lastPart, ids;
+  function identifierPositions(key) {
+    const part = key & ((1 << ID_BITS) - 1);
+    if (lastPart !== part) {
+      ids = read(info.identifiers[part], true);
+      lastPart = part;
+    }
+    return lookup(ids, key >>> ID_BITS, info.size, true);
+  }
+  return { positions, identifierPositions, paper, read, size: info.size };
 }
 
 export function historyOpening(manifest, directory) {

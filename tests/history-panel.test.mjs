@@ -26,6 +26,117 @@ function freshPaper(n) {
     url: 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/', title: 'Gut microbiota study ' + n };
 }
 
+const priorEdition = {
+  size: 1000, through: '2026-12-26', manifest: { hash: '1'.repeat(64) },
+  earlierFirst: { base: '1'.repeat(64), ids: ['123456', 'PMC5678', '10.1234/older'] },
+};
+function priorPanel(readEarlier, options = {}) {
+  const events = [];
+  const ui = panel(emptyIndex(() => events.push('archive')), undefined, undefined, {
+    edition: priorEdition, readEarlier: async () => { events.push('prior'); return readEarlier(); },
+    ...options,
+  });
+  return { ui, events };
+}
+
+test('earlier routing still needs the actual paper and preserves current priority, filters and notices', async () => {
+  for (const query of priorEdition.earlierFirst.ids) {
+    const { ui, events } = priorPanel(() => [older]);
+    await ui.run({ query });
+    assert.deepEqual(events, ['prior']);
+    assert.match(ui.markup(), /Older article/);
+    assert.match(ui.markup(), /往期库 · 编号精确匹配/);
+    const current = priorPanel(() => [older], { current: () => [{ ...older, title: 'Newest article' }] });
+    await current.ui.run({ query });
+    assert.deepEqual(current.events, []);
+    assert.match(current.ui.markup(), /Newest article/);
+  }
+  const hidden = priorPanel(() => [{ ...older, isRetraction: true }]);
+  await hidden.ui.run({ query: '123456' });
+  assert.match(hidden.ui.markup(), /撤稿标记/);
+  assert.doesNotMatch(hidden.ui.markup(), /Older article/);
+  for (const limits of [{ fromYear: '2002' }, { journal: 'Another journal' }]) {
+    const { ui, events } = priorPanel(() => [older]);
+    await ui.run({ query: '123456', ...limits });
+    assert.doesNotMatch(ui.markup(), /Older article/);
+    assert.deepEqual(events.slice(0, 2), ['prior', 'archive']);
+  }
+});
+
+test('stale hints, absent or ambiguous earlier records, and private readers retain the normal search', async () => {
+  for (const options of [
+    { edition: { ...priorEdition, manifest: { hash: '2'.repeat(64) } } },
+    { edition: { ...priorEdition, earlierFirst: undefined } },
+    { currentStatus: () => 'local' }, { currentStatus: () => 'unavailable' },
+  ]) {
+    const { ui, events } = priorPanel(() => [older], options);
+    await ui.run({ query: '123456' });
+    assert.deepEqual(events, ['archive', 'prior']);
+  }
+  for (const earlier of [[], [older, { ...older, title: 'Another publication' }]]) {
+    const { ui, events } = priorPanel(() => earlier);
+    await ui.run({ query: '123456' });
+    assert.deepEqual(events.slice(0, 2), ['prior', 'archive']);
+    assert.doesNotMatch(ui.markup(), /Older article|Another publication/);
+  }
+  const other = priorPanel(() => [older]);
+  await other.ui.run({ query: '123457' });
+  assert.deepEqual(other.events, ['archive', 'prior']);
+});
+
+test('shared earlier lookups use one download, retain order, collapse aliases and retry after failure', async () => {
+  let attempt = 0;
+  const { ui, events } = priorPanel(() => ++attempt === 1 ? null : [older]);
+  await ui.run({ query: 'PMC5678 123456 10.1234/older' }, true);
+  assert.match(ui.markup(), /未完成，请重试/);
+  assert.deepEqual(events, ['prior']);
+  await ui.retry();
+  assert.match(ui.markup(), /第 2 个同第 1 个，第 3 个同第 1 个/);
+  assert.deepEqual(events, ['prior', 'prior']);
+  assert.equal((ui.markup().match(/<article>/g) || []).length, 1);
+});
+
+test('an earlier-first answer cannot replace a later query, an edited form or a newly current paper', async () => {
+  for (const action of ['replace', 'edit', 'current', 'stop']) {
+    let release, now = [];
+    const { ui, events } = priorPanel(() => new Promise(r => { release = r; }), { current: () => now });
+    const pending = ui.run({ query: '123456' });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(events, ['prior']);
+    if (action === 'replace') await ui.run({ query: 'another topic' });
+    if (action === 'edit') ui.draft({ query: '123456', journal: 'New' });
+    if (action === 'current') now = [{ ...older, title: 'Now available' }];
+    if (action === 'stop') ui.stop();
+    release([older]);
+    await pending;
+    assert.doesNotMatch(ui.markup(), /Older article/);
+    if (action === 'current') assert.match(ui.markup(), /Now available/);
+    if (action === 'edit') assert.match(ui.markup(), /检索条件已修改/);
+  }
+});
+
+test('a failed earlier-first read permits a deliberate retry and data saver keeps the existing path', async t => {
+  let attempt = 0;
+  const { ui, events } = priorPanel(() => ++attempt === 1 ? null : [older]);
+  await ui.run({ query: '123456' });
+  assert.match(ui.markup(), /重试/);
+  await ui.retry();
+  assert.deepEqual(events, ['prior', 'prior']);
+  assert.match(ui.markup(), /Older article/);
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'navigator', original);
+    else delete globalThis.navigator;
+  });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: true } } });
+  const data = priorPanel(() => [older]);
+  await data.ui.run({ query: '123456' });
+  assert.deepEqual(data.events, ['archive']);
+  assert.match(data.ui.markup(), /核对往期编号/);
+  await data.ui.run();
+  assert.deepEqual(data.events, ['archive', 'prior']);
+});
+
 const pmcLookup = { query: 'PMC8420' };
 const located = { ...row('Located citation'), mappedPmc: 'PMC8420', pmcDate: '2026-12-28' };
 function mappedPanel(resolvePmc, options = {}, onSearch = () => {}) {

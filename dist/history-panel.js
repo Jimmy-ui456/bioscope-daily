@@ -78,6 +78,17 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const cancelled = new Promise(resolve => signal.addEventListener('abort', () => resolve(), { once: true }));
     return Promise.race([lookup, cancelled]);
   }
+  let priorIds;
+  // An edition-bound list of exact identifiers absent from the archive
+  // can change the read order. Only today's real earlier papers can match.
+  function tryEarlierFirst(plan) {
+    const route = edition.earlierFirst;
+    const id = plan.clauses.length === 1 && plan.clauses[0].id;
+    if (!id || !readEarlier || !route?.base || route.base !== edition.manifest?.hash ||
+        !Array.isArray(route.ids) || currentStatus() !== 'ready' || globalThis.navigator?.connection?.saveData) return false;
+    priorIds ||= new Set(route.ids);
+    return priorIds.has(id.value);
+  }
   function exact(plan, papers, section = 'current') {
     const result = recentIdentifier(plan, papers, section);
     if (!result) return false;
@@ -187,10 +198,23 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
     const { signal } = job;
     let opening, previous, loadedEarlier, incomplete = false;
     const records = [], first = [], notes = [], group = new Map();
+    async function loadPrevious() {
+      previous ||= readEarlier();
+      loadedEarlier = await previous;
+      signal.throwIfAborted();
+      if (!loadedEarlier) throw Error('earlier');
+    }
     async function lookup(query) {
       const plan = historyQuery({ query });
-      const local = recentIdentifier(plan, current(fromLink)) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
+      const localMatch = () => recentIdentifier(plan, current(fromLink)) ||
+        recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
+      const local = localMatch();
       if (local) return local;
+      if (!earlier() && !loadedEarlier && tryEarlierFirst(plan)) {
+        await loadPrevious();
+        const preferred = localMatch();
+        if (preferred) return preferred;
+      }
       const loaded = index || await (opening ||= openIndex(job));
       signal.throwIfAborted();
       if (loaded?.size !== edition.size) throw Error('edition');
@@ -204,12 +228,9 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       if (page.results.length) return { row: page.results[0] };
       if (!earlier() && !loadedEarlier && readEarlier) {
         if (globalThis.navigator?.connection?.saveData) return { note: '未查往期，请单查' };
-        previous ||= readEarlier();
-        loadedEarlier = await previous;
-        signal.throwIfAborted();
-        if (!loadedEarlier) throw Error('earlier');
+        await loadPrevious();
       }
-      const match = recentIdentifier(plan, current(fromLink)) || recentIdentifier(plan, earlier() || loadedEarlier || [], 'earlier');
+      const match = localMatch();
       if (match) return match;
       const status = currentStatus();
       if (status === 'local') return { note: '未查公开主库' };
@@ -305,6 +326,19 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
         if (plan.clauses.length === 1 && plan.clauses[0].id) {
           const cached = earlier();
           if (cached && exact(plan, cached, 'earlier')) return;
+          if (!cached && tryEarlierFirst(plan)) {
+            message = '正在核对往期编号…';
+            render();
+            const preferred = await readEarlier();
+            job.signal.throwIfAborted();
+            if (!sameCriteria()) { message = '检索条件已修改，请重新检索。'; return; }
+            if (!preferred) {
+              failure = true;
+              message = '往期库暂时无法读取，请重试。';
+              return;
+            }
+            if (exact(plan, current()) || exact(plan, preferred, 'earlier')) return;
+          }
           if (cached ? canMapPmc(plan) : readEarlier) fallback = plan;
         }
         render();
