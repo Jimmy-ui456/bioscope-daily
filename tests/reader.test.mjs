@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterReadingPapers, readingBasePapers, createSearchInputController } from '../dist/reader.js';
+import { filterReadingPapers, incompleteTranslations, readingSearchResults, readingBasePapers, createSearchInputController } from '../dist/reader.js';
 const now = new Date('2026-10-28T17:00:00Z');
 const filters = { journal: 'all', kind: 'all', days: 0, abstract: 'all' };
 const papers = [
@@ -10,6 +10,36 @@ const papers = [
   { id: 'future', publishedAt: '2026-10-30', journal: 'A', abstract: 'text', isPreprint: true },
   { id: 'unknown', publishedAt: null, journal: 'B', abstract: '  ', type: '文献记录' },
 ];
+test('zero bilingual matches remain provisional until the supplemental catalog is checked', () => {
+  assert.equal(incompleteTranslations('idle', 0).label, '等待补充译文');
+  for (const status of ['loading', 'retrying']) {
+    const note = incompleteTranslations(status, 0);
+    assert.equal(note.count, '…');
+    assert.match(note.label, /正在载入/);
+    assert.match(note.hint, /自动更新/);
+  }
+  const failed = incompleteTranslations('failed', 0);
+  assert.equal(failed.count, '—');
+  assert.match(failed.label, /未能载入/);
+  assert.match(failed.hint, /重试/);
+  assert.equal(incompleteTranslations('ready', 0), null);
+});
+
+test('a slow or failed supplement never hides known matches', () => {
+  for (const status of ['idle', 'loading', 'ready', 'retrying', 'failed']) {
+    assert.equal(incompleteTranslations(status, 1), null);
+  }
+});
+
+test('identifier-only results never require translated text, even on a miss', () => {
+  const results = query => readingSearchResults(papers, query, {}, { locate: true });
+  for (const query of ['PMID:999999999991', 'PMC999999999991', '10.1234/not-listed', 'PMID:991 OR PMID:992']) {
+    assert.equal(results(query).matchedTerms, undefined);
+  }
+  assert.equal(typeof results('饮食').matchedTerms, 'function');
+  assert.equal(typeof results('PMID:991 OR 饮食').matchedTerms, 'function');
+});
+
 test('阅读日期过滤遵循北京日历边界，排除未知和未来日期', () => {
   assert.deepEqual(filterReadingPapers(papers, { ...filters, days: 1 }, now).map(p => p.id), ['today']);
   assert.deepEqual(filterReadingPapers(papers, { ...filters, days: 7 }, now).map(p => p.id), ['today', 'boundary']);

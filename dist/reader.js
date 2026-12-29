@@ -20,6 +20,14 @@ export function readingBasePapers(papers, { view, topics, bookmarks, earlier = [
 export function bilingualTabCount(papers, topic, catalog) {
   return papers.filter(p => (topic === 'all' || p.topics.includes(topic)) && readingAvailability(p, catalog).bilingual).length;
 }
+// A working original-language list can appear before its supplemental catalog.
+export function incompleteTranslations(status, count) {
+  if (count || status === 'ready') return null;
+  if (status === 'idle') return { count: '…', label: '等待补充译文', hint: '载入后会按当前条件自动更新。' };
+  return status === 'failed'
+    ? { count: '—', label: '补充译文未能载入', hint: '可在页面上方重试，或调整筛选条件查看原文。' }
+    : { count: '…', label: '正在载入补充译文', hint: '载入后会按当前条件自动更新。' };
+}
 export function papersForDownloadRanking(papers) {
   return papers.filter(paper => !isRetracted(paper));
 }

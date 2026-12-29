@@ -41,7 +41,7 @@ import { prepareCatalogArrivals, recentCatalogMatches, resumeCatalogArrivals, ca
 import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v=0.2.198';
 import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.198';
 import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.198';
-import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.198';
+import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, incompleteTranslations, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.198';
 import { focusSnapshot, restoreFocus, applyNavigationState, waitForControlRelease, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.198';
 import { withBioAITopic } from './bio-ai.js?v=0.2.198';
 import { productName, shortFormExpansion } from './search-terms.js?v=0.2.198';
@@ -407,10 +407,18 @@ function readerResults(view = state.view) {
     titleFirst: readerTitleFirst && view === state.view });
   if (view === 'overview' || view === 'earlier') results.papers = readablePapers(results.papers);
   const suggestion = results.papers.length || results.error || results.compound ? null : suggestAndSearch(papers, state.search, translations);
-  return { base, ...results, suggestion };
+  // Only a text search can gain new matches from translated fields.
+  const needsCatalog = (papers.length && results.matchedTerms) || state.filter === 'translated' || state.filter === 'cited';
+  const incomplete = !results.error && needsCatalog && base.length
+    ? incompleteTranslations(translationStatus, results.papers.length) : null;
+  return { base, ...results, suggestion, incomplete };
 }
 function empty(title, copy, button = '') { return `<div class="empty"><div class="empty-icon">${icon('inbox', 30)}</div><h3>${title}</h3><p>${copy}</p>${button}</div>`; }
-function tabs(base) { return `<div class="tabs-row"><div class="tabs" role="group" aria-label="文献筛选">${[['all', '全部研究'], ['translated', '中英对照'], ['cited', '附原文引文'], ['selected', '人工精选'], ['research', '期刊论文'], ['preprint', '预印本']].filter(([id]) => state.view !== 'earlier' || id !== 'selected').map(([id, label]) => `<button class="tab ${state.filter === id ? 'active' : ''}" data-filter="${id}" aria-pressed="${state.filter === id}">${label}${id === 'translated' ? `<span class="reader-tab-count">${bilingualTabCount(base, state.topic, translations)}</span>` : ''}</button>`).join('')}</div><label class="topic-selector" for="topic-filter"><span>方向</span><select id="topic-filter"><option value="all">全部方向</option>${TOPICS.map(t => `<option value="${t.id}" ${state.topic === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}</select></label></div>`; }
+function tabs(base) {
+  const count = bilingualTabCount(base, state.topic, translations);
+  const badge = incompleteTranslations(translationStatus, count)?.count ?? count;
+  return `<div class="tabs-row"><div class="tabs" role="group" aria-label="文献筛选">${[['all', '全部研究'], ['translated', '中英对照'], ['cited', '附原文引文'], ['selected', '人工精选'], ['research', '期刊论文'], ['preprint', '预印本']].filter(([id]) => state.view !== 'earlier' || id !== 'selected').map(([id, label]) => `<button class="tab ${state.filter === id ? 'active' : ''}" data-filter="${id}" aria-pressed="${state.filter === id}">${label}${id === 'translated' ? `<span class="reader-tab-count">${badge}</span>` : ''}</button>`).join('')}</div><label class="topic-selector" for="topic-filter"><span>方向</span><select id="topic-filter"><option value="all">全部方向</option>${TOPICS.map(t => `<option value="${t.id}" ${state.topic === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}</select></label></div>`;
+}
 function activeReaderLabels() {
   const filters = state.readerFilters;
   const labels = [];
@@ -436,7 +444,7 @@ function readerLookupNotice(results) {
   const lookup = readerLookup(results);
   if (!lookup) return '';
   const label = lookup.within ? '历史快搜 · ' + esc(lookup.query) + ' + ' + esc(lookup.within) : '历史快搜';
-  return `<span>当前范围无匹配，回车查综合检索</span>
+  return `<span>${results.incomplete ? '' : '当前范围无匹配，'}回车查综合检索</span>
     <button type="button" class="reader-expand" data-action="reader-history-lookup">${label}</button>`;
 }
 function scopePreview(results) {
@@ -444,7 +452,7 @@ function scopePreview(results) {
   const toggle = `<button class="reader-expand" id="scope-preview-toggle" data-action="scope-preview" aria-expanded="${scopePreviewOpen}" aria-controls="scope-counts">${scopePreviewOpen ? '收起跨库结果' : '查看三库命中数'}</button>`;
   const filtered = readerScopeFiltered();
   const useCatalog = !results.papers.length && (productName(state.search) || !filtered);
-  const label = useCatalog ? '近期没有匹配，按回车查总库' + (productName(state.search) ? '及英文别名' : '')
+  const label = useCatalog ? (results.incomplete ? '按回车查总库' : '近期没有匹配，按回车查总库') + (productName(state.search) ? '及英文别名' : '')
     : '带入当前检索词，打开综合检索';
   const quick = historyEdition && suggestHistory(state.search, { filtered, hasMatches: Boolean(results.papers.length) });
   const actions = quick
@@ -465,10 +473,11 @@ function scopeCounts(results) {
     if (status !== 'ready') return `<span>${name}读取中…</span>`;
     return `<button class="button small" data-action="${action}">${name} ${count} 条 ${icon('arrow', 12)}</button>`;
   }
-  const earlier = earlierStatus === 'ready' ? readerResults('earlier').papers.length : null;
+  const previous = earlierStatus === 'ready' ? readerResults('earlier') : null;
+  const earlier = previous?.incomplete?.count ?? previous?.papers.length;
   const topic = discoverySearchTopic();
   const extras = discoveryStatus === 'ready' ? discoveryMatches({ topic, query: state.search }).papers.length : null;
-  return `<div class="scope-count-links"><strong>当前库 ${results.papers.length} 条</strong>
+  return `<div class="scope-count-links"><strong>当前库 ${results.incomplete?.count ?? results.papers.length} 条</strong>
     ${link('往期', 'preview-earlier', earlierStatus, earlier)}
     ${link('扩展来源', 'preview-discovery', discoveryStatus, extras)}</div>
     ${discoveryStatus === 'ready' ? discoveryDateNote() : ''}
@@ -499,12 +508,15 @@ function readerSummaryContent(results) {
   const titleOrder = results.matchedTerms && (results.papers.length > 1 || readerTitleFirst)
     ? `<button type="button" class="reader-expand" id="title-first" data-action="title-first" aria-pressed="${readerTitleFirst}"
         aria-controls="feed-list">题名命中且有摘要优先${readerTitleFirst ? `<strong>${results.titleFirstCount} 篇 · 恢复日期排序</strong>` : ''}</button>` : '';
-  const status = results.error ? '检索式需要修改' : `找到 <strong>${results.papers.length}</strong> 篇 / ${scope} ${results.base.length} 篇`;
+  const status = results.error ? '检索式需要修改'
+    : results.incomplete ? `${scope} · ${results.base.length} 条题录`
+    : `找到 <strong>${results.papers.length}</strong> 篇 / ${scope} ${results.base.length} 篇`;
   return `<div><span class="reader-result-count" role="status" aria-live="polite">${status}</span>${privacy}${conditions.length ? `<p class="reader-condition-text">筛选：${conditions.map(esc).join(' · ')}</p>` : '<p class="reader-condition-text">组合检索可用 AND、OR、NOT，例如 (酵母 OR yeast) AND 代谢。</p>'}${bilingual}${titleOrder}${scopePreview(results)}</div>${hasReaderConditions() ? '<button class="reader-reset" data-action="reset-filters">清除筛选</button>' : ''}`;
 }
-function readerSortLabel(results) {
+function readerListHeading(results) {
   const byDate = state.readerFilters.dateBasis === 'discovered' ? '按收录日期排序' : '按发表日期排序';
-  return results?.titleFirstCount ? '题名命中且有摘要优先 · 组内' + byDate : byDate;
+  const order = results.titleFirstCount ? '题名命中且有摘要优先 · 组内' + byDate : byDate;
+  return results.incomplete ? order : `${order} · ${results.papers.length} 篇`;
 }
 function readerPresetTools() {
   const disabled = readerPresets.length ? '' : 'disabled';
@@ -696,9 +708,11 @@ function readingStatus() {
   const papers = activePapers();
   const translatedCount = papers.filter(p => readingAvailability(p, translations).bilingual).length;
   const automation = libraryMeta?.automation;
-  return `<section class="reading-status" aria-label="当前文献库与译文状态"><div class="reading-status-title"><strong>${translatedCount} / ${papers.length} 篇可中英对照阅读</strong><button class="button small" data-filter="translated" ${translatedCount ? '' : 'disabled'}>只看中英对照 ${icon('arrow', 11)}</button></div><dl class="reader-update-times"><div><dt>${state.containsImported ? '个人合并库更新时间' : state.origin === 'sample' ? '样本采集时间' : '当前库更新时间'}</dt><dd>${formatReaderTime(state.updatedAt)}（北京）</dd></div><div><dt>最近后台完成</dt><dd>${automation?.completedAt ? `${formatReaderTime(automation.completedAt)}（北京）` : '尚无完成记录'}</dd></div></dl></section>`;
+  const label = incompleteTranslations(translationStatus, translatedCount)?.label ||
+    `${translatedCount} / ${papers.length} 篇可中英对照阅读`;
+  return `<section class="reading-status" aria-label="当前文献库与译文状态"><div class="reading-status-title"><strong>${label}</strong><button class="button small" data-filter="translated" ${translatedCount ? '' : 'disabled'}>只看中英对照 ${icon('arrow', 11)}</button></div><dl class="reader-update-times"><div><dt>${state.containsImported ? '个人合并库更新时间' : state.origin === 'sample' ? '样本采集时间' : '当前库更新时间'}</dt><dd>${formatReaderTime(state.updatedAt)}（北京）</dd></div><div><dt>最近后台完成</dt><dd>${automation?.completedAt ? `${formatReaderTime(automation.completedAt)}（北京）` : '尚无完成记录'}</dd></div></dl></section>`;
 }
-function feedList({ base, papers, suggestion, error, compound, matchedTerms }) {
+function feedList({ base, papers, suggestion, incomplete, error, compound, matchedTerms }) {
   if (error) return empty('检索式需要修改', esc(error),
     '<button class="button small" data-action="edit-query">返回搜索框</button>');
   if (!papers.length) {
@@ -709,8 +723,9 @@ function feedList({ base, papers, suggestion, error, compound, matchedTerms }) {
     }
     const canSearchOnline = state.view === 'overview' && Boolean(state.search.trim());
     const alternative = suggestion ? `<button class="button dark" data-action="search-all-terms" data-query="${esc(suggestion.query)}">同时包含这些词 · ${suggestion.count} 篇</button>` : '';
-    return empty(suggestion ? '未找到完整短语' : '没有符合这些条件的文献',
-      suggestion ? '保留当前筛选，试试分别匹配每个词。'
+    const fallbackTitle = suggestion ? '未找到完整短语' : '没有符合这些条件的文献';
+    return empty(incomplete ? '检索结果尚不完整' : fallbackTitle,
+      incomplete ? incomplete.hint : suggestion ? '保留当前筛选，试试分别匹配每个词。'
         : canSearchOnline ? '当前文献库没有匹配结果。可沿用关键词查找扩展来源或往期文献。' : state.view === 'earlier' ? '往期文献中没有匹配结果。可调整条件或返回当前库。' : '当前载入的文献中没有匹配结果。试试放宽日期或类型，或清除筛选条件。',
       `<div class="empty-actions">${alternative}<button class="button small" data-action="reset-filters">清除筛选</button>
       ${canSearchOnline ? `<button class="button small" data-action="search-discovery">在扩展来源查找</button><button class="button small" data-action="search-earlier">在往期文献中查找</button><button class="button small" data-action="online-from-reader" data-compound="${Boolean(compound)}">在线检索</button>` : ''}</div>`);
@@ -727,7 +742,7 @@ function overview() {
   const destination = quickCatalog ? '历史快搜 · ' + historyEdition.size.toLocaleString('en-US') + ' 条题录'
     : catalogState === 'review' ? '已存检索 · 核对近期与往期' : '综合检索 · 近期、摘要与作者';
   return `<div id="reader-lookup" aria-live="polite">${readerLookupNotice(results)}</div>` +
-    `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>${esc(destination)}</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerSortLabel(results)} · ${results.papers.length} 篇</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
+    `${hero()}${metrics()}<button class="catalog-entry" data-view="library"><strong>文献总库</strong><span>${esc(destination)}</span>${icon('arrow', 16)}</button>${catalogRadarNotice()}<div id="paper-link-notice">${paperLinkNotice()}</div><div class="content-grid"><section><div class="section-head"><div class="section-title">最新研究 <span class="en">LATEST RESEARCH</span></div><div class="scope-switch"><span class="minor">${readerListHeading(results)}</span><button class="button small" data-action="search-discovery">查扩展来源</button><button class="button small" data-action="search-earlier">查往期文献 ${icon('arrow', 13)}</button></div></div><section id="shared-coverage" class="reading-status shared-coverage">${sharedCoverageContent()}</section>${readingStatus()}${tabs(results.base)}${sampleNotice()}${readerTools(results)}${readerPresetTools()}<div id="feed-list" tabindex="-1">${feedList(results)}</div></section>${aside()}</div>`; }
 function earlierNotice() {
   const resolve = paperReferenceLookup('bookmarks');
   const missing = state.bookmarks.filter(ref => !resolve(ref)).length;
@@ -3223,7 +3238,7 @@ function updateFeed() {
     $('#feed-list').innerHTML = feedList(results);
     const summary = $('#reader-summary'); if (summary) summary.innerHTML = readerSummaryContent(results);
     const lookup = $('#reader-lookup'); if (lookup) lookup.innerHTML = readerLookupNotice(results);
-    const minor = $('.section-head .minor'); if (minor && state.view === 'overview') minor.textContent = `${readerSortLabel(results)} · ${results.papers.length} 篇`;
+    const minor = $('.section-head .minor'); if (minor && state.view === 'overview') minor.textContent = readerListHeading(results);
   }
 }
 function resetReadingFilters() {
