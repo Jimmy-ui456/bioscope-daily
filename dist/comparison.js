@@ -92,7 +92,7 @@ function bylineNote(groups, letters, esc) {
 
 // Page lifetime only. Neither the picks nor the comparison text are persisted.
 export function createComparison({ papers, reading, source, esc, notify, bookmark, save, exportRows, download,
-  names = () => [], listedPapers = () => [] }) {
+  canSaveGroup, saveGroup, names = () => [], listedPapers = () => [] }) {
   const dialog = document.getElementById('compare-dialog');
   const bar = document.getElementById('compare-strip');
   const show = document.getElementById('compare-open');
@@ -304,18 +304,22 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
           ${paper.attribution ? `<p class="help">${esc(paper.attribution)} · ${paper.rights === 'cc_by' ? 'CC BY' : 'arXiv 元数据'} · 已整理空白与字符实体</p>` : ''}
         </div></article>`;
     }).join('');
-    const link = globalThis.location?.href && comparisonLink(exportRows(picks), location.href);
+    const checked = exportRows?.(picks);
+    const link = globalThis.location?.href && comparisonLink(checked, location.href);
+    const together = checked && canSaveGroup?.(checked);
     dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
       ${hasCues ? `<button type="button" class="button small" id="compare-hints" aria-expanded="false" aria-controls="compare-cue-note ${rows.map((_, i) => 'compare-cue-' + i).join(' ')}">人群线索</button>` : ''}
       ${languageButton(translated)}
       ${link ? '<button type="button" class="button small" data-compare-link title="仅含公开编号，打开时重新查找">复制复查链接</button>' : ''}
       <div class="compare-export" role="group" aria-label="仅导出对读中的 ${picks.length} 篇题录">
-        <span>导出这 ${picks.length} 篇</span>
+        <span>导出<span class="compare-count">这 ${picks.length} 篇</span></span>
         <button type="button" class="button small" data-compare-format="ris">RIS</button>
         <button type="button" class="button small" data-compare-format="csv">CSV</button>
       </div>
+      ${together ? `<button type="button" class="button small" data-compare-save-all aria-live="polite">收藏这 ${picks.length} 篇</button>` : ''}
       <button type="button" class="button small" id="compare-close" autofocus>关闭</button></div>
       <p class="compare-cue-note" id="compare-export-status" role="status" hidden></p>
+      <p class="compare-cue-note" id="compare-save-status" role="status" hidden></p>
       <div class="compare-tabs" role="group" aria-label="切换论文">${tabs}</div>
       ${hasCues ? '<p class="compare-cue-note" id="compare-cue-note" hidden>自动定位英文摘要原句，可能误选或遗漏。人群是否重叠请核对原文。</p>' : ''}
       <div class="compare-columns" tabindex="0" role="region" aria-label="所选摘要" style="--papers:${picks.length}">${content}</div>`;
@@ -332,6 +336,11 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     sync();
     (lastToggle?.isConnected ? lastToggle : document.getElementById('main'))?.focus({preventScroll:true});
   });
+  function markSaved(button, paper) {
+    button.textContent = '已收藏';
+    button.setAttribute('aria-label', '已收藏：' + paper.title);
+    button.disabled = true;
+  }
   dialog.addEventListener('click', event => {
     const target = event.target.closest('button');
     if (!target) return;
@@ -354,6 +363,21 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     }
     if (target.hasAttribute('data-compare-link')) return copyLink(target);
     if (target.hasAttribute('data-compare-format')) return exportGroup(target);
+    if (target.hasAttribute('data-compare-save-all')) {
+      refresh();
+      if (!dialog.open || !target.isConnected || target.getAttribute('aria-disabled') === 'true') return;
+      const group = picks;
+      const error = saveGroup(exportRows(group));
+      if (!dialog.open || !target.isConnected) return;
+      const message = dialog.querySelector('#compare-save-status');
+      message.hidden = !error;
+      message.textContent = error;
+      if (error) return;
+      target.textContent = `已收藏 ${group.length} 篇`;
+      target.setAttribute('aria-disabled', 'true');
+      dialog.querySelectorAll('[data-compare-save]').forEach((button, i) => markSaved(button, group[i]));
+      return;
+    }
     if (target.hasAttribute('data-compare-save')) {
       refresh();
       if (!dialog.open || target.disabled) return;
@@ -362,9 +386,8 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       const error = save(paper);
       target.closest('.compare-head').querySelector('[data-save-status]').textContent = error || '已存入我的收藏。';
       if (!error) {
-        target.textContent = '已收藏';
-        target.setAttribute('aria-label', '已收藏：' + paper.title);
-        target.disabled = true;
+        markSaved(target, paper);
+        dialog.querySelector('[data-compare-save-all]')?.remove();
       }
     } else if (target.id === 'compare-hints') {
       const open = target.getAttribute('aria-expanded') !== 'true';

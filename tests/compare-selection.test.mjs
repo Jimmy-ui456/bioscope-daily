@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canCompare, comparisonLink, comparisonBookmark, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonLink, comparisonBookmark, comparisonBookmarks, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
 import { comparisonReferences, createComparison, populationSentence, sharedBylines } from '../dist/comparison.js';
 import { catalogFile } from '../dist/catalog-export.js';
 
@@ -369,6 +369,84 @@ test('review links omit the entire group when publication status or any identity
     const rows = [first, { ...last, paper: { ...b, ...change } }];
     assert.equal(comparisonLink(rows, 'https://example.org/'), null);
   }
+});
+
+test('saving a comparison reports errors without changing individual buttons, then allows one retry', t => {
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  const node = () => ({ addEventListener(type, fn) { this[type] = fn; }, setAttribute(key, value) { this[key] = value; } });
+  const open = node(), message = node(), buttons = [node(), node()];
+  const dialog = {
+    ...node(), showModal() { this.open = true; }, close() { this.open = false; },
+    querySelector: selector => selector === '#compare-save-status' ? message : null,
+    querySelectorAll: selector => selector === '[data-compare-save]' ? buttons : [],
+  };
+  globalThis.document = {
+    getElementById: id => id === 'compare-dialog' ? dialog : id === 'compare-open' ? open : node(),
+    body: { classList: { toggle() {} } }, querySelectorAll: () => [],
+  };
+  const current = [p('one'), p('two')];
+  let attempts = 0;
+  const ui = createComparison({
+    papers: () => current, exportRows: picks => comparisonRows(picks, { current }),
+    bookmark: () => ({ status: 'available' }), canSaveGroup: () => true,
+    saveGroup(rows) {
+      assert.deepEqual(rows.map(r => r.paper), current);
+      return ++attempts === 1 ? '未保存' : '';
+    },
+    esc: String, source: () => 'Public', reading: () => ({}),
+  });
+  for (const paper of current) ui.select({ dataset: { compareId: paper.id } });
+  open.click();
+  assert.match(dialog.innerHTML, /收藏这 2 篇/);
+  assert.equal(attempts, 0);
+  const target = { ...node(), isConnected: true, closest() { return this; },
+    hasAttribute: key => key === 'data-compare-save-all', getAttribute(key) { return this[key]; } };
+  dialog.click({ target });
+  assert.equal(message.textContent, '未保存');
+  assert(!message.hidden && buttons.every(button => !button.disabled));
+  assert(!target['aria-disabled']);
+  dialog.click({ target });
+  assert(message.hidden);
+  assert(buttons.every(button => button.disabled && button.textContent === '已收藏'));
+  assert.equal(target['aria-disabled'], 'true');
+  dialog.click({ target });
+  assert.equal(attempts, 2);
+});
+
+test('a public comparison can append all bookmarks in one update without replacing existing references', () => {
+  const a = p('one'), b = p('two'), c = p('three');
+  const sources = { current: [a, c], earlier: [b] };
+  const bookmarks = Object.freeze(['older']);
+  const context = { bookmarks, resolve: id => id, lookup: () => ({ status: 'available' }) };
+  assert.deepEqual(comparisonBookmarks(comparisonRows([b, a], sources), context), ['older', 'two', 'one']);
+  assert.deepEqual(comparisonBookmarks(comparisonRows([a, c, b], sources), context), ['older', 'one', 'three', 'two']);
+  assert.deepEqual(bookmarks, ['older']);
+});
+
+test('one unavailable item, conflicting ID or second storage key rules out saving the group', () => {
+  const a = p('one'), b = p('two'), c = p('three');
+  const sources = { current: [a, b, c] };
+  const rows = comparisonRows([a, b, c], sources);
+  const context = { bookmarks: Object.freeze(['older']), resolve: id => id, lookup: () => ({ status: 'available' }) };
+  for (const status of ['unavailable', 'conflict', 'saved']) {
+    const lookup = item => ({ status: item === b ? status : 'available' });
+    assert.equal(comparisonBookmarks(rows, { ...context, lookup }), null);
+  }
+  for (const target of [null, 'one', 'older', 'other']) {
+    const resolve = id => id === 'two' ? target : id;
+    assert.equal(comparisonBookmarks(rows, { ...context, resolve }), null);
+  }
+  for (const section of ['preview', 'extra', 'other']) {
+    assert.equal(comparisonBookmarks([rows[0], { paper: b, section }], context), null);
+  }
+  for (const papers of [[a], [a, a], [a, { ...b }], [a, c, b, a]]) {
+    assert.equal(comparisonBookmarks(comparisonRows(papers, sources), context), null);
+  }
+  assert.deepEqual(context.bookmarks, ['older']);
 });
 
 test('export just the public comparison in selection order without abstracts or other papers', async () => {

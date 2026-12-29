@@ -26,7 +26,7 @@ import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onl
 import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote, pmcVoteView } from './recommendations.js?v=0.2.196';
 import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.196';
 import { createComparison } from './comparison.js?v=0.2.196';
-import { comparisonBookmark, comparisonRows } from './compare-selection.js?v=0.2.196';
+import { comparisonBookmark, comparisonBookmarks, comparisonRows } from './compare-selection.js?v=0.2.196';
 import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.196';
 import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.196';
 import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.196';
@@ -1779,12 +1779,15 @@ function earlierPage() {
     <div id="feed-list" tabindex="-1">${feedList(results)}</div>
     </section><aside class="aside" aria-label="往期文献概览">${topicPanel(results.base)}</aside></div>`;
 }
-function exportableShelf() {
-  if (state.view !== 'bookmarks' || protectedStorageKeys.has('bookmarks') || protectedStorageKeys.has('onlineCitations')) return null;
+function shelfUnchanged() {
+  if (protectedStorageKeys.has('bookmarks') || protectedStorageKeys.has('onlineCitations')) return false;
   try {
-    if (browserStorage.getItem(storageKey + 'bookmarks') !== paperReferenceRaw.bookmarks ||
-        browserStorage.getItem(storageKey + 'onlineCitations') !== onlineCitationsRaw) return null;
-  } catch { return null; }
+    return browserStorage.getItem(storageKey + 'bookmarks') === paperReferenceRaw.bookmarks &&
+      browserStorage.getItem(storageKey + 'onlineCitations') === onlineCitationsRaw;
+  } catch { return false; }
+}
+function exportableShelf() {
+  if (state.view !== 'bookmarks' || !shelfUnchanged()) return null;
   return { bookmarks: state.bookmarks, online: onlineCitations, current: state.papers, earlier: cachedEarlierPapers(),
     extras: (discovery?.items || []).concat(discovery?.history || []) };
 }
@@ -1805,6 +1808,7 @@ function bookmarksPage() {
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
   bookmark: comparisonShelf, save: saveComparedPaper, download,
+  canSaveGroup: rows => Boolean(comparedReferences(rows)), saveGroup: saveComparedGroup,
   listedPapers: () => state.view === 'library' && quickCatalog ? historyReader.listedPapers() : [],
   names: paper => catalogAbstracts.comparisonNames(paper),
   exportRows: picks => comparisonRows(picks, {
@@ -2084,6 +2088,20 @@ function comparisonShelf(paper) {
   const local = savedPaperSignals(state.papers, earlierIndex, state.bookmarks, [], resolve).bookmarks;
   const bookmarks = state.bookmarks.filter(id => !resolve(id));
   return comparisonBookmark(paper, { citation, local, bookmarks, online: onlineCitations, bound: boundPaperIds('bookmarks') });
+}
+function comparedReferences(rows) {
+  if (state.containsImported || !shelfUnchanged()) return null;
+  return comparisonBookmarks(rows, {
+    bookmarks: state.bookmarks, resolve: paperReferenceLookup('bookmarks'), lookup: comparisonShelf,
+  });
+}
+function saveComparedGroup(rows) {
+  const references = comparedReferences(rows);
+  if (!references) return '题录或收藏状态已变化，本次未保存。请刷新后重新核对。';
+  const status = savePaperReferences('bookmarks', references);
+  if (status !== 'saved') return referenceSaveMessage('bookmarks', status);
+  render({ preserveFocus: false });
+  return '';
 }
 function saveComparedPaper(paper) {
   const target = comparisonShelf(paper);

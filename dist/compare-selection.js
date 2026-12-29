@@ -3,6 +3,7 @@ import { onlineCitation } from './online-search.js?v=0.2.196';
 import { discoveryKeys } from './discovery.js?v=0.2.196';
 import { publicShareBase } from './report-navigation.js?v=0.2.196';
 import { identifierPath, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.196';
+import { togglePaperReference } from './paper-references.js?v=0.2.196';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
 export function canCompare(paper) {
   if (!paper || typeof paper !== 'object' || ['id','title','abstract'].some(k => typeof paper[k] !== 'string' || !paper[k].trim()) || isRetracted(paper)) return false;
@@ -110,6 +111,21 @@ export function comparisonRows(picks, { current = [], earlier = [], extras = [],
     }
   }
   return rows;
+}
+
+// Only a complete, source-checked comparison can be appended in one write.
+// Online citations live under a different key and retain individual controls.
+export function comparisonBookmarks(rows, { bookmarks, resolve, lookup }) {
+  if (!Array.isArray(rows) || rows.length < 2 || rows.length > 3) return null;
+  let next = bookmarks;
+  for (const { paper, section } of rows) {
+    if (!['current', 'earlier'].includes(section) || paper.catalogPreview || paper.provider ||
+        lookup(paper).status !== 'available') return null;
+    const added = togglePaperReference(next, paper.id, resolve);
+    if (added.length !== next.length + 1 || added.at(-1) !== paper.id) return null;
+    next = added;
+  }
+  return next;
 }
 
 // Only use rows already checked for public comparison export. A discovery
