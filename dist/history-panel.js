@@ -1,7 +1,7 @@
 import { historyQuery, identifierList, listMatch, openHistory, openingCursor, openingKey, readOpening,
-  compactCursor, compactEntry, bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.201';
-import { catalogFile } from './catalog-export.js?v=0.2.201';
-import { isRetracted, paperPmcid } from './core.js?v=0.2.201';
+  compactCursor, compactEntry, bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.202';
+import { catalogFile } from './catalog-export.js?v=0.2.202';
+import { isRetracted, paperPmcid } from './core.js?v=0.2.202';
 
 const recentBatch = 10;
 
