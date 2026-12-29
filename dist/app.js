@@ -4374,6 +4374,7 @@ async function loadTranslations(manual = false) {
   translationStatus = items ? 'ready' : 'failed';
   if (items) translations = items;
   if (!readerReady) return;
+  if (items) comparison.translationsReady();
   const onRetry = document.activeElement?.dataset.action === 'retry-translations';
   pendingReadingRender = true;
   flushReadingRender();

@@ -238,6 +238,36 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       message.textContent = '导出未完成，请核对题录后重试。';
     }
   }
+  const languageLabel = count => secondary ? '显示原文' : '看辅助译文 · ' + count + ' 篇';
+  const languageButton = count => count
+    ? `<button type="button" class="button small" id="compare-language" aria-pressed="${secondary}">${languageLabel(count)}</button>` : '';
+  const sourceNote = translation => translation?.sourceNote
+    ? `<p class="source-note">${esc(translation.sourceNote)}</p>` : '';
+
+  // A catalog can arrive while someone is reading. Leave the open text,
+  // tabs, selections and scroll positions untouched until a language switch.
+  function translationsReady() {
+    if (!dialog.open) return;
+    refresh();
+    if (!dialog.open) return;
+    let count = 0;
+    for (const [i, paper] of picks.entries()) {
+      const { translation } = reading(paper);
+      if (!translation) continue;
+      const column = dialog.querySelector('#compare-item-' + i + ' .compare-text');
+      if (translation.sourceNote && !column.querySelector('.source-note')) {
+        column.querySelector('.compare-abstract').insertAdjacentHTML('beforebegin', sourceNote(translation));
+      }
+      if (!translation.abstractZh?.trim()) continue;
+      count++;
+      const label = column.querySelector('[data-awaiting-translation]');
+      if (label) label.innerHTML = `<button type="button" class="button small" data-compare-translate="${i}">查看这篇的辅助译文</button>`;
+    }
+    if (!count) return;
+    const toggle = dialog.querySelector('#compare-language');
+    if (toggle) toggle.textContent = languageLabel(count);
+    else dialog.querySelector('[data-compare-link], .compare-export').insertAdjacentHTML('beforebegin', languageButton(count));
+  }
   function paint(currentPositions = [], otherPositions = []) {
     positions = currentPositions;
     alternate = otherPositions;
@@ -268,8 +298,8 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
             ? `<strong>人群线索 · 摘要原句</strong><blockquote lang="en">${esc(cue)}</blockquote>`
             : '未定位到人群原句，请核对摘要或原文。'}</div>` : ''}
           ${bylineNote(shared[i], letters, esc)}
-          <strong>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
-          ${translation?.sourceNote ? `<p class="source-note">${esc(translation.sourceNote)}</p>` : ''}
+          <strong${secondary && !use ? ' data-awaiting-translation' : ''}>${use ? '中文辅助译文' : secondary ? '暂无译文，显示原文' : '原文摘要'}</strong>
+          ${sourceNote(translation)}
           <p class="compare-abstract">${esc(text)}</p>
           ${paper.attribution ? `<p class="help">${esc(paper.attribution)} · ${paper.rights === 'cc_by' ? 'CC BY' : 'arXiv 元数据'} · 已整理空白与字符实体</p>` : ''}
         </div></article>`;
@@ -277,7 +307,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     const link = globalThis.location?.href && comparisonLink(exportRows(picks), location.href);
     dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
       ${hasCues ? `<button type="button" class="button small" id="compare-hints" aria-expanded="false" aria-controls="compare-cue-note ${rows.map((_, i) => 'compare-cue-' + i).join(' ')}">人群线索</button>` : ''}
-      ${translated ? `<button type="button" class="button small" id="compare-language" aria-pressed="${secondary}">${secondary ? '显示原文' : '看辅助译文 · ' + translated + ' 篇'}</button>` : ''}
+      ${languageButton(translated)}
       ${link ? '<button type="button" class="button small" data-compare-link title="仅含公开编号，打开时重新查找">复制复查链接</button>' : ''}
       <div class="compare-export" role="group" aria-label="仅导出对读中的 ${picks.length} 篇题录">
         <span>导出这 ${picks.length} 篇</span>
@@ -306,6 +336,22 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     const target = event.target.closest('button');
     if (!target) return;
     if (target.id === 'compare-close') return dialog.close();
+    if (target.hasAttribute('data-compare-translate')) {
+      refresh();
+      if (!secondary || !dialog.open || !target.isConnected) return;
+      const i = Number(target.dataset.compareTranslate);
+      const translation = picks[i] && reading(picks[i]).translation;
+      const column = dialog.querySelector('#compare-item-' + i);
+      if (!translation?.abstractZh?.trim() || !column?.contains(target)) return;
+      column.querySelector('h3').textContent = translation.titleZh;
+      column.querySelector('.compare-abstract').textContent = translation.abstractZh;
+      const label = target.closest('[data-awaiting-translation]');
+      label.removeAttribute('data-awaiting-translation');
+      label.textContent = '中文辅助译文';
+      label.tabIndex = -1;
+      label.focus({ preventScroll: true });
+      return;
+    }
     if (target.hasAttribute('data-compare-link')) return copyLink(target);
     if (target.hasAttribute('data-compare-format')) return exportGroup(target);
     if (target.hasAttribute('data-compare-save')) {
@@ -361,5 +407,5 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       dialog.querySelector('#compare-close').focus();
     }
   });
-  return { button, select, refresh, syncOpened, openTogether };
+  return { button, select, refresh, translationsReady, syncOpened, openTogether };
 }

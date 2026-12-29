@@ -198,6 +198,68 @@ test('temporary cues never replace original positions and changed selections sta
   assert.equal(columns.scrollTop, 0);
 });
 
+test('supplemental translations update a comparison in place and retain source notices', t => {
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  const node = () => ({ addEventListener(type, fn) { this[type] = fn; } });
+  let toggle, paints = 0, catalog = [], notices = [];
+  const open = node(), missing = {};
+  const toolbar = { insertAdjacentHTML(where, html) {
+    assert.equal(where, 'beforebegin');
+    assert.match(html, /id="compare-language".*看辅助译文 · 1 篇/);
+    assert(!toggle);
+    toggle = {};
+  } };
+  const columns = [0, 1].map(i => ({
+    querySelector(selector) {
+      if (selector === '.source-note') return notices[i];
+      if (selector === '.compare-abstract') return { insertAdjacentHTML(where, html) {
+        assert.equal(where, 'beforebegin');
+        assert(!notices[i]); notices[i] = html;
+      } };
+      if (selector === '[data-awaiting-translation]') return i ? missing : null;
+      assert.fail(selector);
+    },
+  }));
+  const dialog = { ...node(), showModal() { this.open = true; }, close() { this.open = false; },
+    set innerHTML(value) { paints++; },
+    querySelector(selector) {
+      if (selector === '#compare-language') return toggle;
+      if (selector === '[data-compare-link], .compare-export') return toolbar;
+      return columns[Number(selector.match(/^#compare-item-(\d) \.compare-text$/)[1])];
+    } };
+  globalThis.document = {
+    getElementById: id => id === 'compare-dialog' ? dialog : id === 'compare-open' ? open : node(),
+    body: { classList: { toggle() {} } }, querySelectorAll: () => [],
+  };
+  let papers = [p('a'), p('b')];
+  const ui = createComparison({ papers: () => papers, source: () => 'Test', bookmark: () => ({}),
+    reading: paper => ({ translation: catalog[papers.indexOf(paper)] }), notify() {},
+    esc: text => text.replaceAll('<', '&lt;') });
+  for (const paper of papers) ui.select({ dataset: { compareId: paper.id } });
+  open.click();
+  assert.equal(paints, 1);
+  ui.translationsReady();
+  assert(!toggle);
+  catalog = [{ abstractZh: '摘要', sourceNote: '<notice>' }];
+  ui.translationsReady();
+  assert.match(notices[0], /&lt;notice>/);
+  assert(toggle);
+  catalog.push({ abstractZh: '另一篇' });
+  ui.translationsReady();
+  assert.equal(toggle.textContent, '看辅助译文 · 2 篇');
+  assert.match(missing.innerHTML, /data-compare-translate="1"/);
+  assert.equal(paints, 1);
+  papers = [{ ...papers[0], abstract: 'Changed since opening' }, papers[1]];
+  ui.translationsReady();
+  assert(!dialog.open);
+  ui.translationsReady();
+  assert.equal(paints, 1);
+});
+
 test('numbered comparison rechecks every displayed public version and never replaces a manual pick', t => {
   const previous = globalThis.document;
   t.after(() => {
