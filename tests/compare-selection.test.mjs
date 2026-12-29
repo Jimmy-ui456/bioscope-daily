@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canCompare, comparisonLink, comparisonBookmark, comparisonBookmarks, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonLink, comparisonBookmark, comparisonBookmarks, comparisonCitations, comparisonById, comparisonRows, toggleComparison, refreshComparison, openedComparison } from '../dist/compare-selection.js';
+import { ONLINE_SAVE_LIMIT, onlineCitation } from '../dist/online-search.js';
 import { comparisonReferences, createComparison, populationSentence, sharedBylines } from '../dist/comparison.js';
 import { catalogFile } from '../dist/catalog-export.js';
 
@@ -392,8 +393,13 @@ test('saving a comparison reports errors without changing individual buttons, th
   let attempts = 0;
   const ui = createComparison({
     papers: () => current, exportRows: picks => comparisonRows(picks, { current }),
-    bookmark: () => ({ status: 'available' }), canSaveGroup: () => true,
-    saveGroup(rows) {
+    bookmark: () => ({ status: 'available' }),
+    canSaveGroup(rows, picks) {
+      assert(picks.every((paper, i) => paper === current[i] && rows[i].paper === paper));
+      return true;
+    },
+    saveGroup(rows, picks) {
+      assert(picks.every((paper, i) => paper === current[i]));
       assert.deepEqual(rows.map(r => r.paper), current);
       return ++attempts === 1 ? '未保存' : '';
     },
@@ -415,6 +421,56 @@ test('saving a comparison reports errors without changing individual buttons, th
   assert.equal(target['aria-disabled'], 'true');
   dialog.click({ target });
   assert.equal(attempts, 2);
+});
+
+function onlineGroup() {
+  const picks = [preview(1), preview(2), preview(3)];
+  const citations = new Map(picks.map(paper => [paper, onlineCitation(paper)]));
+  const lookup = paper => ({ status: 'available', citation: citations.get(paper) });
+  const rows = comparisonRows(picks, { preview: paper => ({
+    section: 'preview', paper: { ...citations.get(paper), provider: 'europepmc', pmid: paper.pmid },
+  }) });
+  return { picks, rows, lookup };
+}
+
+test('an online comparison never crosses shelf keys or partly appends at the limit', () => {
+  const { picks, rows, lookup } = onlineGroup();
+  const online = Object.freeze(Array.from({ length: ONLINE_SAVE_LIMIT - 2 }, (_, i) => onlineCitation(preview(10 + i))));
+  const pair = comparisonCitations(rows.slice(0, 2), picks.slice(0, 2), { online, lookup });
+  assert.equal(pair.length, ONLINE_SAVE_LIMIT);
+  assert.equal(comparisonCitations(rows, picks, { online, lookup }), null);
+  assert.equal(online.length, ONLINE_SAVE_LIMIT - 2);
+  const ctx = { online: [], lookup };
+  for (const group of [null, [], rows.slice(0, 1), [...rows, rows[0]]]) {
+    assert.equal(comparisonCitations(group, picks, ctx), null);
+  }
+  for (const other of ['current', 'earlier', 'extra']) {
+    const mixed = [rows[0], { ...rows[1], section: other }, rows[2]];
+    assert.equal(comparisonCitations(mixed, picks, ctx), null);
+    assert.equal(comparisonBookmarks(mixed, { bookmarks: [], lookup }), null);
+  }
+  assert.equal(comparisonCitations(rows, picks.slice(1), ctx), null);
+  assert.equal(comparisonCitations([rows[1], rows[1]], [picks[1], picks[1]], ctx), null);
+  assert.equal(comparisonCitations(rows, picks, { online: [lookup(picks[2]).citation], lookup }), null);
+  assert.deepEqual(ctx.online, []);
+});
+
+test('group saving rechecks every available preview and its source binding', () => {
+  const { picks, rows, lookup } = onlineGroup();
+  const changes = [{ status: 'unavailable' }, { status: 'conflict' }, { status: 'saved' }, { citation: null },
+    ...['id', 'title', 'source', 'sourceId', 'url', 'doi'].map(key => ({
+      citation: { ...lookup(picks[1]).citation, [key]: 'other' },
+    }))];
+  for (const patch of changes) {
+    const changed = paper => paper === picks[1] ? { ...lookup(paper), ...patch } : lookup(paper);
+    assert.equal(comparisonCitations(rows, picks, { online: [], lookup: changed }), null);
+  }
+  for (const patch of [{ catalogPreview: false }, { isPreprint: true }, { version: 2 }]) {
+    const other = [picks[0], { ...picks[1], ...patch }, picks[2]];
+    assert.equal(comparisonCitations(rows, other, {
+      online: [], lookup: paper => lookup(picks[other.indexOf(paper)]),
+    }), null);
+  }
 });
 
 test('a public comparison can append all bookmarks in one update without replacing existing references', () => {

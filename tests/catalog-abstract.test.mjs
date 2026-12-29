@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { abstractQuery, canReopenAbstract, createAbstractReader, requestCatalogAbstract, verifyCatalogAbstract } from '../dist/catalog-abstract.js';
-import { canCompare, refreshComparison, toggleComparison } from '../dist/compare-selection.js';
+import { canCompare, comparisonBookmark, comparisonCitations, comparisonRows, refreshComparison, toggleComparison } from '../dist/compare-selection.js';
 import { catalogCitation } from '../dist/library-catalog.js';
 import { onlineCitation } from '../dist/online-search.js';
 
@@ -201,6 +201,40 @@ test('a verified preview can be saved from a later search only as its original p
   assert.equal(citation.privateNote, undefined);
   assert.equal(reader.citationFor({ ...paper, title: 'Another paper' }), undefined);
   assert.equal(reader.citationFor(undefined), undefined);
+});
+
+test('saving two or three verified abstracts keeps the original citations, not the export overlay', async () => {
+  const source = [1, 2, 3].map(n => ({
+    ...origin, id: String(111 + n), pmid: String(111 + n), pmcid: 'PMC' + (211 + n), doi: '10.1234/paper-' + n,
+    title: 'Separate record ' + n, authorString: 'Van Dyke ABCDE.',
+    authorList: { author: [{ fullName: 'Van Dyke ABCDE', lastName: 'Van Dyke', initials: 'ABCDE' }] },
+  }));
+  let calls = 0;
+  const reader = createAbstractReader({ esc, repaint() {}, notify() {}, fetchImpl: async () => json(source[calls++]) });
+  for (const record of source) {
+    await open(reader, { ...catalogCitation({ ...record, sourceId: record.id, authorString: '', publishedAt: '2020-03-16' }),
+      privateNote: 'do not keep' });
+  }
+  const existing = Object.freeze([onlineCitation(item)]);
+  const lookup = paper => comparisonBookmark(paper, { citation: reader.citationFor(paper), bookmarks: [], online: existing });
+  const chosen = reader.comparable().toReversed();
+  assert.equal(chosen.length, 3);
+  for (const picks of [chosen.slice(0, 2), chosen]) {
+    const rows = comparisonRows(picks, { preview: reader.comparisonRow });
+    assert(rows.every(row => row.paper.authors && row.paper.pmid && row.paper.pmcid));
+    const next = comparisonCitations(rows, picks, { online: existing, lookup });
+    assert.deepEqual(next, [...existing, ...picks.map(reader.citationFor)]);
+    for (const [i, saved] of next.slice(1).entries()) {
+      assert.equal(saved, reader.citationFor(picks[i]));
+      assert.equal(saved.authors, '');
+      assert.equal(saved.publishedAt, '2020-03-16');
+      assert(!saved.pmid && !saved.pmcid && !saved.abstract && !saved.privateNote && !saved.provider);
+    }
+    assert.equal(comparisonCitations(rows, picks.map(p => ({ ...p })), { online: existing, lookup }), null);
+    assert.equal(comparisonCitations(rows, picks.toReversed(), { online: existing, lookup }), null);
+  }
+  assert.equal(existing.length, 1);
+  assert.equal(calls, 3);
 });
 
 test('five initials require a matching structured source and stay in the current comparison session', async () => {

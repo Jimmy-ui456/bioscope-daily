@@ -26,7 +26,7 @@ import { ONLINE_LIMIT, ONLINE_SAVE_LIMIT, ONLINE_SOURCES, ONLINE_TEXT_LIMIT, onl
 import { RECOMMENDATION_VOTE_LIMIT, RECOMMENDATION_PAGE_SIZE, recommendationFeed, firstPageImpact, recommendationId, excludedRecommendationIds, changeRecommendationVote, pmcVoteView } from './recommendations.js?v=0.2.201';
 import { LOCAL_TOPIC_LIMIT, localTopicSnapshot, restoreLocalTopics, localTopicMatches, localTopicTerms, localTopicHighlights, localTopicPreview, localTopicOnlineChoices } from './local-topics.js?v=0.2.201';
 import { createComparison } from './comparison.js?v=0.2.201';
-import { comparisonBookmark, comparisonBookmarks, comparisonRows } from './compare-selection.js?v=0.2.201';
+import { comparisonBookmark, comparisonBookmarks, comparisonCitations, comparisonRows } from './compare-selection.js?v=0.2.201';
 import { readingShortlist, SHORTLIST_DAYS, SHORTLIST_LIMIT } from './shortlist.js?v=0.2.201';
 import { catalogCrossref, catalogHistoryView } from './catalog-supplement.js?v=0.2.201';
 import { DISCOVERY_SOURCES, DISCOVERY_TOPICS, discoveryView, discoveryIdResults } from './discovery.js?v=0.2.201';
@@ -1827,7 +1827,7 @@ function bookmarksPage() {
 let discovery = null, discoveryStatus = 'idle';
 const comparison = createComparison({
   bookmark: comparisonShelf, save: saveComparedPaper, download,
-  canSaveGroup: rows => Boolean(comparedReferences(rows)), saveGroup: saveComparedGroup,
+  canSaveGroup: comparedShelf, saveGroup: saveComparedGroup,
   listedPapers: () => state.view === 'library' && quickCatalog ? historyReader.listedPapers() : [],
   names: paper => catalogAbstracts.comparisonNames(paper),
   exportRows: picks => comparisonRows(picks, {
@@ -2108,17 +2108,27 @@ function comparisonShelf(paper) {
   const bookmarks = state.bookmarks.filter(id => !resolve(id));
   return comparisonBookmark(paper, { citation, local, bookmarks, online: onlineCitations, bound: boundPaperIds('bookmarks') });
 }
-function comparedReferences(rows) {
-  if (state.containsImported || !shelfUnchanged()) return null;
-  return comparisonBookmarks(rows, {
+function comparedShelf(rows, picks) {
+  if (!rows || state.containsImported || !shelfUnchanged()) return null;
+  if (rows[0]?.section === 'preview') {
+    const online = comparisonCitations(rows, picks, { online: onlineCitations, lookup: comparisonShelf });
+    return online && { online };
+  }
+  const bookmarks = comparisonBookmarks(rows, {
     bookmarks: state.bookmarks, resolve: paperReferenceLookup('bookmarks'), lookup: comparisonShelf,
   });
+  return bookmarks && { bookmarks };
 }
-function saveComparedGroup(rows) {
-  const references = comparedReferences(rows);
-  if (!references) return '题录或收藏状态已变化，本次未保存。请刷新后重新核对。';
-  const status = savePaperReferences('bookmarks', references);
-  if (status !== 'saved') return referenceSaveMessage('bookmarks', status);
+function saveComparedGroup(rows, picks) {
+  const next = comparedShelf(rows, picks);
+  if (!next) return '题录或收藏状态已变化，本次未保存。请刷新后重新核对。';
+  if (next.online) {
+    const error = persistOnlineShelf(next.online);
+    if (error) return error;
+  } else {
+    const status = savePaperReferences('bookmarks', next.bookmarks);
+    if (status !== 'saved') return referenceSaveMessage('bookmarks', status);
+  }
   render({ preserveFocus: false });
   return '';
 }
@@ -2143,6 +2153,9 @@ function writeOnlineShelf(id, citation) {
   if (protectedStorageKeys.has('onlineCitations')) return '在线收藏受保护，请先处理本机数据恢复提示。';
   if (citation && onlineCitations.length >= ONLINE_SAVE_LIMIT) return '在线收藏已达 200 条，请先取消一条。';
   const items = citation ? [...onlineCitations, citation] : onlineCitations.filter(item => item.id !== id);
+  return persistOnlineShelf(items);
+}
+function persistOnlineShelf(items) {
   const result = persistOnlineCitations(browserStorage, items, onlineCitationsRaw, storageKey);
   if (result.status !== 'saved') return result.status === 'changed' ? '在线收藏已在其他页面更改，请刷新后重试。' : '浏览器未能保存，在线收藏未更改。';
   onlineCitationsRaw = result.raw;

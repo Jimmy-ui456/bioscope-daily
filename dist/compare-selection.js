@@ -1,5 +1,5 @@
 import { isRetracted, cleanDoi, canonicalPmcid, paperPmcid, publicationNotice } from './core.js?v=0.2.201';
-import { onlineCitation } from './online-search.js?v=0.2.201';
+import { ONLINE_SAVE_LIMIT, onlineCitation } from './online-search.js?v=0.2.201';
 import { discoveryKeys } from './discovery.js?v=0.2.201';
 import { publicShareBase } from './report-navigation.js?v=0.2.201';
 import { identifierPath, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.201';
@@ -114,7 +114,7 @@ export function comparisonRows(picks, { current = [], earlier = [], extras = [],
 }
 
 // Only a complete, source-checked comparison can be appended in one write.
-// Online citations live under a different key and retain individual controls.
+// Local references and online citations always stay on separate shelves.
 export function comparisonBookmarks(rows, { bookmarks, resolve, lookup }) {
   if (!Array.isArray(rows) || rows.length < 2 || rows.length > 3) return null;
   let next = bookmarks;
@@ -124,6 +124,26 @@ export function comparisonBookmarks(rows, { bookmarks, resolve, lookup }) {
     const added = togglePaperReference(next, paper.id, resolve);
     if (added.length !== next.length + 1 || added.at(-1) !== paper.id) return null;
     next = added;
+  }
+  return next;
+}
+
+// Export rows can contain bylines and identifiers verified just for this tab.
+// Append only the same source citations that individual save buttons use.
+export function comparisonCitations(rows, picks, { online, lookup }) {
+  if (!Array.isArray(rows) || rows.length < 2 || rows.length > 3 ||
+      !Array.isArray(picks) || picks.length !== rows.length || online.length + rows.length > ONLINE_SAVE_LIMIT) return null;
+  const next = [...online];
+  for (const [i, paper] of picks.entries()) {
+    const row = rows[i];
+    if (row?.section !== 'preview' || !paper?.catalogPreview || paper.version || paper.isPreprint ||
+        !['MED', 'PMC'].includes(paper.source)) return null;
+    const { status, citation } = lookup(paper);
+    if (status !== 'available' || !citation || row.paper?.id !== citation.id ||
+        next.some(item => item.id === citation.id)) return null;
+    if (!['source', 'sourceId', 'title', 'url', 'doi'].every(key =>
+      citation[key] === paper[key] && citation[key] === row.paper[key])) return null;
+    next.push(citation);
   }
   return next;
 }

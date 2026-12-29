@@ -306,7 +306,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
     }).join('');
     const checked = exportRows?.(picks);
     const link = globalThis.location?.href && comparisonLink(checked, location.href);
-    const together = checked && canSaveGroup?.(checked);
+    const together = checked && canSaveGroup?.(checked, picks);
     dialog.innerHTML = `<div class="compare-tools"><h2 id="compare-title">摘要对读</h2>
       ${hasCues ? `<button type="button" class="button small" id="compare-hints" aria-expanded="false" aria-controls="compare-cue-note ${rows.map((_, i) => 'compare-cue-' + i).join(' ')}">人群线索</button>` : ''}
       ${languageButton(translated)}
@@ -367,7 +367,7 @@ export function createComparison({ papers, reading, source, esc, notify, bookmar
       refresh();
       if (!dialog.open || !target.isConnected || target.getAttribute('aria-disabled') === 'true') return;
       const group = picks;
-      const error = saveGroup(exportRows(group));
+      const error = saveGroup(exportRows(group), group);
       if (!dialog.open || !target.isConnected) return;
       const message = dialog.querySelector('#compare-save-status');
       message.hidden = !error;
