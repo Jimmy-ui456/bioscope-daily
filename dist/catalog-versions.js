@@ -1,6 +1,6 @@
-import { cleanDoi, isRetracted } from './core.js?v=0.2.196';
-import { searchIdentifier } from './reader.js?v=0.2.196';
-import links from './catalog-links.js?v=0.2.196';
+import { cleanDoi, isRetracted } from './core.js?v=0.2.197';
+import { searchIdentifier } from './reader.js?v=0.2.197';
+import links from './catalog-links.js?v=0.2.197';
 
 const proofLabels = {
   C: 'Crossref 双向登记',
