@@ -1,4 +1,4 @@
-import entries from './publication-register.js?v=0.2.199';
+import entries from './publication-register.js?v=0.2.200';
 
 // PubMed describes a relationship from the perspective of the record being
 // viewed. "ErratumFor" is a notice, "ErratumIn" is the article it corrects.
