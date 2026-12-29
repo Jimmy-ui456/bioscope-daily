@@ -96,6 +96,11 @@
 .reader-expand:hover{background:#e6eedc}
 @media(max-width:760px){.reader-expand{min-height:40px}}
 .paper-action.pmc-preview{color:#3b6328;padding:5px 0;font-size:12px}
+.late-translation{margin:0 0 14px;overflow-wrap:anywhere}
+.late-translation summary{color:#355625;cursor:pointer;font-weight:600;line-height:1.7;padding:10px 0}
+.late-translation[open]{border-bottom:1px solid #d6e1cf;padding-bottom:12px}
+.late-translation strong{display:block;margin-bottom:6px}
+.detail-section .late-translation p{color:#405541}
 .pmc-companion{margin-top:16px;border:1px solid #d4dfc8;background:#f5f8f0;border-radius:8px;padding:12px 15px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 .pmc-companion summary{color:#355625;font-weight:600;cursor:pointer}
 .pmc-companion p{margin:12px 0}

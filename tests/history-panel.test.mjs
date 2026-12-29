@@ -129,6 +129,32 @@ test('direct group entry checks each ID in order without preparing an unrelated 
   assert.deepEqual(ui.listedPapers(), []);
 });
 
+test('the opening group settles after its last necessary lookup on success, failure or cancellation', async () => {
+  for (const outcome of ['found', 'missing', 'cancelled']) {
+    const started = Promise.withResolvers(), previous = Promise.withResolvers();
+    const a = freshPaper(1), b = freshPaper(2);
+    const ui = panel(emptyIndex(), undefined, () => [a], {
+      readEarlier() { started.resolve(); return previous.promise; },
+    });
+    let finished = false;
+    const task = ui.enter({ query: '810001 810002' }, true).then(() => { finished = true; });
+    await started.promise;
+    assert.equal(finished, false);
+    assert.deepEqual(ui.listedPapers(), []);
+    if (outcome === 'cancelled') {
+      ui.stop();
+      await new Promise(resolve => setImmediate(resolve));
+      assert.equal(finished, true);
+    }
+    previous.resolve(outcome === 'missing' ? null : [b]);
+    await task;
+    assert.equal(finished, true);
+    assert.deepEqual(ui.listedPapers(), outcome === 'found' ? [a, b] : []);
+    if (outcome === 'missing') assert.match(ui.markup(), /未完成/);
+    if (outcome === 'cancelled') assert.match(ui.markup(), /检索已停止/);
+  }
+});
+
 test('a missing live snapshot leaves group misses unverified until a successful explicit retry', async () => {
   const [a, b, c] = [1, 2, 3].map(freshPaper);
   let ready = false, tries = 0;

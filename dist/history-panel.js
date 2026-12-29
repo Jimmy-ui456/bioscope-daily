@@ -65,9 +65,17 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   function enter({ author = '', abstracts = false, section = '', ...shared }, byIdentifier = false) {
     classic = { author, abstracts };
     if (section) classic.section = section;
-    if (shared.query?.trim() || shared.within?.trim()) return run(shared, byIdentifier, { fromLink: byIdentifier });
-    reset(shared);
-    render();
+    if (!shared.query?.trim() && !shared.within?.trim()) {
+      reset(shared);
+      render();
+      return;
+    }
+    const lookup = run(shared, byIdentifier, { fromLink: byIdentifier });
+    if (!byIdentifier || !active) return lookup;
+    // The shared archive can outlive the group. Release waiting readers on exit.
+    const { signal } = active;
+    const cancelled = new Promise(resolve => signal.addEventListener('abort', () => resolve(), { once: true }));
+    return Promise.race([lookup, cancelled]);
   }
   function exact(plan, papers, section = 'current') {
     const result = recentIdentifier(plan, papers, section);

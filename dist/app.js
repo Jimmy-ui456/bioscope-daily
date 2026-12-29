@@ -1607,7 +1607,7 @@ function openCatalogLink({ quick, query, within, identifiers = false }) {
   history.replaceState(history.state, '', '#library');
   if (quick && historyReader) {
     catalogRelated = null;
-    void showHistory({ query, within }, { fromLink: true, identifiers });
+    return showHistory({ query, within }, { fromLink: true, identifiers });
   } else if (identifiers) {
     navigate('library');
     toast('此版本无法成组查编号，请使用支持历史快搜的阅读器。');
@@ -4362,6 +4362,24 @@ window.addEventListener('hashchange', () => {
 async function fetchJson(url, bypassCache = false) {
   return (await fetchReaderJson(url, { refresh: bypassCache }))?.data ?? null;
 }
+// Keep the open paper and its highlighted passages in place. Offer a
+// verified translation without replacing the reader's current selection.
+function offerOpenTranslation() {
+  const dialog = $('#paper-dialog');
+  if (!dialog.open || !dialogPaper) return;
+  const original = $('.detail-section > .original-abstract', dialog);
+  if (!original || $('.late-translation', dialog)) return;
+  const { translation, bilingual } = readingAvailability(dialogPaper, translations);
+  if (translation?.sourceNote && !$('.source-note', original.parentElement)) {
+    original.insertAdjacentHTML('beforebegin', `<p class="source-note" lang="zh-CN"><strong>原文来源提示：</strong>${esc(translation.sourceNote)}</p>`);
+  }
+  if (displayMode !== 'bilingual' || !bilingual) return;
+  original.insertAdjacentHTML('beforebegin', `<details class="late-translation">
+    <summary>查看中文辅助译文</summary>
+    <div lang="zh-CN"><strong>${esc(translation.titleZh)}</strong><p>${esc(translation.abstractZh)}</p></div>
+  </details>`);
+}
+
 async function loadTranslations(manual = false) {
   if (!['idle', 'failed'].includes(translationStatus)) return;
   translationStatus = translationStatus === 'idle' ? 'loading' : 'retrying';
@@ -4374,7 +4392,10 @@ async function loadTranslations(manual = false) {
   translationStatus = items ? 'ready' : 'failed';
   if (items) translations = items;
   if (!readerReady) return;
-  if (items) comparison.translationsReady();
+  if (items) {
+    comparison.translationsReady();
+    offerOpenTranslation();
+  }
   const onRetry = document.activeElement?.dataset.action === 'retry-translations';
   pendingReadingRender = true;
   flushReadingRender();
@@ -4393,11 +4414,12 @@ async function refreshPublicArchive() {
   try { return acceptPublicArchive(await fetchJson('./public-reports.json')); }
   finally { publicArchiveBusy = false; }
 }
-if (publishedWeb && !location.search) {
-  const initialLink = catalogFromHash(location.hash);
-  if (initialLink?.quick) historyReader?.prepare(initialLink);
-}
-const initialTranslations = loadTranslations();
+const initialLink = publishedWeb && !location.search && catalogFromHash(location.hash);
+if (initialLink?.quick) historyReader?.prepare(initialLink);
+// A public group first needs the current snapshot and possibly the archive.
+// Let those reads finish before the supplemental translations compete with them.
+const deferTranslations = initialLink?.identifiers && !state.containsImported && !navigator.connection?.saveData;
+const initialTranslations = deferTranslations ? null : loadTranslations();
 const [sampleData, sharedResult, statusData, publicData] = await Promise.all([
   fetchJson('./sample.json'), getSharedSnapshot(null),
   // GitHub Pages has no local collector. Its 404 must never delay the reader.
@@ -4437,8 +4459,9 @@ state.view = state.reportId ? 'daily' : linkedPaper ? 'overview' : (Object.hasOw
 readerReady = true;
 if (state.view === 'earlier') void loadEarlierPapers(false);
 if (state.view === 'sources') void loadDiscoveries();
-if (linkedSearch) openCatalogLink(linkedSearch);
-else render({ keepScroll: false });
+const openingSearch = linkedSearch && openCatalogLink(linkedSearch);
+if (!linkedSearch) render({ keepScroll: false });
+if (deferTranslations) void Promise.resolve(openingSearch).then(() => loadTranslations());
 if (linkedPaper?.status === 'found') showPaperRecord(linkedPaper.paper, { readOnly: true });
 else if (paperLinkStatus === 'checking') void checkEarlierPaperLink(true);
 async function refreshBackendStatus() {
