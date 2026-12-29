@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from '../dist/accessibility.js';
+import { focusSnapshot, restoreFocus, applyNavigationState, waitForControlRelease, trapFocus, focusNewResults, shouldFocusSearchShortcut } from '../dist/accessibility.js';
 
 function element({ id = '', tagName = 'BUTTON', data = {}, classes = [], href = null, visible = true, disabled = false, inert = false } = {}) {
   const tokens = new Set(classes), attributes = new Map();
@@ -108,6 +108,81 @@ test('加载更多后把焦点交给首条新增论文，末尾移除结果后�
   assert.equal(focusNewResults(root, 24), true);
   assert.equal(root.ownerDocument.activeElement, titles[23]);
   assert.equal(focusNewResults(surface([]), 0), false);
+});
+
+function pressFixture() {
+  const view = new EventTarget(), root = new EventTarget(), queue = [];
+  view.setTimeout = (fn, delay) => queue.push({ fn, delay });
+  view.clearTimeout = id => { if (id) queue[id - 1] = null; };
+  root.ownerDocument = { defaultView: view };
+  root.closest = () => root;
+  const wait = waitForControlRelease(root);
+  function press(type, data = {}) {
+    const target = ['pointerdown', 'keydown'].includes(type) ? root : view;
+    target.dispatchEvent(Object.assign(new Event(type), { button: 0, pointerId: 1, ...data }));
+  }
+  const flush = (delay = 0) => {
+    queue.slice().forEach((task, i) => {
+      if (task && task.delay <= delay) { queue[i] = null; task.fn(); }
+    });
+  };
+  return { wait, press, flush };
+}
+
+test('optional updates wait until a native activation has finished, including a second press', async () => {
+  const { wait, press, flush } = pressFixture();
+  assert.equal(wait(), undefined);
+  press('pointerdown');
+  let resumed = false;
+  const pending = wait().then(() => { resumed = true; });
+  press('pointerup');
+  await Promise.resolve();
+  assert.equal(resumed, false);
+  press('keydown', { key: ' ' });
+  flush();
+  await Promise.resolve();
+  assert.equal(resumed, false);
+  press('keyup', { key: ' ' });
+  flush();
+  await pending;
+  assert.equal(resumed, true);
+  assert.equal(wait(), undefined);
+});
+
+test('a tap retains its target until the delayed click, or resumes when a long press sends none', async () => {
+  for (const click of [true, false]) {
+    const { wait, press, flush } = pressFixture();
+    press('pointerdown');
+    press('pointerup', { pointerType: 'touch' });
+    const pending = wait();
+    assert(pending instanceof Promise);
+    flush();
+    assert(wait() instanceof Promise);
+    if (click) press('click');
+    else flush(400);
+    flush();
+    await pending;
+    assert.equal(wait(), undefined);
+  }
+});
+
+test('cancel, release outside the window and blur free pending updates without replaying a click', async () => {
+  for (const event of ['pointercancel', 'pointerover', 'blur']) {
+    const { wait, press, flush } = pressFixture();
+    press('pointerdown', { button: 2 });
+    press('keydown', { key: 'Enter' });
+    assert.equal(wait(), undefined);
+    press('pointerdown');
+    press('pointerdown', { pointerId: 2 });
+    press('pointerover', { buttons: 1 });
+    press('pointerup', { pointerId: 2 });
+    const pending = wait();
+    assert(pending instanceof Promise);
+    press(event, { buttons: 0 });
+    flush();
+    await pending;
+    assert.equal(wait(), undefined);
+  }
 });
 
 test('斜杠搜索快捷键只响应未修饰按键且不打断输入内容', () => {

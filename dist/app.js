@@ -42,7 +42,7 @@ import { preparePublicArchive, publicArchiveNotice } from './public-archive.js?v
 import { readLocalReaderState, persistLocalRecovery, persistReaderPresets, persistReadMarks, persistOnlineCitations, persistRecommendationVotes, persistLocalTopics, persistPaperReferences, readerPresetSnapshot, READER_PRESET_LIMITS, READER_DEFAULTS as readerDefaults } from './local-state.js?v=0.2.197';
 import { READ_MARK_LIMIT, readMarkFor, indexReadMarks, matchingReadMarks, filterByReadProgress } from './read-progress.js?v=0.2.197';
 import { paperKind, journalName, filterReadingPapers, readingBasePapers, bilingualTabCount, createSearchInputController, papersForDownloadRanking, readingSearchResults, suggestAndSearch, discoveryDay } from './reader.js?v=0.2.197';
-import { focusSnapshot, restoreFocus, applyNavigationState, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.197';
+import { focusSnapshot, restoreFocus, applyNavigationState, waitForControlRelease, trapFocus, focusNewResults, shouldFocusSearchShortcut } from './accessibility.js?v=0.2.197';
 import { withBioAITopic } from './bio-ai.js?v=0.2.197';
 import { productName, shortFormExpansion } from './search-terms.js?v=0.2.197';
 import { canReopenAbstract, createAbstractReader } from './catalog-abstract.js?v=0.2.197';
@@ -4398,6 +4398,7 @@ function offerOpenTranslation() {
   </details>`);
 }
 
+const waitForReaderControl = waitForControlRelease($('#app'));
 async function loadTranslations(manual = false) {
   if (!['idle', 'failed'].includes(translationStatus)) return;
   translationStatus = translationStatus === 'idle' ? 'loading' : 'retrying';
@@ -4407,6 +4408,8 @@ async function loadTranslations(manual = false) {
     button.textContent = '正在重试…';
   }
   const items = translationCatalogItems(await fetchJson('./translations.json', translationStatus === 'retrying'));
+  // Keep the visible results and their actions in sync until release.
+  if (readerReady) await waitForReaderControl();
   translationStatus = items ? 'ready' : 'failed';
   if (items) translations = items;
   if (!readerReady) return;

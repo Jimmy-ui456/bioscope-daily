@@ -72,6 +72,46 @@ export function focusNewResults(container, previousCount) {
   return true;
 }
 
+// Replacing a control between pointerdown and click (or Space and keyup)
+// can silently discard the activation. Only optional updates wait here.
+export function waitForControlRelease(root) {
+  const view = root.ownerDocument.defaultView;
+  const down = new Set(), waiting = new Set();
+  let tapTimer;
+  function end(key) {
+    if (!down.delete(key)) return;
+    if (key === 'tap') view.clearTimeout(tapTimer);
+    if (down.size || !waiting.size) return;
+    // Give the browser its native click first. A cancelled press never clicks.
+    view.setTimeout(() => {
+      if (down.size) return;
+      for (const resume of waiting) resume();
+      waiting.clear();
+    }, 0);
+  }
+  root.addEventListener('pointerdown', event => {
+    if (event.button === 0 && event.target.closest?.(focusableSelector)) down.add(event.pointerId);
+  }, true);
+  root.addEventListener('keydown', event => {
+    if (event.key === ' ' && !event.repeat && event.target.closest?.('button,summary,input')) down.add('space');
+  }, true);
+  view.addEventListener('pointerup', event => {
+    // Touch clicks can arrive a task later. A scroll or long press may send none.
+    if (event.pointerType === 'touch' && down.has(event.pointerId)) {
+      down.add('tap');
+      view.clearTimeout(tapTimer);
+      tapTimer = view.setTimeout(() => end('tap'), 400);
+    }
+    end(event.pointerId);
+  }, true);
+  view.addEventListener('click', () => end('tap'), true);
+  view.addEventListener('pointercancel', event => end(event.pointerId), true);
+  view.addEventListener('pointerover', event => { if (!event.buttons) end(event.pointerId); }, true);
+  view.addEventListener('keyup', event => { if (event.key === ' ') end('space'); }, true);
+  view.addEventListener('blur', () => { for (const key of down) end(key); });
+  return () => down.size ? new Promise(resolve => waiting.add(resolve)) : undefined;
+}
+
 export function shouldFocusSearchShortcut(event, activeElement) {
   return event?.key === '/'
     && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
