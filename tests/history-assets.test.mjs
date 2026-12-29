@@ -8,7 +8,7 @@ import { historyCompacts, historyOpening } from '../scripts/build-history-openin
 import { bilingualGroups } from '../dist/search-terms.js';
 import { compactCursor, compactEntry, historyQuery, openingCursor, openingKey, openHistory, readOpening } from '../dist/history-search.js';
 import edition from '../dist/history-info.js';
-import { ID_BITS, PAGE, WORD_BITS } from '../dist/history-codec.js';
+import { ID_BITS, PAGE, WORD_BITS, citationAt, identifierKey } from '../dist/history-codec.js';
 
 // Check the release files without materializing millions of citations.
 // Run scripts/verify-history.mjs separately for the full row and lookup audit.
@@ -21,6 +21,50 @@ function checkedBlock(entry) {
   assert.equal(hash('sha256', bytes), entry.hash, file);
   return bytes;
 }
+
+test('PMC references cover distinct archived papers without rewriting the base records', () => {
+  const read = entry => JSON.parse(gunzipSync(checkedBlock(entry), { maxOutputLength: 16_000_000 }));
+  const guide = read(edition.pmcGuide);
+  assert.equal(guide.format, 1);
+  assert.equal(guide.base, edition.manifest.hash);
+  assert.equal(guide.source, 'https://ftp.ncbi.nlm.nih.gov/pub/pmc/PMC-ids.csv.gz');
+  assert.match(guide.sha256, /^[0-9a-f]{64}$/);
+  assert.match(guide.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(guide.parts.length, 64);
+  const { pages, venues } = read(edition.manifest);
+  const journals = read(venues);
+  const unique = Array.from({ length: 4 }, () => new Set());
+  let bytes = edition.pmcGuide.bytes;
+  for (const [i, part] of guide.parts.entries()) {
+    const rows = read(part);
+    assert.equal(rows.length, part.count);
+    assert(part.bytes <= 50_000);
+    bytes += part.bytes;
+    let last = 0;
+    for (const row of rows) {
+      const [pmc, position, pmid, doi] = row;
+      assert.equal(row.length, 4);
+      assert(Number.isSafeInteger(pmc) && pmc > last);
+      assert(Number.isSafeInteger(position) && position >= 0 && position < edition.size);
+      assert(Number.isSafeInteger(pmid) && pmid > 0);
+      assert.match(doi, /^10\.[0-9]{4,9}\/\S+$/);
+      assert.equal(identifierKey('pmcid', 'PMC' + pmc) % 64, i);
+      last = pmc;
+      row.forEach((value, j) => unique[j].add(value));
+    }
+    // Check a real citation from every part, including the boundaries.
+    for (const [pmc, pos, pmid, doi] of [rows[0], rows.at(-1)]) {
+      const paper = citationAt(read(pages[Math.floor(pos / PAGE)]), pos, journals);
+      assert.equal(paper.pmcid, null, 'PMC' + pmc);
+      assert.equal(paper.pmid, String(pmid));
+      assert.equal(paper.doi, doi);
+    }
+  }
+  assert(guide.count > 0 && guide.count < edition.size);
+  assert.equal(guide.parts.reduce((sum, p) => sum + p.count, 0), guide.count);
+  assert(unique.every(set => set.size === guide.count));
+  assert(bytes < 2_000_000);
+});
 
 test('the published history snapshot contains every block required by the reader', () => {
   const raw = checkedBlock(edition.manifest);

@@ -2,6 +2,10 @@
 export default {
   "through": "2026-12-26",
   "size": 9410782,
+  "pmcGuide": {
+    "hash": "dbabaa0647f564b20044ff1fb6d056109c0a76932f9634344cd90f61e1c8af1e",
+    "bytes": 2928
+  },
   "manifest": {
     "hash": "17db6f308f8a17ff57346eb85f2c580a709173452eca383486960e3e4717c73d",
     "bytes": 537829

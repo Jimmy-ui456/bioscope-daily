@@ -10,7 +10,7 @@ import { PAGE, WORD_BITS, DenseIds, citationAt, fingerprint, lookup } from '../d
 import { bilingualGroups } from '../dist/search-terms.js';
 import edition from '../dist/history-info.js';
 
-function indexSource(manifest, directory) {
+export function indexSource(manifest, directory) {
   function read(entry, binary = false) {
     assert.match(entry.hash, /^[0-9a-f]{64}$/);
     const bytes = readFileSync(join(directory, entry.hash.slice(0, 2), entry.hash + '.bin'));
@@ -100,7 +100,7 @@ export function historyCompacts(manifest, directory) {
   });
 }
 
-function publish(data, directory) {
+export function publish(data, directory) {
   const bytes = gzipSync(JSON.stringify(data), { level: 9 });
   const digest = hash('sha256', bytes, 'hex');
   assert(bytes.length <= 250_000);
