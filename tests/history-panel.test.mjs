@@ -113,7 +113,7 @@ test('direct group entry checks each ID in order without preparing an unrelated 
   let requests = 0;
   const ui = panel(async () => { requests++; return emptyIndex()(); }, undefined, () => [a, b], { earlier: () => [c] });
   const query = '810003 810001 810002';
-  ui.prepare({ query, within: '', identifiers: true, quick: true });
+  assert.equal(ui.prepare({ query, within: '', identifiers: true, quick: true }), false);
   assert.equal(requests, 0);
   await ui.enter({ query, within: '' }, true);
   assert.equal(requests, 0);
@@ -971,7 +971,7 @@ test('unavailable compact data falls back once, but cancellation cannot trigger 
       return { next: async () => ({ results: [row('Original matches')] }) };
     } };
   }, undefined, undefined, { edition });
-  ui.prepare(input);
+  assert.equal(ui.prepare(input), false);
   assert.equal(full, 0);
   await ui.run(input);
   assert.equal(calls, 1);
@@ -1010,7 +1010,7 @@ test('a corrupt opening falls back to the full index and a late read cannot repl
     full++;
     return { next: async () => ({ results: [row('Read ' + query)] }) };
   } }), undefined, undefined, { edition });
-  ui.prepare({ query: '肠道菌群' });
+  assert.equal(ui.prepare({ query: '肠道菌群' }), true);
   await new Promise(resolve => setImmediate(resolve));
   await ui.run({ query: '肠道菌群' });
   assert.equal(calls.length, 1);
@@ -1098,8 +1098,8 @@ test('a requested text search can overlap the manifest with startup without sear
   const input = { query: 'D-panthenol', within: 'E. coli' };
   const ready = Promise.withResolvers();
   const ui = panel(() => { opens++; return ready.promise; }, undefined, undefined, { render() { paints++; } });
-  ui.prepare(input);
-  ui.prepare(input);
+  assert.equal(ui.prepare(input), true);
+  assert.equal(ui.prepare(input), false);
   assert.equal(opens, 1);
   assert.equal(paints, 0);
   const task = ui.enter(input);
@@ -1114,7 +1114,7 @@ test('invalid terms, identifiers, data savers and local exact matches need no ea
   let reads = 0;
   const ui = panel(async () => { reads++; throw Error('unexpected'); }, undefined, () => [older]);
   for (const query of [' ', 'a OR b', '123456', 'PMC5678', '10.1234/older', '123456 AND ecology']) {
-    ui.prepare({ query });
+    assert.equal(ui.prepare({ query }), false);
     ui.stop();
   }
   const original = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
@@ -1123,7 +1123,7 @@ test('invalid terms, identifiers, data savers and local exact matches need no ea
     else delete globalThis.navigator;
   });
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: true } } });
-  ui.prepare({ query: 'ecology' });
+  assert.equal(ui.prepare({ query: 'ecology' }), false);
   await ui.enter({ query: '123456' });
   assert.equal(reads, 0);
   assert.match(ui.markup(), /近期库/);

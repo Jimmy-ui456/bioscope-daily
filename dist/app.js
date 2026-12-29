@@ -4451,10 +4451,11 @@ async function refreshPublicArchive() {
   finally { publicArchiveBusy = false; }
 }
 const initialLink = publishedWeb && !location.search && catalogFromHash(location.hash);
-if (initialLink?.quick) historyReader?.prepare(initialLink);
-// A public group first needs the current snapshot and possibly the archive.
-// Let those reads finish before the supplemental translations compete with them.
-const deferTranslations = initialLink?.identifiers && !state.containsImported && !navigator.connection?.saveData;
+const preparingText = initialLink?.quick && historyReader?.prepare(initialLink);
+// Give shared records priority when the history index is already loading.
+// Single identifiers and searches without preloading keep their original start.
+const deferTranslations = (preparingText || initialLink?.identifiers) &&
+  !state.containsImported && !navigator.connection?.saveData;
 const initialTranslations = deferTranslations ? null : loadTranslations();
 const [sampleData, sharedResult, statusData, publicData] = await Promise.all([
   fetchJson('./sample.json'), getSharedSnapshot(null),
@@ -4497,7 +4498,11 @@ if (state.view === 'earlier') void loadEarlierPapers(false);
 if (state.view === 'sources') void loadDiscoveries();
 const openingSearch = linkedSearch && openCatalogLink(linkedSearch);
 if (!linkedSearch) render({ keepScroll: false });
-if (deferTranslations) void Promise.resolve(openingSearch).then(() => loadTranslations());
+if (deferTranslations) {
+  // A group may need the archive. A text search must not hold up the reader.
+  if (initialLink.identifiers) void Promise.resolve(openingSearch).then(() => loadTranslations());
+  else void loadTranslations();
+}
 if (linkedPaper?.status === 'found') showPaperRecord(linkedPaper.paper, { readOnly: true });
 else if (paperLinkStatus === 'checking') void checkEarlierPaperLink(true);
 async function refreshBackendStatus() {

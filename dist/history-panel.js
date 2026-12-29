@@ -20,15 +20,15 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   // An explicit text link can start reading its public data before startup.
   // No query is sent and no results are displayed before loading the snapshot.
   function prepare(input) {
-    if (input?.identifiers || active || prepared || globalThis.navigator?.connection?.saveData) return;
+    if (input?.identifiers || active || prepared || globalThis.navigator?.connection?.saveData) return false;
     const { query, within } = input;
     let key;
     try {
       const plan = historyQuery(input);
-      if (plan.clauses.some(c => c.id) || compactEntry(edition, plan, input)) return;
+      if (plan.clauses.some(c => c.id) || compactEntry(edition, plan, input)) return false;
       key = edition.opening && openingKey(plan, input);
-    } catch { return; }
-    if (key ? opening : index) return;
+    } catch { return false; }
+    if (key ? opening : index) return false;
     const job = new AbortController();
     const pending = (key ? loadOpening(job) : openIndex(job)).catch(() => {
       // An unavailable prefix should fall through to the complete index once.
@@ -36,6 +36,7 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
       return null;
     });
     prepared = { query, within, key, job, pending };
+    return true;
   }
   function stop() {
     prepared?.job.abort();
