@@ -1,7 +1,8 @@
 import { cleanDoi, isRetracted, paperPmcid } from './core.js?v=0.2.206';
 import { catalogIndex, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.206';
 import { searchIdentifier } from './reader.js?v=0.2.206';
-import { openHistory } from './history-search.js?v=0.2.206';
+import { historyQuery, openHistory } from './history-search.js?v=0.2.206';
+import { evidenceField, indexedNames } from './catalog-names.js?v=0.2.206';
 import { catalogFile, exportCitation } from './catalog-export.js?v=0.2.206';
 import { medBylineNames } from './online-search.js?v=0.2.206';
 import { canReopenAbstract } from './catalog-abstract.js?v=0.2.206';
@@ -35,13 +36,51 @@ function needsMedByline({ section, paper }) {
     /^[1-9]\d{0,11}$/.test(paper.pmid) && paper.sourceId === paper.pmid && !preprint(paper) && !paper.version;
 }
 
+function uniqueMedItems(online, includePubmed = false) {
+  const unique = new Map();
+  for (const item of online) {
+    const id = item.source === 'MED' ? item.sourceId : includePubmed && item.provider === 'pubmed' && item.pmid;
+    if (id) unique.set(id, unique.has(id) ? null : item);
+  }
+  return unique;
+}
+
+// Use only the verified archive payload. A saved query, personal notes and
+// the identifier search's empty match list are not evidence for a field.
+export function shelfClues(rows, online) {
+  const unique = uniqueMedItems(online, true), clues = new Map();
+  for (const row of rows) {
+    const paper = row.paper;
+    if (row.section !== 'archive' || !Array.isArray(paper.evidence) || !paper.evidence.length ||
+        !['europepmc', 'pubmed'].includes(paper.provider) || paper.source !== 'MED' || !/^[1-9]\d{0,11}$/.test(paper.pmid) ||
+        paper.sourceId !== paper.pmid || paper.version || preprint(paper)) continue;
+    const item = unique.get(paper.pmid);
+    if (!item || (item.provider || 'europepmc') !== paper.provider || item.title !== paper.title || !agrees(item, row)) continue;
+    const canonical = item.provider === 'pubmed'
+      ? item.pmid === paper.pmid && item.url === 'https://pubmed.ncbi.nlm.nih.gov/' + paper.pmid + '/'
+      : (!item.provider || item.provider === 'europepmc') && item.url === 'https://europepmc.org/article/MED/' + paper.pmid;
+    if (!canonical) continue;
+    // These two abstract terms are carried only in the verified volume metadata.
+    const verified = indexedNames(paper) || ({ '31017569': ['d-panthenol'], '40265493': ['dexpanthenol'] })[paper.pmid];
+    const fields = new Map();
+    for (const term of new Set(paper.evidence)) {
+      if (!verified?.includes(term)) continue;
+      try {
+        if (historyQuery({ query: term, titleOnly: true }).match(paper)) continue;
+      } catch { continue; }
+      const field = evidenceField(paper.pmid, term);
+      if (!fields.has(field)) fields.set(field, []);
+      fields.get(field).push(term);
+    }
+    if (fields.size) clues.set(row, [...fields].map(([field, terms]) => field + '含 ' + terms.join('、')).join(' · '));
+  }
+  return clues;
+}
+
 // A shortcut only locates a saved card. It cannot request an abstract,
 // supply a name or resolve two records that disagree about the same PMID.
 export function missingBylineTargets(rows, online) {
-  const unique = new Map();
-  for (const item of online) {
-    if (item.source === 'MED') unique.set(item.sourceId, unique.has(item.sourceId) ? null : item);
-  }
+  const unique = uniqueMedItems(online);
   const matches = new Map();
   for (const row of rows) {
     if (!needsMedByline(row)) continue;
@@ -163,7 +202,7 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       const previewNames = checked.rows.filter(row => row.fromPreviewByline).length;
       const canRecheck = absent && checked.rows.some(row => row.section === 'archive' &&
         row.paper.source === 'MED' && !row.paper.authors);
-      result = { ...checked, canRecheck, absent: unnamed,
+      result = { ...checked, canRecheck, absent: unnamed, clues: shelfClues(checked.rows, input.online),
         targets: canRecheck ? missingBylineTargets(checked.rows, input.online) : [] };
       message = [checked.total + ' 条收藏匹配 ' + count + ' 篇', checked.merged && '合并同文 ' + checked.merged + ' 条',
         checked.missing && '未匹配 ' + checked.missing + ' 条，不导出', savedNames && savedNames + ' 篇署名取自收藏',
@@ -202,6 +241,11 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
     return '<details><summary>可定位在线摘要的论文 · ' + targets.length +
       ' 篇</summary><ol>' + targets.map(t => '<li>' + button(t) + '</li>').join('') + '</ol></details>';
   }
+  function reviewItem(row) {
+    const clue = result.clues.get(row);
+    return '<li>' + esc(row.paper.title) + (result.absent.has(row) ? ' · 缺少署名' : '') +
+      (clue ? '<div class="shelf-clues">题名外线索 · ' + esc(clue) + '</div>' : '') + '</li>';
+  }
   function markup() {
     if (source && !unchanged()) reset(changed);
     const button = (key, text, style = '') => '<button type="button" class="button small ' + style +
@@ -215,8 +259,9 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       '<p class="help">按编号核对全部收藏，按需下载公开索引。综合筛选可带入顶部检索词，范围限原题录库。</p>' +
       '<div id="shelf-check-status" role="status">' + esc(message) + '</div>' +
       bylineLinks() +
-      (available ? '<details><summary>查看待导出的 ' + available + ' 篇</summary><ol>' + result.rows.map(row =>
-        '<li>' + esc(row.paper.title) + (result.absent.has(row) ? ' · 缺少署名' : '') + '</li>').join('') + '</ol></details>' : '') + '</div>';
+      (available ? '<details><summary>查看待导出的 ' + available + ' 篇' +
+        (result.clues.size ? ' · ' + result.clues.size + ' 篇有题名外线索' : '') +
+        '</summary><ol>' + result.rows.map(reviewItem).join('') + '</ol></details>' : '') + '</div>';
   }
   return { check, save, markup, locate, reset, stop() { reset('核对已停止，未导出。'); render(); } };
 }

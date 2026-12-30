@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createBookmarkExport, matchBookmarks, missingBylineTargets } from '../dist/bookmark-export.js';
+import { createBookmarkExport, matchBookmarks, missingBylineTargets, shelfClues } from '../dist/bookmark-export.js';
 import { catalogFile } from '../dist/catalog-export.js';
 import { onlineCitation } from '../dist/online-search.js';
 
@@ -17,6 +17,50 @@ function sample(changes = {}) {
     ...changes };
   return { calls, run: () => matchBookmarks(options) };
 }
+
+test('saved citation review distinguishes archived abstract, keyword and substance clues', () => {
+  const examples = [
+    ['41301718', ['dexpanthenol', 'escherichia coli'], '来源摘要含 dexpanthenol、escherichia coli'],
+    ['34982507', ['dexpanthenol'], 'PubMed 关键词含 dexpanthenol'],
+    ['20296102', ['dexpanthenol'], 'PubMed 物质名含 dexpanthenol'],
+    ['31017569', ['d-panthenol'], '来源摘要含 d-panthenol'],
+    ['40265493', ['dexpanthenol'], '来源摘要含 dexpanthenol'],
+  ];
+  for (const [pmid, evidence, expected] of examples) {
+    const paper = { ...article, pmid, sourceId: pmid, evidence };
+    const record = { paper, section: 'archive', evidence: [] };
+    const item = onlineCitation(paper);
+    const initial = JSON.stringify([item, record]);
+    assert.equal(shelfClues([record], [item]).get(record), expected);
+    const pubmed = onlineCitation({ ...paper, provider: 'pubmed' });
+    const indexed = { ...record, paper: { ...paper, provider: 'pubmed' } };
+    assert.equal(shelfClues([indexed], [pubmed]).get(indexed), expected);
+    assert.equal(shelfClues([record], [pubmed, item]).size, 0);
+    assert.equal(shelfClues([indexed], [{ ...pubmed, url: 'https://example.org/' }]).size, 0);
+    assert.equal(JSON.stringify([item, record]), initial);
+  }
+});
+
+test('review ignores title hits, personal text, ambiguous records, conflicts and unusable evidence', () => {
+  const pmid = '41301718';
+  const paper = { ...article, sourceId: pmid, pmid, evidence: ['dexpanthenol'] };
+  const record = { ...row, paper }, item = onlineCitation(paper);
+  const none = (records, online) => assert.equal(shelfClues(records, online).size, 0);
+  for (const changes of [
+    { title: 'Other' }, { provider: 'plos' }, { sourceId: '12345' }, { source: 'PMC' },
+    { doi: '10.1234/wrong' }, { version: 'v2' }, { isPreprint: true },
+  ]) none([record], [{ ...item, ...changes }]);
+  none([record], [item, { ...item, id: 'duplicate' }]);
+  none([{ ...record, section: 'current' }], [item]);
+  for (const changes of [
+    { provider: 'pubmed' }, { sourceId: '12345' }, { isRetraction: true }, { version: 'v2' },
+    { title: 'D-panthenol' }, { evidence: [''] }, { evidence: [null] }, { evidence: 'invalid' }, { evidence: [] },
+    { evidence: ['unverified'] }, { evidence: ['<i>private</i>'] },
+  ]) {
+    const changed = { ...paper, ...changes };
+    none([{ ...record, paper: changed }], [{ ...item, title: changed.title, evidence: ['private'] }]);
+  }
+});
 
 test('only unique missing MED bylines with a matching saved abstract can be located', () => {
   const online = { ...citation, pmcid: article.pmcid };
