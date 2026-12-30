@@ -1,5 +1,7 @@
 # 生研观察 BioScope · v0.2.206
 
+[AI 伴读与编程助手接入指南](agent-reader/README.md) · 在本机打开论文，阅读开放正文、划词翻译或询问原文。支持标准 MCP 和复制任务。
+
 ## 文献总库
 
 [快搜 D-泛醇](https://jimmy-ui456.github.io/bioscope-daily/#library/quick?q=D-panthenol) · [同时限定大肠杆菌](https://jimmy-ui456.github.io/bioscope-daily/#library/quick?q=D-panthenol&within=E.%20coli) · [选择期刊来源](https://jimmy-ui456.github.io/bioscope-daily/#sources)

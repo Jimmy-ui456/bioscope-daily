@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioScope · AI 伴读</title>
+<link rel="stylesheet" href="./pane.css">
+<script type="module" src="./pane.js"></script>
+</head>
+<body>
+<button id="expand" hidden title="打开 AI 伴读">AI 伴读</button>
+<main id="article" hidden>
+  <header><button id="back">← 返回文献</button><span>开放正文 · NCBI PMC</span></header>
+  <div id="paper"></div>
+</main>
+<aside>
+  <header><b><span class="mark">B</span> AI 伴读</b><button id="collapse" title="收起伴读" aria-label="收起伴读">收起 ›</button></header>
+  <div class="scroll">
+    <div class="line"><span id="model">正在检查模型…</span><button id="refresh" title="刷新模型">刷新</button></div>
+    <div id="hint"></div>
+    <section>
+      <div class="line"><strong id="scope">待选原文</strong><span id="count"></span></div>
+      <h2 id="title">打开一篇论文，或在页面上选中文字</h2>
+      <p id="ref"></p>
+      <details id="preview" hidden><summary>查看本次发送的原文</summary><div id="source" dir="auto"></div></details>
+      <p id="empty">打开详情会带入原文摘要。划选一段文字，即可只翻译或询问这段内容。</p>
+      <div class="row">
+        <button id="reset" hidden>返回整段</button>
+        <button id="full" hidden title="向 NCBI PMC 请求所选文献的开放正文">阅读开放正文</button>
+        <button id="paste">粘贴原文</button>
+      </div>
+      <div id="manual" hidden>
+        <textarea id="excerpt" rows="5" placeholder="粘贴有权使用的原文，可直接选取其中一段" aria-label="粘贴原文"></textarea>
+        <button id="use">用这段原文</button>
+      </div>
+    </section>
+    <div id="feedback" role="status"></div>
+    <div id="history" aria-live="polite"></div>
+  </div>
+  <footer>
+    <div class="row">
+      <button id="translate" class="light">精确翻译</button>
+      <button id="evidence">主要发现</button>
+      <button id="limitations">研究局限</button>
+    </div>
+    <textarea id="question" rows="3" maxlength="1200" placeholder="针对这段原文提问…" aria-label="向 AI 提问"></textarea>
+    <div class="line"><button id="copy">复制任务</button><button id="stop" hidden>停止</button><button id="ask" class="primary">发送问题 ↑</button></div>
+    <small id="notice">点击翻译或发送才会提交所示题名、标识、原文和本次问题。模型使用可能计费，请核对原文。</small>
+  </footer>
+</aside>
+</body></html>
