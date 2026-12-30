@@ -2,6 +2,348 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2026-12-30",
+      "kind": "public_daily",
+      "date": "2026-12-30",
+      "windowStart": "2026-12-24",
+      "createdAt": "2026-12-30T03:32:59.688Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1073/pnas.2627047123",
+          "title": "Ribozymes as orthogonal tools for synthetic operon processing in plastids.",
+          "abstract": "Most chloroplast genes are organized in operons and transcribed as large polycistronic precursor transcripts. Transcript maturation involves a complex series of RNA processing events, including intercistronic cleavage into oligocistronic or monocistronic mRNAs that then undergo efficient translation. Multigene expression from synthetic operons represents one of the key advantages of chloroplast genome engineering for biotechnology and synthetic biology. However, our limited understanding of the rules that govern intercistronic processing currently hampers the rational design of synthetic operons for efficient expression from transgenic chloroplast genomes. Here we show that the use of intergenic spacer sequences from endogenous chloroplast operons can impair plant growth, likely due to depletion of transcript specific RNA-binding proteins. To develop a general solution to this problem, we have explored ribozymes as RNA-only and transcript-intrinsic processing signals for synthetic polycistronic operon transcripts. We show that self-cleaving ribozymes act as completely orthogonal RNA processing elements that convert polycistronic precursor transcripts into monocistronic units at unparalleled efficiency. When using the best-performing ribozyme, the hepatitis delta virus ribozyme (HDVRz), to express a reporter protein from the downstream cistron, protein accumulation from the processed mRNA reached levels that surpassed even those achieved by expression from a monocistronic cassette. Our work provides an improved framework for the design and construction of complex synthetic operons for metabolic pathway engineering and synthetic biology applications in chloroplasts.",
+          "authors": "Taylor Z, Kroop X, Karcher D, Ruf S, Bock R.",
+          "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+          "doi": "10.1073/pnas.2627047123",
+          "pmid": "43250182",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43250182",
+          "url": "https://doi.org/10.1073/pnas.2627047123",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-30T03:33:02.085Z",
+          "topics": [
+            "synthetic",
+            "metabolic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/anie.6230443",
+          "title": "Topology-Gated CRISPR-Cas12a for Real-Time Topoisomerase Activity Monitoring.",
+          "abstract": "CRISPR-Cas12a activity is intrinsically influenced by the mechanical and topological state of its cognate DNA substrate. However, the use of a topology-constrained DNA substrate to directly regulate Cas12a activity remains largely unexplored and mainly limited to their use as downstream signal amplifiers for ultrasensitive molecular diagnostics. Here, we designed topology-gated Cas12a systems in which enzyme-driven changes in the topology of the DNA substrate enable conditional control of Cas12a activity. We show that topoisomerase-induced relaxation of positively supercoiled DNA substrates can be transduced in activity-based Cas12a trans-cleavage. Using topology-gated Cas12a signal transduction we achieve rapid (<20 min), real-time monitoring of human and bacterial topoisomerase activities in vitro using a common sensing principle. We further demonstrate the applicability of the Cas12a platform to the screening of topoisomerase inhibitors (i.e. catalytic inhibitors, topoisomerase poisons) independently of their specific mechanism of inhibition. Beyond activity-based sensing of DNA-processing enzymes, our findings establish DNA topology as a programmable conditional layer for CRISPR systems. Our results are a substantial step toward real-time monitoring of dynamic conditional regulation of the Cas12a activity, and our approach lays the groundwork for the development of topology-responsive circuits with application in molecular diagnostics and synthetic biology.",
+          "authors": "Bagheri N, Mattossovich R, Pede ACD, Belforte E, Sinha A, Merlo R, Valenti A, Porchetta A.",
+          "journal": "Angewandte Chemie (International ed. in English)",
+          "doi": "10.1002/anie.6230443",
+          "pmid": "43243603",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243603",
+          "url": "https://doi.org/10.1002/anie.6230443",
+          "publishedAt": "2026-12-27",
+          "discoveredAt": "2026-12-28T02:52:15.622Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1177/15311074261519563",
+          "title": "Biological Impact and Backward Contamination Risks of Sample Return from Mars.",
+          "abstract": "The possibility to return samples from Mars raises long-standing and evolving questions with regard to backward planetary protection and the potential biological impact of extraterrestrial materials on Earth's biosphere. Although no evidence of extant life has been detected on Mars to date, samples collected by surface missions target geological environments with high potential for preserving biosignatures. As these samples might indicate extant indigenous martian life-forms, they make conservative containment strategies essential. This study reviews and updates scientific assumptions underlying biological impact assessments for Mars sample return, building on the 2012 study from the European Science Foundation's European Space Sciences Committee. The current study incorporates advances in Mars exploration, microbiology, synthetic biology, and biosafety research. It examines the plausibility of harmful biological and nonbiological agents, including dormant microorganisms, viruses, prion-like entities, and reactive chemical compounds, as well as their potential survival through the sample return journey. Natural inactivation processes during spaceflight and Earth re-entry are likely insufficient to guarantee sterilization of the returned materials. This study synthesizes current evidence and provides updated recommendations for particle size thresholds, risk assessment methodologies, and adaptive policy approaches to ensure robust protection of Earth's biosphere while enabling high-value scientific investigation of martian samples.",
+          "authors": "Salminen MO, Anesio AM, Bottai M, Mahnert A, Pearce N, Rettberg P, Sephton M, Schmitz N, Smith CL, Vanhomwegen J, L'Haridon J, Stephant A, Kolehmainen M, Sinibaldi S.",
+          "journal": "Astrobiology",
+          "doi": "10.1177/15311074261519563",
+          "pmid": "43243979",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43243979",
+          "url": "https://doi.org/10.1177/15311074261519563",
+          "publishedAt": "2026-12-27",
+          "discoveredAt": "2026-12-29T04:40:02.456Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1080/19490976.2026.2784577",
+          "title": "Stable isotope tracing and MetaBridge AI agent prediction reveal strain-specific gut microbial conversion of inulin to pentadecanoic acid.",
+          "abstract": "Dietary fructans are major substrates for gut microbial metabolism, yet metabolic pathway and bacterial contributors that convert polymeric fructans into bioactive odd-chain fatty acids remain incompletely understood. Here, we combined stable isotope resolved metabolomics with MetaBridge, an AI agent-guided framework integrating protein-level prediction and literature-constrained inference of metabolite exchange, to investigate gut microbial conversion of inulin, a representative polymeric fructan, into pentadecanoic acid (C15:0). Anaerobic incubations with human fecal microbiome showed that [U- 13 C]-inulin produced substantially greater 13 C labeled C15:0 than [U- 13 C]-fructose. Oral administration of [U- 13 C]-inulin to mice further confirmed in vivo incorporation of inulin-derived carbon into cecum content C15:0, and supported the involvement of both propionyl-CoA and acetyl-CoA-related pathways. To move from community-level carbon tracing to candidate microbial mechanisms, we developed MetaBridge, which used a ProtTeX-based classifier to analyze bacterial protein sequences and structural features, identified taxa carrying proteins potentially associated with C15:0 biosynthesis, and employed literature-guided AI to propose testable cross-feeding interactions. Among the 969 MetaBridge-predicted bacterial candidates, 11 species represented by 18 gut bacterial strains were selected for experimental validation. Monoculture screening revealed marked strain-level heterogeneity in C15:0 production from inulin. Defined co-culture experiments further supported a MetaBridge-predicted interaction in which Bifidobacterium adolescentis enhanced C15:0 production by Parabacteroides distasonis in a strain-pair-specific manner. Taken together, this study combines stable isotope-resolved metabolomics and MetaBridge prediction, and identifies strain-specific metabolism of inulin into C15:0 as a previously underappreciated outcome of fructan metabolism, highlighting the importance of AI agent-guided strategy in accelerating fundamental discovery of microbe metabolism and interspecies interactions.",
+          "authors": "Wu B, Bu Y, Meng H, Jin Z, Fan C, Zhou Y, Yu X, Yi L, Zhang Z, Jiang Z, Zhan K, Cao Z, Deng P.",
+          "journal": "Gut microbes",
+          "doi": "10.1080/19490976.2026.2784577",
+          "pmid": "43252617",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43252617",
+          "url": "https://doi.org/10.1080/19490976.2026.2784577",
+          "publishedAt": "2026-12-29",
+          "discoveredAt": "2026-12-30T03:33:01.717Z",
+          "topics": [
+            "metabolic",
+            "microbial",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1016/j.biotechadv.2026.109148",
+          "title": "Beyond nitrogen removal: microbial amination as an emerging biological pathway for nitrogen recovery from wastewater.",
+          "abstract": "Conventional nitrogen management in wastewater treatment has focused on nitrogen removal through coupled nitrification and denitrification or deammonification, ultimately converting reactive nitrogen into inert dinitrogen gas. Although these processes effectively control nitrogen pollution, the loss of nitrogen as N 2 limits its recovery and reuse within a circular bioeconomy. Microorganisms naturally incorporate ammonium into organic compounds through metabolic pathways that support the synthesis of amino acids, amines and proteins via microbial amination. Despite extensive knowledge of these pathways, their application to nitrogen recovery from wastewater has received limited attention. Here, we examine the potential of microbial amination for the simultaneous recovery of nitrogen and organic carbon from wastewater. We discuss the biochemical and thermodynamic basis of ammonium assimilation through the glutamate dehydrogenase and glutamine synthetase-glutamate synthase pathways and the subsequent transfer of amino groups to different carbon skeletons. We examine how carbon availability, ammonium concentration, pH, temperature and redox conditions influence product formation and selectivity. Strategies to improve organonitrogen production through microbial enrichment, acclimation, bioaugmentation, metabolic engineering and adaptive laboratory evolution are also discussed. As extracellular organonitrogen compounds may undergo further microbial degradation, we consider how reactor configuration and the timing of product withdrawal can limit their re-consumption. We propose minimum experimental criteria for demonstrating ammonium incorporation and quantifying nitrogen recovery using stable-isotope tracing and nitrogen mass balances. The feasibility of microbial amination will depend on achievable product concentrations, the fraction of ammonium-derived nitrogen recovered in the final products and the energy and chemical requirements of downstream separation.",
+          "authors": "Ulusman ED, Hakulinen N, Kukkonen JVK, Atasoy M.",
+          "journal": "Biotechnology advances",
+          "doi": "10.1016/j.biotechadv.2026.109148",
+          "pmid": "43250921",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43250921",
+          "url": "https://doi.org/10.1016/j.biotechadv.2026.109148",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-30T03:33:01.779Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acs.jafc.6c13881",
+          "title": "Fungal Prenylquinone Meroterpenoids Derived from Prenylated Hydroquinones: Structural Diversity, Bioactivity, and Biosynthesis.",
+          "abstract": "Prenylquinones, a subclass of meroterpenoids, are widely distributed in living organisms and exhibit a broad range of biological activities including antioxidative, antiaging, antimicrobial, and antitumor activities. Recently, numerous bioactive prenylquinone derivatives have been isolated from fungi. However, because of their structural diversity and complex oxidative modification pathways, the complete biosynthetic pathways of these compounds remain elusive. Characterizing their structural diversity and elucidating their biosynthetic networks are therefore important. This review provides a comprehensive overview of the structural diversity, bioactivity, and biosynthesis of fungal prenylquinones, with particular emphasis on four key enzyme families and their roles in these biosynthetic pathways. We discuss the current challenges in prenylquinone biosynthesis research and propose future directions for addressing them. We present an insight into the structural diversity and biosynthetic logic of prenylquinones, which supports the development of microbial cell factories for their efficient bioproduction and application in the food and pharmaceutical industries.",
+          "authors": "Wang S, Tong T, Liu H, Chen B, Liu GQ.",
+          "journal": "Journal of agricultural and food chemistry",
+          "doi": "10.1021/acs.jafc.6c13881",
+          "pmid": "43245278",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43245278",
+          "url": "https://doi.org/10.1021/acs.jafc.6c13881",
+          "publishedAt": "2026-12-28",
+          "discoveredAt": "2026-12-29T04:40:02.473Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1080/1040841x.2026.2785208",
+          "title": "Mechanistic roles of MicroRNAs in antimicrobial resistance and treatment response: from host-pathogen regulation to biomarkers and therapeutic opportunities.",
+          "abstract": "Antimicrobial resistance (AMR) is primarily mediated by pathogen-intrinsic mechanisms such as target modification, antimicrobial inactivation, reduced permeability and drug efflux. Emerging evidence indicates that microRNAs (miRNAs) can additionally modify antimicrobial treatment responses by regulating host drug transport, immune signaling, microbial physiology and host-pathogen communication. This review critically evaluates miRNA involvement in AMR and treatment response across bacterial, parasitic, viral, and fungal systems, while recognizing that the strongest mechanistic evidence currently comes from selected bacterial and parasitic models, and distinguishing host-directed regulation from cross-kingdom miRNA transfer and separating resistance from tolerance, persistence and treatment failure. Mechanistically supported examples include the miR-431-HSF1-ABCB1/MDR1 axis in Mycobacterium tuberculosis , the miR-466i-MyD88 pathway in antimony-resistant Leishmania donovani , and EV-delivered let-7b-5p in Pseudomonas aeruginosa . By contrast, many reported resistance-associated miRNAs remain supported primarily by differential-expression or computational evidence. We also assess their potential as biomarkers and therapeutic targets and identify the key experimental and clinical questions required to establish causality, antimicrobial phenotypes, in vivo relevance and added value beyond existing resistance diagnostics. Emerging multi-omics, artificial-intelligence, single-cell, CRISPR and RNA-delivery approaches are considered as tools for addressing these gaps.",
+          "authors": "Gupta H, Mahor S, Sikka R, Bharti PK.",
+          "journal": "Critical reviews in microbiology",
+          "doi": "10.1080/1040841x.2026.2785208",
+          "pmid": "43253068",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43253068",
+          "url": "https://doi.org/10.1080/1040841x.2026.2785208",
+          "publishedAt": "2026-12-29",
+          "discoveredAt": "2026-12-30T03:33:01.717Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.12688/f1000research.190972.2",
+          "title": "A Pipeline for Mapping FDA-cleared Nucleic Acid Amplification Tests (NAATs) to NCBI Taxonomy",
+          "abstract": "Background The United States Food and Drug Administration (FDA) catalogs in vitro diagnostics, including Nucleic Acid Amplification Tests (NAATs), using unstructured clinical terminology. Because these regulatory labels often diverge from standardized biological taxonomy, they obstruct automated post-market surveillance and computational integration, particularly for in silico inclusivity audits against emerging pathogen variants. This study aimed to build a reproducible computational pipeline that translates historical FDA microbial NAAT records into machine-actionable biological identifiers. Methods Synthesizing clinical diagnostic logic, taxonomic normalization rules, and modern text mining, the workflow utilized the R ellmer package to interface with a Large Language Model (LLM) for Technology Classification, successfully isolating true NAATs from 510(k) summary documents. Subsequent algorithmic partitioning and LLM-driven Named Entity Recognition (NER) mapped complex syndromic labels and clinical abbreviations to National Center for Biotechnology Information (NCBI) Taxonomy Identifiers (TaxIDs). Results While only 20% of initial FDA records mapped directly to NCBI Taxonomy, the automated deconvolution of syndromic panels and NER extraction expanded and normalized the dataset. The pipeline generated FDA510kPathogens, a highly granular master repository containing 456 unique pathogen-to-submission entries formally linked to enriched NCBI TaxIDs and metadata. Conclusions By programmatically translating human-readable regulatory metadata into machine-actionable biological descriptors, this open-source digital infrastructure resolves a critical informatics bottleneck. This provides diagnostic laboratories and developers with the foundational data necessary to conduct continuous, automated validation of molecular assays.",
+          "authors": "Duval M.",
+          "journal": "预印本平台",
+          "doi": "10.12688/f1000research.190972.2",
+          "pmid": null,
+          "pmcid": null,
+          "source": "PPR",
+          "sourceId": "PPR1403877",
+          "url": "https://doi.org/10.12688/f1000research.190972.2",
+          "publishedAt": "2026-12-29",
+          "discoveredAt": "2026-12-30T03:33:01.717Z",
+          "topics": [
+            "microbial",
+            "bioai"
+          ],
+          "type": "预印本",
+          "status": "预印本 · 未经同行评审",
+          "isPreprint": true,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1021/acsbiomaterials.6c01398",
+          "title": "Hydrophobic Engineering of Chitosan through Fatty Acid Grafting: Structure-Property Relationships, Self-Assembly Behavior, and Emerging Applications in Cancer Nanomedicine.",
+          "abstract": "Chitosan has emerged as a promising natural polysaccharide for biomedical applications owing to its biocompatibility, biodegradability, mucoadhesiveness, and versatile chemical functionality. However, the limited solubility, poor stability under physiological conditions, and low loading capacity for hydrophobic therapeutics restrict the application of native chitosan in cancer nanomedicine. Hydrophobic engineering through fatty acid grafting has been explored as an effective strategy to overcome these limitations by transforming chitosan into amphiphilic derivatives capable of spontaneous self-assembly into nanoscale delivery systems. The covalent attachment of saturated and unsaturated fatty acids introduces tunable hydrophobic domains that influence the physicochemical characteristics, self-assembly behavior, and biological performance of the resulting materials. This review critically assesses recent progress in the hydrophobic engineering of chitosan through fatty acid grafting, with particular emphasis on the relationships between molecular structure, self-assembly behavior, and functional performance. The chemistry of fatty acid conjugation, including grafting strategies and characterization techniques, is discussed. We examine how structural parameters such as fatty acid chain length, degree of substitution (DS), degree of unsaturation, molecular weight (MW), and degree of deacetylation (DD) govern amphiphilic balance, critical aggregation concentration (CAC), nanoparticle morphology, drug-loading capacity, release kinetics, and biological interactions. The mechanisms underlying the self-assembly of fatty acid-grafted chitosan (FA-g-CS) into micelles, nanoparticles, nanogels, and hybrid nanostructures are also examined. Furthermore, the applications of these materials in cancer nanomedicine are highlighted, including the delivery of hydrophobic chemotherapeutic agents, nucleic acids, targeted therapeutics, stimuli-responsive formulations, and multifunctional theranostic systems. Current challenges associated with reproducible synthesis, large-scale manufacturing, long-term safety, and clinical translation are critically evaluated, together with future opportunities arising from advanced molecular engineering, multifunctional nanoplatform design, and artificial intelligence-assisted formulation development. Overall, this review establishes a structure-property-function framework for FA-g-CS and provides insights for the rational design of next-generation nanocarriers for cancer therapy.",
+          "authors": "Laskar K, Sultana N, Phukan B, Gohain M.",
+          "journal": "ACS biomaterials science & engineering",
+          "doi": "10.1021/acsbiomaterials.6c01398",
+          "pmid": "43252950",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43252950",
+          "url": "https://doi.org/10.1021/acsbiomaterials.6c01398",
+          "publishedAt": "2026-12-29",
+          "discoveredAt": "2026-12-30T03:33:01.717Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1080/07357907.2026.2777875",
+          "title": "Contemporary Animal Models in Cancer Research: A Critical Appraisal of Translational Fidelity, Fitness for Purpose, and the Transition Towards Human-Relevant Methods.",
+          "abstract": "Cancer accounts for close to one in six deaths worldwide, and on the basis of demographic projections alone the annual global incidence is expected to rise from roughly 20 million new cases in 2022 to about 35 million by 2050. Preclinical models remain the principal experimental route through which tumour biology is dissected and candidate therapies are prioritised, yet they sit at the centre of an unresolved translational problem: the likelihood that an oncology drug entering phase I is ultimately approved is only about 3 to 7%. This attrition has many causes, including toxicity, pharmacokinetics, target selection, trial design and patient heterogeneity, and preclinical model choice is only one of them. This review does not simply catalogue the available systems. Instead it evaluates them against a common set of criteria, namely biological fidelity, immune context, clinical concordance, throughput and cost, time to tumour, and ethical and regulatory acceptability, and it asks which model is fit for which translational question. The criteria are applied as a structured, qualitative comparison based on the authors' reading of the literature, and claims about predictive validity are kept separate from evidence of biological fidelity.Two-dimensional cultures remain indispensable for early screening but cannot reproduce the tumour microenvironment or intratumoral heterogeneity. In vivo and advanced in vitro platforms, including transplantable and patient-derived xenografts (PDX, PDOX), organoids, genetically engineered mouse models (GEMMs), humanised mice, and non-mammalian systems such as zebrafish and Drosophila, each recover part of that missing complexity at a defined cost in scalability. We argue that no single model is best in the abstract; predictive value emerges from matching the model to the question and from cross-validating candidate findings across orthogonal systems, ideally anchored to the clinic through reverse-translational (co-clinical) designs. We further situate the field within the regulatory shift signalled by the United States Food and Drug Administration roadmap of 2025 to 2026 and the FDA Modernization Act 2.0, which together signal a move towards context-specific acceptance of validated new approach methodologies (NAMs), such as organoids, organs-on-chips, and in silico and artificial-intelligence tools, as complements to animal studies. These developments do not imply that NAMs are broadly interchangeable with animal models across oncology development, and their regulatory maturity for oncology efficacy questions remains limited. The path forward is not the elimination of animal models but their disciplined, fit-for-purpose integration into a multimodal and ethically accountable framework. The fit-for-purpose framework proposed here is a practical guide derived by the authors and has not been validated empirically.",
+          "authors": "Zehgeer MM, Binti Fayaz I, Masoom M, Khan MA.",
+          "journal": "Cancer investigation",
+          "doi": "10.1080/07357907.2026.2777875",
+          "pmid": "43252345",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43252345",
+          "url": "https://doi.org/10.1080/07357907.2026.2777875",
+          "publishedAt": "2026-12-29",
+          "discoveredAt": "2026-12-30T03:33:01.718Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1073/pnas.2627047123",
+            "doi:10.1002/anie.6230443",
+            "doi:10.1177/15311074261519563"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1080/19490976.2026.2784577",
+            "doi:10.1016/j.biotechadv.2026.109148",
+            "doi:10.1021/acs.jafc.6c13881"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1080/1040841x.2026.2785208",
+            "doi:10.12688/f1000research.190972.2"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.1021/acsbiomaterials.6c01398",
+            "doi:10.1080/07357907.2026.2777875"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2026-12-30T03:33:24.741Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/52671706587"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 107,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-29",
       "kind": "public_daily",
       "date": "2026-12-29",
@@ -4432,390 +4774,6 @@
         "inputCount": 500,
         "uniqueCount": 500,
         "candidateCount": 126,
-        "selectedCount": 10,
-        "sectionCount": 4
-      }
-    },
-    {
-      "id": "public-daily-2026-12-16",
-      "kind": "public_daily",
-      "date": "2026-12-16",
-      "windowStart": "2026-12-10",
-      "createdAt": "2026-12-15T16:49:37.891Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1002/smll.77154",
-          "title": "Synthetic Cells as Platforms for Production of Bioactive GLP-1 Analogs With Functional Activity in Human Tissue Models.",
-          "abstract": "The ability to engineer synthetic systems that autonomously produce bioactive molecules represents a central goal in advanced materials and synthetic biology. Here, synthetic cells (SCs) are explored as autonomous, cell-free platforms capable of producing antidiabetic proteins that functionally interact with human tissues. Current pharmacological approaches for type 2 diabetes include GLP-1 receptor agonists, such as exenatide, which promote glucose-dependent insulin secretion. Building on this therapeutic paradigm, SCs were engineered to synthesize exenatide-derived proteins, including an Fc-fused variant, and their biological activity was evaluated using human-relevant in vitro and ex vivo models. Results demonstrated that SC-produced proteins retain the ability to activate the GLP-1 receptor, as demonstrated by bioluminescence resonance energy transfer (BRET)-based signaling assays, and maintain functionality after permeation through intestinal epithelial monolayers derived from human intestinal organoids. Importantly, SC-derived antidiabetic proteins induced glucose-dependent insulin secretion in primary human pancreatic islets without compromising islet integrity. These findings demonstrate that SCs can generate bioactive therapeutic proteins and elicit physiologically relevant endocrine responses in human tissue models, establishing a functional link between synthetic biomaterials and complex biological outcomes.",
-          "authors": "Siquenique S, Ackerman S, Liang Y, Motso A, Wright SC, Haag M, Lauschke V, Schroeder A, Sarmento B.",
-          "journal": "Small (Weinheim an der Bergstrasse, Germany)",
-          "doi": "10.1002/smll.77154",
-          "pmid": "43189009",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43189009",
-          "url": "https://doi.org/10.1002/smll.77154",
-          "publishedAt": "2026-12-15",
-          "discoveredAt": "2026-12-15T16:49:43.045Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1242/dev.205757",
-          "title": "KELPE: knock-in exchangeable dual landing pad embryonic stem cells enable efficient screening of synthetic gene circuits.",
-          "abstract": "The establishment of genetic circuits in embryonic stem cells (ESCs) allows to model and manipulate developmental events. However, prototyping complex circuitry remains challenging, due to limitations in screening circuit components and transgene silencing. Here, we introduce KELPE: ESCs with two insulated genomic landing pads targeted to genomic safe harbour sites, which allow for silencing-resistant constitutive and inducible transgene expression. KELPE cells enable the stable integration of multiple transgenes into the same genomic region, facilitating fair comparisons of genetic circuit components. We demonstrate this by fine-tuning \"synthetic neighbour-labelling\" technologies. We generate optimised PUFFFIN ESCs, which report on cell-cell interactions by fluorescently labelling wild-type neighbours, and new synNotch \"receiver\" ESCs, which can trigger expression of any transgene following interaction with \"sender\" cells of interest. We describe a circuit syntax that abolishes ligand-independent transgene induction in receiver ESCs, and showcase this by synthetically programming cell death in receiver cells engineered to express a toxin following interaction with sender cells. In summary, we describe a new cell line that facilitates silencing-resistant transgene expression and prototyping of synthetic biology tools in a developmentally relevant model.",
-          "authors": "Fairweather A, Gonzalez-Suarez E, Slavova Y, Malaguti M.",
-          "journal": "Development (Cambridge, England)",
-          "doi": "10.1242/dev.205757",
-          "pmid": "43189102",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43189102",
-          "url": "https://doi.org/10.1242/dev.205757",
-          "publishedAt": "2026-12-15",
-          "discoveredAt": "2026-12-15T16:49:43.045Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109136",
-          "title": "Advances in viral vector-based delivery systems for genome editing in plants.",
-          "abstract": "Sustainable crop improvement requires genome editing strategies that are rapid, precise, scalable, and applicable across diverse plant genotypes. Although CRISPR-Cas technologies have transformed plant biotechnology, their broader use remains limited by inefficient reagent delivery, genotype-dependent transformation, tissue culture requirements, and challenges in recovering transgene-free edited plants. Plant viral vectors and virus-derived replicons offer an alternative delivery route by exploiting viral replication, cargo expression, and systemic movement in planta. This review discusses recent advances in virus-enabled genome editing in plants, with emphasis on viral delivery systems for targeted mutagenesis and crop improvement. We compare RNA virus-, DNA virus-, and replicon-based platforms in terms of cargo capacity, replication strategy, systemic movement, insert stability, meristem access, DNA-free editing potential, and biosafety. RNA virus-based systems are particularly useful for transient sgRNA delivery, systemic mutagenesis, multiplex editing, and some heritable editing workflows, whereas DNA virus-derived replicons are valuable for donor-template amplification and HDR-mediated precise editing. We further highlight how VIGE has progressed from proof-of-concept somatic editing toward transgene-free, DNA-free, and potentially tissue culture-independent genome editing. Key advances include dual- and single-vector delivery strategies, regeneration-assisted recovery of virus-free edited plants, mobile RNA motifs for meristem access, host silencing modulation, and compact editors such as Cas12f, TnpB, IscB, Fanzor, and HYER-like systems. We also discuss AI-guided engineering of viral vectors, compact nucleases, guide RNA architectures, and mobile RNA elements, together with biosafety and regulatory considerations. Overall, virus-enabled genome editing is emerging as a powerful framework for plant genome engineering, but broader breeding application will require improved cargo stability, host specificity, germline access, biocontainment, and standardized validation across crop systems.",
-          "authors": "Awan MJA, Masood M, Jamil M, Brar GS, Mansoor S.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109136",
-          "pmid": "43186832",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43186832",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109136",
-          "publishedAt": "2026-12-14",
-          "discoveredAt": "2026-12-15T16:49:52.840Z",
-          "topics": [
-            "synthetic",
-            "bioai"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biortech.2026.136492",
-          "title": "Multi-module metabolic engineering of Escherichia coli for efficient 3-fucosyllactose production from lactose.",
-          "abstract": "3-Fucosyllactose (3-FL) is an important human milk oligosaccharide with prebiotic and immunomodulatory functions. Despite the application of various metabolic engineering strategies to improve microbial 3-FL biosynthesis, achieving high titers remains challenging. In this study, substrate utilization engineering, heterologous enzyme screening, and genome engineering were combined to construct a high-producing 3-FL E. coli strain. Deletion of ebgAC improved 3-FL production from 7.50 to 8.16 g/L, accompanied by an increase in molar yield on consumed lactose from 0.81 to 0.92 mol 3-FL/mol lactose. A heterologous mannose-6-phosphate isomerase, ManA1, was identified from Ligilactobacillus ruminis ATCC 27782. Ribosome binding site (RBS) engineering of plasmid-based ManA1 expression increased the 3-FL titer to 9.89 g/L, representing a 32% improvement over the initial strain. Coordinating chromosomal ManA1 expression with plasmid-mediated gene dosage enhancement further raised production to 10.57 g/L, corresponding to a 41% increase relative to the parental strain. Subsequently, multicopy genomic integration of the fucosyltransferase-efflux module enabled the engineered strain to produce 11.08 g/L 3-FL in shake-flask cultivation. Finally, strain BEYA100M3-A produced 96.55 g/L 3-FL during fed-batch fermentation in a 3-L bioreactor, with a molar yield of 0.95 mol 3-FL/mol consumed lactose and a volumetric productivity of 0.94 g/L/h. These results demonstrate the potential of coordinating substrate utilization, precursor supply, and functional module gene dosage to enhance microbial 3-FL biosynthesis.",
-          "authors": "Jia R, Li M, Han M, Miao M, Zhang T.",
-          "journal": "Bioresource technology",
-          "doi": "10.1016/j.biortech.2026.136492",
-          "pmid": "43186773",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43186773",
-          "url": "https://doi.org/10.1016/j.biortech.2026.136492",
-          "publishedAt": "2026-12-14",
-          "discoveredAt": "2026-12-15T16:49:42.854Z",
-          "topics": [
-            "synthetic",
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biortech.2026.136493",
-          "title": "Metabolic engineering of Escherichia coli for recombinant biosynthesis of mussel foot protein Mfp151 as a multi-substrate adhesive.",
-          "abstract": "Mussel foot proteins (Mfps), especially the chimeric protein Mfp151, are promising bioadhesives owing to their exceptional wet adhesion and biocompatibility, yet practical application is severely limited by extremely low natural extraction yields and poor heterologous expression efficiency. Here, Escherichia coli was systematically engineered as an ultra-high-yielding microbial cell factory for Mfp151. Optimization of the expression system at the transcriptional, translational, and structural levels, using a strong T7 promoter, an engineered moderate-strength ribosome-binding site, and a flexible (GGGGS)3 linker, markedly enhanced fusion protein accumulation. To circumvent precursor limitations, native feedback regulation was removed by deleting tyrR (the tyrosine repressor) and putA, while overexpression of the terminal-pathway enzymes lysA, tyrB, and proC enabled autonomous supply of tyrosine, lysine, and proline without exogenous supplementation. Integrating these strategies with medium optimization and a dissolved-oxygen (DO)-feedback fed-batch fermentation strategy in a 5 L bioreactor escalated the Mfp151 titer to 2.23 g/L. Tyrosine residues were then converted into 3,4-dihydroxyphenylalanine (DOPA) by in vitro post-translational modification using a highly active tyrosinase from Verrucomicrobium spinosum (Tyr-VS), and the resulting dMfp151 exhibited markedly improved adhesion strength (up to 0.95 MPa) across diverse substrates, including metals, polymers, and ceramics. This study establishes a scalable, potentially cost-effective bacterial platform for recombinant Mfp production and offers a metabolic-engineering paradigm for synthesizing complex structural proteins.",
-          "authors": "Li Q, Pan L, Liu H, Chen Q, Yu S, Gu Y, Sun L, Lei P, Yang K, Chen Y, Wang R, Xu H.",
-          "journal": "Bioresource technology",
-          "doi": "10.1016/j.biortech.2026.136493",
-          "pmid": "43186772",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43186772",
-          "url": "https://doi.org/10.1016/j.biortech.2026.136493",
-          "publishedAt": "2026-12-14",
-          "discoveredAt": "2026-12-15T16:49:42.855Z",
-          "topics": [
-            "metabolic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.tibtech.2026.11.014",
-          "title": "Global metabolic rewiring driven by a heterologous methylmalonyl-CoA pathway elevates malonyl-CoA availability in Pseudomonas putida.",
-          "abstract": "Pseudomonas putida is a highly promising host for polyketide production owing to its ability to utilize renewable feedstocks and the availability of synthetic biology tools. To further tailor P. putida as an efficient chassis for polyketide biosynthesis, we introduced a heterologous methylmalonyl-CoA (MM-CoA) biosynthetic operon to supply a key extender unit for polyketide assembly. Expression of this operon led to a marked increase in malonate production, which was further amplified upon co-expression with a polyketide synthase (PKS). Given that malonate is a hydrolysis product of malonyl-CoA (M-CoA), this observation indicates that the MM-CoA operon elevates intracellular M-CoA levels, followed by PKS-mediated hydrolysis. Proteomic and transcriptomic analyses and validation experiments further revealed that MM-CoA operon expression globally rewired metabolic fluxes, enhancing M-CoA availability through upregulated fatty acid degradation. This strategy enabled improved production of M-CoA-derived compounds, including flaviolin and 6-methylsalicylic acid, and established a broadly applicable approach to enhance polyketide biosynthesis in P. putida.",
-          "authors": "Hwang S, Li C, Chen Y, Gin JW, Akyüz Turumtay E, Baidoo EEK, Song Y, Zhao C, Chen A, Huang D, Lee HJ, Petzold CJ, Lee N, Keasling JD.",
-          "journal": "Trends in biotechnology",
-          "doi": "10.1016/j.tibtech.2026.11.014",
-          "pmid": "43187375",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43187375",
-          "url": "https://doi.org/10.1016/j.tibtech.2026.11.014",
-          "publishedAt": "2026-12-14",
-          "discoveredAt": "2026-12-15T16:49:43.045Z",
-          "topics": [
-            "synthetic",
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s00414-026-04125-0",
-          "title": "Microbiome dynamics of saliva stains enable machine learning-based estimation of time since deposition.",
-          "abstract": "Accurate estimation of the time since deposition (TsD) of biological traces remains a major challenge in forensic science. Traditional methods for estimating trace aging often rely on physical or chemical degradation processes, which are frequently affected by environmental conditions and therefore exhibit limited reliability. In recent years, microbial succession has emerged as a promising source of temporal information due to the dynamic changes in microbial communities following biological trace deposition. In this study, we investigated the temporal dynamics of saliva-associated microbiota and explored their potential for TsD estimation using 16 S rRNA gene sequencing combined with machine learning approaches.Saliva samples were collected from ten healthy volunteers, and saliva stains were prepared on sterile filter paper and stored under controlled environmental conditions for up to 10 days. Microbial community profiles were characterized by sequencing the V3-V4 region of the bacterial 16 S rRNA gene. Alpha diversity analysis revealed no significant changes in microbial richness or diversity across different deposition times, and principal coordinate analysis showed limited separation among time points. However, community composition exhibited temporal fluctuations, with certain taxa showing nonlinear abundance changes during the aging process.To capture these complex patterns, six machine learning algorithms were applied to predict TsD based on microbial abundance profiles. Among them, Gradient Boosting achieved the best predictive performance (MAE = 1.969 ± 0.410; RMSE = 2.396 ± 0.561; R² = 0.401 ± 0.297), outperforming other models including XGBoost and Random Forest. SHAP analysis further identified several key microbial contributors to model predictions, including Fusobacterium, Selenomonas, Lactobacillus, Treponema and Rothia. Notably, Selenomonas showed a consistent positive association with predicted TsD values, suggesting its potential as a microbial indicator of saliva stain aging.Overall, these findings demonstrate that saliva-associated microbial community dynamics contain informative signals for estimating TsD. The integration of microbiome profiling and interpretable machine learning models provides a promising and complementary strategy for forensic time estimation.",
-          "authors": "Wang C, Xie Q, Zheng F, Jia H, Fu X, Wen D, Qu W, Chen S, Zha L, Xie M, Li J, Cai J.",
-          "journal": "International journal of legal medicine",
-          "doi": "10.1007/s00414-026-04125-0",
-          "pmid": "43187750",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43187750",
-          "url": "https://doi.org/10.1007/s00414-026-04125-0",
-          "publishedAt": "2026-12-15",
-          "discoveredAt": "2026-12-15T16:49:44.097Z",
-          "topics": [
-            "microbial",
-            "bioai"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1039/d6cs01016d",
-          "title": "Green solvent-mediated extraction of biomolecules: opportunities, advances, and future directions.",
-          "abstract": "The sustainable extraction of biomolecules has become an indispensable component of modern biomanufacturing, integrating the principles of green chemistry, biotechnology, and biorefinery to enable environmentally sustainable production. Driven by stringent regulatory requirements, an exponential growth in the use of green solvents (GS) has been observed for biomolecule extraction over the past decade. In this review, we present a comprehensive and critical discussion on the evolution of GS-based extraction technologies for the recovery of biomolecules from various natural feedstocks. In contrast to previous reviews, which were limited in scope, focusing on specific biomolecules or solvent classes, this review examines a broad spectrum of GSs (including water, bio-based solvents, molten salt hydrates, supercritical fluids, CO 2 -expanded liquids, switchable solvents, ionic liquids, deep eutectic solvents, supramolecular solvents, and liquid polymers) and biomolecule classes (including carbohydrates, proteins, nucleic acids, lipids, alkaloids, phenolics, terpenoids, vitamins, and other high-value natural products), offering a wider perspective on developments in the field. Advancements based on performance parameters like extraction efficiency, selectivity, solvent recovery, toxicity, and scalability for major families of GSs along with discussions of the underlying molecular mechanisms governing solvent-biomolecule interactions, solvent polarity, hydrogen-bonding, viscosity, mass transfer, and solvent nanostructure are critically evaluated. Because favourable solvent properties do not by themselves ensure a greener process, particular attention is given to comparisons with conventional solvents, preservation of biomolecule quality, downstream product recovery and solvent regeneration, and representative techno-economic and life-cycle case studies, with greenness assessed at the process level rather than inferred from solvent origin. Furthermore, the integration of GSs with advanced extraction technologies, including ultrasound, microwave, and pressurised liquid-assisted extraction, is discussed, with particular emphasis placed on synergistic strategies that enhance extraction performance while reducing energy and solvent consumption. Finally, GS-based spin-offs, regulatory considerations, and key challenges including predictive solvent selection, process scale-up, and digital solvent discovery are critically assessed. Emerging opportunities offered by hybrid GS systems, machine learning-guided solvent design, integrated biorefineries, and omics-enabled extraction are also highlighted. Overall, a strategic roadmap is presented envisaging the development of GS-based next-generation extraction technologies and the emerging circular bioeconomy.",
-          "authors": "Corso LB, Sethi A, Halanur M, Zbořil R, Ferreira O, Pinho SP, Franklin G, Martins MAR, Mondal D.",
-          "journal": "Chemical Society reviews",
-          "doi": "10.1039/d6cs01016d",
-          "pmid": "43075947",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43075947",
-          "url": "https://doi.org/10.1039/d6cs01016d",
-          "publishedAt": "2026-12-14",
-          "discoveredAt": "2026-11-25T05:27:17.449Z",
-          "topics": [
-            "microbial",
-            "bioai"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": "cc by",
-          "version": null,
-          "collection": "Europe PMC",
-          "enrichment": {
-            "titleZh": "绿色溶剂介导的生物分子提取：机遇、进展与未来方向",
-            "abstractZh": "生物分子的可持续提取已成为现代生物制造的不可或缺组成部分，整合了绿色化学、生物技术和生物精炼的原则，以实现环境可持续的生产。在过去十年中，受严格监管要求的驱动，绿色溶剂（GS）在生物分子提取中的使用呈指数级增长。在本综述中，我们对基于GS的从各种天然原料中回收生物分子的提取技术的演变进行了全面和批判性的讨论。与之前局限于特定生物分子或溶剂类别的综述不同，本综述考察了广泛的GS（包括水、生物基溶剂、熔融盐水合物、超临界流体、CO2膨胀液体、可切换溶剂、离子液体、低共熔溶剂、超分子溶剂和液体聚合物）以及生物分子类别（包括碳水化合物、蛋白质、核酸、脂质、生物碱、酚类、萜类、维生素和其他高价值天然产物），为该领域的发展提供了更广阔的视角。对主要GS家族的性能参数（如提取效率、选择性、溶剂回收、毒性和可扩展性）方面的进展进行了批判性评估，并讨论了支配溶剂-生物分子相互作用、溶剂极性、氢键、粘度、传质和溶剂纳米结构的潜在分子机制。由于有利的溶剂特性本身并不能确保更绿色的工艺，因此特别关注与传统溶剂的比较、生物分子质量的保持、下游产品回收和溶剂再生，以及代表性的技术经济和生活周期案例研究，绿色度是在工艺层面进行评估的，而不是从溶剂来源推断出来的。此外，还讨论了GS与先进提取技术（包括超声、微波和加压液体辅助提取）的集成，特别强调了增强提取性能同时减少能源和溶剂消耗的协同策略。最后，批判性地评估了基于GS的衍生应用、监管考量以及关键挑战，包括预测性溶剂选择、工艺放大和数字溶剂发现。还突出了混合GS系统、机器学习指导的溶剂设计、集成生物精炼和组学驱动的提取所带来的新兴机遇。总体而言，提出了一项战略路线图，设想开发基于GS的下一代提取技术和新兴的循环生物经济。",
-            "question": {
-              "text": "基于绿色溶剂（GS）的提取技术在生物分子回收领域的演变、当前进展及未来方向是什么？",
-              "evidence": "In this review, we present a comprehensive and critical discussion on the evolution of GS-based extraction technologies for the recovery of biomolecules from various natural feedstocks. ",
-              "source": "abstract",
-              "start": 405,
-              "end": 591
-            },
-            "methods": {
-              "text": "这是一篇综述文章，对广泛种类的绿色溶剂和生物分子类别进行批判性评估，分析性能参数、分子机制，并与传统溶剂进行比较，同时涵盖技术经济、生命周期案例及与其他提取技术的集成。",
-              "evidence": "In contrast to previous reviews, which were limited in scope, focusing on specific biomolecules or solvent classes, this review examines a broad spectrum of GSs (including water, bio-based solvents, molten salt hydrates, supercritical fluids, CO 2 -expanded liquids, switchable solvents, ionic liquids, deep eutectic solvents, supramolecular solvents, and liquid polymers) and biomolecule classes (including carbohydrates, proteins, nucleic acids, lipids, alkaloids, phenolics, terpenoids, vitamins, and other high-value natural products), offering a wider perspective on developments in the field. ",
-              "source": "abstract",
-              "start": 591,
-              "end": 1190
-            },
-            "findings": {
-              "text": "过去十年间，受监管驱动，绿色溶剂在生物分子提取中的使用呈指数级增长；该综述涵盖了包括水、离子液体等在内的多种绿色溶剂及碳水化合物、蛋白质等多种生物分子；重点评估了提取效率、选择性等性能参数及分子机制；强调绿色度需在工艺层面评估而非仅看溶剂来源；讨论了与超声、微波等技术的协同策略；指出了预测性溶剂选择、工艺放大和数字溶剂发现是关键挑战；提出了包含混合GS系统、机器学习设计和集成生物精炼的未来战略路线图。",
-              "evidence": "Driven by stringent regulatory requirements, an exponential growth in the use of green solvents (GS) has been observed for biomolecule extraction over the past decade. ",
-              "source": "abstract",
-              "start": 237,
-              "end": 405
-            },
-            "limitations": [],
-            "sourceTitle": "Green solvent-mediated extraction of biomolecules: opportunities, advances, and future directions.",
-            "sourceAbstract": "The sustainable extraction of biomolecules has become an indispensable component of modern biomanufacturing, integrating the principles of green chemistry, biotechnology, and biorefinery to enable environmentally sustainable production. Driven by stringent regulatory requirements, an exponential growth in the use of green solvents (GS) has been observed for biomolecule extraction over the past decade. In this review, we present a comprehensive and critical discussion on the evolution of GS-based extraction technologies for the recovery of biomolecules from various natural feedstocks. In contrast to previous reviews, which were limited in scope, focusing on specific biomolecules or solvent classes, this review examines a broad spectrum of GSs (including water, bio-based solvents, molten salt hydrates, supercritical fluids, CO 2 -expanded liquids, switchable solvents, ionic liquids, deep eutectic solvents, supramolecular solvents, and liquid polymers) and biomolecule classes (including carbohydrates, proteins, nucleic acids, lipids, alkaloids, phenolics, terpenoids, vitamins, and other high-value natural products), offering a wider perspective on developments in the field. Advancements based on performance parameters like extraction efficiency, selectivity, solvent recovery, toxicity, and scalability for major families of GSs along with discussions of the underlying molecular mechanisms governing solvent-biomolecule interactions, solvent polarity, hydrogen-bonding, viscosity, mass transfer, and solvent nanostructure are critically evaluated. Because favourable solvent properties do not by themselves ensure a greener process, particular attention is given to comparisons with conventional solvents, preservation of biomolecule quality, downstream product recovery and solvent regeneration, and representative techno-economic and life-cycle case studies, with greenness assessed at the process level rather than inferred from solvent origin. Furthermore, the integration of GSs with advanced extraction technologies, including ultrasound, microwave, and pressurised liquid-assisted extraction, is discussed, with particular emphasis placed on synergistic strategies that enhance extraction performance while reducing energy and solvent consumption. Finally, GS-based spin-offs, regulatory considerations, and key challenges including predictive solvent selection, process scale-up, and digital solvent discovery are critically assessed. Emerging opportunities offered by hybrid GS systems, machine learning-guided solvent design, integrated biorefineries, and omics-enabled extraction are also highlighted. Overall, a strategic roadmap is presented envisaging the development of GS-based next-generation extraction technologies and the emerging circular bioeconomy.",
-            "sourceFingerprint": "aa036680-2888",
-            "origin": "model",
-            "model": "qwen3.7-flash",
-            "promptVersion": "bioscope-zh-interpret-v2",
-            "createdAt": "2026-12-11T06:55:58.797Z",
-            "reviewed": false,
-            "scope": "abstract_only",
-            "modelUsage": {
-              "inputTokens": 957,
-              "outputTokens": 695,
-              "totalTokens": 1652,
-              "cachedInputTokens": 0
-            },
-            "terminologyVersion": "bioscope-bio-glossary-v1"
-          }
-        },
-        {
-          "id": "doi:10.1021/acsami.6c19020",
-          "title": "Design of Oxygen-Bridging and Donor-Modification-Stable Organic Radical NIR-II Fluorophores for Mild Phototheranostics via PROTAC-Mediated Heat Shock Protein Inhibition.",
-          "abstract": "Stable organic radical small molecules have gained significant interest in tumor theranostics. However, their complex structure-property relationships make rational molecular design challenging. Herein, intramolecular locking and donor engineering strategies were adopted. Machine learning was employed to efficiently screen high-performance radical fluorophores, with combined TD-DFT calculations revealing the underlying mechanisms. It was found that the combination of oxygen bridging and donor modification endows the optimized P-TPA-Mal* with excellent absorption and NIR-II emission properties, as well as high photothermal conversion efficiency, making it an ideal phototheranostic agent. During photothermal therapy, the increase of heat shock proteins (HSPs) will be harmful. Subsequently, a pH-responsive nanoplatform PTPA-PRO loaded with HSP90-targeted PROTAC was fabricated. This system enables simultaneous NIR-II fluorescence imaging and mild photothermal therapy by reversing tumor thermoresistance. In vitro and in vivo experiments verify its excellent antitumor activity and favorable biosafety. This study provides a feasible strategy for efficient screening of tumor-oriented optical theranostic agents.",
-          "authors": "Chen D, Hua P, Xu Y, Wang Y, An C, Liu L, Ding H, Yin D, Liu W, Yan L.",
-          "journal": "ACS applied materials & interfaces",
-          "doi": "10.1021/acsami.6c19020",
-          "pmid": "43188949",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43188949",
-          "url": "https://doi.org/10.1021/acsami.6c19020",
-          "publishedAt": "2026-12-15",
-          "discoveredAt": "2026-12-15T16:49:44.096Z",
-          "topics": [
-            "bioai"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1021/acsnano.6c14783",
-          "title": "Intra-Protein Interfaces Control Folding Dynamics and Mechanical Stability in a De Novo Designed Repeat Protein.",
-          "abstract": "Protein design has made it possible to generate stable structures with high accuracy, but the principles that determine how designed proteins fold and respond to force remain less understood. Repeat proteins provide a powerful test case because their stability is distributed across modular structural units and nearest-neighbor interfaces rather than concentrated in a single hydrophobic core. Here, we used single-molecule optical tweezers, intramolecular cross-linking, and molecular dynamics simulations to dissect the folding landscape of DHR14R, a de novo designed helical repeat protein with a deep-learning-redesigned sequence. By introducing site-specific intramolecular cross-links, we imposed defined boundary conditions on the repeat array and directly manipulated its mechanical folding pathway. DHR14R unfolds reversibly from its mechanically weakest boundary, the N-terminus, through a series of discrete intermediates. Refolding begins with the formation of a three-helix seed rather than a complete two-helix repeat, showing that the structural repeat is not the elementary cooperative folding unit. Preformed terminal interfaces accelerate folding, indicating that seed formation is rate-limiting. Stabilizing both termini eliminates the low-force terminal-fraying pathway and forces disruption of internal interfaces, increasing mechanical stability more than 2-fold. Together, these results show that mechanical stability in a modular repeat protein is pathway-limited rather than simply determined by local structure stability. Eliminating weak boundary pathways can reroute the pathway and expose a much higher mechanical rupture barrier. This establishes intramolecular cross-linking as a strategy for rationally reshaping folding landscapes in designed proteins.",
-          "authors": "Weiß M, Heit AL, Milles LF, Stigler J.",
-          "journal": "ACS nano",
-          "doi": "10.1021/acsnano.6c14783",
-          "pmid": "43187596",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43187596",
-          "url": "https://doi.org/10.1021/acsnano.6c14783",
-          "publishedAt": "2026-12-15",
-          "discoveredAt": "2026-12-15T16:49:44.097Z",
-          "topics": [
-            "bioai"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1002/smll.77154",
-            "doi:10.1242/dev.205757",
-            "doi:10.1016/j.biotechadv.2026.109136"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1016/j.biortech.2026.136492",
-            "doi:10.1016/j.biortech.2026.136493",
-            "doi:10.1016/j.tibtech.2026.11.014"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1007/s00414-026-04125-0",
-            "doi:10.1039/d6cs01016d"
-          ]
-        },
-        {
-          "topicId": "bioai",
-          "label": "生物 + AI",
-          "paperIds": [
-            "doi:10.1021/acsami.6c19020",
-            "doi:10.1021/acsnano.6c14783"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-12-15T16:50:00.862Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/49594265912"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial",
-          "bioai"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "收录范围为文献库当前关注的主题。"
-      },
-      "metrics": {
-        "inputCount": 500,
-        "uniqueCount": 500,
-        "candidateCount": 93,
         "selectedCount": 10,
         "sectionCount": 4
       }
