@@ -137,7 +137,18 @@ $('ask').onclick = () => submit('ask');
 $('translate').onclick = () => submit('translate');
 $('question').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('ask').disabled) submit('ask'); };
 
+function translated(root) {
+  return root.matches('.compare-column') && [...root.querySelectorAll('.compare-text > strong')]
+    .some(el => el.textContent.trim() === '中文辅助译文');
+}
 function paper(root) {
+  if (root.matches('.pmc-companion')) {
+    const citation = root.querySelector('.pmc-citation');
+    const title = citation?.querySelector('br')?.nextSibling?.textContent?.trim() || '';
+    const reference = citation?.firstChild?.textContent?.replace(/^Europe PMC · /, '').trim() || '';
+    const text = txt(root, '.pmc-abstract');
+    return { title, reference, text: text || title, scope: text ? '原文摘要' : '题名' };
+  }
   const title = txt(root, '#dialog-title [lang=en],.paper-title [lang=en],.compare-head h3') ||
     txt(root, '#dialog-title,.paper-title,h3 a,h3');
   const compare = root.matches('.compare-column');
@@ -169,15 +180,27 @@ function connect(doc) {
   const abort = new AbortController();
   const opts = { signal: abort.signal };
   const mark = (root, target, label) => {
-    if (!target || target.querySelector('[data-companion]')) return;
+    if (!target) return;
+    const caption = translated(root) ? '切到原文伴读' : label;
+    const existing = target.querySelector('[data-companion]');
+    if (existing) {
+      if (existing.textContent !== caption) existing.textContent = caption;
+      return;
+    }
     const button = doc.createElement('button');
     button.type = 'button';
     button.className = 'button small';
     button.dataset.companion = '';
-    button.textContent = label;
+    button.textContent = caption;
     button.addEventListener('click', e => {
       e.stopPropagation();
-      choose(paper(root), null, true);
+      if (translated(root)) {
+        const id = root.id;
+        doc.getElementById('compare-language')?.click();
+        const column = doc.getElementById(id);
+        if (!column || translated(column)) { expand(true); note('请切换到英文原文后再选择伴读。'); return; }
+        choose(paper(column), null, true);
+      } else choose(paper(root), null, true);
     });
     target.append(button);
   };
@@ -204,7 +227,16 @@ function connect(doc) {
     const at = sel.getRangeAt(0).commonAncestorContainer;
     const el = at.nodeType === 1 ? at : at.parentElement;
     if (!el?.closest('#main,#compare-dialog,#paper-dialog') || el.closest('input,textarea,[contenteditable]')) return;
-    const current = el.closest('#paper-dialog,.compare-column,.paper-card');
+    const current = el.closest('.pmc-companion,#paper-dialog,.compare-column,.paper-card');
+    if (current && (translated(current) || el.closest('.bilingual-abstract [lang="zh-CN"],.zh-title'))) {
+      expand(true);
+      note('这是辅助译文，请选取英文原文。当前发送内容未更改。');
+      return;
+    }
+    if (current === dialog && [...dialog.querySelectorAll('.pmc-companion')].some(other => sel.getRangeAt(0).intersectsNode(other))) {
+      note('请选择同一条记录内的文字。');
+      return;
+    }
     const base = current ? paper(current) : { title: '', reference: '', text: '' };
     quote(doc, base);
   }
