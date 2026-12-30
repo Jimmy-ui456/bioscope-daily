@@ -1,9 +1,9 @@
-import { isRetracted, cleanDoi, canonicalPmcid, paperPmcid, publicationNotice } from './core.js?v=0.2.206';
-import { ONLINE_SAVE_LIMIT, onlineCitation } from './online-search.js?v=0.2.206';
-import { discoveryKeys } from './discovery.js?v=0.2.206';
-import { publicShareBase } from './report-navigation.js?v=0.2.206';
-import { identifierPath, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.206';
-import { togglePaperReference } from './paper-references.js?v=0.2.206';
+import { isRetracted, cleanDoi, canonicalPmcid, paperPmcid, publicationNotice } from './core.js?v=0.2.207';
+import { ONLINE_SAVE_LIMIT, onlineCitation } from './online-search.js?v=0.2.207';
+import { discoveryKeys } from './discovery.js?v=0.2.207';
+import { publicShareBase } from './report-navigation.js?v=0.2.207';
+import { identifierPath, savedCatalogScope, workKeys } from './library-catalog.js?v=0.2.207';
+import { togglePaperReference } from './paper-references.js?v=0.2.207';
 const allowed = ['doi.org','europepmc.org','pubmed.ncbi.nlm.nih.gov','arxiv.org','www.biorxiv.org'];
 export function canCompare(paper) {
   if (!paper || typeof paper !== 'object' || ['id','title','abstract'].some(k => typeof paper[k] !== 'string' || !paper[k].trim()) || isRetracted(paper)) return false;
