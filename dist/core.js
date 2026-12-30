@@ -73,6 +73,15 @@ export function validPublicationDate(value) {
   const parsed = new Date(`${value}T12:00:00Z`);
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
+// Europe PMC FIRST_PDATE can be computed from an incomplete publication
+// date. Flag month starts for verification without guessing which were filled.
+export function europePmcDateNote(paper) {
+  const date = paper.publishedAt;
+  if (paper.source !== 'MED' || typeof date !== 'string' || !date.endsWith('-01') || !validPublicationDate(date)) return '';
+  const europe = paper.provider ? paper.provider === 'europepmc' : paper.collection ? paper.collection === 'Europe PMC'
+    : paper.url === 'https://europepmc.org/article/MED/' + paper.sourceId;
+  return europe ? 'Europe PMC 可能补全缺失的月日，具体日期请核对原刊。' : '';
+}
 export function classify(record, fallback) {
   const text = `${record.title} ${record.abstractText || ''}`.toLowerCase();
   const tags = TOPICS.filter(t => t.id === 'bioai' ? matchesBioAI(record.title, record.abstractText)

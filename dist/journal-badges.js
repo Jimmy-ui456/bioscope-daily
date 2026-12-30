@@ -1,6 +1,7 @@
 import facts from './journal-facts.js?v=0.2.205';
 import { publicationKey, journalIssn, joinedIssns } from './journal-key.js?v=0.2.205';
 import { publicationRole } from './catalog-names.js?v=0.2.205';
+import { europePmcDateNote } from './core.js?v=0.2.205';
 import { journalTemplate, maxTableBytes, parseJournals, readJournalTable } from './journal-import.js?v=0.2.205';
 
 const keys = ['IF', 'JCR', '中科院'];
@@ -71,6 +72,10 @@ export function journalLine(paper, origin, esc, lookup) {
   const match = lookup(paper);
   const entries = match?.entries || [];
   const date = paper.publishedAt || paper.year || '';
+  const dateNote = europePmcDateNote(paper);
+  const med = paper.sourceId;
+  const checkDate = dateNote && typeof med === 'string' && /^[1-9]\d{0,11}$/.test(med) && (!paper.pmid || paper.pmid === med)
+    ? ' <a href="https://pubmed.ncbi.nlm.nih.gov/' + med + '/"' + external + '>在 PubMed 核对日期 ↗</a>' : '';
   const venue = paper.journal || match?.title || '';
   const doi = String(paper.doi || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '');
   const doiLink = /^10\.\d{4,9}\/[^\s]+$/i.test(doi) && doi.length <= 500
@@ -100,7 +105,8 @@ export function journalLine(paper, origin, esc, lookup) {
     '<div class="metric-detail">' + serial + evidence +
     (evidence ? '<div>指标反映期刊整体表现。统计年可能与发文年份不同。</div>' : '') +
     (hint ? '<div>' + esc(hint) + '</div>' : '') +
-    '<div>' + (date ? '发表 ' + esc(date) + '　' : '') + doiLink + '</div>' +
+    '<div>' + (date ? (dateNote ? '来源日期 ' : '发表 ') + esc(date) + '　' : '') + doiLink + '</div>' +
+    (dateNote ? '<div>' + esc(dateNote) + checkDate + '</div>' : '') +
     (printing ? '' : '<button type="button" class="paper-action" data-action="metrics-settings">管理本机期刊表</button>') +
     '</div></details>';
 }

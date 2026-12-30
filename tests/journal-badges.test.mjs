@@ -19,6 +19,28 @@ const metric = p => journalLine(p, 'Europe PMC', esc, lookup);
 const csv = '\ufeffISSN,期刊名,年份,IF,JCR分区,中科院分区,中科院年份,学科,来源\r\n' +
   '1664-302X,Front Microbiol,2024,4.2,Q2,3区,2023,"A, B","<b>""local""</b>"\r\n';
 
+test('Europe PMC month starts keep the supplied date and link only to a consistent MED identifier', () => {
+  const record = { source: 'MED', sourceId: '20758816', pmid: '20758816', provider: 'europepmc', publishedAt: '1900-01-01' };
+  const line = overrides => journalLine({ ...record, ...overrides }, 'Europe PMC', String, () => null);
+  const raw = line({});
+  assert.match(raw, /来源日期 1900-01-01/);
+  assert.match(raw, /Europe PMC 可能补全/);
+  assert.match(raw, /href="https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/20758816\/" target="_blank" rel="noopener noreferrer"/);
+  assert.doesNotMatch(raw.split('</summary>')[0], /补全|核对日期/);
+  for (const overrides of [{ pmid: '12345' }, { sourceId: '20758816/other' }, { sourceId: null }]) {
+    assert.doesNotMatch(line(overrides), /pubmed\.ncbi/);
+  }
+  for (const overrides of [{ provider: 'pubmed' }, { source: 'PMC' }, { publishedAt: '1900' },
+    { publishedAt: '1900-13-01' }, { publishedAt: '1900-01-13' }]) assert.doesNotMatch(line(overrides), /补全|pubmed\.ncbi/);
+  const imported = { provider: undefined, collection: 'PubMed', url: 'https://europepmc.org/article/MED/20758816' };
+  assert.doesNotMatch(line(imported), /补全|pubmed\.ncbi/);
+  assert.doesNotMatch(line({ ...imported, collection: 'Europe PMC', provider: 'pubmed' }), /补全|pubmed\.ncbi/);
+  assert.doesNotMatch(line({ provider: undefined, url: 'https://example.org/article/MED/20758816' }), /补全|pubmed\.ncbi/);
+  const saved = line({ provider: undefined, pmid: undefined, url: 'https://europepmc.org/article/MED/20758816', publishedAt: '1970-02-01' });
+  assert.match(saved, /来源日期 1970-02-01/);
+  assert.match(saved, /pubmed\.ncbi\.nlm\.nih\.gov\/20758816\//);
+});
+
 test('an archived ISSN pair needs the matching journal and two distinct verified serials', () => {
   const ids = ['0028-0836', '1476-4687'];
   const pair = ids.join(',');

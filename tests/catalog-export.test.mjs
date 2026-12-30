@@ -32,6 +32,22 @@ const extra = {
     publishedAt: '2025-08-09', url: 'https://arxiv.org/abs/2508.10000v3', publishedDoi: '10.1234/ref' },
 };
 
+test('RIS and CSV qualify possible Europe PMC date completion without editing the source date', async () => {
+  const historical = { section: 'archive', paper: { title: 'Source dates', source: 'MED', sourceId: '20758816',
+    pmid: '20758816', provider: 'europepmc', publishedAt: '1900-01-01', journal: 'Br Med J' } };
+  const current = { ...live, paper: { ...live.paper, source: 'MED', sourceId: live.paper.pmid, publishedAt: '2024-03-01' } };
+  const other = { ...current, paper: { ...current.paper, collection: 'PubMed' } };
+  for (const format of ['ris', 'csv']) {
+    const { file } = await catalogFile([historical, current, other, archive], { format });
+    const text = await file.text();
+    assert.equal(text.match(/Europe PMC 可能补全/g)?.length, 2);
+    assert(text.includes(format === 'ris' ? 'PY  - 1900/01/01/' : '"1900-01-01"'));
+    assert(text.includes(format === 'ris' ? 'PY  - 2023\r\n' : '"2023"'));
+    assert.equal(exportCitation(other).notices.length, 0);
+    assert.equal(exportCitation(archive).notices.length, 0);
+  }
+});
+
 test('RIS preserves scope order, byline boundaries, version links, and real date precision', async () => {
   const options = { format: 'ris', bylines: ['Other', 'Li, Ming; Park, J'] };
   const { file, count, missingAuthors } = await catalogFile([live, archive, extra], options);

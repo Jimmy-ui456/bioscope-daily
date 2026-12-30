@@ -1,5 +1,5 @@
 import { noticeNotes } from './publication-notices.js?v=0.2.205';
-import { isRetracted, publicationNotice, paperPmcid, validPublicationDate } from './core.js?v=0.2.205';
+import { isRetracted, publicationNotice, paperPmcid, validPublicationDate, europePmcDateNote } from './core.js?v=0.2.205';
 import { catalogCitation } from './library-catalog.js?v=0.2.205';
 import { versionFor } from './catalog-versions.js?v=0.2.205';
 import { ONLINE_SOURCES } from './online-search.js?v=0.2.205';
@@ -52,7 +52,7 @@ export function exportCitation({ paper, section, archivePosition }, bylines, ski
   const link = versionFor(paper);
   const version = Number.isSafeInteger(paper.version) && paper.version > 0 ? 'v' + paper.version : '';
   return { title, journal, authors, source, scope: sections[section], date: published(paper), kind: publicationKind(paper),
-    notices: noticeNotes(publicationNotice(paper)),
+    notices: [...noticeNotes(publicationNotice(paper)), europePmcDateNote(paper)].filter(Boolean),
     url, doi: originalDoi(paper.doi), recordId: recordId(paper), pmid, pmcid: paperPmcid(paper) || '', version, publishedDoi: originalDoi(paper.publishedDoi || (link?.isPreprint ? link.other : '')) };
 }
 
