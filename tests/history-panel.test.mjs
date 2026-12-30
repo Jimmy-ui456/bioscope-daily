@@ -20,6 +20,36 @@ function emptyIndex(visit = () => {}, more = false) {
   } });
 }
 
+test('主题空结果只为单个明确词组提供手动快搜，不自动读取索引', () => {
+  let opened = 0;
+  const view = panel(emptyIndex(() => opened++));
+  const one = phrase => [{ phrases: [phrase] }];
+  for (const query of ['D-泛醇', 'dexpanthenol', 'D-泛醇 大肠杆菌', 'gut microbiota']) {
+    assert.deepEqual(view.topicLookup(one(query)), { query });
+  }
+  assert.deepEqual(view.topicLookup(one('肠道菌群 机器学习')), { query: '肠道菌群', within: '机器学习' });
+  for (const topics of [[], [...one('D-泛醇'), ...one('泛醇')], [{ phrases: ['D-泛醇', '泛醇'] }],
+    one('A OR B'), one('12345678'), one('PMID: 12345678'), one('10.1234/test'), one('不在词表里的词组')]) {
+    assert.equal(view.topicLookup(topics), null);
+  }
+  assert.equal(opened, 0);
+  assert.equal(view.fields.query, undefined);
+});
+
+test('主题快搜不替换未提交的快搜词、限定词与筛选条件', async () => {
+  const view = panel(emptyIndex());
+  const topics = [{ phrases: ['D-泛醇'] }];
+  await view.enter({ query: 'gut microbiota' });
+  assert.deepEqual(view.topicLookup(topics), { query: 'D-泛醇' });
+  for (const change of [{ query: '' }, { within: 'study' }, { journal: 'Journal' },
+    { fromYear: '2001' }, { toYear: '2019' }, { titleOnly: true }]) {
+    view.draft({ query: 'gut microbiota', ...change }, true);
+    const prior = view.fields;
+    assert.equal(view.topicLookup(topics), null);
+    assert.deepEqual(view.fields, prior);
+  }
+});
+
 function freshPaper(n) {
   const pmid = String(810000 + n);
   return { ...older, pmid, sourceId: pmid, pmcid: '', id: 'epmc:MED:' + pmid, doi: '10.1234/item-' + n,

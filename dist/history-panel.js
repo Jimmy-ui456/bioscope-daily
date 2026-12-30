@@ -1,5 +1,5 @@
 import { historyQuery, identifierList, listMatch, openHistory, openingCursor, openingKey, readOpening,
-  compactCursor, compactEntry, bilingualPair, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.204';
+  compactCursor, compactEntry, bilingualPair, emptyReaderLookup, recentIdentifier, recentTitles, retryTitle } from './history-search.js?v=0.2.204';
 import { catalogFile } from './catalog-export.js?v=0.2.204';
 import { isRetracted, paperPmcid } from './core.js?v=0.2.204';
 
@@ -520,6 +520,16 @@ export function historyPanel({ edition, esc, render, card, remote, download, not
   return {
     prepare, enter, run, stop, markup, exportRows, showRecent, showEarlier, identifierAction, listedPapers, retryPair,
     exportLabel: () => exportView().label,
+    // A saved topic combines phrases with OR. Never turn that into an
+    // intersection, interpret a number as a PMID, or replace an unsent edit.
+    topicLookup(topics) {
+      if (busy || !sameCriteria() || topics.length !== 1 || topics[0].phrases.length !== 1) return null;
+      const lookup = emptyReaderLookup(topics[0].phrases[0]);
+      if (!lookup) return null;
+      try {
+        return historyQuery(lookup).clauses.some(clause => clause.id) ? null : lookup;
+      } catch { return null; }
+    },
     titlePhrase(input) {
       return phrase && input.query === filters.query ? retryTitle(input) : '';
     },

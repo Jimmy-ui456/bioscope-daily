@@ -2402,6 +2402,26 @@ function recommendationArchive(saved) {
     <button class="button small" data-action="load-earlier">重新核对</button></div>`;
   return `<p class="help">${info}还有 ${saved.missing} 条记录未匹配，已保留原编号。</p>`;
 }
+function missingTopicLookup(count) {
+  if (!historyReader || !sharedAvailable || state.origin !== 'live' || state.containsImported || samplePinned ||
+      catalogExportJob || catalogDraft || state.search.trim()) return null;
+  let topics;
+  if (state.view === 'recommendations' && !quickReading && !recommendationBilingual && recommendationProgress === 'unread') {
+    topics = localTopics.filter(topic => topic.enabled);
+  } else if (state.view === 'topics' && personalTopicMode === 'results' && personalScope === 'current') {
+    topics = localTopics.filter(topic => topic.id === viewedLocalTopic && topic.enabled);
+  } else return null;
+  if (count ?? localTopicMatches(state.papers, topics, translations).size) return null;
+  return historyReader.topicLookup(topics);
+}
+function topicHistoryNotice(count) {
+  const lookup = missingTopicLookup(count);
+  if (!lookup) return '';
+  const term = [lookup.query, lookup.within].filter(Boolean).join(' + ');
+  return `<div class="topic-catalog-entry">
+    <button type="button" class="button small" data-action="topic-history" aria-describedby="topic-history-help">历史快搜</button>
+    <span class="help" id="topic-history-help">当前库没有匹配此主题的文献。点击后按题名和别名另查「${esc(term)}」，按需加载索引。</span></div>`;
+}
 function recommendationsPage() {
   const catchup = quickReading === 'catchup';
   const enabledTopics = localTopics.filter(topic => topic.enabled);
@@ -2476,6 +2496,7 @@ function recommendationsPage() {
   return `<section class="settings-panel recommendation-page">${catchup ? catchupHeader(true) : current ? shortlistToggle() : ''}<p>${topicNote}「喜欢」和「不喜欢」优先于精选、收藏和检索。${catchup ? '' : '标为「不喜欢」的论文排在本次推荐末尾。'}偏好仅在本机生效，可随时撤回。</p>
     ${archiveNote}${interestControls(prefs, impact)}
     ${recommendationVotes.length ? `<details id="recommendation-votes"><summary id="recommendation-votes-summary">管理已标记偏好（${recommendationVotes.length} 条）</summary><ul>${recommendationVotes.map(vote => `<li>${esc(vote.title)} · ${vote.choice === 1 ? '喜欢' : '不喜欢'} <button class="button small" data-action="clear-recommendation-vote" data-vote-id="${esc(vote.id)}">撤回</button></li>`).join('')}</ul></details>` : ''}
+    ${topicHistoryNotice(matches.size)}
     ${topicFilter}${languageFilter}${progressTabs}${catchup ? shortlistUndoButton() : ''}
     <div id="recommendation-list">${shown.map(({ paper, score, bookmarkDays, pickDays, search, matched, date, topicNames, topicPriority, weakTitle }) => paperCard(paper, [
       !Number.isFinite(date) ? '发表日期未提供' : weakTitle ? `题名只匹配常见词 ${matched[0]} · 略微提高优先级`
@@ -2600,6 +2621,7 @@ function personalResults(topic, all = personalMatches(topic)) {
     ${extra ? discoveryDateNote() + '<p class="help">扩展来源按题名和可用摘要匹配。收藏后在「我的收藏」的在线收藏中查看。</p>' : ''}
     <h2 id="local-topic-results-title" tabindex="-1" role="status">${extra ? '匹配题录' : '匹配文献'} · ${results.papers.length} ${count}</h2>
     ${state.search.trim() ? `<p class="help">在本主题 ${pool.length} ${count}内检索 · <button class="button small" data-action="clear-personal-query">清除检索</button></p>` : ''}
+    ${topicHistoryNotice(pool.length)}
     <div id="local-topic-results">${cards || `<p role="status">${esc(empty)}</p>`}</div>
     ${visible.length < results.papers.length ? `<button class="load-more" data-action="local-topic-more">再看 8 ${count}</button>` : ''}`;
 }
@@ -3616,6 +3638,11 @@ document.addEventListener('click', async event => {
       updateFeed();
       $('#title-first')?.focus({ preventScroll: true });
       break;
+    case 'topic-history': {
+      const lookup = missingTopicLookup();
+      if (lookup) await showHistory(lookup);
+      break;
+    }
     case 'personal-catalog': case 'journal-catalog': case 'shelf-catalog': openPersonalCatalog(target); break;
     case 'shelf-check': await bookmarkExport.check(); break;
     case 'shelf-locate': {
