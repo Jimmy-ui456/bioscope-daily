@@ -48,7 +48,7 @@ export function compareCheckpoint(checkpoint, library, visiblePapers = library?.
   if (!current || !valid(checkpoint) || Date.parse(current.fetchedAt) < Date.parse(checkpoint.fetchedAt)) return null;
   const previous = identityIndex(checkpoint.entries);
   const shared = identityIndex(current.entries);
-  const added = new Set(), restored = new Set();
+  const added = new Set(), restored = new Set(), uniqueRestored = new Set();
   // The reader can keep an older ID when merging a local cache. Compare the
   // original public records, then return their visible IDs for filtering.
   for (const paper of visiblePapers) {
@@ -58,9 +58,13 @@ export function compareCheckpoint(checkpoint, library, visiblePapers = library?.
     const [record] = records;
     const matches = previous(record);
     if (!matches.length) added.add(paper.id);
-    else if (record.hasAbstract && visible.hasAbstract && matches.every(item => !item.hasAbstract)) restored.add(paper.id);
+    else if (record.hasAbstract && visible.hasAbstract && matches.every(item => !item.hasAbstract)) {
+      restored.add(paper.id);
+      // Saved searches should only point to an unambiguous individual record.
+      if (matches.length === 1 && shared(matches[0]).length === 1) uniqueRestored.add(paper.id);
+    }
   }
-  return { added, restored };
+  return { added, restored, uniqueRestored };
 }
 
 // A paper absent from both endpoints can still have been observed between

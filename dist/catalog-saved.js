@@ -141,11 +141,12 @@ export function prepareCatalogArrivals(records) {
 
 // The overview compares only the public recent snapshot. Overlapping searches
 // share a result, but readers can still see which saved conditions matched it.
-export function recentCatalogMatches({ current, translations, list, through }) {
+export function recentCatalogMatches({ current, translations, list, through, recordedAt, restored }) {
   const pending = list.filter(item => ['', 'current'].includes(item.filters.section) && item.checkedAt &&
     Date.parse(item.checkedAt) < Date.parse(through));
   if (!pending.length) return [];
-  const arrivals = prepareCatalogArrivals(catalogIndex({ current, translations }).records);
+  const { records } = catalogIndex({ current, translations });
+  const arrivals = prepareCatalogArrivals(records);
   const matches = new Map();
   for (const item of pending) {
     for (const { paper } of arrivals(item, through)?.papers || []) {
@@ -153,7 +154,24 @@ export function recentCatalogMatches({ current, translations, list, through }) {
       matches.get(paper).names.push(item.name);
     }
   }
-  return [...matches.values()].sort((a, b) => Date.parse(b.paper.discoveredAt) - Date.parse(a.paper.discoveredAt));
+  const fresh = [...matches.values()].sort((a, b) => Date.parse(b.paper.discoveredAt) - Date.parse(a.paper.discoveredAt));
+  const baseline = snapshotTime(recordedAt)?.getTime();
+  if (!restored?.size || !(baseline < Date.parse(through))) return fresh;
+  // A watch checked more recently than the checkpoint may already have
+  // seen this abstract. Only show changes proven by the two snapshots.
+  const candidates = records.filter(({ paper }) => restored.has(paper.id) && !matches.has(paper));
+  if (!candidates.length) return fresh;
+  const updates = new Map();
+  for (const item of pending) {
+    const checked = Date.parse(item.checkedAt);
+    if (!item.filters.abstracts || checked > baseline) continue;
+    const known = candidates.filter(({ paper }) => snapshotTime(paper.discoveredAt)?.getTime() <= checked);
+    for (const { paper } of catalogSearch(known, item.filters).papers) {
+      if (!updates.has(paper)) updates.set(paper, { paper, names: [], restored: true });
+      updates.get(paper).names.push(item.name);
+    }
+  }
+  return fresh.concat([...updates.values()]);
 }
 
 export function resumeCatalogArrivals(item, fields) {

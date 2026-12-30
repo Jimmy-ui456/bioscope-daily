@@ -814,28 +814,36 @@ function catalogRadarNotice() {
   const list = catalogWatches.items;
   if (!through || !list.length || catalogWatches.problem) return '';
   if (watchRadarCache?.current !== state.papers || watchRadarCache.through !== through ||
-      watchRadarCache.list !== list || watchRadarCache.translations !== translations) {
-    const matches = recentCatalogMatches({ current: state.papers, through, list, translations });
-    watchRadarCache = { current: state.papers, through, list, translations, matches };
+      watchRadarCache.list !== list || watchRadarCache.translations !== translations ||
+      watchRadarCache.checkpoint !== checkpoint.value) {
+    const matches = recentCatalogMatches({ current: state.papers, through, list, translations,
+      recordedAt: checkpoint.value?.fetchedAt, restored: currentChanges()?.uniqueRestored });
+    watchRadarCache = { current: state.papers, through, list, translations, matches, checkpoint: checkpoint.value,
+      restored: matches.filter(item => item.restored).length };
   }
   const count = watchRadarCache.matches.length;
   // The recent snapshot cannot rule out matches that have rolled into the archive.
   if (!count) return `<button type="button" class="catalog-saved-link" data-action="catalog-watch-open">查看已存检索（${list.length} 组）${icon('arrow', 14)}</button>`;
+  const { restored } = watchRadarCache;
+  const summary = restored
+    ? `已存检索 · ${count > restored ? `${count - restored} 篇近期新增，` : ''}${restored} 篇补齐摘要`
+    : `${count} 篇近期新增符合已存检索`;
   const open = $('#catalog-recent')?.open;
   return `<details id="catalog-recent" ${open ? 'open' : ''}>
-    <summary class="catalog-watch-radar" id="catalog-recent-toggle">${count} 篇近期新增符合已存检索</summary>
+    <summary class="catalog-watch-radar" id="catalog-recent-toggle">${summary}</summary>
     <div id="catalog-recent-matches">${open ? catalogRecentList() : ''}</div>
   </details>`;
 }
 
 function catalogRecentList() {
   if (watchRadarCache.markup) return watchRadarCache.markup;
-  const rows = watchRadarCache.matches.map(({ paper, names }) => `<li><div>
+  const rows = watchRadarCache.matches.map(({ paper, names, restored }) => `<li><div>
     <button type="button" data-paper="${esc(paper.id)}" data-recent-match>${esc(paper.title)}</button>
-    <span>匹配 ${esc(names.join('、'))}</span>
+    <span>${restored ? '补齐摘要 · ' : ''}匹配 ${esc(names.join('、'))}</span>
     <small>收录于 ${esc(formatReaderTime(paper.discoveredAt))}（北京时间）</small>
   </div></li>`).join('');
   watchRadarCache.markup = `<ul class="catalog-watch-list${watchRadarCache.matches.length <= 6 ? ' show-all' : ''}">${rows}</ul>
+    ${watchRadarCache.restored ? `<p>与记下的公开库（${esc(formatReaderTime(watchRadarCache.checkpoint.fetchedAt))}，北京时间）相比，补齐摘要的论文单列，不计入新增。更新进度后不再显示这批提醒。</p>` : ''}
     <p>打开论文可阅读和收藏，不会标为已核对。</p>
     <button class="button small" data-action="catalog-watch-open">管理检索与核对往期</button>`;
   return watchRadarCache.markup;

@@ -128,6 +128,44 @@ test('recent reminders list each matching current paper once and keep the matchi
   assert.equal(JSON.stringify(list), initial);
 });
 
+test('a watched abstract can appear after discovery without becoming a new arrival', () => {
+  const known = { id: 'known', title: 'AI and climate', abstract: 'Text', discoveredAt: before,
+    journal: 'Science', authors: 'Li M', publishedAt: '2021-01-01', topics: [] };
+  const current = [known, { ...known, id: 'new', discoveredAt: after },
+    { ...known, id: 'missing', abstract: '   ' }, { ...known, id: 'withdrawn', isRetraction: true },
+    { ...known, id: 'unknown', discoveredAt: '' }, { ...known, id: 'not-matched', title: 'AI only' }];
+  const list = [{ name: 'Watch', filters, checkedAt: before },
+    { name: 'Other', filters: { ...filters, section: '' }, checkedAt: before }];
+  const base = { current, list, through: after };
+  const restored = new Set(current.map(p => p.id));
+  const options = { ...base, restored, recordedAt: before };
+  const initial = JSON.stringify([current, list]);
+  const arrivals = recentCatalogMatches(base);
+  assert.deepEqual(arrivals, [{ paper: current[1], names: ['Watch', 'Other'] }]);
+  assert.deepEqual(recentCatalogMatches(options), [...arrivals, { paper: known, names: ['Watch', 'Other'], restored: true }]);
+  for (const recordedAt of [undefined, 'invalid', '2026-12-19T00:00:00Z', after]) {
+    assert.deepEqual(recentCatalogMatches({ ...options, recordedAt }), arrivals);
+  }
+  for (const extra of [{ section: 'earlier' }, { section: 'archive' }, { abstracts: false },
+    { journal: 'Nature' }, { author: 'Smith' }, { toYear: '2020' }, { within: 'Text' }]) {
+    const watch = { ...list[0], filters: { ...filters, ...extra } };
+    assert.deepEqual(recentCatalogMatches({ ...options, list: [watch] }),
+      recentCatalogMatches({ ...base, list: [watch] }));
+  }
+  assert.equal(JSON.stringify([current, list]), initial);
+});
+
+test('a paper new to an older watch is counted only once even if another watch sees a restored abstract', () => {
+  const current = [{ id: 'paper', title: 'AI and climate', abstract: 'Text', discoveredAt: before, topics: [] }];
+  const group = { ...catalogDefaults, query: 'climate', abstracts: true };
+  const earlier = { name: 'Older', filters: group, checkedAt: '2026-12-19T00:00:00Z' };
+  const recent = { name: 'Recent', filters: { ...group, section: 'current' }, checkedAt: before };
+  for (const list of [[earlier, recent], [recent, earlier]]) {
+    assert.deepEqual(recentCatalogMatches({ current, list, through: after, recordedAt: before, restored: new Set(['paper']) }),
+      [{ paper: current[0], names: ['Older'] }]);
+  }
+});
+
 test('arrival review can manage stored searches without offering to save a nonexistent query', () => {
   const store = catalogWatchStore(memory());
   assert.equal(store.add('Review', filters, before), '');

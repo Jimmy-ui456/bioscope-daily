@@ -48,6 +48,17 @@ test('checkpoint rejects empty, oversized, and invalid-time libraries', () => {
   assert.equal(makeCheckpoint(lib([paper('a'), paper('a')]), now), null);
 });
 
+test('restored reminders require a one-to-one public identity across the checkpoints', () => {
+  const prior = makeCheckpoint(lib([paper('a', { pmid: '123' }), paper('b', { pmid: '123' }),
+    paper('c', { doi: '10.1234/c' }), paper('d', { pmid: '789' })]), now);
+  const next = lib([paper('merged', { pmid: '123', abstract: 'Text' }),
+    paper('c1', { doi: '10.1234/c', abstract: 'Text' }), paper('c2', { doi: '10.1234/c', abstract: 'Text' }),
+    paper('other', { pmid: '789', abstract: 'Text' })], '2026-12-21T00:00:00Z');
+  const changes = compareCheckpoint(prior, next);
+  assert.deepEqual([...changes.restored], ['merged', 'other']);
+  assert.deepEqual([...changes.uniqueRestored], ['other']);
+});
+
 test('comparison matches identifiers and DOI, counts restoration, and avoids title/date inference', () => {
   const previous = makeCheckpoint(lib([
     paper('old-id', { doi: '10.1234/Geo', pmid: '321', abstract: '' }),
