@@ -1,4 +1,4 @@
-import { journalIssn, publicationKey } from './journal-key.js?v=0.2.205';
+import { journalIssn, publicationKey } from './journal-key.js?v=0.2.206';
 
 export const journalTemplate = '\uFEFFISSN,期刊名,年份,IF,JCR分区,中科院分区,学科,来源,IF年份,JCR年份,中科院年份,中科院学科\r\n';
 export const maxTableBytes = 2_500_000;

@@ -1,8 +1,8 @@
-import facts from './journal-facts.js?v=0.2.205';
-import { publicationKey, journalIssn, joinedIssns } from './journal-key.js?v=0.2.205';
-import { publicationRole } from './catalog-names.js?v=0.2.205';
-import { europePmcDateNote } from './core.js?v=0.2.205';
-import { journalTemplate, maxTableBytes, parseJournals, readJournalTable } from './journal-import.js?v=0.2.205';
+import facts from './journal-facts.js?v=0.2.206';
+import { publicationKey, journalIssn, joinedIssns } from './journal-key.js?v=0.2.206';
+import { publicationRole } from './catalog-names.js?v=0.2.206';
+import { europePmcDateNote } from './core.js?v=0.2.206';
+import { journalTemplate, maxTableBytes, parseJournals, readJournalTable } from './journal-import.js?v=0.2.206';
 
 const keys = ['IF', 'JCR', '中科院'];
 const chip = ['if', 'q', 'cas'];
