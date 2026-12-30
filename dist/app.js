@@ -3618,6 +3618,18 @@ document.addEventListener('click', async event => {
       break;
     case 'personal-catalog': case 'journal-catalog': case 'shelf-catalog': openPersonalCatalog(target); break;
     case 'shelf-check': await bookmarkExport.check(); break;
+    case 'shelf-locate': {
+      const id = target.dataset.target;
+      if (state.view !== 'bookmarks' || !bookmarkExport.locate(id)) break;
+      const boxes = [...document.querySelectorAll('#online-saved .catalog-abstract')]
+        .filter(box => box.dataset.id === id);
+      const box = boxes.length === 1 && boxes[0];
+      const control = box && (box.querySelector('[data-operation="retry"]') || box.querySelector('[data-action="catalog-abstract"]'));
+      if (!control) { toast('未能定位在线摘要，请重新核对收藏。'); break; }
+      control.scrollIntoView({ block: 'center' });
+      control.focus({ preventScroll: true });
+      break;
+    }
     case 'shelf-stop': bookmarkExport.stop(); break;
     case 'shelf-ris': await bookmarkExport.save('ris'); break;
     case 'shelf-csv': await bookmarkExport.save('csv'); break;

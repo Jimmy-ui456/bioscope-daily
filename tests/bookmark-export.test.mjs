@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createBookmarkExport, matchBookmarks } from '../dist/bookmark-export.js';
+import { createBookmarkExport, matchBookmarks, missingBylineTargets } from '../dist/bookmark-export.js';
 import { catalogFile } from '../dist/catalog-export.js';
 import { onlineCitation } from '../dist/online-search.js';
 
@@ -17,6 +17,34 @@ function sample(changes = {}) {
     ...changes };
   return { calls, run: () => matchBookmarks(options) };
 }
+
+test('only unique missing MED bylines with a matching saved abstract can be located', () => {
+  const online = { ...citation, pmcid: article.pmcid };
+  const initial = JSON.stringify([row, online]);
+  assert.deepEqual(missingBylineTargets([row], [online]), [{ id: online.id, title: article.title }]);
+  for (const changes of [
+    { title: 'Different title' }, { sourceId: '87654321' }, { pmcid: 'PMC989898' },
+    { doi: '10.1234/another' }, { abstract: 'Already visible' }, { version: 'v1' },
+    { url: 'https://example.org/' }, { provider: 'pubmed' }, { isPreprint: true },
+  ]) assert.deepEqual(missingBylineTargets([row], [{ ...online, ...changes }]), [], JSON.stringify(changes));
+  for (const changes of [
+    { authors: 'Test A.' }, { isRetraction: true }, { isPreprint: true }, { version: 'v2' },
+    { source: 'PMC' }, { provider: 'plos' }, { sourceId: '1' },
+  ]) assert.deepEqual(missingBylineTargets([{ ...row, paper: { ...article, ...changes } }], [online]), []);
+  assert.deepEqual(missingBylineTargets([{ ...row, section: 'current' }], [online]), []);
+  assert.deepEqual(missingBylineTargets([row], [online, { ...online, id: 'alias' }]), []);
+  assert.deepEqual(missingBylineTargets([row], []), []);
+  assert.deepEqual(missingBylineTargets([row, row], [online]), []);
+  assert.equal(JSON.stringify([row, online]), initial);
+});
+
+test('a byline locator keeps the checked order and does not depend on the shelf order', () => {
+  const other = { ...article, title: 'Another record', doi: '10.1234/other', sourceId: '22334455', pmid: '22334455' };
+  const next = onlineCitation(other);
+  assert.deepEqual(missingBylineTargets([row, { ...row, paper: other }], [next, citation]), [
+    { id: citation.id, title: article.title }, { id: next.id, title: other.title },
+  ]);
+});
 
 test('reopens an archived citation by public identifier and restores both medical identifiers without modifying storage', async () => {
   const before = JSON.stringify(citation);

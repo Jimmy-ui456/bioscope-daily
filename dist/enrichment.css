@@ -285,7 +285,10 @@
 .topic-catalog-entry{margin:18px 0 0}
 .shelf-entry{margin-bottom:16px}
 .shelf-entry [role=status]:empty{display:none}
-.shelf-entry [role=status],.shelf-entry details{flex-basis:100%;font-size:13px;line-height:1.65;color:#36552e;overflow-wrap:anywhere}
+.shelf-entry [role=status],.shelf-entry details,.shelf-entry .byline-entry{flex-basis:100%;font-size:13px;line-height:1.65;color:#36552e;overflow-wrap:anywhere}
+.shelf-entry .byline-entry{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;background:#edf4e4;padding:10px 12px;border-radius:8px}
+.shelf-entry .byline-entry span{min-width:0;flex:1 1 320px}
+.shelf-entry li+li .byline-entry{margin-top:6px}
 .shelf-entry details ol{max-height:32vh;overflow:auto;padding-left:24px}
 .topic-catalog-entry .help{margin:0;flex:1 1 190px}
 .catalog-origin{padding:13px 16px;margin:12px 0 16px;border:1px solid #cbd9bd;border-radius:12px;background:#f2f6ec}

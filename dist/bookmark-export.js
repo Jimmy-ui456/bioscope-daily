@@ -4,6 +4,7 @@ import { searchIdentifier } from './reader.js?v=0.2.203';
 import { openHistory } from './history-search.js?v=0.2.203';
 import { catalogFile, exportCitation } from './catalog-export.js?v=0.2.203';
 import { medBylineNames } from './online-search.js?v=0.2.203';
+import { canReopenAbstract } from './catalog-abstract.js?v=0.2.203';
 
 function identifier(item) {
   const pmid = item.pmid || (item.source === 'MED' ? item.sourceId : '');
@@ -29,10 +30,31 @@ function agrees(item, row) {
   return savedCatalogScope([row], { online: [item] }).rows.length === 1;
 }
 
+function needsMedByline({ section, paper }) {
+  return section === 'archive' && !paper.authors && paper.provider === 'europepmc' && paper.source === 'MED' &&
+    /^[1-9]\d{0,11}$/.test(paper.pmid) && paper.sourceId === paper.pmid && !preprint(paper) && !paper.version;
+}
+
+// A shortcut only locates a saved card. It cannot request an abstract,
+// supply a name or resolve two records that disagree about the same PMID.
+export function missingBylineTargets(rows, online) {
+  const unique = new Map();
+  for (const item of online) {
+    if (item.source === 'MED') unique.set(item.sourceId, unique.has(item.sourceId) ? null : item);
+  }
+  const matches = new Map();
+  for (const row of rows) {
+    if (!needsMedByline(row)) continue;
+    const item = unique.get(row.paper.pmid);
+    if (!item || item.title !== row.paper.title || !canReopenAbstract(item) || !agrees(item, row)) continue;
+    matches.set(item.id, matches.has(item.id) ? null : { id: item.id, title: item.title });
+  }
+  return [...matches.values()].filter(Boolean);
+}
+
 function withSavedByline(row, online, exportByline) {
   const paper = row.paper;
-  if (row.section !== 'archive' || paper.authors || paper.provider !== 'europepmc' || paper.source !== 'MED' ||
-      !/^[1-9]\d{0,11}$/.test(paper.pmid) || paper.sourceId !== paper.pmid || preprint(paper) || paper.version) return row;
+  if (!needsMedByline(row)) return row;
   const matching = online.filter(item => item.source === 'MED' && item.sourceId === paper.pmid);
   const candidates = matching.map(item => item.authors || !exportByline ? item :
     { ...item, authors: exportByline(item, paper) }).filter(item => item.authors);
@@ -135,12 +157,14 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       signal.throwIfAborted();
       if (!unchanged()) { message = changed; return; }
       const count = checked.rows.length;
-      const absent = checked.rows.filter(row => !exportCitation(row).authors).length;
+      const unnamed = new Set(checked.rows.filter(row => !exportCitation(row).authors));
+      const absent = unnamed.size;
       const savedNames = checked.rows.filter(row => row.fromShelfByline).length;
       const previewNames = checked.rows.filter(row => row.fromPreviewByline).length;
       const canRecheck = absent && checked.rows.some(row => row.section === 'archive' &&
         row.paper.source === 'MED' && !row.paper.authors);
-      result = { ...checked, canRecheck };
+      result = { ...checked, canRecheck, absent: unnamed,
+        targets: canRecheck ? missingBylineTargets(checked.rows, input.online) : [] };
       message = [checked.total + ' 条收藏匹配 ' + count + ' 篇', checked.merged && '合并同文 ' + checked.merged + ' 条',
         checked.missing && '未匹配 ' + checked.missing + ' 条，不导出', savedNames && savedNames + ' 篇署名取自收藏',
         previewNames && previewNames + ' 篇署名取自本页已核实的在线摘要，仅用于本次导出',
@@ -163,6 +187,21 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       if (selection === result) { reset('题录未能导出，请重新核对。'); render(); }
     }
   }
+  function locate(id) {
+    if (!id || !result?.targets.some(item => item.id === id)) return false;
+    if (!unchanged()) { reset(changed); render(); return false; }
+    return true;
+  }
+  function bylineLinks() {
+    const targets = result?.targets;
+    if (!targets?.length) return '';
+    const button = ({ id, title }) => '<div class="byline-entry"><span>' + esc(title) + '</span>' +
+      '<button type="button" class="button small" data-action="shelf-locate" data-target="' + esc(id) +
+      '" aria-label="定位在线摘要，' + esc(title) + '">定位在线摘要</button></div>';
+    if (targets.length === 1) return button(targets[0]);
+    return '<details><summary>可定位在线摘要的论文 · ' + targets.length +
+      ' 篇</summary><ol>' + targets.map(t => '<li>' + button(t) + '</li>').join('') + '</ol></details>';
+  }
   function markup() {
     if (source && !unchanged()) reset(changed);
     const button = (key, text, style = '') => '<button type="button" class="button small ' + style +
@@ -175,8 +214,9 @@ export function createBookmarkExport({ edition, remote, snapshot, readEarlier, r
       '<button id="shelf-catalog" class="button small" data-action="shelf-catalog">综合筛选</button>' +
       '<p class="help">按编号核对全部收藏，按需下载公开索引。综合筛选可带入顶部检索词，范围限原题录库。</p>' +
       '<div id="shelf-check-status" role="status">' + esc(message) + '</div>' +
-      (available ? '<details><summary>查看待导出的 ' + available + ' 篇</summary><ol>' + result.rows.map(({ paper }) =>
-        '<li>' + esc(paper.title) + '</li>').join('') + '</ol></details>' : '') + '</div>';
+      bylineLinks() +
+      (available ? '<details><summary>查看待导出的 ' + available + ' 篇</summary><ol>' + result.rows.map(row =>
+        '<li>' + esc(row.paper.title) + (result.absent.has(row) ? ' · 缺少署名' : '') + '</li>').join('') + '</ol></details>' : '') + '</div>';
   }
-  return { check, save, markup, reset, stop() { reset('核对已停止，未导出。'); render(); } };
+  return { check, save, markup, locate, reset, stop() { reset('核对已停止，未导出。'); render(); } };
 }
