@@ -46,11 +46,13 @@ export function onPublishedSite(view) {
     isPublishedReader(view.location.href);
 }
 
-// A direct search already starts its own index. Do not contend with it,
-// trial upgrades, embedded readers or a visitor's data-saving preference.
+// Text searches and comparison links have their own startup work. Empty
+// search and single IDs need the same public files as the landing page.
 export function startsWithLibrary(view) {
-  return onPublishedSite(view) && !view.location.search && !view.navigator?.connection?.saveData &&
-    ['', '#overview', '#recommendations'].includes(view.location.hash);
+  if (!onPublishedSite(view) || view.location.search || view.navigator?.connection?.saveData) return false;
+  const { hash } = view.location;
+  return ['', '#overview', '#recommendations', '#library'].includes(hash) ||
+    /^#library\/quick\?q=(?:[1-9]\d{4,11}|PMC[1-9]\d{0,11})$/.test(hash);
 }
 
 if (typeof document !== 'undefined' && document.getElementById('start-public-reader') && startsWithLibrary(window)) {

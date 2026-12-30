@@ -12,7 +12,7 @@ function documentFor(dataset, css = true) {
   };
 }
 
-test('only published landing and recommendation pages can start public reads early', async () => {
+test('only published landing, empty search and simple ID routes can start public reads early', async () => {
   const { startsWithLibrary } = await import('../dist/web-updates.js');
   function opening(url, { embedded, local, saveData } = {}) {
     const frame = { location: new URL(url), document: { querySelector: () => local },
@@ -20,12 +20,37 @@ test('only published landing and recommendation pages can start public reads ear
     frame.top = embedded ? {} : frame;
     return startsWithLibrary(frame);
   }
-  for (const hash of ['', '#overview', '#recommendations']) assert(opening(site + hash));
-  for (const suffix of ['#library', '#library/quick?q=term', '#daily', '#bookmarks', '?v=1.2.0#overview']) {
-    assert.equal(opening(site + suffix), false);
+  for (const hash of ['', '#overview', '#recommendations', '#library', '#library/quick?q=43180619',
+    '#library/quick?q=PMC13302825']) {
+    assert(opening(site + hash));
+    for (const flag of ['embedded', 'local', 'saveData']) {
+      assert.equal(opening(site + hash, { [flag]: true }), false);
+    }
+    assert.equal(opening('http://localhost:4173/' + hash), false);
+    assert.equal(opening(site + '?v=1.2.0' + hash), false);
   }
-  for (const flag of ['embedded', 'local', 'saveData']) assert.equal(opening(site, { [flag]: true }), false);
-  assert.equal(opening('http://localhost:4173/'), false);
+  for (const suffix of ['#daily', '#bookmarks', '#library/ids/43180619/43204607', '#library/quick?q=term',
+    '#library/quick?q=43180619&within=term', '#library/quick?q=PMC0', '#library/quick?q=2026',
+    '#library/quick?q=043180619', '#library/quick?q=1234567890123', '#library/quick?q=PMC33term',
+    '#library/quick?q=10.1234%2Ftest', '#library/advanced?q=43180619']) {
+    assert.equal(opening(site + suffix), false, suffix);
+  }
+});
+
+test('the quick reader treats early numeric routes as IDs and skips text index preparation', async () => {
+  const { startsWithLibrary } = await import('../dist/web-updates.js');
+  const { catalogFromHash } = await import('../dist/library-catalog.js');
+  const { historyQuery } = await import('../dist/history-search.js');
+  const { historyPanel } = await import('../dist/history-panel.js');
+  for (const value of ['12345', '999999999999', 'PMC1', 'PMC999999999999']) {
+    const hash = '#library/quick?q=' + value;
+    const view = { location: new URL(site + hash), document: { querySelector: () => null } };
+    view.top = view;
+    assert(startsWithLibrary(view));
+    const link = catalogFromHash(hash);
+    assert.equal(historyQuery(link).clauses[0].id.value, value);
+    assert.equal(historyPanel({ edition: {} }).prepare(link), false);
+  }
 });
 
 test('early public data is consumed once and a slow script does not spend the reader timeout', async t => {
