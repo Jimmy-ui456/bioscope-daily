@@ -1,6 +1,6 @@
-import { noticeNotes } from './publication-notices.js?v=0.2.203';
-import { cleanDoi, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.203';
-import { recordLinks } from './paper-navigation.js?v=0.2.203';
+import { noticeNotes } from './publication-notices.js?v=0.2.204';
+import { cleanDoi, paperPmcid, publicationNotice, validPublicationDate } from './core.js?v=0.2.204';
+import { recordLinks } from './paper-navigation.js?v=0.2.204';
 
 const LINE_BREAK = '\r\n';
 

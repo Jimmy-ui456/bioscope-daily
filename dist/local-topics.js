@@ -1,7 +1,7 @@
-import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.203';
-import { phraseOffset } from './reading-hit.js?v=0.2.203';
-import { bilingualExpansion, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.203';
-import { coliAlias } from './reader.js?v=0.2.203';
+import { attachEnrichment, translationOf } from './enrichment.js?v=0.2.204';
+import { phraseOffset } from './reading-hit.js?v=0.2.204';
+import { bilingualExpansion, chemicalBoundary, compoundText } from './search-terms.js?v=0.2.204';
+import { coliAlias } from './reader.js?v=0.2.204';
 
 const coliNames = ['大肠杆菌', '大肠埃希菌', '大肠埃希氏菌', 'Escherichia coli', 'E. coli', 'E.coli', 'E coli', 'Ecoli'];
 
