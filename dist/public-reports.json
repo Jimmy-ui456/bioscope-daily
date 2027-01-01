@@ -2,6 +2,347 @@
   "version": 1,
   "reports": [
     {
+      "id": "public-daily-2027-01-01",
+      "kind": "public_daily",
+      "date": "2027-01-01",
+      "windowStart": "2026-12-26",
+      "createdAt": "2027-01-01T03:49:29.570Z",
+      "origin": "live",
+      "papers": [
+        {
+          "id": "doi:10.1007/978-1-0716-5583-2_10",
+          "title": "Quantifying Turnover in Resource Economy of Synthetic Biology Applications via Stochastic Simulations.",
+          "abstract": "We present a quantitative framework for analyzing resource turnover in synthetic biology applications using stochastic simulation of chemical reaction networks (CRNs). Building on a conservative extension of Gillespie's stochastic simulation algorithm, our method tracks causal dependencies between reaction events to generate flux graphs that represent resource flow dynamics. We illustrate how these graphs complement conventional trajectory analyses by enabling comparative assessment of cellular resource expenditure across different model parameter regimes. As a case study, we examine the E. coli two-component system responsible for inorganic phosphate uptake and demonstrate how synthetic promoter variants affect ATP-related resource economy. This framework supports predictive, model-based design for optimizing energy efficiency in living technologies.",
+          "authors": "Kahramanoğulları O.",
+          "journal": "Methods in molecular biology (Clifton, N.J.)",
+          "doi": "10.1007/978-1-0716-5583-2_10",
+          "pmid": "42961744",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "42961744",
+          "url": "https://doi.org/10.1007/978-1-0716-5583-2_10",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.003Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/978-1-0716-5583-2_12",
+          "title": "Meta-Scoring Approach to Curate Synthetic RNA 3D Structures.",
+          "abstract": "The structural diversity of RNA is central to molecular medicine, RNA-targeted drug discovery, and synthetic biology, where engineered RNA molecules are increasingly used in therapeutic, regulatory, and nanotechnology applications. While the rapid development of deep learning methods has heightened the demand for large, diverse structural datasets, high-quality RNA data remain scarce compared to protein datasets. Synthetic RNA structure datasets can help address this gap by enabling large-scale exploration of conformational space; however, their practical utility depends on careful curation and validation to ensure reliability. Here, we present a pipeline, RNA-SyntHub, for systematically constructing curated synthetic RNA datasets. The workflow integrates data from multiple structure-generation approaches with a meta-scoring function to identify low-quality models and select high-confidence candidates. As a proof of concept, we applied this method to a dataset of 447,402 synthetic RNA structures predicted by RFDiffusion, obtaining a curated subset of approximately 16,000 structures, further complemented with predictions from Boltz-1 and RNAComposer. This study provides both a methodological framework for generating and curating large collections of synthetic RNA 3D models under explicitly stated assumptions and a concrete dataset that supports methodological development, exploratory analyses, decoy-based applications, and selected deep learning workflows in RNA design, synthetic biology, and nanotechnology.",
+          "authors": "Bernard C, Justyna M, Postic G, Antczak M, Tahi F, Szachniuk M.",
+          "journal": "Methods in molecular biology (Clifton, N.J.)",
+          "doi": "10.1007/978-1-0716-5583-2_12",
+          "pmid": "42961746",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "42961746",
+          "url": "https://doi.org/10.1007/978-1-0716-5583-2_12",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.003Z",
+          "topics": [
+            "synthetic",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/978-1-0716-5583-2_4",
+          "title": "Computational Design of Prokaryotic Translation Regulation Based on RNA-Binding Proteins.",
+          "abstract": "Translation regulation enables precise control of protein expression levels. In prokaryotes, regulatory RNAs and RNA-binding proteins (RBPs) can modulate ribosome activity at the level of translation initiation. Here, we examine the computational design of RBP-based translation regulation systems. We first present a systematic exploration of protein databases and genomic datasets to identify candidate regulatory RBPs. We then describe the design of target RNA sequences required to achieve distinct regulatory behaviors. We show how model-based experimental characterization provides quantitative insight into regulatory performance and enables rational comparison among different designs. Finally, we present omics-based approaches to evaluate the orthogonality of the engineered systems within the host organism. Overall, our procedure outlines the main stages for engineering RBP-mediated translation control and provides a synthetic biology framework for programming bacterial cells.",
+          "authors": "Ruiz R, Martínez-Martínez Á, Delicado-Mateo R, Baldanta S, Montagud-Martínez R, Rodrigo G.",
+          "journal": "Methods in molecular biology (Clifton, N.J.)",
+          "doi": "10.1007/978-1-0716-5583-2_4",
+          "pmid": "42961738",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "42961738",
+          "url": "https://doi.org/10.1007/978-1-0716-5583-2_4",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.004Z",
+          "topics": [
+            "synthetic"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/cssc.71316",
+          "title": "Microbial Production of 2-Pyrone-4,6-Dicarboxylic Acid From Renewable Substrates.",
+          "abstract": "As the most abundant renewable aromatic resource, lignin provides aromatic precursors for microbial synthesis, while glucose serves as a widely available renewable carbon source. 2-Pyrone-4,6-dicarboxylic acid (PDC) is a promising building block for biodegradable polyesters and other biobased materials. However, microbial PDC production from lignin-derived aromatics is constrained by substrate heterogeneity and inhibitory compounds, whereas glucose-based biosynthesis requires optimization of precursor supply and carbon-flux allocation. This review systematically summarizes PDC biosynthetic pathways from these substrates and recent advances in microbial cell factory engineering. Lignin-derived aromatics are converted through biological funneling, while glucose supports de novo PDC biosynthesis via central carbon metabolism and the shikimate pathway. Engineering of key enzymes, metabolic regulation, and fermentation process optimization have improved microbial PDC production. Looking ahead, integrated pathway and enzyme engineering, dynamic metabolic regulation, and process optimization may further enhance production efficiency and scalability. Overall, microbial PDC production from lignin-derived aromatics and glucose offers a sustainable route to high-value building blocks for biobased materials.",
+          "authors": "Tian S, Fu N, Zhang N, Li BZ, Liu ZH.",
+          "journal": "ChemSusChem",
+          "doi": "10.1002/cssc.71316",
+          "pmid": "43261897",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43261897",
+          "url": "https://doi.org/10.1002/cssc.71316",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.081Z",
+          "topics": [
+            "metabolic",
+            "microbial"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/jbio.70427",
+          "title": "Single-Cell Raman Spectroscopy Combined With a WGAN-GP-SVM Framework for Discriminating Yeast Fermentation Stages Based on Biochemical Profiles.",
+          "abstract": "Yeast cells undergo dynamic biochemical remodeling during bioethanol fermentation; however, conventional bulk measurements lack the resolution required to discern cell-to-cell heterogeneity or stage-specific compositional shifts. Here, we integrate single-cell Raman spectroscopy with a Wasserstein generative adversarial network with gradient penalty and support vector machine (WGAN-GP-SVM) framework to classify fermentation stages based on intracellular biochemical profiles. We acquired 1015 single-cell Raman spectra across 11 time points, comprehensively covering the lag, exponential growth, transition, and stationary phases. The WGAN-GP-SVM model achieved 93.7% accuracy on an independent test set. Perturbation analysis confirmed that protein- and lipid-associated Raman bands were the most influential features, linking classification performance to biologically grounded macromolecular dynamics. This work establishes single-cell Raman spectroscopy coupled with machine learning as a robust, label-free strategy for resolving fermentation-stage-specific biochemical heterogeneity in yeast. The approach provides a scalable foundation for compositional monitoring and quality control in industrial yeast-based bioprocesses.",
+          "authors": "Chen Y, Chen Y, Wang X, Hu J, Li Y, Wang G.",
+          "journal": "Journal of biophotonics",
+          "doi": "10.1002/jbio.70427",
+          "pmid": "43258573",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43258573",
+          "url": "https://doi.org/10.1002/jbio.70427",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.039Z",
+          "topics": [
+            "metabolic",
+            "microbial",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/978-1-0716-5583-2_7",
+          "title": "Construction of an Enzyme-Constrained Model for Escherichia coli Using GECKO Toolbox 3.0.",
+          "abstract": "Genome-scale metabolic models (GEMs) are key computational tools in systems biology and metabolic engineering, yet GEMs often neglect constraints imposed by enzyme catalytic capacities. Enzyme-constrained models (ecModels) address this limitation by incorporating enzyme abundance and catalytic turnover rates (k cat ), thereby improving predictive accuracy. This chapter provides a streamlined workflow for constructing a high-quality enzyme-constrained model (ecModel) of Escherichia coli using the GECKO Toolbox 3.0, including software setup, conversion of GEM to ecModel structure, integration of k cat values from BRENDA, DLKcat deep learning model, and in vivo catalytic rates (k max ), as well as model calibration and validation. Targeted adjustment of k cat values for key transport and metabolic reactions resolved abnormal pyruvate overflow in the initial model and restored acetate as the primary overflow metabolism, yielding simulations consistent with experimental data. Overall, this work provides a concise, reproducible framework for building and calibrating ecModels, supporting future applications in metabolic engineering and systems biology.",
+          "authors": "Huang Y, Peng J, Ren S, Chen Y.",
+          "journal": "Methods in molecular biology (Clifton, N.J.)",
+          "doi": "10.1007/978-1-0716-5583-2_7",
+          "pmid": "42961741",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "42961741",
+          "url": "https://doi.org/10.1007/978-1-0716-5583-2_7",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.092Z",
+          "topics": [
+            "metabolic",
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/cbic.70650",
+          "title": "Engineering AurF for Enhanced m-Aminobenzoate Conversion Enables De Novo Microbial Production of m-Nitrobenzoate.",
+          "abstract": "m-Nitrobenzoate (mNBA) is an important intermediate used in the synthesis of pharmaceuticals, dyes, and pesticides. However, conventional production approaches require harsh reaction conditions. Although the microbial production of aromatic compounds is a promising alternative, only a few m-substituted aromatic compounds have been targeted compared to their p- and o-substituted counterparts. Therefore, we aimed to establish the de novo microbial production of mNBA. We integrated an m-aminobenzoate (mABA) synthetic pathway that generates m-substituted aromatic scaffolds with engineered AurF, a p-aminobenzoate N-oxygenase. We engineered AurF through site-saturation mutagenesis to enhance the conversion of mABA. The mABA-to-mNBA conversion rate of AurF Y93F/T167I was 80.3%, representing a 12.7-fold increase compared to that of wild-type AurF. We then introduced the mABA synthase PctV into Escherichia coli and achieved mABA production from glucose. Further engineering of PctV yielded PctV Y64Q/A32Y/S14V , resulting in a 3.16-fold increase in mABA production (78.9 mg/L) compared to that of wild-type PctV. In addition, cultivation in nutrient-rich media increased mABA production to 198 mg/L. Finally, the coexpression of AurF Y93F/T167I and PctV Y64Q/A32Y/S14V in E. coli yielded 47.2 mg/L mNBA from glucose. This study demonstrates that the combination of rare natural scaffold-forming reactions with enzyme engineering can expand microbial access to m-substituted aromatic compounds.",
+          "authors": "Mori A, Hirata Y, Kishida M, Nonaka D, Mori Y, Tanaka T.",
+          "journal": "Chembiochem : a European journal of chemical biology",
+          "doi": "10.1002/cbic.70650",
+          "pmid": "43251787",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43251787",
+          "url": "https://doi.org/10.1002/cbic.70650",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.081Z",
+          "topics": [
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1007/978-1-0716-5583-2_18",
+          "title": "Protocol for Model-Based Response-Corrected Fluorescence Quantification with Low-Cost Spectral Sensors.",
+          "abstract": "Fluorescent reporters are a key element of synthetic biology, as they enable rapid and noninvasive evaluation of gene expression in engineered constructs. Due to the technical and cost limitations of existing commercial platforms, several open-source bioreactor designs have been developed that allow the simultaneous control of growth, gene expression, and induction conditions. To fully exploit these platforms, robust calibration strategies are required to define their dynamic range and to quantify the limitations imposed by compact, low-cost optical designs. The OSRAM AS7341 spectral sensor is employed in mini-bioreactor platforms such as Chi.Bio and Pioreactor. In this chapter, we present a calibration framework for the AS7341 to enable quantitative measurement of green fluorescence. Using yeast cells and fluorescein, a fluorophore with spectral properties similar to those of green fluorescent protein, we systematically characterize the sensor response across controlled fluorophore and biomass concentrations. To facilitate these measurements, we adapted a 3D-printed bioreactor holder to integrate the sensor in a configuration suitable for fluorescence measurements and generated calibration datasets spanning relevant operating conditions. From these data, we developed a model of the sensor response, identified the concentration range over which measurements are reliable, and proposed an approach to improve fluorophore quantification in low-cost systems. A calibration protocol is provided together with MATLAB code, 3D design files, and component specifications to ensure reproducibility and to facilitate application of the framework to future bioreactor designs.",
+          "authors": "Henriques D, Arbones B, Costas C, Oroña-González A, Pereira C.",
+          "journal": "Methods in molecular biology (Clifton, N.J.)",
+          "doi": "10.1007/978-1-0716-5583-2_18",
+          "pmid": "42961752",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "42961752",
+          "url": "https://doi.org/10.1007/978-1-0716-5583-2_18",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.003Z",
+          "topics": [
+            "synthetic",
+            "microbial"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/biot.70356",
+          "title": "Engineering Light-Gated Catalysis: Multilayered Activation Mechanism and Tunable Characteristics of Photonanozymes.",
+          "abstract": "Photonanozymes couple photocatalytic charge generation with enzyme-mimetic catalysis, emerging as light-regulated systems offering on-demand spatiotemporal precision, wavelength-tuned specificity, cascade self-catalysis, and reversible field modulation. Unlike conventional nanozymes or chromophores plagued by aggregation, poor stability with fixed activity, photonanozymes offer high tunability, exceptional stability and multimodal catalytic specificity. This can be achieved by photogenerated electron-hole pairs to gate, enhance, or switch catalytic function, while photothermal synergy and defect engineering broaden versatility. Despite rapid growth, the mechanistic coupling between photogenerated carriers and enzyme-mimetic cycles remains fragmented, with no unified framework connecting defect engineering, carrier dynamics, and substrate pre-organization to catalytic outcomes. Challenges including uncontrolled defect density, rapid charge recombination, photothermal degradation, and poor reproducibility further impede translation. This review addresses these gaps by organizing photonanozyme activation into a five-layer cascade; photon harvesting, charge separation, substrate pre-organization, primary bond activation, and product release with catalyst regeneration by quantitatively comparing representative photonanozymes with natural enzymes and conventional nanozymes. Translational barriers limited tissue penetration, long-term biocompatibility, and scalable manufacturing are critically examined. Emerging solutions such as second near-infrared, upconversion activation, biodegradable architectures, and AI-guided operando optimization are presented to overcome these cha. By consolidating mechanistic understanding into a design framework, this review guides the rational engineering of photonanozymes toward clinically translatable and industrially viable catalytic systems.",
+          "authors": "Fatima F, Zaidi SSA, Fatima S, Yang G, Xiao-Man S.",
+          "journal": "Biotechnology journal",
+          "doi": "10.1002/biot.70356",
+          "pmid": "43239752",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43239752",
+          "url": "https://doi.org/10.1002/biot.70356",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.040Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "综述",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        },
+        {
+          "id": "doi:10.1002/biot.70362",
+          "title": "Machine Learning-Guided Engineering of an Amidase for Enhanced Enantioselectivity and Catalytic Efficiency in the Asymmetric Synthesis of a Friedreich's Ataxia Intermediate.",
+          "abstract": "Amidases are pivotal biocatalysts for the asymmetric synthesis of chiral building blocks, valued for high enantioselectivity, mild conditions, and broad utility in pharmaceutical and agrochemical manufacturing. In this study, we report a practical enzymatic route to a key chiral intermediate for Friedreich's ataxia. Screening a focused panel of amidases identified an enzyme from Pantoea endophytica (Ami-5) as a promising lead. Using an engineering strategy in which machine-learning-guided screening served as a complementary prioritization aid, we generated the quintuple mutant V152I/W308H/C203Y/L205F/F392W (designated Ami-5-5 M), with substantially enhanced catalytic performance versus wild type. Specifically, Ami-5-5 M affords a 22.8-fold increase in catalytic activity (based on resting cells) and achieves an enantiomeric excess (ee) of 98.5%, improved from 65.1% ee. Model-based molecular dynamics simulations suggest that the activity gain is associated with an enlarged substrate-binding tunnel arising from W308H, while the improved enantioselectivity is attributed to diminished (S)-enantiomer recognition, primarily driven by mutations V152I and L205F. Furthermore, Ami-5-5 M demonstrates robust performance under industrially relevant conditions, with a substrate loading of 60 g/L and a low biocatalyst dosage of 15 g/L dry cell weight (DCW), supporting its potential for large-scale application.",
+          "authors": "Lu X, Cao M, Wu Y, Wei X, Chen Y, Liu K, Du F, Zhang S, Duan M, Dong L, Ji R, Luo Z.",
+          "journal": "Biotechnology journal",
+          "doi": "10.1002/biot.70362",
+          "pmid": "43244269",
+          "pmcid": null,
+          "source": "MED",
+          "sourceId": "43244269",
+          "url": "https://doi.org/10.1002/biot.70362",
+          "publishedAt": "2027-01-01",
+          "discoveredAt": "2027-01-01T03:49:31.040Z",
+          "topics": [
+            "bioai"
+          ],
+          "type": "期刊论文",
+          "status": "期刊记录 · 待核验",
+          "isPreprint": false,
+          "isRetraction": false,
+          "readingScope": "仅摘要",
+          "license": null,
+          "version": null,
+          "collection": "Europe PMC"
+        }
+      ],
+      "sections": [
+        {
+          "topicId": "synthetic",
+          "label": "合成生物学",
+          "paperIds": [
+            "doi:10.1007/978-1-0716-5583-2_10",
+            "doi:10.1007/978-1-0716-5583-2_12",
+            "doi:10.1007/978-1-0716-5583-2_4"
+          ]
+        },
+        {
+          "topicId": "metabolic",
+          "label": "代谢工程",
+          "paperIds": [
+            "doi:10.1002/cssc.71316",
+            "doi:10.1002/jbio.70427",
+            "doi:10.1007/978-1-0716-5583-2_7"
+          ]
+        },
+        {
+          "topicId": "microbial",
+          "label": "微生物制造",
+          "paperIds": [
+            "doi:10.1002/cbic.70650",
+            "doi:10.1007/978-1-0716-5583-2_18"
+          ]
+        },
+        {
+          "topicId": "bioai",
+          "label": "生物 + AI",
+          "paperIds": [
+            "doi:10.1002/biot.70356",
+            "doi:10.1002/biot.70362"
+          ]
+        }
+      ],
+      "sourceUpdatedAt": "2027-01-01T03:49:39.228Z",
+      "sourceCollection": {
+        "status": "complete",
+        "failedTopics": [],
+        "trigger": "schedule",
+        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/53084422803"
+      },
+      "selectionPolicy": {
+        "version": "publication-calendar-topic-round-robin-v1",
+        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
+        "dateBasis": "first_publication_date",
+        "windowDays": 7,
+        "limit": 10,
+        "topicOrder": [
+          "synthetic",
+          "metabolic",
+          "microbial",
+          "bioai"
+        ],
+        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
+        "coverageNote": "收录范围为文献库当前关注的主题。"
+      },
+      "metrics": {
+        "inputCount": 500,
+        "uniqueCount": 500,
+        "candidateCount": 265,
+        "selectedCount": 10,
+        "sectionCount": 4
+      }
+    },
+    {
       "id": "public-daily-2026-12-31",
       "kind": "public_daily",
       "date": "2026-12-31",
@@ -4432,348 +4773,6 @@
         "inputCount": 500,
         "uniqueCount": 500,
         "candidateCount": 213,
-        "selectedCount": 10,
-        "sectionCount": 4
-      }
-    },
-    {
-      "id": "public-daily-2026-12-18",
-      "kind": "public_daily",
-      "date": "2026-12-18",
-      "windowStart": "2026-12-12",
-      "createdAt": "2026-12-18T02:20:52.412Z",
-      "origin": "live",
-      "papers": [
-        {
-          "id": "doi:10.1007/s12602-026-11340-z",
-          "title": "Engineered Probiotics: A Novel Strategy to Combat Hand-Foot-and-Mouth Disease.",
-          "abstract": "Hand, foot, and mouth disease (HFMD) is a contagious viral infection primarily affecting young children and caused mainly by enteroviruses (EVs), including enterovirus A71 (EV-A71), coxsackievirus A16 (CV-A16), and coxsackievirus A6 (CV-A6). Infection may begin at oral and gastrointestinal mucosal surfaces, where epithelial barrier integrity and mucosal immunity play pivotal roles in restricting viral entry and replication. Barrier disruption, particularly during gut microbiota dysbiosis, may increase viral loads and dysregulate inflammation, suggesting microbiota homeostasis influences host susceptibility to HFMD. The intestinal immune system, shaped by interactions between host immune cells and commensal microbes, contributes to mucosal defense against enteroviral infections. Restoring microbial balance and reinforcing mucosal immunity are being explored as adjunctive strategies. Probiotic strains may strengthen epithelial tight junctions, modulate innate and adaptive immune responses, and regulate cytokine and antiviral mediator production. Advances in genetic engineering and synthetic biology have enabled engineered probiotics with targeted functions. These microorganisms could deliver or produce virus-specific antiviral molecules, immunomodulatory factors, or anti-inflammatory metabolites. Although findings from other viral and inflammatory models support this rationale, antiviral efficacy and protection against HFMD-associated EVs have not been directly established. Their effects on viral infection and mucosal immunity require investigation and preclinical validation. Optimizing gene-expression systems and strain adaptation to gut conditions may improve stability and efficacy. This review proposes combining engineered probiotics with vaccination to reduce HFMD severity, incidence, and disease burden. However, the effectiveness and safety of this strategy remain to be determined through experimental and clinical investigations.",
-          "authors": "Mahooti M, Hemati S, Amiri A, Pajand O, Sanami S, Tabibian SS.",
-          "journal": "Probiotics and antimicrobial proteins",
-          "doi": "10.1007/s12602-026-11340-z",
-          "pmid": "43197370",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43197370",
-          "url": "https://doi.org/10.1007/s12602-026-11340-z",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-17T08:24:49.741Z",
-          "topics": [
-            "synthetic",
-            "microbial"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.cell.2026.11.031",
-          "title": "Complete biosynthesis of paclitaxel guided by its biosynthetic network.",
-          "abstract": "Paclitaxel is a complex terpenoid alkaloid from the Taxus genus and is widely used in medicine. Its biosynthesis network, key metabolic points, and de novo production are not yet fully understood, limiting progress in paclitaxel biosynthesis. In this study, we mapped the paclitaxel biosynthetic network, involving 32 genes across 18 pathways grouped into four modules. We identified specific steps and sequences in its biosynthesis and reconstituted over twenty enzymatic reactions in tobacco, achieving paclitaxel production comparable to that in Taxus needles. This work not only clarifies the detailed biosynthetic pathway but also demonstrates de novo paclitaxel synthesis in a heterologous system, advancing biomanufacturing prospects.",
-          "authors": "Jiang B, Sun Y, Chen L, Wang Y, Zhang Y, Liu X, Du T, Liang R, Tang J, Du R, Liu Y, Peng Y, Wang H, Pei H, Fan R, Lu R, Cheng Y, Nan F, Xie D, Yan J.",
-          "journal": "Cell",
-          "doi": "10.1016/j.cell.2026.11.031",
-          "pmid": "43198520",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43198520",
-          "url": "https://doi.org/10.1016/j.cell.2026.11.031",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-17T08:24:49.741Z",
-          "topics": [
-            "metabolic",
-            "synthetic",
-            "microbial"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.tibtech.2026.11.021",
-          "title": "Plant synthetic biology risk assessment: a hybrid proposal.",
-          "abstract": "Plants with synthetic genomes and synthetic gene circuits have much to offer to agricultural and environmental sustainability. We propose a tiered, product-based risk assessment framework in which the molecular mechanism embodied in the product is a product attribute, and the technique used to install it is not a regulatory trigger.",
-          "authors": "Liu Y, Stewart CN.",
-          "journal": "Trends in biotechnology",
-          "doi": "10.1016/j.tibtech.2026.11.021",
-          "pmid": "43199298",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43199298",
-          "url": "https://doi.org/10.1016/j.tibtech.2026.11.021",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-17T08:24:49.741Z",
-          "topics": [
-            "synthetic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.biotechadv.2026.109137",
-          "title": "Unlocking selenium's potential: precision speciation analysis and the One Health framework.",
-          "abstract": "Selenium is a critical micronutrient; however, its narrow safety margin between deficiency and toxicity necessitates precise management. Importantly, the bioactivity, bioavailability, and safety of selenium are governed by its specific chemical forms (speciation), such as selenoamino acids, selenoproteins, selenopolysaccharides, and selenium nanoparticles, rather than by its total concentration. However, current research remains fragmented, lacking an integrated framework that links selenium sources, speciation, bioactivity, and applications. In this review, we evaluate the biosynthesis and distinct biological roles of these key selenium species. We critically examine state-of-the-art analytical techniques for the targeted extraction, separation, and characterisation of selenium species, highlighting current bottlenecks in standardisation, the preservation of native selenium species, and scalable industrial applications. To bridge the gap between analytical science and practical application, we propose a 'chain empowerment' framework under the 'One Health' concept. This approach interconnects plant, animal, and human health through the paradigms of 'medicine-fertiliser', 'medicine-feed', and 'medicine-food' homologies. Finally, we outline future priorities, including dynamic in situ monitoring, artificial intelligence (AI)-driven predictive models, and closed-loop agricultural practices. We also highlight the emerging role of selenium speciation in clinical diagnosis and precision medicine, discussing potential species-specific biomarkers and the need for validated clinical studies. Transitioning from 'total-concentration control' to a speciation-centric approach will enable the safe, efficient, and sustainable utilisation of selenium resources to support global health and ecological security.",
-          "authors": "Xie X, Baloch H, Zhai W, Tursun I, Gan RY, Ren M.",
-          "journal": "Biotechnology advances",
-          "doi": "10.1016/j.biotechadv.2026.109137",
-          "pmid": "43198800",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43198800",
-          "url": "https://doi.org/10.1016/j.biotechadv.2026.109137",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-18T02:20:53.872Z",
-          "topics": [
-            "metabolic",
-            "bioai"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.ymben.2026.102603",
-          "title": "A CRISPR/Cas9-based approach allows efficient multiplexing in the yeast-like ascomycotic fungus Aureobasidium pullulans.",
-          "abstract": "",
-          "authors": "Dielentheis-Frenken M, Driller M, Haala F, Teucher P, Rückert-Reed C, Busche T, Blank LM, Tiso T",
-          "journal": "Metabolic engineering",
-          "doi": "10.1016/j.ymben.2026.102603",
-          "pmid": "43198764",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43198764",
-          "url": "https://doi.org/10.1016/j.ymben.2026.102603",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-17T08:24:49.741Z",
-          "topics": [
-            "microbial",
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅题录",
-          "license": null,
-          "version": null,
-          "collection": "PubMed"
-        },
-        {
-          "id": "doi:10.1021/acs.jafc.6c15654",
-          "title": "Enhanced Allantoin Production from Xylose in Escherichia coli via Rebalancing of Purine Metabolism.",
-          "abstract": "",
-          "authors": "Luo X, Zheng WX, Li YT, Zeng GJ, Zheng LJ, Guo Q, Lin X, Fan LH",
-          "journal": "Journal of agricultural and food chemistry",
-          "doi": "10.1021/acs.jafc.6c15654",
-          "pmid": "43149245",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43149245",
-          "url": "https://doi.org/10.1021/acs.jafc.6c15654",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-17T08:24:49.741Z",
-          "topics": [
-            "metabolic"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅题录",
-          "license": null,
-          "version": null,
-          "collection": "PubMed"
-        },
-        {
-          "id": "doi:10.1007/s11306-026-02566-7",
-          "title": "Exploratory machine learning analysis of a targeted serum metabolomics panel for mild cognitive impairment.",
-          "abstract": "Introduction Alzheimer's disease (AD) is preceded by mild cognitive impairment (MCI), subdivided into early (EMCI) and late (LMCI) stages. Whether serum-derived gut microbial metabolite profiles alone provide discriminatory signals between MCI stages remains underexplored. Objectives To conduct an exploratory evaluation of whether a serum gut microbial metabolite panel distinguishes EMCI from LMCI, assess feature selection stability, and evaluate metabolite associations with clinical cognition and neurodegenerative biomarkers. Methods Baseline serum metabolomic data from 643 ADNI participants across ADNI-1, ADNI-GO, and ADNI-2 (222 EMCI, 421 LMCI) were screened for a targeted panel of 104 serum-derived gut microbial metabolites. Two-stage feature selection (Mutual Information Filter + Logistic Regression RFE) was embedded within 5-fold cross-validation repeated 10 times and identified a consensus panel of 8 metabolites. A Random Forest classifier trained on these 8 consensus metabolites was evaluated across 1,000 Monte Carlo partitions for the primary EMCI vs. LMCI comparison and secondary stage comparisons. Secondary analyses evaluated out-of-fold performance by ADNI phase and selected metabolite correlations with clinical variables. Results The 8-metabolite consensus panel demonstrated high selection stability across folds (Nogueira Selection Stability Index (ɸ) = 0.723) and achieved an out-of-fold AUROC of 0.878 (specificity = 0.805, sensitivity = 0.794). Post-hoc resampling across Monte Carlo splits yielded a mean AUROC of 0.893 ± 0.024. However, classification performance attenuated when evaluating single-protocol ADNI-2 data. Consensus metabolites showed significant FDR-adjusted correlations with ADAS-Cog13 scores and CSF p-tau181/Aβ42 ratios (q Conclusion These exploratory findings provide support that serum gut microbial metabolites are potentially predictive of baseline MCI stage severity.",
-          "authors": "Cserepy A, Chuah J, Alzheimer’s Disease Neuroimaging Initiative, Alzheimer’s Disease Metabolomics Consortium.",
-          "journal": "Metabolomics : Official journal of the Metabolomic Society",
-          "doi": "10.1007/s11306-026-02566-7",
-          "pmid": "43197323",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43197323",
-          "url": "https://doi.org/10.1007/s11306-026-02566-7",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-18T02:20:54.226Z",
-          "topics": [
-            "microbial",
-            "bioai"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1007/s44197-026-00683-z",
-          "title": "Artificial Intelligence for Integrated One Health Disease Intelligence: From Multisectoral Surveillance to Implementation.",
-          "abstract": "Emerging infectious diseases and antimicrobial resistance arise across interconnected human, animal, environmental, and food systems, yet surveillance remains fragmented. This critical narrative review examines how artificial intelligence (AI) can integrate heterogeneous multisectoral data to support One Health disease intelligence and distinguishes demonstrated applications from developmental and conceptual approaches. We evaluate AI applications in zoonotic disease surveillance, antimicrobial resistance, pathogen genomics, environmental and wastewater monitoring, and food and agricultural systems, with particular attention to fungal genomic surveillance and antifungal resistance. Across these domains, major barriers include data fragmentation, limited external and prospective validation, geographic and population bias, weak interoperability, and uncertain integration into operational decision-making. We propose an iterative data-to-action framework linking multisectoral data harmonization, AI analysis, human-validated decision support, coordinated cross-sector action, and outcome evaluation. Effective deployment will require transparent governance, human oversight, equitable data representation, and evaluation based on measurable public-health and One Health outcomes.",
-          "authors": "Sheikh TMM, Ahmed N, Khalid AR, Jiao X, Goldman GH.",
-          "journal": "Journal of epidemiology and global health",
-          "doi": "10.1007/s44197-026-00683-z",
-          "pmid": "43197104",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43197104",
-          "url": "https://doi.org/10.1007/s44197-026-00683-z",
-          "publishedAt": "2026-12-16",
-          "discoveredAt": "2026-12-18T02:20:54.227Z",
-          "topics": [
-            "microbial",
-            "bioai"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.14252/foodsafetyfscj.d-26-00001",
-          "title": "Integrating Artificial Intelligence and Next-Generation Exposure Assessment into Food Safety Risk Assessment: Opportunities, Limitations, and Regulatory Implications.",
-          "abstract": "Food safety risk assessment is increasingly challenged by the complexity of global food systems, emerging contaminants, and rapidly changing consumption patterns. Conventional exposure assessment and hazard characterization methods, while robust, often struggle to integrate large-scale, heterogeneous datasets generated from modern surveillance, omics technologies, and real-time monitoring systems. Recently, artificial intelligence (AI) and advanced data analytics have emerged as promising tools to enhance food safety risk assessment by improving data integration, predictive accuracy, and decision-making efficiency. This review critically examines recent advances (2022-2025) in the application of AI-driven approaches-including machine learning, deep learning, and hybrid modeling frameworks-for hazard identification, exposure assessment, and risk characterization in food safety. Particular attention is given to how AI can support probabilistic exposure assessment, early detection of foodborne hazards, and dynamic risk estimation across the food chain. We also discuss the integration of AI with next-generation data sources such as high-resolution dietary surveys, metabolomics, and real-time contamination monitoring. Importantly, this review highlights current limitations related to data quality, model transparency, reproducibility, and regulatory acceptance, which remain major barriers to practical implementation. From a regulatory science perspective, we analyze how explainable AI and standardized validation frameworks can bridge the gap between innovative analytical methods and established risk assessment paradigms used by food safety authorities. By synthesizing recent scientific evidence and regulatory considerations, this review provides a balanced evaluation of AI-enabled risk assessment as a complementary-not replacement-tool for conventional approaches. The findings are intended to support future methodological development and informed adoption of AI technologies in food safety risk assessment to better protect public health.",
-          "authors": "Sophian A.",
-          "journal": "Food safety (Tokyo, Japan)",
-          "doi": "10.14252/foodsafetyfscj.d-26-00001",
-          "pmid": "43180619",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43180619",
-          "url": "https://doi.org/10.14252/foodsafetyfscj.d-26-00001",
-          "publishedAt": "2026-12-18",
-          "discoveredAt": "2026-12-18T02:20:53.871Z",
-          "topics": [
-            "bioai"
-          ],
-          "type": "综述",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        },
-        {
-          "id": "doi:10.1016/j.xplc.2026.102259",
-          "title": "DeepASMM: a deep learning framework for quantifying motif autonomy and contextual synergy in plant cis-regulatory sequences.",
-          "abstract": "Motif mining and functional interpretation remain central challenges in the study of gene regulation. However, existing methods often fail to adequately capture the autonomous effects of motifs and their synergistic interactions with surrounding sequence contexts, thereby limiting the accuracy of motif identification. Here, we propose DeepASMM (Deep Learning Driven Autonomous and Synergic Motif Mining Framework), a motif mining framework operating on neural network-based models that quantifies both autonomous functionality and sequence context synergy of motifs through forward-propagation perturbation analysis. DeepASMM generally outperformed the five comparison methods in terms of the number of identified motifs, the number of matches to reported motifs in curated databases, and motif sequence similarity, while achieving higher database match rates than most comparison methods across different species, tissues, and prediction tasks. The motifs identified by DeepASMM were significantly enriched in core transcriptional regulatory regions and trait-associated variant loci, exhibiting tissue-specific regulatory functions. Further analysis revealed that motifs identified by DeepASMM achieve precise control of gene expression through positional distribution, dosage regulation, and spatial organization. Finally, we validated the predicted motif regulatory effects in the genes of BZR1, EIL3, and SACD1 using dual-luciferase reporter assays. Collectively, the autonomous and synergic motifs identified by DeepASMM provide reliable molecular targets for precise genome editing and trait improvement in maize, advancing the intelligent design of crops for future breeding applications.",
-          "authors": "Li J, Yuan H, Song W, Tong Z, Tao J, Wang S, Wang M, Xiao Y, Liu J.",
-          "journal": "Plant communications",
-          "doi": "10.1016/j.xplc.2026.102259",
-          "pmid": "43200604",
-          "pmcid": null,
-          "source": "MED",
-          "sourceId": "43200604",
-          "url": "https://doi.org/10.1016/j.xplc.2026.102259",
-          "publishedAt": "2026-12-17",
-          "discoveredAt": "2026-12-18T02:20:53.871Z",
-          "topics": [
-            "bioai"
-          ],
-          "type": "期刊论文",
-          "status": "期刊记录 · 待核验",
-          "isPreprint": false,
-          "isRetraction": false,
-          "readingScope": "仅摘要",
-          "license": null,
-          "version": null,
-          "collection": "Europe PMC"
-        }
-      ],
-      "sections": [
-        {
-          "topicId": "synthetic",
-          "label": "合成生物学",
-          "paperIds": [
-            "doi:10.1007/s12602-026-11340-z",
-            "doi:10.1016/j.cell.2026.11.031",
-            "doi:10.1016/j.tibtech.2026.11.021"
-          ]
-        },
-        {
-          "topicId": "metabolic",
-          "label": "代谢工程",
-          "paperIds": [
-            "doi:10.1016/j.biotechadv.2026.109137",
-            "doi:10.1016/j.ymben.2026.102603",
-            "doi:10.1021/acs.jafc.6c15654"
-          ]
-        },
-        {
-          "topicId": "microbial",
-          "label": "微生物制造",
-          "paperIds": [
-            "doi:10.1007/s11306-026-02566-7",
-            "doi:10.1007/s44197-026-00683-z"
-          ]
-        },
-        {
-          "topicId": "bioai",
-          "label": "生物 + AI",
-          "paperIds": [
-            "doi:10.14252/foodsafetyfscj.d-26-00001",
-            "doi:10.1016/j.xplc.2026.102259"
-          ]
-        }
-      ],
-      "sourceUpdatedAt": "2026-12-18T02:21:07.349Z",
-      "sourceCollection": {
-        "status": "complete",
-        "failedTopics": [],
-        "trigger": "schedule",
-        "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/50208609154"
-      },
-      "selectionPolicy": {
-        "version": "publication-calendar-topic-round-robin-v1",
-        "description": "从当前文献库按研究方向整理，优先收录近期发表的论文。",
-        "dateBasis": "first_publication_date",
-        "windowDays": 7,
-        "limit": 10,
-        "topicOrder": [
-          "synthetic",
-          "metabolic",
-          "microbial",
-          "bioai"
-        ],
-        "ordering": "各主题按发表日期倒序，轮流取文献后按主题分节；日期相同时按文献标识排序。",
-        "coverageNote": "收录范围为文献库当前关注的主题。"
-      },
-      "metrics": {
-        "inputCount": 500,
-        "uniqueCount": 500,
-        "candidateCount": 171,
         "selectedCount": 10,
         "sectionCount": 4
       }
