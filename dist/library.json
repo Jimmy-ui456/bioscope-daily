@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "origin": "live",
-  "fetchedAt": "2027-01-01T03:49:39.228Z",
+  "fetchedAt": "2027-01-02T03:31:13.958Z",
   "papers": [
     {
       "id": "doi:10.1007/978-1-0716-5567-2_15",
@@ -142,7 +142,7 @@
       "journal": "International journal of biological sciences",
       "doi": "10.7150/ijbs.143024",
       "pmid": "43122273",
-      "pmcid": null,
+      "pmcid": "PMC13822636",
       "source": "MED",
       "sourceId": "43122273",
       "url": "https://doi.org/10.7150/ijbs.143024",
@@ -156,7 +156,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅题录",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -180,6 +180,58 @@
       "type": "期刊论文",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.31234/2tayr_v1",
+      "title": "Algorithmic Human Development: Heroic Induction for Holistic Liberation through a Maternal Revolution",
+      "abstract": "Algorithmic Human Development (AHD) seeks to abstract developmental processes evolved by Mother Nature and reformulate them as systematic, self-administered practices for lifelong human development. Its foundational practice, the Self-Attachment Technique (SAT), seeks to recreate the developmental benefits of nurturing caregiving through an affectional bond between the adult and childhood selves. An uncontrolled longitudinal fMRI investigation of SAT in patients with major depressive disorder found changes in estimated effective connectivity within neural systems associated with emotional and reward processing, persisting at three-month follow-up. These findings provide preliminary empirical support for investigating the hypothesised neural mechanisms of SAT. This theoretical and methodological monograph develops Heroic Induction (HI), the fourth Liberation Exercise, for overcoming internal emotional challenges and external obstacles to personally chosen noble pro-social goals. Its overarching objective is holistic liberation through a maternal revolution within and without: the conscious development and universalisation of nurturing and protective maternal caregiving in individuals of all genders. HI seeks to close an evolutionary circle by employing the linguistic, cognitive and creative capacities of humanity to cultivate the evolved caregiving capacities that helped make their emergence possible. The proposed individual protocol integrates music, vocal expression, movement, imagery and creative narrative mapping in three stages: cathartic engagement with personal and collective suffering through a song of mourning and solidarity; maternal reassurance and hope through a song such as \\emph{Let It Be}; and heroic mobilisation through a revolutionary song. The first stage also seeks to counter culturally acquired inhibitions of emotional expression and restore a greater integration of cognitive and affective life. The third stage incorporates spontaneous childlike play and elements of Frenzy Fit, Liberating Universal Laughter Language and Rhythmic Outbursts for Agency and Resilience in appropriate musical passages, making HI a proposed synthesis of the four Liberation Exercises within basic SAT. Dynamic Resonance characterises their hypothesised multimodal integration, giving rise to the proposed emergent processes of dynamic catharsis, universalised maternal caregiving and heroic sublimation; an epiphany may mark a qualitative developmental transition. Externally, foresighted compassion seeks to promote transformative social, economic and political change, including the transition from instrumental competition to cooperative and equitable sharing of humanity's resources for the common good. Whereas artificial intelligence externalises and augments aspects of biological intelligence in computational systems, AHD seeks to enhance human cognitive, emotional, social, creative and ethical capacities. Through recursive human self-improvement, AHD aims to strengthen humanity's collective capacity to retain control over its technological creations and confront its existential challenges, including those arising from recursive self-improvement in AI. The monograph develops the theoretical foundations, individual methodology, safeguards and empirical research programme for HI, distinguishing established scientific findings from its untested developmental hypotheses and broader normative aspirations.",
+      "authors": "Edalat A.",
+      "journal": "预印本平台",
+      "doi": "10.31234/2tayr_v1",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1407402",
+      "url": "https://doi.org/10.31234/2tayr_v1",
+      "publishedAt": "2027-01-01",
+      "discoveredAt": "2027-01-02T03:31:02.004Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.31234/2tayr",
+      "title": "Algorithmic Human Development: Heroic Induction for Holistic Liberation through a Maternal Revolution",
+      "abstract": "Algorithmic Human Development (AHD) seeks to abstract developmental processes evolved by Mother Nature and reformulate them as systematic, self-administered practices for lifelong human development. Its foundational practice, the Self-Attachment Technique (SAT), seeks to recreate the developmental benefits of nurturing caregiving through an affectional bond between the adult and childhood selves. An uncontrolled longitudinal fMRI investigation of SAT in patients with major depressive disorder found changes in estimated effective connectivity within neural systems associated with emotional and reward processing, persisting at three-month follow-up. These findings provide preliminary empirical support for investigating the hypothesised neural mechanisms of SAT. This theoretical and methodological monograph develops Heroic Induction (HI), the fourth Liberation Exercise, for overcoming internal emotional challenges and external obstacles to personally chosen noble pro-social goals. Its overarching objective is holistic liberation through a maternal revolution within and without: the conscious development and universalisation of nurturing and protective maternal caregiving in individuals of all genders. HI seeks to close an evolutionary circle by employing the linguistic, cognitive and creative capacities of humanity to cultivate the evolved caregiving capacities that helped make their emergence possible. The proposed individual protocol integrates music, vocal expression, movement, imagery and creative narrative mapping in three stages: cathartic engagement with personal and collective suffering through a song of mourning and solidarity; maternal reassurance and hope through a song such as \\emph{Let It Be}; and heroic mobilisation through a revolutionary song. The first stage also seeks to counter culturally acquired inhibitions of emotional expression and restore a greater integration of cognitive and affective life. The third stage incorporates spontaneous childlike play and elements of Frenzy Fit, Liberating Universal Laughter Language and Rhythmic Outbursts for Agency and Resilience in appropriate musical passages, making HI a proposed synthesis of the four Liberation Exercises within basic SAT. Dynamic Resonance characterises their hypothesised multimodal integration, giving rise to the proposed emergent processes of dynamic catharsis, universalised maternal caregiving and heroic sublimation; an epiphany may mark a qualitative developmental transition. Externally, foresighted compassion seeks to promote transformative social, economic and political change, including the transition from instrumental competition to cooperative and equitable sharing of humanity's resources for the common good. Whereas artificial intelligence externalises and augments aspects of biological intelligence in computational systems, AHD seeks to enhance human cognitive, emotional, social, creative and ethical capacities. Through recursive human self-improvement, AHD aims to strengthen humanity's collective capacity to retain control over its technological creations and confront its existential challenges, including those arising from recursive self-improvement in AI. The monograph develops the theoretical foundations, individual methodology, safeguards and empirical research programme for HI, distinguishing established scientific findings from its untested developmental hypotheses and broader normative aspirations.",
+      "authors": "Edalat A.",
+      "journal": "预印本平台",
+      "doi": "10.31234/2tayr",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1407401",
+      "url": "https://doi.org/10.31234/2tayr",
+      "publishedAt": "2027-01-01",
+      "discoveredAt": "2027-01-02T03:31:02.004Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
       "isRetraction": false,
       "readingScope": "仅摘要",
       "license": null,
@@ -370,6 +422,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1021/acs.jcim.6c02748",
+      "title": "Benchmarking Docking Protocols for GPCR Allosteric Modulators.",
+      "abstract": "G protein-coupled receptor (GPCR) allosteric modulators (AMs) offer significant therapeutic advantages over orthosteric drugs, yet structure-based virtual screening lacks validated protocols accounting for the conformational complexity of GPCR allosteric sites. We benchmark docking protocols using PDB experimental structures and structural ensembles derived from Gaussian accelerated Molecular Dynamics (GaMD) simulations across four Class A GPCRs (including the muscarinic M2 and M4 receptors, the β2-adrenergic receptor, and the C-C chemokine receptor type 2) with four programs (Glide HTVS, AutoDock Vina, DOCK3.8, and Boltz-2) against experimentally validated modulator libraries and property-matched decoys. Compared with PDB-based docking, GaMD ensemble docking improved retrospective early enrichment across all four targets under at least one program and Glide HTVS shows the most consistent improvement across targets. Certain individual GaMD-derived conformations accounted for much of the enrichment improvement at selected targets without requiring exhaustive ensemble docking. The relative performance of top and average binding energy rankings (BEmin and BEavg) varied across receptors and docking programs, without a consistent relationship to GaMD-reweighted free-energy landscapes. Scaffold-level analyses further revealed improvements in the recovery of distinct active chemical series. Boltz-2 was competitive in differentiating actives from decoys for the entire library, but showed poor early enrichment and limited sensitivity to GaMD-derived structural templates. This emphasized the need for further improvement of deep learning models for virtual screening of flexible receptors. Together, these findings support dynamics-informed conformer docking as an efficient approach to virtual screening of GPCR AMs.",
+      "authors": "Thompson TD, Miao Y.",
+      "journal": "Journal of chemical information and modeling",
+      "doi": "10.1021/acs.jcim.6c02748",
+      "pmid": "43265340",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43265340",
+      "url": "https://doi.org/10.1021/acs.jcim.6c02748",
+      "publishedAt": "2027-01-01",
+      "discoveredAt": "2027-01-02T03:31:02.004Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1007/978-1-0716-5567-2_21",
       "title": "Benchmarking, Reproducibility, and FAIR Pipelines for RNA-RNA Interaction Prediction.",
       "abstract": "The rapid growth of machine learning and deep learning methods for RNA-RNA interaction (RRI) prediction has led to impressive gains in predictive performance. However, the lack of standardized benchmarking practices, reproducibility, and transparent data handling has made it difficult to fairly compare models and assess their true biological utility. Variability in datasets, evaluation protocols, negative sampling strategies, and reporting practices often results in inflated or noncomparable performance claims. This chapter addresses these challenges by presenting best practices for benchmarking RRI prediction models, ensuring reproducibility, and developing FAIR (Findable, Accessible, Interoperable, Reusable) computational pipelines. We discuss dataset construction and leakage issues, evaluation metrics, cross-dataset validation, reproducible workflows using containerization and workflow managers, and community-driven benchmarking initiatives. Together, these practices provide a foundation for robust, transparent, and reusable RRI research.",
@@ -461,6 +539,32 @@
       "url": "https://doi.org/10.1007/978-1-0716-5567-2_8",
       "publishedAt": "2027-01-01",
       "discoveredAt": "2027-01-01T03:49:31.421Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1021/acs.jproteome.6c00764",
+      "title": "Comprehensive Meta-Analysis of Phosphosites in the Protozoan Parasite Toxoplasma gondii.",
+      "abstract": "Toxoplasmosis is an infectious disease caused by the protozoan parasite Toxoplasma gondii, a model organism within the Apicomplexa phylum. Phosphorylation is the most prevalent post-translational modification (PTM) of proteins, regulating many of T. gondii's biological processes and enabling its survival and pathogenicity. Here, we generated a comprehensive meta-analysis of publicly accessible phospho-enriched mass spectrometry proteomics data sets to create an up-to-date and high-quality collection of phosphorylated proteins for T. gondii. Using robust computational pipelines, 10 publicly available phosphoproteomic data sets were reanalyzed to produce a comprehensive map of phosphosites across the T. gondii proteome. This phospho \"build\" contained 24,360 phosphorylated sites in the reference strain ME49, stratified across three confidence tiers (Gold/Silver/Bronze). Common sequence motifs centered around confident phosphosites were characterized, and predicted disorder scores revealed that phosphosites almost exclusively localize in disordered protein regions. Integrating phosphosite data with public gene essentiality data indicated that knockouts of more heavily phosphorylated proteins incur a higher fitness cost. We also found that proteins with higher-confidence phosphosites were more likely to localize to the nucleus and nucleolus, and less likely to localize to the mitochondria and apicoplast. All data sets have been deposited in UniProtKB, ToxoDB, PeptideAtlas, and PRIDE to support downstream biological interpretation, computational proteomics, and AI-based applications.",
+      "authors": "Boswell EL, Darrant E, Ramsbottom KA, Fan J, Perez-Riverol Y, Bowler-Barnett EH, Sun Z, Martin MJ, Deutsch EW, Vizcaíno JA, Jones AR.",
+      "journal": "Journal of proteome research",
+      "doi": "10.1021/acs.jproteome.6c00764",
+      "pmid": "43171518",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43171518",
+      "url": "https://doi.org/10.1021/acs.jproteome.6c00764",
+      "publishedAt": "2027-01-01",
+      "discoveredAt": "2027-01-02T03:31:02.007Z",
       "topics": [
         "bioai"
       ],
@@ -1049,6 +1153,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.21203/rs.3.rs-12246708/v1",
+      "title": "Errors of a language model agent in an autonomous analysis of spatial transcriptomics data",
+      "abstract": "Abstract Language model agents can plan, run and report biological data analyses, but their errors are usually judged from the final output. We examined the complete record of one agent that searched 74 public Xenium sections of oesophageal cancer for a discovery. It tried seven designs in a little over an hour, and none had given a discovery that survived its controls when the search ended. The agent was asked to search a written memory of past errors, yet it broke at least six recorded rules, at least three of them after the rule had been displayed to it. Safety filters stopped four supporting tasks on public cancer data. After one stop, a reviewer's warning about sections containing several patients was not passed to its replacement. Reviewer agents with access to files, code and logs found 22 confirmed errors in two manuscripts written by the agent and 17 in their corrected versions. Of these 39 errors, 23 came from relying on a label, a summary or a recollection instead of the source. One coding error produced an apparent doubling of T cell spatial range in metastases (P = 0.0013), which disappeared with matched comparators. In this case, stored rules and repeated review did not replace checking each input and each statement against primary data.",
+      "authors": "Maire K.",
+      "journal": "预印本平台",
+      "doi": "10.21203/rs.3.rs-12246708/v1",
+      "pmid": null,
+      "pmcid": null,
+      "source": "PPR",
+      "sourceId": "PPR1407361",
+      "url": "https://doi.org/10.21203/rs.3.rs-12246708/v1",
+      "publishedAt": "2027-01-01",
+      "discoveredAt": "2027-01-02T03:31:02.004Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "预印本",
+      "status": "预印本 · 未经同行评审",
+      "isPreprint": true,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1097/gme.0000000000002814",
       "title": "Estradiol loss, the \"estrobolome,\" and midlife symptoms: what the gut microbiome adds to menopause care.",
       "abstract": "Importance and objective Menopause is characterized by sustained estradiol decline affecting vasomotor, metabolic, skeletal, and neurobehavioral systems. Emerging evidence suggests that the gut microbiome may interact with endocrine pathways during this life stage. Methods Narrative review of literature examining relationships between menopause, estradiol signaling, gut microbiome composition, and symptom domains. Artificial intelligence (AI) disclosure: artificial intelligence tools were used for language editing and to assist in the preliminary creation of a conceptual illustration. All scientific content, literature interpretation, and final manuscript preparation were performed and reviewed by the authors. The authors take full responsibility for the accuracy, integrity, and originality of the work. Discussion and conclusion Current evidence indicates menopause is associated with shifts in gut microbial diversity and metabolic function. However, most human evidence remains observational and associative, and causal mechanisms remain to be established.",
@@ -1214,7 +1344,7 @@
       "journal": "International journal of biological sciences",
       "doi": "10.7150/ijbs.140085",
       "pmid": "43122249",
-      "pmcid": null,
+      "pmcid": "PMC13822328",
       "source": "MED",
       "sourceId": "43122249",
       "url": "https://doi.org/10.7150/ijbs.140085",
@@ -1228,7 +1358,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -1890,6 +2020,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1021/acs.jproteome.6c00623",
+      "title": "Longitudinal Plasma Proteomic Profiling in Early- and Late-Onset Preeclampsia.",
+      "abstract": "Preeclampsia (PE) remains a major cause of maternal and perinatal morbidity. Early onset PE (E-PE, <34 weeks) and late-onset PE (L-PE, ≥34 weeks) exhibit distinct clinical features, but their longitudinal molecular profiles remain poorly understood. We performed plasma proteomic profiling of 60 samples from 30 pregnant women (10 E-PE, 10 L-PE, and 10 healthy controls [HC]) at presymptomatic (T1, 24-28 weeks) and postdiagnosis (T2) stages using the Olink Reveal platform (1,033 proteins). Differential expression, machine learning, and pathway enrichment analyses were conducted. At the presymptomatic stage (T1), NCAN, VGF, PTPRN2, GFAP, and NECAB2 were selectively suppressed in pregnancies subsequently developing E-PE. Myelin oligodendrocyte glycoprotein (MOG) was the strongest individual predictor of future E-PE (AUC = 0.92, P = 0.0015), while a 15-protein random forest panel achieved an AUC of 0.96. Longitudinal analysis identified 328 shared differentially expressed proteins associated with inflammatory and myeloid activation pathways. Subtype-specific enrichment patterns involved adaptive immunity and coagulation in E-PE and stress-responsive MAPK/TNF and metabolic signaling in L-PE. Higher T1MOG levels were associated with lower infant birth weight (r = -0.61, P = 0.006). These exploratory findings highlight distinct presymptomatic proteomic features associated with PE subtypes and identify MOG as a candidate early biomarker requiring independent validation.",
+      "authors": "Pei J, Liu J, Cui H, Yang Q, Wang R, Li Y, Zhang C.",
+      "journal": "Journal of proteome research",
+      "doi": "10.1021/acs.jproteome.6c00623",
+      "pmid": "43124237",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43124237",
+      "url": "https://doi.org/10.1021/acs.jproteome.6c00623",
+      "publishedAt": "2027-01-01",
+      "discoveredAt": "2027-01-02T03:31:02.008Z",
+      "topics": [
+        "bioai"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1007/978-1-0716-5567-2_1",
       "title": "LSTM-Based Methods for RNA-RNA Interaction Prediction.",
       "abstract": "RNA-RNA interactions (RRIs) are central to various biological processes, including post-transcriptional regulation, gene silencing, and viral replication. While traditional computational methods for RRI prediction rely on sequence complementarity and thermodynamic models, deep learning approaches, particularly those leveraging long short-term memory (LSTM) networks, have shown great promise in modeling the complexity of RNA behavior. This chapter reviews recent advances in LSTM-based methods for RRI prediction, discusses the key datasets and evaluation metrics, and outlines future directions in this emerging field.",
@@ -2265,7 +2421,7 @@
       "journal": "International journal of biological sciences",
       "doi": "10.7150/ijbs.139213",
       "pmid": "43122036",
-      "pmcid": null,
+      "pmcid": "PMC13822637",
       "source": "MED",
       "sourceId": "43122036",
       "url": "https://doi.org/10.7150/ijbs.139213",
@@ -2279,7 +2435,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -2835,6 +2991,32 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.jbiosc.2026.12.005",
+      "title": "Balancing precursor flux of Yarrowia lipolytica for an astaxanthin-dominant carotenoid profile and esterified astaxanthin production.",
+      "abstract": "Esterified astaxanthin is the predominant form in many natural producers and exhibits improved stability, whereas microbial production is frequently accompanied by the accumulation of carotenoid intermediates. To improve carotenoid composition, the promoter controlling the heterologous geranylgeranyl pyrophosphate synthase gene Xdggpps was replaced in an astaxanthin-producing Yarrowia lipolytica strain. This modification markedly reduced lycopene accumulation by 96% (from 748 to 28 mg/L), while the astaxanthin titer increased only modestly (from 76 to 80 mg/L), raising the proportion of astaxanthin in the total carotenoid pool from 9.1% to 71.4%. The resulting strain was further engineered for astaxanthin esterification through pah1 and tgl3 disruption and Scdgat2-1 introduction, followed by enhancement of fatty-acid utilization. Among the engineered strain-substrate combinations evaluated, the oleic-acid-utilizing strain YLE9 produced approximately 151 mg/L esterified and 75.7 mg/L free astaxanthin in deep-well cultivation. Fed-batch cultivation of YLE9 in a 5-L bioreactor with oleic acid as the principal added carbon source yielded approximately 1.43 g/L total astaxanthin, comprising 0.754 g/L free and 0.673 g/L esterified astaxanthin, with astaxanthin accounting for 77.0% of the total carotenoid pool. These findings demonstrate that promoter adjustment of Xdggpps can improve carotenoid product selectivity and, when combined with established esterification and lipid-metabolism engineering, support esterified astaxanthin production in Y. lipolytica.",
+      "authors": "Zhu MH, Ye YX, Zhang KY, Liu Z, Zhu H, Chen J, Yang C, Hua Q, Liu F.",
+      "journal": "Journal of bioscience and bioengineering",
+      "doi": "10.1016/j.jbiosc.2026.12.005",
+      "pmid": "43263736",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43263736",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.12.005",
+      "publishedAt": "2026-12-31",
+      "discoveredAt": "2027-01-02T03:31:01.930Z",
+      "topics": [
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.64898/2026.12.30.777456",
       "title": "FishNALM: A Family of DNA Language Models for Economically Important Fish Genomics",
       "abstract": "With the rapid growth of fish genomic resources, deciphering regulatory information and identifying functional variants from DNA sequences has become a central challenge in fish functional genomics. However, lineage-specific foundation models for fish genomes are still lacking. Here, we present FishNALM, a family of DNA foundation language models pretrained on genomes from 8 core cyprinid species and 20 diverse fish species. We further established FishGUE, a fish genomics benchmark comprising 17 tasks covering chromatin features, transcription factor binding sites, promoter identification and splice-site recognition. FishNALM showed the best or highly competitive overall performance, with FishNALM-8L reaching an average MCC of 0.853. Further analyses showed particularly strong performance on chromatin-related regulatory tasks, robust promoter prediction across different context lengths and good cross-species generalization in splice-site prediction. Embedding, attention and attribution analyses indicated that FishNALM learned biologically relevant representations of functional regions and element-specific internal response patterns. In zero-shot analyses, FishNALM captured sequence signals associated with mutational consequences and prioritized low-frequency variants in real population data. Together, FishNALM provides a lineage-specific foundation-model framework for molecular phenotype prediction and functional variant interpretation in fish genomes. Pretrained models are publicly available on Hugging Face, together with an online prediction platform.",
@@ -2861,6 +3043,33 @@
       "collection": "Europe PMC"
     },
     {
+      "id": "doi:10.1016/j.ymben.2026.102608",
+      "title": "Metabolic constraint resolution enables sustained high-flux 3-hydroxypropionic acid production in an acid-tolerant yeast.",
+      "abstract": "Low-pH fermentation can reduce neutralization demand, motivating strain engineering for organic-acid biomanufacturing. Here, we engineered Yarrowia lipolytica for 3-hydroxypropionic acid (3-HP) production through mitochondrial pathway targeting, dosage selection, precursor reinforcement and transporter co-expression. Mitochondrial targeting of malonyl-CoA reductase increased 3-HP production, whereas iterative integration revealed a trade-off between initial titer and production stability. Reinforcing mitochondrial pyruvate utilization and malonyl-CoA formation further improved production. Notably, the glucose transporter variant Stp1 S353E decreased 3-HP titer when expressed alone but became beneficial upon co-expression with YlEsbp6-3. In a 5 L bioreactor, the resulting strain accumulated 166.99 g/L 3-HP over 240 h at controlled pH 4.0, with a yield of 0.47 g/g glucose and a productivity of 0.70 g/(L·h). In a separate 72 h fermentation without external pH control, it accumulated 23.27 g/L as pH declined to 2.07. These results support coordinated metabolic and transporter engineering for high-titer 3-HP production under acidic fermentation conditions.",
+      "authors": "Shang C, Yan J, Pan X, Yan R, Hou J, Qi Q, Cui Z.",
+      "journal": "Metabolic engineering",
+      "doi": "10.1016/j.ymben.2026.102608",
+      "pmid": "43263456",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43263456",
+      "url": "https://doi.org/10.1016/j.ymben.2026.102608",
+      "publishedAt": "2026-12-31",
+      "discoveredAt": "2027-01-02T03:31:01.930Z",
+      "topics": [
+        "metabolic",
+        "microbial"
+      ],
+      "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
       "id": "doi:10.1002/advs.79558",
       "title": "Miniature Cas12f Base Editing Toolkit for Broad-Window and Multiplexed Mutagenesis in Microbial Chassis.",
       "abstract": "CRISPR-based base editing has empowered microbial genome engineering, yet most systems are constrained by editing windows and multiplexing capacity. Here, we constructed a series of miniature base editors (CBEs, ABEs, and DBEs) derived from compact Cas12f and its ancestor TnpB. The engineered dAsCas12f-PmCDA-2UGI enables C-to-T transition on two strands within 34 nt. The DBE mediates simultaneous C-to-T and A-to-G editing on both strands of duplex DNA, generating four transition types (C-to-T, A-to-G, G-to-A, and T-to-C) within a maximum detectable window of up to 65 nt. This toolkit enables synchronized multiplexed in situ mutagenesis at up to four genomic loci, achieving 100% single-target and 10% quadruple editing efficiency in Escherichia coli. Using this platform, we obtained spectinomycin‑ and rifampicin‑resistant E. coli strains and enhanced protein secretion efficiency to ten fold. This study offers a compact, versatile, and high-efficiency multiplexed in situ mutagenesis strategy for rewiring metabolic networks and optimizing microbial cell factories.",
@@ -2868,7 +3077,7 @@
       "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
       "doi": "10.1002/advs.79558",
       "pmid": "43259493",
-      "pmcid": null,
+      "pmcid": "PMC13930751",
       "source": "MED",
       "sourceId": "43259493",
       "url": "https://doi.org/10.1002/advs.79558",
@@ -2883,14 +3092,14 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
     {
       "id": "doi:10.1002/anie.7371166",
       "title": "Stimuli-Responsive DNAzyme Platform for Conditional Regulation of microRNA Expression in Mammalian Cells.",
-      "abstract": "MicroRNAs (miRNAs) are small non‑coding RNAs that regulate gene expression, and their dysregulation is implicated in diseases including cancer and neurodegeneration. Although miRNAs are attractive therapeutic targets, most existing inhibitory strategies are not responsive to defined biochemical signals. DNAzymes and XNAzymes are promising alternatives used to cleave mature miRNAs. However, previous studies have faced challenges related to their intracellular stability and activity at physiological ion levels. Here, we shift the target from mature miRNAs to their precursors to conditionally regulate miRNA expression in mammalian cells. We introduced rational backbone and terminal modifications to enhance nuclease resistance while preserving catalytic activity under physiological conditions. We further adapted the 8-17 and 10-23 DNAzymes to target pre-miRNAs instead of mature miRNAs, enabling target recognition and cleavage. These modified DNAzymes enabled Zn2+- and Mg2+-dependent cleavage of EGFP-shRNA and pre-miR-21 in a metal-ion-concentration-dependent manner, resulting in increased EGFP expression and reduced cancer cell wound closure. These results support a precursor-targeting strategy in which metal ions serve as chemical stimuli for regulating miRNA levels, with potential applications in metal-ion-responsive gene regulation, biosensing, and synthetic biology.",
+      "abstract": "MicroRNAs (miRNAs) are small non‑coding RNAs that regulate gene expression, and their dysregulation is implicated in diseases including cancer and neurodegeneration. Although miRNAs are attractive therapeutic targets, most existing inhibitory strategies are not responsive to defined biochemical signals. DNAzymes and XNAzymes are promising alternatives used to cleave mature miRNAs. However, previous studies have faced challenges related to their intracellular stability and activity at physiological ion levels. Here, we shift the target from mature miRNAs to their precursors to conditionally regulate miRNA expression in mammalian cells. We introduced rational backbone and terminal modifications to enhance nuclease resistance while preserving catalytic activity under physiological conditions. We further adapted the 8-17 and 10-23 DNAzymes to target pre-miRNAs instead of mature miRNAs, enabling target recognition and cleavage. These modified DNAzymes enabled Zn 2+ - and Mg 2+ -dependent cleavage of EGFP-shRNA and pre-miR-21 in a metal-ion-concentration-dependent manner, resulting in increased EGFP expression and reduced cancer cell wound closure. These results support a precursor-targeting strategy in which metal ions serve as chemical stimuli for regulating miRNA levels, with potential applications in metal-ion-responsive gene regulation, biosensing, and synthetic biology.",
       "authors": "Wu Y, Yang Z, Shao X, Skeeters SS, Kong L, Garcia V, Lewis W, Zhang K, Lu Y.",
       "journal": "Angewandte Chemie (International ed. in English)",
       "doi": "10.1002/anie.7371166",
@@ -2909,7 +3118,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
+      "license": "cc by",
       "version": null,
       "collection": "Europe PMC"
     },
@@ -3691,7 +3900,7 @@
       "journal": "PloS one",
       "doi": "10.1371/journal.pone.0363895",
       "pmid": "43257851",
-      "pmcid": null,
+      "pmcid": "PMC13926737",
       "source": "MED",
       "sourceId": "43257851",
       "url": "https://doi.org/10.1371/journal.pone.0363895",
@@ -3710,13 +3919,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 37,
+        "count": 56,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0363895",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0363895/format/json",
-        "fetchedAt": "2027-01-01T03:49:38.436Z",
+        "fetchedAt": "2027-01-02T03:31:13.217Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -3728,11 +3937,11 @@
         "unreportedMonths": [],
         "coverageNote": "按自然月统计 PDF 下载次数，近期数据可能延迟 48 小时。"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z",
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
-      }
+        "checkedAt": "2027-01-02T03:31:13.031Z"
+      },
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.64898/2026.12.19.774085",
@@ -4100,13 +4309,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 45,
+        "count": 61,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0364500",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0364500/format/json",
-        "fetchedAt": "2027-01-01T03:49:38.576Z",
+        "fetchedAt": "2027-01-02T03:31:13.397Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -4120,9 +4329,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.1080/0954898x.2026.2782490",
@@ -4228,13 +4437,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 112,
+        "count": 134,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pdig.0001475/format/json",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pdig.0001475/format/json",
-        "fetchedAt": "2027-01-01T03:49:38.675Z",
+        "fetchedAt": "2027-01-02T03:31:13.466Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -4248,9 +4457,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.1016/j.sbi.2026.103467",
@@ -4957,13 +5166,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 56,
+        "count": 66,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0351905",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0351905/format/json",
-        "fetchedAt": "2027-01-01T03:49:38.774Z",
+        "fetchedAt": "2027-01-02T03:31:13.547Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -4977,9 +5186,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.1080/19490976.2026.2784577",
@@ -5797,13 +6006,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 84,
+        "count": 91,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/plosone/article/metrics?id=10.1371%2Fjournal.pone.0358175",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pone.0358175/format/json",
-        "fetchedAt": "2027-01-01T03:49:38.878Z",
+        "fetchedAt": "2027-01-02T03:31:13.636Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -5817,9 +6026,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.64898/2026.12.28.777147",
@@ -6575,6 +6784,34 @@
         "synthetic"
       ],
       "type": "期刊论文",
+      "status": "期刊记录 · 待核验",
+      "isPreprint": false,
+      "isRetraction": false,
+      "readingScope": "仅摘要",
+      "license": null,
+      "version": null,
+      "collection": "Europe PMC"
+    },
+    {
+      "id": "doi:10.1016/j.micres.2026.128909",
+      "title": "Multi-omics-guided microbial consortia for bioremediation of petroleum hydrocarbon-contaminated soils: Mechanisms, limitations, and field-scale translation.",
+      "abstract": "Total petroleum hydrocarbons (TPH) are among the most persistent environmental contaminants and a major threat to soil, ecosystem, and human health. Traditional physical and chemical remediation techniques remove petroleum contamination but are expensive, energy-intensive, and do not restore soil ecological functions. Microbial bioremediation has therefore been recognized as a sustainable alternative due to the remarkable metabolic versatility of microorganisms and microbial consortia capable of degrading hydrocarbons. This review discusses microbial degradation mechanisms and functional enzymes, microbial interactions, and environmental factors that affect TPH degradation in soil at a systems level. Special attention is given to the alkane monooxygenases, the ring hydroxylating dioxygenases, and other metabolic pathways associated with the degradation of aliphatic and aromatic hydrocarbons. Recent developments in multi-omics technologies (metagenomics, metatranscriptomics, metaproteomics, and metabolomics) and their applications to understanding microbial community dynamics, functional gene expression, and metabolic networks in the context of in situ bioremediation are critically assessed. The review also covers major issues associated with field-scale application, such as low bioavailability of aged hydrocarbons, accumulation of toxic intermediates and constraints on scale-up from the lab to the field. Finally, emerging strategies include the design of microbial consortia based on omics data, machine-learning-based approaches, metagenome-assembled genomes (MAGs), clustered regularly interspaced short palindromic repeats (CRISPR) based microbial metabolic engineering, and nano-enabled bioremediation, which are highlighted as promising approaches in next-generation precision microbial bioremediation technology. In summary, this review brings together the latest developments in microbial ecology, functional enzymology, and multi-omics to provide a comprehensive framework for developing effective, eco-friendly, and practical TPH bioremediation strategies.",
+      "authors": "S SR, Samiappan SC.",
+      "journal": "Microbiological research",
+      "doi": "10.1016/j.micres.2026.128909",
+      "pmid": "43262990",
+      "pmcid": null,
+      "source": "MED",
+      "sourceId": "43262990",
+      "url": "https://doi.org/10.1016/j.micres.2026.128909",
+      "publishedAt": "2026-12-27",
+      "discoveredAt": "2027-01-02T03:31:02.045Z",
+      "topics": [
+        "metabolic",
+        "microbial",
+        "bioai"
+      ],
+      "type": "综述",
       "status": "期刊记录 · 待核验",
       "isPreprint": false,
       "isRetraction": false,
@@ -10249,13 +10486,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 443,
+        "count": 471,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1014545",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1014545/format/json",
-        "fetchedAt": "2027-01-01T03:49:38.970Z",
+        "fetchedAt": "2027-01-02T03:31:13.723Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -10269,9 +10506,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.1128/msystems.00908-26",
@@ -11087,13 +11324,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 263,
+        "count": 275,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015020",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015020/format/json",
-        "fetchedAt": "2027-01-01T03:49:39.063Z",
+        "fetchedAt": "2027-01-02T03:31:13.821Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -11107,9 +11344,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.64898/2026.12.18.775253",
@@ -12080,13 +12317,13 @@
       "version": null,
       "collection": "Europe PMC",
       "downloadMetric": {
-        "count": 431,
+        "count": 447,
         "kind": "pdf_downloads",
         "platform": "PLOS",
         "window": "cumulative",
         "sourceUrl": "https://journals.plos.org/ploscompbiol/article/metrics?id=10.1371%2Fjournal.pcbi.1015027",
         "dataUrl": "https://counter.plos.org/api/v1.0/stats/doi/10.1371/journal.pcbi.1015027/format/json",
-        "fetchedAt": "2027-01-01T03:49:39.161Z",
+        "fetchedAt": "2027-01-02T03:31:13.912Z",
         "provenance": "publisher_api",
         "coverageStart": "2026-12",
         "coverageEnd": "2027-01",
@@ -12100,9 +12337,9 @@
       },
       "downloadRefresh": {
         "status": "updated",
-        "checkedAt": "2027-01-01T03:49:38.261Z"
+        "checkedAt": "2027-01-02T03:31:13.031Z"
       },
-      "downloadRefreshLastAttemptAt": "2027-01-01T03:49:38.261Z"
+      "downloadRefreshLastAttemptAt": "2027-01-02T03:31:13.031Z"
     },
     {
       "id": "doi:10.64898/2026.12.13.773641",
@@ -13057,7 +13294,7 @@
       "journal": "Synthetic and systems biotechnology",
       "doi": "10.1016/j.synbio.2026.11.011",
       "pmid": "43261377",
-      "pmcid": null,
+      "pmcid": "PMC13926257",
       "source": "MED",
       "sourceId": "43261377",
       "url": "https://doi.org/10.1016/j.synbio.2026.11.011",
@@ -13071,246 +13308,7 @@
       "isPreprint": false,
       "isRetraction": false,
       "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.envres.2026.126396",
-      "title": "From synergistic mechanisms to rational design: Advancing next-generation synthetic microbial communities for pesticide bioremediation.",
-      "abstract": "Pesticide residues pose a serious threat to ecological integrity and public health. Synthetic microbial communities (SynComs) have been proposed as a strategy to improve the degradation of persistent pesticides. However, their application still faces dual challenges regarding mechanistic understanding and engineering strategies. This review first outlines the established synergistic mechanisms by which SynComs drive pesticide degradation (metabolic division of labor, quorum sensing, and spatial organization), along with a proposed mechanism of horizontal gene transfer, and then elucidates how different SynComs designed in various studies achieve degradation of structurally diverse organic pesticides-including organochlorines, organophosphates, carbamates, pyrethroids and neonicotinoids-through functional complementarity among multiple species in controlled conditions. The review further analyzes the ability of SynComs to maintain stable degradation functions under agriculture-related abiotic stresses (such as nutrient imbalance, salinity stress and temperature). Addressing key bottlenecks faced by SynComs-such as the lack of predictive design theories, difficulties in assembling complex metabolic pathways, and the rejection by indigenous microorganisms-this review critically evaluates frontier engineering approaches, including immobilization, synthetic biology and computational tools. Finally, it is proposed that future efforts should focus on advancing the development of standardized pesticide degradation databases, AI-assisted degradation pathway prediction, and the deep integration of multi-omics and computational modelling, to transition next-generation SynComs for pesticide bioremediation from experience-driven to predictive, data-driven, rational design.",
-      "authors": "Han S, Zhao B, Huang Y, Cui Y, Dang W, Zhang Y, Tao Y, Qu J, Wang Y, Cao B, Zhang Y.",
-      "journal": "Environmental research",
-      "doi": "10.1016/j.envres.2026.126396",
-      "pmid": "43160412",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43160412",
-      "url": "https://doi.org/10.1016/j.envres.2026.126396",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-11T12:02:25.591Z",
-      "topics": [
-        "synthetic",
-        "metabolic",
-        "microbial",
-        "bioai"
-      ],
-      "type": "综述",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.biochi.2026.12.012",
-      "title": "HSM-EnzyGraph: An Interpretable Hierarchical Structural Modeling Framework for Enzyme-Substrate Specificity Prediction.",
-      "abstract": "Substrate specificity is a fundamental determinant of enzyme function, governing catalytic selectivity and shaping reaction diversity in complex biological systems. Accurate prediction of enzyme-substrate specificity is essential for understanding biochemical mechanisms and has important implications for enzyme engineering, metabolic pathway design, and drug discovery. However, existing computational approaches, including sequence alignment and fingerprint-based molecular representations, often fail to capture the intricate interplay between enzyme structural features and substrate chemical environments, particularly for diverse substrates and previously uncharacterized enzymes. To address these challenges, we propose HSM-EnzyGraph, a graph neural network framework that integrates a Hierarchical Structural Module (HSM) with a cross-attention mechanism to model enzyme-substrate interactions across multiple structural scales. The proposed framework incorporates complementary representations of amino acid sequences, three-dimensional conformational features, and substrate molecular graphs into a unified embedding space, enabling the learning of coupled sequence-structure-interaction patterns. By capturing both local geometric properties of catalytic sites and their global structural context, HSM-EnzyGraph provides robust and accurate predictions of substrate specificity. Furthermore, visualization and clustering analyses provide qualitative evidence of discriminative embedding organization, supporting the interpretability of learned representations. Overall, HSM-EnzyGraph offers an efficient and extensible framework for enzyme-substrate specificity prediction, providing practical value for enzyme function analysis and rational biocatalyst design.",
-      "authors": "Huang X, Zhu J, Zhou M, Liu X, Guo Q.",
-      "journal": "Biochimie",
-      "doi": "10.1016/j.biochi.2026.12.012",
-      "pmid": "43216759",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43216759",
-      "url": "https://doi.org/10.1016/j.biochi.2026.12.012",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-22T03:56:28.743Z",
-      "topics": [
-        "metabolic",
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.tranon.2026.103174",
-      "title": "Integrative single-cell, spatial transcriptomic, and pathomic analyses reveal stemness-associated malignant states and therapeutic vulnerabilities in clear cell renal cell carcinoma.",
-      "abstract": "Background Clear cell renal cell carcinoma (ccRCC) exhibits intratumoral heterogeneity and therapy resistance, but the transcriptional programs, spatial organization, and clinical relevance of stemness-associated epithelial cells remain unclear. Methods We integrated single-cell transcriptomic data from five ccRCC cohorts and defined stemness-associated malignant epithelial states using CytoTRACE and trajectory inference. A 114-gene HiStem signature was derived by hdWGCNA. Patient-level HiStem scores were calculated in matched TCGA-KIRC transcriptomic and histopathological samples to identify associated image features. A pathomics model using 15 features was benchmarked across 101 machine-learning combinations and evaluated in a held-out validation cohort. Independent spatial transcriptomic datasets assessed cell-state enrichment. Drug responses were predicted using CTRP/PRISM in bulk data and BeyondCell in single-cell data. Results HiStem, MoStem, and LoStem states were identified along an inferred differentiation continuum. The pathomics score stratified overall survival in training (HR = 2.07, 95% CI: 1.47-2.91, p + epithelial cells were enriched in vascular- and stroma-associated regions. TNFRSF12A + cells showed greater predicted sensitivity to KU-0063,794 and vemurafenib. Conclusions This study characterizes stemness-associated malignant states and their molecular, spatial, immune, and morphological correlates. The pathomics score and TNFRSF12A + population are candidates requiring independent external, functional, and clinical validation; drug-response findings are hypothesis-generating.",
-      "authors": "Xu H, Liu X, Zhang J, Xu Y, Pan Z.",
-      "journal": "Translational oncology",
-      "doi": "10.1016/j.tranon.2026.103174",
-      "pmid": "43216480",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43216480",
-      "url": "https://doi.org/10.1016/j.tranon.2026.103174",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-22T03:56:28.743Z",
-      "topics": [
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": "cc by-nc",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.bpj.2026.114819",
-      "title": "Label-Free Quantification of Microtissue Growth Dynamics Using Optical Flow and Mitosis Detection.",
-      "abstract": "While geometric constraints shape tissue development, quantifying the resulting growth dynamics remains a central challenge in tissue engineering. Conventional methods often struggle to capture multi-scale kinetics without complex labeling or difficult single-cell tracking. Here, we analyze geometrically controlled growth of microtissues derived from human dermal fibroblasts using time-resolved, label-free brightfield microscopy, combined with optical flow and semi-automated deep learning mitosis detection. By extracting multi-scale flow fields and integrating them with tissue segmentation, we quantify directional tissue dynamics, separating flow into parallel and normal components relative to the local tissue contour. Applying this framework, we contrast the quiescent tissue interior with the advancing growth front where localized dynamics and cell proliferation drive expansion. Our results demonstrate that, compared to the bulk, the growth front exhibits higher fluctuations parallel to the tissue contour, positive mean normal flow, and significantly increased mitotic activity. Furthermore, evaluating flow divergence around mitotic events reveals distinct spatial behaviors, with increased expansion in the vicinity of the dividing cells after mitosis. Beyond the immediate cellular neighborhood, the broader regional dynamics remain consistent before and after mitosis onset, with higher expansion within the tissue interior compared to the growth front. By extracting continuous kinetic data from easily accessible, label-free brightfield imaging, this approach serves as a non-invasive, complementary tool for evaluating in vitro tissue morphogenesis and growth dynamics. While application to complex 3D systems is limited by optical challenges in thick, scattering specimens, this 2D framework establishes a robust, accessible foundation for exploring locally resolved morphogenesis and growth kinetics in a variety of in vitro models.",
-      "authors": "Fastabend KL, von Trotha T, Wolf K, Chatt R, Benn MC, Vogel V, Kollmannsberger P.",
-      "journal": "Biophysical journal",
-      "doi": "10.1016/j.bpj.2026.114819",
-      "pmid": "43216987",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43216987",
-      "url": "https://doi.org/10.1016/j.bpj.2026.114819",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-22T03:56:28.743Z",
-      "topics": [
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
       "license": "cc by",
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.foodchem.2026.152784",
-      "title": "Machine learning combined with untargeted metabolomics reveals the effects of different drying methods on the metabolites and antioxidant activity of Phlebopus portentosus.",
-      "abstract": "Drying processes can reshape mushroom metabolites and measured antioxidant properties, but high-dimensional associations are vulnerable to overfitting when biological replication is limited. Untargeted LC-HRMS and six antioxidant assays compared indoor drying (ID), vacuum freeze-drying (VFD), catalytic infrared drying (CID), and heat-pump drying (HPD) of Phlebopus portentosus. CID was metabolically closest to VFD, and a prespecified leakage-controlled differential/random-forest workflow prioritized 42 treatment-associated candidates. For antioxidant modelling, 747 of 1077 analytical features passed an outcome-independent pooled-QC filter. Fully nested elastic net regression yielded a median out-of-fold R 2 of 0.9212 (empirical 2.5%-97.5% percentiles, 0.8849-0.9381) and 45 features met the prespecified joint stability rule. However, the treatment-mean baseline performed better (median R 2 = 0.9959), and the within-treatment permutation analysis did not support sample-level association beyond the treatment structure. Thus, the elastic net results describe an internally validated, treatment-associated multimetabolite pattern rather than external predictive validity or causal antioxidant treatment-associated candidates.",
-      "authors": "Jia C, Shi J, Gong Z, Song S, Hou F, Weng Q, Wang W, Zhang W, Wang Y.",
-      "journal": "Food chemistry",
-      "doi": "10.1016/j.foodchem.2026.152784",
-      "pmid": "43223052",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43223052",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152784",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-23T03:20:18.379Z",
-      "topics": [
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.2323/jgam.2026.11.002",
-      "title": "PhaB-independent poly(3-hydroxybutyrate) production in the thermophilic hydrogen-oxidizing bacterium Hydrogenophilus thermoluteolus.",
-      "abstract": "Hydrogenophilus thermoluteolus TH-1 is a thermophilic hydrogen-oxidizing bacterium capable of producing poly(3-hydroxybutyrate) (PHB) from CO 2 . To redirect carbon flux for producing other useful biomaterials, we disrupted the acetoacetyl-CoA reductase genes (phaB1 and phaB2), which are responsible for the primary PHB synthesis pathway. Unexpectedly, the resulting ΔphaB1B2 mutant still accumulated PHB under autotrophic conditions, reaching approximately 25-35% of the wild-type level. Furthermore, PHB accumulation in the mutant was restored when butyrate and oleate were used as carbon sources, whereas acetate and malate resulted in reduced PHB accumulation. These results suggest the existence of a PhaB-independent PHB synthesis pathway. We propose that intermediates from the β-oxidation of fatty acids are converted to (R)-3-hydroxybutyryl-CoA, bypassing the disrupted PhaB enzymes. Additionally, the basal PHB production from non-fatty acid sources implies the involvement of a reverse β-oxidation pathway. This study highlights the metabolic versatility of strain TH-1 for future metabolic engineering.",
-      "authors": "Yoda K, Kameya M, Arai H.",
-      "journal": "The Journal of general and applied microbiology",
-      "doi": "10.2323/jgam.2026.11.002",
-      "pmid": "43218097",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43218097",
-      "url": "https://doi.org/10.2323/jgam.2026.11.002",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-23T03:20:17.876Z",
-      "topics": [
-        "metabolic"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1021/acs.langmuir.6c05405",
-      "title": "Predicting Supramolecular Self-Assembly of Peptide Structures with AlphaFold3.",
-      "abstract": "Self-assembled peptide-based nanostructures have diverse applications in the pharmaceutical and materials fields, but accurately predicting their self-assembly behavior without time-intensive organic synthesis and characterization remains a significant challenge. Here, we assess the effectiveness of AlphaFold3 (AF3), a deep learning model for protein structure prediction in modeling peptide-based nanostructures and the interactions driving supramolecular self-assembly. We designed amphiphilic peptides composed of alternating hydrophobic residues (valine, leucine, isoleucine, phenylalanine) and hydrophilic residues (glutamic acid), varying both sequence length and residue order. Using AF3's multimer mode, we modeled assemblies of 10-1000 identical peptides, generating diverse morphologies, including micelles and nanotubes. We qualitatively analyzed hydrophobic regions, secondary structures, and intermolecular interactions, while also calculating radii of gyration, packing scores, and aspect ratios using PyRosetta. Our results indicate that AF3 predicts morphologies consistent with hydrophobic driving forces and steric constraints. Increased hydrophobicity correlates with smaller radii of gyration, while a higher number of identical peptide repeats (copy number) corresponds to smaller aspect ratios (more compact structures). Longer hydrophobic segments lead to disordered structures, whereas longer hydrophilic segments promote organization. While AF3 captures systemic trends consistent with biophysical principles, comparisons to literature reveal discrepancies driven by charge effects and secondary structure bias, including an overemphasis on helical propensity (e.g., alanine-rich sequences) and sensitivity to terminal charge repulsion. Additionally, since AF3 is predisposed to predict a single assembled entity rather than higher-order assemblies such as multiple micelles or fibers, finding the optimal copy number for the best prediction requires system-specific iteration. These limitations highlight the need for complementary approaches with controlled chemical potential and environmental conditions, though qualitative agreement with experimental trends in morphology and compactness supports AF3's utility for initial structure generation. Our findings highlight AF3's potential as a user-friendly first-pass screening tool for peptide design, enabling rapid generation and prioritization of candidate assemblies for subsequent evaluation using coarse-grained or all-atom molecular simulations toward the efficient development of functional self-assembled peptide nanomaterials.",
-      "authors": "Sklar C, Huh J, Chen S, Gray JJ.",
-      "journal": "Langmuir : the ACS journal of surfaces and colloids",
-      "doi": "10.1021/acs.langmuir.6c05405",
-      "pmid": "43216024",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43216024",
-      "url": "https://doi.org/10.1021/acs.langmuir.6c05405",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-22T03:56:28.744Z",
-      "topics": [
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1016/j.neuroscience.2026.12.027",
-      "title": "Registered Report Stage I: development and prospective evaluation of a PHES-derived psychometric age measure.",
-      "abstract": "Magnetic resonance imaging-based brain age models are limited in routine practice by high costs and restricted accessibility. The Psychometric Hepatic Encephalopathy Score (PHES), a widely used screening battery for hepatic encephalopathy, demonstrates strong age-dependence, suggesting its potential as a low-cost basis for estimating psychometric age. The Psychometric Age Project adopts a multi-phase translational design to develop and validate a PHES-based psychometric age estimator. In the first phase, standardized PHES data are collected from a stratified, multi-regional healthy Chinese population to train machine learning-based normative models, with model selection based on cross-validation. Model performance is to be evaluated on an independent health check-up cohort. The second phase involves a prospective cohort study of patients with liver cirrhosis to determine whether the derived psychometric age adds predictive value for incident hepatic encephalopathy beyond age- and education-adjusted PHES scoring and clinical predictors. Finally, a staged exploratory phase examines whether the model detects psychometric age deviations across other clinical populations. By reframing a low-cost paper-and-pencil test as a continuous psychometric age estimator, this study provides the basis for a formal test of its clinical utility, which remains to be established, as does its biological specificity.",
-      "authors": "Fei R, Luo L, Jiang S, Wen X, Xue T, Mai Y, Liu M, Yang G, Yang Y, Zeng X, Rao H, Tian B, Wang Z.",
-      "journal": "Neuroscience",
-      "doi": "10.1016/j.neuroscience.2026.12.027",
-      "pmid": "43216706",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43216706",
-      "url": "https://doi.org/10.1016/j.neuroscience.2026.12.027",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-22T03:56:28.743Z",
-      "topics": [
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
-      "version": null,
-      "collection": "Europe PMC"
-    },
-    {
-      "id": "doi:10.1021/acs.jmedchem.6c01396",
-      "title": "UNFRAMED: A Generative AI Model for Molecular Optimization and Application in the Development of Antimicrobials.",
-      "abstract": "Molecular optimization is essential for transforming bioactive molecules into therapeutics but often requires extensive expertise and development time, particularly when structure-activity relationship data are limited. We developed UNFRAMED, an unsupervised fragment-based molecular design platform that generates optimized analogues from a starting molecule and prioritizes candidates using integrated bioactivity prediction. We applied UNFRAMED to nusbiarylins, antimicrobial agents targeting the essential NusB-NusE protein-protein interaction involved in bacterial ribosomal RNA transcription. Among the generated analogues, compound 7 emerged as a lead candidate, demonstrating potent activity against Gram-positive pathogens, including antibiotic-resistant strains, a low propensity for resistance development, preferential intestinal exposure following oral administration, and efficacy in a hamster model of Clostridioides difficile infection. These findings demonstrate the utility of UNFRAMED for accelerating lead optimization and highlight its potential to support the discovery of first-in-class and best-in-class therapeutic candidates across diverse biomedical applications in low-data drug discovery settings.",
-      "authors": "Zhang Z, Ke SY, Kan CH, Su X, Tsang TF, Qiu Y, Zou Q, Qu J, Tsang MW, Tao Y, Fang H, Chu AJ, Lam LY, Zhang H, Hutton ML, Lyras D, Xu M, Yang X, Ma C.",
-      "journal": "Journal of medicinal chemistry",
-      "doi": "10.1021/acs.jmedchem.6c01396",
-      "pmid": "43216148",
-      "pmcid": null,
-      "source": "MED",
-      "sourceId": "43216148",
-      "url": "https://doi.org/10.1021/acs.jmedchem.6c01396",
-      "publishedAt": "2026-12-19",
-      "discoveredAt": "2026-12-22T03:56:28.743Z",
-      "topics": [
-        "microbial",
-        "bioai"
-      ],
-      "type": "期刊论文",
-      "status": "期刊记录 · 待核验",
-      "isPreprint": false,
-      "isRetraction": false,
-      "readingScope": "仅摘要",
-      "license": null,
       "version": null,
       "collection": "Europe PMC"
     }
@@ -13318,31 +13316,31 @@
   "stats": [
     {
       "topic": "合成生物学",
-      "hitCount": 128,
+      "hitCount": 122,
       "count": 100,
       "truncated": true
     },
     {
       "topic": "代谢工程",
-      "hitCount": 67,
-      "count": 67,
+      "hitCount": 65,
+      "count": 65,
       "truncated": false
     },
     {
       "topic": "微生物制造",
-      "hitCount": 92,
-      "count": 92,
+      "hitCount": 86,
+      "count": 86,
       "truncated": false
     },
     {
       "topic": "生物 + AI",
-      "hitCount": 1481,
-      "count": 96,
+      "hitCount": 1450,
+      "count": 97,
       "truncated": true
     }
   ],
   "modelUsage": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "requests": 0
   },
   "receipts": {
@@ -22354,11 +22352,11 @@
     "scheduleBeijing": "07:17",
     "modelConfigured": false,
     "modelStatus": "automatic_paused",
-    "lastRunAt": "2027-01-01T03:49:39.228Z",
+    "lastRunAt": "2027-01-02T03:31:13.958Z",
     "failedTopics": 0,
     "collectionSource": {
       "trigger": "schedule",
-      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/53084422803"
+      "runUrl": "https://github.com/Jimmy-ui456/bioscope-daily/actions/runs/53242336964"
     },
     "downloadRefresh": {
       "supported": 8,
@@ -22372,17 +22370,17 @@
     "modelCompletedThisRun": 0,
     "modelFailuresThisRun": 0,
     "analysisFailures": 3,
-    "completedAt": "2027-01-01T03:49:39.288Z"
+    "completedAt": "2027-01-02T03:31:13.993Z"
   },
   "crossrefSupplement": {
     "version": 1,
-    "from": "2026-12-03",
-    "through": "2027-01-01",
+    "from": "2026-12-04",
+    "through": "2027-01-02",
     "directions": [
       {
         "id": "synthetic",
         "status": "ok",
-        "hits": 5518,
+        "hits": 5447,
         "received": 20,
         "eligible": 7,
         "fresh": 5,
@@ -22417,7 +22415,7 @@
       {
         "id": "metabolic",
         "status": "ok",
-        "hits": 25076,
+        "hits": 25028,
         "received": 20,
         "eligible": 0,
         "fresh": 0,
@@ -22426,7 +22424,7 @@
       {
         "id": "microbial",
         "status": "ok",
-        "hits": 29,
+        "hits": 28,
         "received": 20,
         "eligible": 4,
         "fresh": 4,
@@ -22442,21 +22440,21 @@
             "title": "Engineering Microbial Cell Factories for Cardiovascular Health-Related Phytochemicals: Synthetic Biology, AI-Assisted Design–Build–Test–Learn Strategies, and Biomanufacturing Challenges"
           },
           {
-            "doi": "10.3390/educsci16122170",
-            "date": "2026-12-17",
-            "title": "From Classroom to Career: Evaluating a Professional Development Program to Prepare K-12 Educators for the Biomanufacturing Workforce"
-          },
-          {
             "doi": "10.64388/ire1727464",
             "date": "2026-12-29",
             "title": "Microbial Valorisation of Agro-Industrial Side Streams: Fermentation Strategies, Bioprocess Scale-Up and Sustainable Biomanufacturing"
+          },
+          {
+            "doi": "10.3390/educsci16122170",
+            "date": "2026-12-17",
+            "title": "From Classroom to Career: Evaluating a Professional Development Program to Prepare K-12 Educators for the Biomanufacturing Workforce"
           }
         ]
       },
       {
         "id": "bioai",
         "status": "ok",
-        "hits": 22400,
+        "hits": 22425,
         "received": 20,
         "eligible": 2,
         "fresh": 1,
